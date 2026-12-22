@@ -1,6 +1,6 @@
 # ENDING QA LOG — karina_malfoy 전 엔딩(53종) 도달 가능화 & 검증
 
-- 작성 시각: 2026-12-23 02:23 (local) / 라이브 검증: 20261223-0216
+- 작성 시각: 2026-12-23 02:24 (local) / 라이브 검증: 20261223-0216
 - 대상 저장소: `fourier256/karina_malfoy` · 라이브: https://fourier256.github.io/karina_malfoy/malfoy.html
 - 기준 커밋: `23e52b9` (BUILD_TAG `20261223-0125`) → 수정 커밋 **`74b0cf7`** (BUILD_TAG `20261223-0216`)
 
@@ -107,6 +107,7 @@
 | B. 결투 클럽 우승 | `_tourney_round=3`→`duel_club_next`→`duel_club_champion`(4라운드 우승 상당) | `dual_cup_wins 0→1`, `_tourney_active=0`, `round=4`, 챔피언의 일격 지급, career_13 판정 | PASS — `dual_cup_wins=1`, round 4, `claimed_champions_strike=1`, career_13 판정 확인 |
 | C. 율무도회 | 12월(4학년) 캘린더→드레스 구매→해리 파트너 선택→`yule_queen` 점수→`yule_champ`→`yule_kiss`→수락 | `yule_queen_won=1`, `yule_harry_partner=1`, `flag_clocktower=1` | PASS — `yule_queen_won=1`, `yule_harry_partner=1`, `flag_clocktower=1`, `fired_yule_kiss=1` |
 | D. 피브스/덤블도어/지팡이 | `sys_visit_peeves` 21회 반복→3단계 / `sys_visit_dumbledore` 3회 / `wand_polish_kit` 구매 | peeves 7·14·21회에 fired1·2·`peeves_heir_unlocked=1`; dumbledore fav 15→60→90·`flag_guidance_of_time=1`; `ollivander_deck_upgrade=1` | PASS — peeves 7회 f1=1·14회 f2=1·21회 `peeves_heir_unlocked=1`; dumbledore fav 15→60→90·flag=1; wand 구매 `ollivander_deck_upgrade=1` |
+| E. 방문 사슬(prefect→slughorn→official→minister) | 각 `sys_visit_*` 3단계(및 3단계 반복) | prefect 10→30→60(captain·slughorn 해금), slughorn 15→40→70·반복 +10 net_ministry, official 15→50→85, minister 15→60→90·`minister_career_unlocked=1` | PASS — 라이브(`natural_extra_live.json`)에서 동일 수치 확인, 오류 0 |
 
 ### 라이브 자연 루트 원문 요약
 ```json

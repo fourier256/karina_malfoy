@@ -1,0 +1,1784 @@
+{
+ "_readme": "카드 1장 = effects 배열. 효과를 여러 개 넣으면 순서대로 모두 발동. 1티어(R/T/C)는 중립·손해, 2→3→4→인피니툼으로 갈수록 수치가 지수적으로 커진다. 인피니툼(id_inf, symbol+'!')은 같은 3·4티어 2장을 합치면 나온다.",
+ "version": 4,
+ "starterCodex": [
+  "defend",
+  "strike",
+  "confusion",
+  "salvio",
+  "depulso"
+ ],
+ "starterDeck": {
+  "R": 9,
+  "T": 9,
+  "C": 6
+ },
+ "balance": {
+  "playerHp": 45
+ },
+ "schools": {
+  "dark": {
+   "n": "어둠 마법",
+   "c": 3003583,
+   "hi": 10090212,
+   "css": "#5eead4"
+  },
+  "fire": {
+   "n": "불 마법",
+   "c": 15680580,
+   "hi": 16698058,
+   "css": "#fca5a5"
+  },
+  "trans": {
+   "n": "변환 마법",
+   "c": 16096779,
+   "hi": 16639626,
+   "css": "#fcd34d"
+  },
+  "charm": {
+   "n": "방어 마법",
+   "c": 3900150,
+   "hi": 12573694,
+   "css": "#93c5fd"
+  },
+  "mind": {
+   "n": "정신 마법",
+   "c": 11032055,
+   "hi": 15324671,
+   "css": "#d8b4fe"
+  },
+  "nature": {
+   "n": "자연 마법",
+   "c": 2278750,
+   "hi": 12318672,
+   "css": "#86efac"
+  }
+ },
+ "cards": [
+  {
+   "id": "defend",
+   "name": "프로테고",
+   "symbol": "R",
+   "type": "S",
+   "rarity": "B",
+   "school": "charm",
+   "effects": [
+    {
+     "kind": "block",
+     "amount": 5,
+     "upAmount": 8
+    },
+    {
+     "kind": "blockEnemy",
+     "amount": 5,
+     "upAmount": 8
+    }
+   ]
+  },
+  {
+   "id": "strike",
+   "name": "스투페파이",
+   "symbol": "T",
+   "type": "A",
+   "rarity": "B",
+   "school": "trans",
+   "effects": [
+    {
+     "kind": "resetBlock"
+    },
+    {
+     "kind": "damage",
+     "amount": 3,
+     "upAmount": 5,
+     "target": "single"
+    }
+   ]
+  },
+  {
+   "id": "confusion",
+   "name": "콘푼도",
+   "symbol": "C",
+   "type": "S",
+   "rarity": "B",
+   "school": "mind",
+   "effects": [
+    {
+     "kind": "shuffle"
+    }
+   ]
+  },
+  {
+   "id": "salvio",
+   "name": "살비오 헥시아",
+   "symbol": "RR",
+   "type": "S",
+   "rarity": "B",
+   "school": "charm",
+   "effects": [
+    {
+     "kind": "block",
+     "amount": 9,
+     "upAmount": 12
+    },
+    {
+     "kind": "draw",
+     "amount": 1,
+     "upAmount": 2
+    }
+   ]
+  },
+  {
+   "id": "fianto",
+   "name": "피안토 두리",
+   "symbol": "RR",
+   "type": "S",
+   "rarity": "U",
+   "school": "charm",
+   "effects": [
+    {
+     "kind": "blockMult",
+     "mult": 2,
+     "upMult": 3
+    }
+   ]
+  },
+  {
+   "id": "kabe",
+   "name": "카베 이니미쿰",
+   "symbol": "RR",
+   "type": "S",
+   "rarity": "U",
+   "school": "charm",
+   "effects": [
+    {
+     "kind": "block",
+     "amount": 12,
+     "upAmount": 16
+    },
+    {
+     "kind": "power",
+     "id": "flamebarrier",
+     "amount": 4,
+     "upAmount": 5
+    }
+   ]
+  },
+  {
+   "id": "impetus",
+   "name": "임페투스",
+   "symbol": "RR",
+   "type": "A",
+   "rarity": "C",
+   "school": "trans",
+   "effects": [
+    {
+     "kind": "damage",
+     "amount": 0,
+     "upAmount": 0,
+     "target": "single",
+     "scaleBy": "block"
+    }
+   ]
+  },
+  {
+   "id": "repello",
+   "name": "레펠로 이니미쿰",
+   "symbol": "RR",
+   "type": "S",
+   "rarity": "U",
+   "school": "charm",
+   "effects": [
+    {
+     "kind": "block",
+     "amount": 14,
+     "upAmount": 19
+    },
+    {
+     "kind": "debuff",
+     "stat": "vuln",
+     "amount": 1,
+     "upAmount": 2,
+     "target": "all"
+    }
+   ]
+  },
+  {
+   "id": "desarmo",
+   "name": "데스아르모",
+   "symbol": "RC",
+   "type": "S",
+   "rarity": "U",
+   "school": "charm",
+   "effects": [
+    {
+     "kind": "debuff",
+     "stat": "str",
+     "amount": -3,
+     "upAmount": -4,
+     "target": "single"
+    },
+    {
+     "kind": "block",
+     "amount": 5,
+     "upAmount": 7
+    }
+   ]
+  },
+  {
+   "id": "regimen",
+   "name": "레지멘툼",
+   "symbol": "RC",
+   "type": "S",
+   "rarity": "U",
+   "school": "mind",
+   "effects": [
+    {
+     "kind": "buff",
+     "stat": "str",
+     "amount": 3,
+     "upAmount": 4,
+     "condition": "enemyIntentAttack"
+    },
+    {
+     "kind": "block",
+     "amount": 6,
+     "upAmount": 8
+    }
+   ]
+  },
+  {
+   "id": "ignis",
+   "name": "이그니스",
+   "symbol": "RC",
+   "type": "S",
+   "rarity": "U",
+   "school": "fire",
+   "effects": [
+    {
+     "kind": "block",
+     "amount": 6,
+     "upAmount": 9
+    },
+    {
+     "kind": "draw",
+     "amount": 2,
+     "upAmount": 3
+    }
+   ]
+  },
+  {
+   "id": "incendio",
+   "name": "인센디오",
+   "symbol": "RC",
+   "type": "P",
+   "rarity": "U",
+   "school": "fire",
+   "effects": [
+    {
+     "kind": "buff",
+     "stat": "str",
+     "amount": 2,
+     "upAmount": 3
+    }
+   ]
+  },
+  {
+   "id": "occulum",
+   "name": "카베 오쿨룸",
+   "symbol": "RC",
+   "type": "S",
+   "rarity": "U",
+   "school": "mind",
+   "effects": [
+    {
+     "kind": "block",
+     "amount": 8,
+     "upAmount": 11
+    },
+    {
+     "kind": "shuffle"
+    },
+    {
+     "kind": "draw",
+     "amount": 1,
+     "upAmount": 2
+    }
+   ]
+  },
+  {
+   "id": "depulso",
+   "name": "디펄소",
+   "symbol": "TT",
+   "type": "A",
+   "rarity": "B",
+   "school": "charm",
+   "effects": [
+    {
+     "kind": "damage",
+     "amount": 9,
+     "upAmount": 12,
+     "target": "single"
+    },
+    {
+     "kind": "debuff",
+     "stat": "vuln",
+     "amount": 2,
+     "upAmount": 3,
+     "target": "single"
+    }
+   ]
+  },
+  {
+   "id": "reductor",
+   "name": "레덕토",
+   "symbol": "TT",
+   "type": "A",
+   "rarity": "C",
+   "school": "fire",
+   "effects": [
+    {
+     "kind": "damage",
+     "amount": 8,
+     "upAmount": 11,
+     "target": "all"
+    }
+   ]
+  },
+  {
+   "id": "gladius",
+   "name": "글라디우스",
+   "symbol": "TT",
+   "type": "A",
+   "rarity": "C",
+   "school": "trans",
+   "effects": [
+    {
+     "kind": "damage",
+     "amount": 12,
+     "upAmount": 16,
+     "target": "single",
+     "bonusPerStr": 2
+    }
+   ]
+  },
+  {
+   "id": "everte",
+   "name": "에베르테 스타툼",
+   "symbol": "TT",
+   "type": "A",
+   "rarity": "U",
+   "school": "charm",
+   "effects": [
+    {
+     "kind": "damage",
+     "amount": 11,
+     "upAmount": 15,
+     "target": "single"
+    },
+    {
+     "kind": "debuff",
+     "stat": "weak",
+     "amount": 1,
+     "upAmount": 2,
+     "target": "single"
+    },
+    {
+     "kind": "debuff",
+     "stat": "vuln",
+     "amount": 1,
+     "upAmount": 2,
+     "target": "single"
+    }
+   ]
+  },
+  {
+   "id": "sectum",
+   "name": "섹툼셈프라",
+   "symbol": "TT",
+   "type": "A",
+   "rarity": "C",
+   "school": "dark",
+   "effects": [
+    {
+     "kind": "damage",
+     "amount": 4,
+     "upAmount": 6,
+     "target": "single",
+     "hits": 3
+    }
+   ]
+  },
+  {
+   "id": "descendo",
+   "name": "디센도",
+   "symbol": "TC",
+   "type": "A",
+   "rarity": "C",
+   "school": "charm",
+   "effects": [
+    {
+     "kind": "damage",
+     "amount": 10,
+     "upAmount": 14,
+     "target": "single"
+    },
+    {
+     "kind": "draw",
+     "amount": 1,
+     "upAmount": 2
+    }
+   ]
+  },
+  {
+   "id": "frulgur",
+   "name": "프룰구르",
+   "symbol": "TC",
+   "type": "A",
+   "rarity": "C",
+   "school": "charm",
+   "effects": [
+    {
+     "kind": "damage",
+     "amount": 6,
+     "upAmount": 9,
+     "target": "all"
+    },
+    {
+     "kind": "debuff",
+     "stat": "vuln",
+     "amount": 1,
+     "upAmount": 2,
+     "target": "all"
+    }
+   ]
+  },
+  {
+   "id": "sang_gladius",
+   "name": "상귀니오 글라디우스",
+   "symbol": "TC",
+   "type": "A",
+   "rarity": "U",
+   "school": "dark",
+   "effects": [
+    {
+     "kind": "selfDamage",
+     "amount": 2,
+     "upAmount": 2
+    },
+    {
+     "kind": "damage",
+     "amount": 16,
+     "upAmount": 22,
+     "target": "single"
+    }
+   ]
+  },
+  {
+   "id": "quadru",
+   "name": "쿠아드루플렉스",
+   "symbol": "TC",
+   "type": "A",
+   "rarity": "U",
+   "school": "trans",
+   "effects": [
+    {
+     "kind": "damage",
+     "amount": 3,
+     "upAmount": 5,
+     "target": "single",
+     "hits": 4
+    }
+   ]
+  },
+  {
+   "id": "ascendio",
+   "name": "아스센디오",
+   "symbol": "TC",
+   "type": "A",
+   "rarity": "U",
+   "school": "charm",
+   "effects": [
+    {
+     "kind": "damage",
+     "amount": 7,
+     "upAmount": 10,
+     "target": "single"
+    },
+    {
+     "kind": "draw",
+     "amount": 2,
+     "upAmount": 3,
+     "condition": "targetVulnerable"
+    }
+   ]
+  },
+  {
+   "id": "aeternum",
+   "name": "프로테고 아에테르눔",
+   "symbol": "RRR",
+   "type": "S",
+   "rarity": "R",
+   "school": "charm",
+   "effects": [
+    {
+     "kind": "block",
+     "amount": 26,
+     "upAmount": 35
+    }
+   ]
+  },
+  {
+   "id": "sonorus",
+   "name": "소노루스 막시마",
+   "symbol": "RRR",
+   "type": "S",
+   "rarity": "U",
+   "school": "charm",
+   "effects": [
+    {
+     "kind": "debuff",
+     "stat": "weak",
+     "amount": 3,
+     "upAmount": 4,
+     "target": "all"
+    },
+    {
+     "kind": "debuff",
+     "stat": "vuln",
+     "amount": 3,
+     "upAmount": 4,
+     "target": "all"
+    }
+   ]
+  },
+  {
+   "id": "inc_protego",
+   "name": "인센디오 프로테고",
+   "symbol": "RRR",
+   "type": "S",
+   "rarity": "U",
+   "school": "fire",
+   "effects": [
+    {
+     "kind": "block",
+     "amount": 14,
+     "upAmount": 19
+    },
+    {
+     "kind": "power",
+     "id": "flamebarrier",
+     "amount": 8,
+     "upAmount": 8
+    },
+    {
+     "kind": "heal",
+     "amount": 3,
+     "upAmount": 4
+    }
+   ]
+  },
+  {
+   "id": "feramentum",
+   "name": "페라멘툼",
+   "symbol": "RRR",
+   "type": "P",
+   "rarity": "U",
+   "school": "trans",
+   "effects": [
+    {
+     "kind": "power",
+     "id": "metallicize",
+     "amount": 6,
+     "upAmount": 7
+    },
+    {
+     "kind": "power",
+     "id": "endheal",
+     "amount": 2,
+     "upAmount": 3
+    }
+   ]
+  },
+  {
+   "id": "castellum",
+   "name": "카스텔룸",
+   "symbol": "RRR",
+   "type": "P",
+   "rarity": "R",
+   "school": "charm",
+   "effects": [
+    {
+     "kind": "block",
+     "amount": 20,
+     "upAmount": 28
+    },
+    {
+     "kind": "power",
+     "id": "barricade",
+     "amount": 1,
+     "upAmount": 1
+    }
+   ]
+  },
+  {
+   "id": "veritas",
+   "name": "베리타스",
+   "symbol": "RRC",
+   "type": "S",
+   "rarity": "C",
+   "school": "trans",
+   "effects": [
+    {
+     "kind": "block",
+     "amount": 14,
+     "upAmount": 19
+    },
+    {
+     "kind": "draw",
+     "amount": 2,
+     "upAmount": 3
+    },
+    {
+     "kind": "heal",
+     "amount": 4,
+     "upAmount": 5
+    }
+   ]
+  },
+  {
+   "id": "sang_ruptus",
+   "name": "상귀니오 루프투스",
+   "symbol": "RRC",
+   "type": "P",
+   "rarity": "U",
+   "school": "dark",
+   "effects": [
+    {
+     "kind": "power",
+     "id": "rupture",
+     "amount": 2,
+     "upAmount": 3
+    }
+   ]
+  },
+  {
+   "id": "salvio_magnum",
+   "name": "살비오 마그눔",
+   "symbol": "RRC",
+   "type": "S",
+   "rarity": "U",
+   "school": "charm",
+   "effects": [
+    {
+     "kind": "block",
+     "amount": 18,
+     "upAmount": 25
+    },
+    {
+     "kind": "heal",
+     "amount": 5,
+     "upAmount": 6
+    }
+   ]
+  },
+  {
+   "id": "fianto_ruptus",
+   "name": "피안토 루프투스",
+   "symbol": "RRC",
+   "type": "S",
+   "rarity": "U",
+   "school": "charm",
+   "effects": [
+    {
+     "kind": "blockMult",
+     "mult": 3,
+     "upMult": 4
+    },
+    {
+     "kind": "heal",
+     "amount": 3,
+     "upAmount": 4
+    }
+   ]
+  },
+  {
+   "id": "ignis_magnum",
+   "name": "이그니스 마그눔",
+   "symbol": "RRC",
+   "type": "S",
+   "rarity": "R",
+   "school": "fire",
+   "effects": [
+    {
+     "kind": "block",
+     "amount": 10,
+     "upAmount": 13
+    },
+    {
+     "kind": "draw",
+     "amount": 3,
+     "upAmount": 4
+    },
+    {
+     "kind": "power",
+     "id": "doubletap",
+     "amount": 1,
+     "upAmount": 1
+    }
+   ]
+  },
+  {
+   "id": "avada",
+   "name": "아베다 카다브라",
+   "symbol": "TTT",
+   "type": "A",
+   "rarity": "R",
+   "school": "dark",
+   "effects": [
+    {
+     "kind": "damage",
+     "amount": 34,
+     "upAmount": 46,
+     "target": "single"
+    }
+   ]
+  },
+  {
+   "id": "friendfire",
+   "name": "프리엔드파이어",
+   "symbol": "TTT",
+   "type": "A",
+   "rarity": "R",
+   "school": "fire",
+   "effects": [
+    {
+     "kind": "damage",
+     "amount": 22,
+     "upAmount": 30,
+     "target": "all"
+    }
+   ]
+  },
+  {
+   "id": "morsmod",
+   "name": "모르스모르드",
+   "symbol": "TTT",
+   "type": "A",
+   "rarity": "R",
+   "school": "dark",
+   "effects": [
+    {
+     "kind": "damage",
+     "amount": 8,
+     "upAmount": 11,
+     "target": "all",
+     "lifesteal": true
+    }
+   ]
+  },
+  {
+   "id": "debore",
+   "name": "데보레",
+   "symbol": "TTT",
+   "type": "A",
+   "rarity": "R",
+   "school": "dark",
+   "effects": [
+    {
+     "kind": "damage",
+     "amount": 28,
+     "upAmount": 38,
+     "target": "single",
+     "killBonus": {
+      "maxHp": 3,
+      "upMaxHp": 4
+     }
+    }
+   ]
+  },
+  {
+   "id": "gladius_magnus",
+   "name": "글라디우스 마그누스",
+   "symbol": "TTT",
+   "type": "A",
+   "rarity": "R",
+   "school": "trans",
+   "effects": [
+    {
+     "kind": "damage",
+     "amount": 26,
+     "upAmount": 35,
+     "target": "single",
+     "bonusPerStr": 3
+    }
+   ]
+  },
+  {
+   "id": "ventus",
+   "name": "벤투스",
+   "symbol": "TTC",
+   "type": "A",
+   "rarity": "R",
+   "school": "charm",
+   "effects": [
+    {
+     "kind": "boardWipe",
+     "amount": 9,
+     "upAmount": 12
+    }
+   ]
+  },
+  {
+   "id": "draconis",
+   "name": "드라코니스",
+   "symbol": "TTC",
+   "type": "P",
+   "rarity": "U",
+   "school": "fire",
+   "effects": [
+    {
+     "kind": "power",
+     "id": "firebreathing",
+     "amount": 8,
+     "upAmount": 11
+    }
+   ]
+  },
+  {
+   "id": "inc_ardens",
+   "name": "인센디오 아르덴스",
+   "symbol": "TTC",
+   "type": "P",
+   "rarity": "U",
+   "school": "fire",
+   "effects": [
+    {
+     "kind": "power",
+     "id": "combust",
+     "amount": 10,
+     "upAmount": 14
+    }
+   ]
+  },
+  {
+   "id": "imp_magnus",
+   "name": "임페투스 마그누스",
+   "symbol": "TTC",
+   "type": "P",
+   "rarity": "R",
+   "school": "trans",
+   "effects": [
+    {
+     "kind": "power",
+     "id": "juggernaut",
+     "amount": 8,
+     "upAmount": 11
+    }
+   ]
+  },
+  {
+   "id": "lumen",
+   "name": "루미너스 오쿨라",
+   "symbol": "TTC",
+   "type": "S",
+   "rarity": "R",
+   "school": "mind",
+   "effects": [
+    {
+     "kind": "fillO",
+     "amount": 6,
+     "upAmount": 9
+    }
+   ]
+  },
+  {
+   "id": "castellum_magnum",
+   "name": "카스텔룸 마그눔",
+   "symbol": "RRRC",
+   "type": "P",
+   "rarity": "R",
+   "school": "charm",
+   "effects": [
+    {
+     "kind": "block",
+     "amount": 45,
+     "upAmount": 58
+    },
+    {
+     "kind": "power",
+     "id": "barricade",
+     "amount": 1,
+     "upAmount": 1
+    },
+    {
+     "kind": "power",
+     "id": "metallicize",
+     "amount": 10,
+     "upAmount": 10
+    }
+   ]
+  },
+  {
+   "id": "lumen_magnum",
+   "name": "루미너스 오쿨라 마그눔",
+   "symbol": "RRRC",
+   "type": "S",
+   "rarity": "R",
+   "school": "mind",
+   "effects": [
+    {
+     "kind": "block",
+     "amount": 20,
+     "upAmount": 26
+    },
+    {
+     "kind": "fillO",
+     "amount": 12,
+     "upAmount": 16
+    }
+   ]
+  },
+  {
+   "id": "protego_immortalis",
+   "name": "프로테고 이모르탈리스",
+   "symbol": "RRRC",
+   "type": "S",
+   "rarity": "R",
+   "school": "charm",
+   "effects": [
+    {
+     "kind": "block",
+     "amount": 40,
+     "upAmount": 52
+    },
+    {
+     "kind": "heal",
+     "amount": 8,
+     "upAmount": 11
+    }
+   ]
+  },
+  {
+   "id": "animo_fulgur",
+   "name": "아니모 풀구르",
+   "symbol": "RRRC",
+   "type": "P",
+   "rarity": "R",
+   "school": "charm",
+   "effects": [
+    {
+     "kind": "power",
+     "id": "berserk",
+     "amount": 2,
+     "upAmount": 3
+    }
+   ]
+  },
+  {
+   "id": "limitus",
+   "name": "리미투스 프랑고",
+   "symbol": "RRRC",
+   "type": "S",
+   "rarity": "R",
+   "school": "trans",
+   "effects": [
+    {
+     "kind": "special",
+     "id": "strengthDouble"
+    },
+    {
+     "kind": "block",
+     "amount": 20,
+     "upAmount": 26
+    }
+   ]
+  },
+  {
+   "id": "debore_magnum",
+   "name": "데보레 마그눔",
+   "symbol": "TTTC",
+   "type": "A",
+   "rarity": "R",
+   "school": "dark",
+   "effects": [
+    {
+     "kind": "damage",
+     "amount": 60,
+     "upAmount": 78,
+     "target": "single",
+     "killBonus": {
+      "maxHp": 4,
+      "upMaxHp": 5
+     }
+    },
+    {
+     "kind": "heal",
+     "amount": 8,
+     "upAmount": 11
+    }
+   ]
+  },
+  {
+   "id": "avada_adnic",
+   "name": "아베다 아드니킬룸",
+   "symbol": "TTTC",
+   "type": "A",
+   "rarity": "R",
+   "school": "dark",
+   "effects": [
+    {
+     "kind": "damage",
+     "amount": 45,
+     "upAmount": 58,
+     "target": "single"
+    },
+    {
+     "kind": "debuff",
+     "stat": "vuln",
+     "amount": 3,
+     "upAmount": 4,
+     "target": "single"
+    }
+   ]
+  },
+  {
+   "id": "ventus_magnus",
+   "name": "벤투스 마그눔",
+   "symbol": "TTTC",
+   "type": "A",
+   "rarity": "R",
+   "school": "charm",
+   "effects": [
+    {
+     "kind": "boardWipe",
+     "amount": 18,
+     "upAmount": 24
+    }
+   ]
+  },
+  {
+   "id": "anima_demonium",
+   "name": "아니마 데모니움",
+   "symbol": "TTTC",
+   "type": "P",
+   "rarity": "R",
+   "school": "dark",
+   "effects": [
+    {
+     "kind": "power",
+     "id": "demonform",
+     "amount": 3,
+     "upAmount": 4
+    },
+    {
+     "kind": "power",
+     "id": "endheal",
+     "amount": 3,
+     "upAmount": 4
+    }
+   ]
+  },
+  {
+   "id": "friendfire_magnus",
+   "name": "프리엔드파이어 마그눔",
+   "symbol": "TTTC",
+   "type": "A",
+   "rarity": "R",
+   "school": "fire",
+   "effects": [
+    {
+     "kind": "damage",
+     "amount": 40,
+     "upAmount": 52,
+     "target": "all"
+    },
+    {
+     "kind": "debuff",
+     "stat": "weak",
+     "amount": 2,
+     "upAmount": 3,
+     "target": "all"
+    }
+   ]
+  },
+  {
+   "id": "aeternum_inf",
+   "name": "프로테고 아에테르눔 인피니툼",
+   "short": "프로테고 아에테르눔∞",
+   "symbol": "RRR!",
+   "baseSymbol": "RRR",
+   "type": "S",
+   "rarity": "R",
+   "school": "charm",
+   "infinitum": true,
+   "effects": [
+    {
+     "kind": "block",
+     "amount": 52,
+     "upAmount": 70
+    }
+   ]
+  },
+  {
+   "id": "sonorus_inf",
+   "name": "소노루스 막시마 인피니툼",
+   "short": "소노루스 막시마∞",
+   "symbol": "RRR!",
+   "baseSymbol": "RRR",
+   "type": "S",
+   "rarity": "R",
+   "school": "charm",
+   "infinitum": true,
+   "effects": [
+    {
+     "kind": "debuff",
+     "stat": "weak",
+     "amount": 6,
+     "upAmount": 8,
+     "target": "all"
+    },
+    {
+     "kind": "debuff",
+     "stat": "vuln",
+     "amount": 6,
+     "upAmount": 8,
+     "target": "all"
+    }
+   ]
+  },
+  {
+   "id": "inc_protego_inf",
+   "name": "인센디오 프로테고 인피니툼",
+   "short": "인센디오 프로테고∞",
+   "symbol": "RRR!",
+   "baseSymbol": "RRR",
+   "type": "S",
+   "rarity": "R",
+   "school": "fire",
+   "infinitum": true,
+   "effects": [
+    {
+     "kind": "block",
+     "amount": 28,
+     "upAmount": 38
+    },
+    {
+     "kind": "power",
+     "id": "flamebarrier",
+     "amount": 16,
+     "upAmount": 16
+    },
+    {
+     "kind": "heal",
+     "amount": 6,
+     "upAmount": 8
+    }
+   ]
+  },
+  {
+   "id": "feramentum_inf",
+   "name": "페라멘툼 인피니툼",
+   "short": "페라멘툼∞",
+   "symbol": "RRR!",
+   "baseSymbol": "RRR",
+   "type": "P",
+   "rarity": "R",
+   "school": "trans",
+   "infinitum": true,
+   "effects": [
+    {
+     "kind": "power",
+     "id": "metallicize",
+     "amount": 12,
+     "upAmount": 14
+    },
+    {
+     "kind": "power",
+     "id": "endheal",
+     "amount": 4,
+     "upAmount": 6
+    }
+   ]
+  },
+  {
+   "id": "castellum_inf",
+   "name": "카스텔룸 인피니툼",
+   "short": "카스텔룸∞",
+   "symbol": "RRR!",
+   "baseSymbol": "RRR",
+   "type": "P",
+   "rarity": "R",
+   "school": "charm",
+   "infinitum": true,
+   "effects": [
+    {
+     "kind": "block",
+     "amount": 40,
+     "upAmount": 56
+    },
+    {
+     "kind": "power",
+     "id": "barricade",
+     "amount": 1,
+     "upAmount": 1
+    }
+   ]
+  },
+  {
+   "id": "veritas_inf",
+   "name": "베리타스 인피니툼",
+   "short": "베리타스∞",
+   "symbol": "RRC!",
+   "baseSymbol": "RRC",
+   "type": "S",
+   "rarity": "R",
+   "school": "trans",
+   "infinitum": true,
+   "effects": [
+    {
+     "kind": "block",
+     "amount": 28,
+     "upAmount": 38
+    },
+    {
+     "kind": "draw",
+     "amount": 4,
+     "upAmount": 6
+    },
+    {
+     "kind": "heal",
+     "amount": 8,
+     "upAmount": 10
+    }
+   ]
+  },
+  {
+   "id": "sang_ruptus_inf",
+   "name": "상귀니오 루프투스 인피니툼",
+   "short": "상귀니오 루프투스∞",
+   "symbol": "RRC!",
+   "baseSymbol": "RRC",
+   "type": "P",
+   "rarity": "R",
+   "school": "dark",
+   "infinitum": true,
+   "effects": [
+    {
+     "kind": "power",
+     "id": "rupture",
+     "amount": 4,
+     "upAmount": 5
+    }
+   ]
+  },
+  {
+   "id": "salvio_magnum_inf",
+   "name": "살비오 마그눔 인피니툼",
+   "short": "살비오 마그눔∞",
+   "symbol": "RRC!",
+   "baseSymbol": "RRC",
+   "type": "S",
+   "rarity": "R",
+   "school": "charm",
+   "infinitum": true,
+   "effects": [
+    {
+     "kind": "block",
+     "amount": 36,
+     "upAmount": 50
+    },
+    {
+     "kind": "heal",
+     "amount": 10,
+     "upAmount": 12
+    }
+   ]
+  },
+  {
+   "id": "fianto_ruptus_inf",
+   "name": "피안토 루프투스 인피니툼",
+   "short": "피안토 루프투스∞",
+   "symbol": "RRC!",
+   "baseSymbol": "RRC",
+   "type": "S",
+   "rarity": "R",
+   "school": "charm",
+   "infinitum": true,
+   "effects": [
+    {
+     "kind": "blockMult",
+     "mult": 6,
+     "upMult": 8
+    },
+    {
+     "kind": "heal",
+     "amount": 6,
+     "upAmount": 8
+    }
+   ]
+  },
+  {
+   "id": "ignis_magnum_inf",
+   "name": "이그니스 마그눔 인피니툼",
+   "short": "이그니스 마그눔∞",
+   "symbol": "RRC!",
+   "baseSymbol": "RRC",
+   "type": "S",
+   "rarity": "R",
+   "school": "fire",
+   "infinitum": true,
+   "effects": [
+    {
+     "kind": "block",
+     "amount": 20,
+     "upAmount": 26
+    },
+    {
+     "kind": "draw",
+     "amount": 6,
+     "upAmount": 8
+    },
+    {
+     "kind": "power",
+     "id": "doubletap",
+     "amount": 2,
+     "upAmount": 3
+    }
+   ]
+  },
+  {
+   "id": "avada_inf",
+   "name": "아베다 카다브라 인피니툼",
+   "short": "아베다 카다브라∞",
+   "symbol": "TTT!",
+   "baseSymbol": "TTT",
+   "type": "A",
+   "rarity": "R",
+   "school": "dark",
+   "infinitum": true,
+   "effects": [
+    {
+     "kind": "damage",
+     "amount": 68,
+     "upAmount": 92,
+     "target": "single"
+    }
+   ]
+  },
+  {
+   "id": "friendfire_inf",
+   "name": "프리엔드파이어 인피니툼",
+   "short": "프리엔드파이어∞",
+   "symbol": "TTT!",
+   "baseSymbol": "TTT",
+   "type": "A",
+   "rarity": "R",
+   "school": "fire",
+   "infinitum": true,
+   "effects": [
+    {
+     "kind": "damage",
+     "amount": 44,
+     "upAmount": 60,
+     "target": "all"
+    }
+   ]
+  },
+  {
+   "id": "morsmod_inf",
+   "name": "모르스모르드 인피니툼",
+   "short": "모르스모르드∞",
+   "symbol": "TTT!",
+   "baseSymbol": "TTT",
+   "type": "A",
+   "rarity": "R",
+   "school": "dark",
+   "infinitum": true,
+   "effects": [
+    {
+     "kind": "damage",
+     "amount": 16,
+     "upAmount": 22,
+     "target": "all",
+     "lifesteal": true
+    }
+   ]
+  },
+  {
+   "id": "debore_inf",
+   "name": "데보레 인피니툼",
+   "short": "데보레∞",
+   "symbol": "TTT!",
+   "baseSymbol": "TTT",
+   "type": "A",
+   "rarity": "R",
+   "school": "dark",
+   "infinitum": true,
+   "effects": [
+    {
+     "kind": "damage",
+     "amount": 56,
+     "upAmount": 76,
+     "target": "single",
+     "killBonus": {
+      "maxHp": 6,
+      "upMaxHp": 8
+     }
+    }
+   ]
+  },
+  {
+   "id": "gladius_magnus_inf",
+   "name": "글라디우스 마그누스 인피니툼",
+   "short": "글라디우스 마그누스∞",
+   "symbol": "TTT!",
+   "baseSymbol": "TTT",
+   "type": "A",
+   "rarity": "R",
+   "school": "trans",
+   "infinitum": true,
+   "effects": [
+    {
+     "kind": "damage",
+     "amount": 52,
+     "upAmount": 70,
+     "target": "single",
+     "bonusPerStr": 6
+    }
+   ]
+  },
+  {
+   "id": "ventus_inf",
+   "name": "벤투스 인피니툼",
+   "short": "벤투스∞",
+   "symbol": "TTC!",
+   "baseSymbol": "TTC",
+   "type": "A",
+   "rarity": "R",
+   "school": "charm",
+   "infinitum": true,
+   "effects": [
+    {
+     "kind": "boardWipe",
+     "amount": 18,
+     "upAmount": 24
+    }
+   ]
+  },
+  {
+   "id": "draconis_inf",
+   "name": "드라코니스 인피니툼",
+   "short": "드라코니스∞",
+   "symbol": "TTC!",
+   "baseSymbol": "TTC",
+   "type": "P",
+   "rarity": "R",
+   "school": "fire",
+   "infinitum": true,
+   "effects": [
+    {
+     "kind": "power",
+     "id": "firebreathing",
+     "amount": 16,
+     "upAmount": 22
+    }
+   ]
+  },
+  {
+   "id": "inc_ardens_inf",
+   "name": "인센디오 아르덴스 인피니툼",
+   "short": "인센디오 아르덴스∞",
+   "symbol": "TTC!",
+   "baseSymbol": "TTC",
+   "type": "P",
+   "rarity": "R",
+   "school": "fire",
+   "infinitum": true,
+   "effects": [
+    {
+     "kind": "power",
+     "id": "combust",
+     "amount": 20,
+     "upAmount": 28
+    }
+   ]
+  },
+  {
+   "id": "imp_magnus_inf",
+   "name": "임페투스 마그누스 인피니툼",
+   "short": "임페투스 마그누스∞",
+   "symbol": "TTC!",
+   "baseSymbol": "TTC",
+   "type": "P",
+   "rarity": "R",
+   "school": "trans",
+   "infinitum": true,
+   "effects": [
+    {
+     "kind": "power",
+     "id": "juggernaut",
+     "amount": 16,
+     "upAmount": 22
+    }
+   ]
+  },
+  {
+   "id": "lumen_inf",
+   "name": "루미너스 오쿨라 인피니툼",
+   "short": "루미너스 오쿨라∞",
+   "symbol": "TTC!",
+   "baseSymbol": "TTC",
+   "type": "S",
+   "rarity": "R",
+   "school": "mind",
+   "infinitum": true,
+   "effects": [
+    {
+     "kind": "fillO",
+     "amount": 12,
+     "upAmount": 18
+    }
+   ]
+  },
+  {
+   "id": "castellum_magnum_inf",
+   "name": "카스텔룸 마그눔 인피니툼",
+   "short": "카스텔룸 마그눔∞",
+   "symbol": "RRRC!",
+   "baseSymbol": "RRRC",
+   "type": "P",
+   "rarity": "R",
+   "school": "charm",
+   "infinitum": true,
+   "effects": [
+    {
+     "kind": "block",
+     "amount": 90,
+     "upAmount": 116
+    },
+    {
+     "kind": "power",
+     "id": "barricade",
+     "amount": 1,
+     "upAmount": 1
+    },
+    {
+     "kind": "power",
+     "id": "metallicize",
+     "amount": 20,
+     "upAmount": 20
+    }
+   ]
+  },
+  {
+   "id": "lumen_magnum_inf",
+   "name": "루미너스 오쿨라 마그눔 인피니툼",
+   "short": "루미너스 오쿨라 마그눔∞",
+   "symbol": "RRRC!",
+   "baseSymbol": "RRRC",
+   "type": "S",
+   "rarity": "R",
+   "school": "mind",
+   "infinitum": true,
+   "effects": [
+    {
+     "kind": "block",
+     "amount": 40,
+     "upAmount": 52
+    },
+    {
+     "kind": "fillO",
+     "amount": 24,
+     "upAmount": 32
+    }
+   ]
+  },
+  {
+   "id": "protego_immortalis_inf",
+   "name": "프로테고 이모르탈리스 인피니툼",
+   "short": "프로테고 이모르탈리스∞",
+   "symbol": "RRRC!",
+   "baseSymbol": "RRRC",
+   "type": "S",
+   "rarity": "R",
+   "school": "charm",
+   "infinitum": true,
+   "effects": [
+    {
+     "kind": "block",
+     "amount": 80,
+     "upAmount": 104
+    },
+    {
+     "kind": "heal",
+     "amount": 16,
+     "upAmount": 22
+    }
+   ]
+  },
+  {
+   "id": "animo_fulgur_inf",
+   "name": "아니모 풀구르 인피니툼",
+   "short": "아니모 풀구르∞",
+   "symbol": "RRRC!",
+   "baseSymbol": "RRRC",
+   "type": "P",
+   "rarity": "R",
+   "school": "charm",
+   "infinitum": true,
+   "effects": [
+    {
+     "kind": "power",
+     "id": "berserk",
+     "amount": 4,
+     "upAmount": 5
+    }
+   ]
+  },
+  {
+   "id": "limitus_inf",
+   "name": "리미투스 프랑고 인피니툼",
+   "short": "리미투스 프랑고∞",
+   "symbol": "RRRC!",
+   "baseSymbol": "RRRC",
+   "type": "S",
+   "rarity": "R",
+   "school": "trans",
+   "infinitum": true,
+   "effects": [
+    {
+     "kind": "special",
+     "id": "strengthDouble"
+    },
+    {
+     "kind": "block",
+     "amount": 40,
+     "upAmount": 52
+    }
+   ]
+  },
+  {
+   "id": "debore_magnum_inf",
+   "name": "데보레 마그눔 인피니툼",
+   "short": "데보레 마그눔∞",
+   "symbol": "TTTC!",
+   "baseSymbol": "TTTC",
+   "type": "A",
+   "rarity": "R",
+   "school": "dark",
+   "infinitum": true,
+   "effects": [
+    {
+     "kind": "damage",
+     "amount": 120,
+     "upAmount": 156,
+     "target": "single",
+     "killBonus": {
+      "maxHp": 8,
+      "upMaxHp": 10
+     }
+    },
+    {
+     "kind": "heal",
+     "amount": 16,
+     "upAmount": 22
+    }
+   ]
+  },
+  {
+   "id": "avada_adnic_inf",
+   "name": "아베다 아드니킬룸 인피니툼",
+   "short": "아베다 아드니킬룸∞",
+   "symbol": "TTTC!",
+   "baseSymbol": "TTTC",
+   "type": "A",
+   "rarity": "R",
+   "school": "dark",
+   "infinitum": true,
+   "effects": [
+    {
+     "kind": "damage",
+     "amount": 90,
+     "upAmount": 116,
+     "target": "single"
+    },
+    {
+     "kind": "debuff",
+     "stat": "vuln",
+     "amount": 6,
+     "upAmount": 8,
+     "target": "single"
+    }
+   ]
+  },
+  {
+   "id": "ventus_magnus_inf",
+   "name": "벤투스 마그눔 인피니툼",
+   "short": "벤투스 마그눔∞",
+   "symbol": "TTTC!",
+   "baseSymbol": "TTTC",
+   "type": "A",
+   "rarity": "R",
+   "school": "charm",
+   "infinitum": true,
+   "effects": [
+    {
+     "kind": "boardWipe",
+     "amount": 36,
+     "upAmount": 48
+    }
+   ]
+  },
+  {
+   "id": "anima_demonium_inf",
+   "name": "아니마 데모니움 인피니툼",
+   "short": "아니마 데모니움∞",
+   "symbol": "TTTC!",
+   "baseSymbol": "TTTC",
+   "type": "P",
+   "rarity": "R",
+   "school": "dark",
+   "infinitum": true,
+   "effects": [
+    {
+     "kind": "power",
+     "id": "demonform",
+     "amount": 6,
+     "upAmount": 8
+    },
+    {
+     "kind": "power",
+     "id": "endheal",
+     "amount": 6,
+     "upAmount": 8
+    }
+   ]
+  },
+  {
+   "id": "friendfire_magnus_inf",
+   "name": "프리엔드파이어 마그눔 인피니툼",
+   "short": "프리엔드파이어 마그눔∞",
+   "symbol": "TTTC!",
+   "baseSymbol": "TTTC",
+   "type": "A",
+   "rarity": "R",
+   "school": "fire",
+   "infinitum": true,
+   "effects": [
+    {
+     "kind": "damage",
+     "amount": 80,
+     "upAmount": 104,
+     "target": "all"
+    },
+    {
+     "kind": "debuff",
+     "stat": "weak",
+     "amount": 4,
+     "upAmount": 6,
+     "target": "all"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,421 @@
+{
+ "_readme": "카드별 툴팁 텍스트. tooltip=기본, tooltipUp=강화(+). 실제 카드 수치 및 강화 효과와 100% 동기화.",
+ "version": 4,
+ "cards": {
+  "defend": {
+   "name": "프로테고",
+   "tooltip": "나와 적이 방어도 5를 얻는다.",
+   "tooltipUp": "나와 적이 방어도 8을 얻는다."
+  },
+  "strike": {
+   "name": "스투페파이",
+   "tooltip": "방어도를 모두 잃고 3 피해.",
+   "tooltipUp": "방어도를 모두 잃고 5 피해."
+  },
+  "confusion": {
+   "name": "콘푼도",
+   "tooltip": "손패의 순서를 무작위로 섞는다.",
+   "tooltipUp": "손패의 순서를 무작위로 섞는다."
+  },
+  "salvio": {
+   "name": "살비오 헥시아",
+   "tooltip": "방어도 9 · 카드 1장 뽑기.",
+   "tooltipUp": "방어도 12 · 카드 2장 뽑기."
+  },
+  "fianto": {
+   "name": "피안토 두리",
+   "tooltip": "현재 방어도를 2배로.",
+   "tooltipUp": "현재 방어도를 3배로."
+  },
+  "kabe": {
+   "name": "카베 이니미쿰",
+   "tooltip": "방어도 12 · 이번 턴 공격받을 때마다 4 반격.",
+   "tooltipUp": "방어도 16 · 이번 턴 공격받을 때마다 5 반격."
+  },
+  "impetus": {
+   "name": "임페투스",
+   "tooltip": "현재 방어도만큼 피해.",
+   "tooltipUp": "현재 방어도만큼 피해."
+  },
+  "repello": {
+   "name": "레펠로 이니미쿰",
+   "tooltip": "방어도 14 · 적 전체 취약 1.",
+   "tooltipUp": "방어도 19 · 적 전체 취약 2."
+  },
+  "desarmo": {
+   "name": "데스아르모",
+   "tooltip": "적의 힘 −3 · 방어도 5.",
+   "tooltipUp": "적의 힘 −4 · 방어도 7."
+  },
+  "regimen": {
+   "name": "레지멘툼",
+   "tooltip": "공격 의도 적이 있으면 힘 +3 · 방어도 6.",
+   "tooltipUp": "공격 의도 적이 있으면 힘 +4 · 방어도 8."
+  },
+  "ignis": {
+   "name": "이그니스",
+   "tooltip": "방어도 6 · 카드 2장 뽑기.",
+   "tooltipUp": "방어도 9 · 카드 3장 뽑기."
+  },
+  "incendio": {
+   "name": "인센디오",
+   "tooltip": "파워: 힘 +2.",
+   "tooltipUp": "파워: 힘 +3."
+  },
+  "occulum": {
+   "name": "카베 오쿨룸",
+   "tooltip": "방어도 8 · 손패를 섞고 카드 1장 뽑기.",
+   "tooltipUp": "방어도 11 · 손패를 섞고 카드 2장 뽑기."
+  },
+  "depulso": {
+   "name": "디펄소",
+   "tooltip": "피해 9 · 취약 2.",
+   "tooltipUp": "피해 12 · 취약 3."
+  },
+  "reductor": {
+   "name": "레덕토",
+   "tooltip": "적 전체 피해 8.",
+   "tooltipUp": "적 전체 피해 11."
+  },
+  "gladius": {
+   "name": "글라디우스",
+   "tooltip": "피해 12 · 힘 1당 추가 피해 2.",
+   "tooltipUp": "피해 16 · 힘 1당 추가 피해 2."
+  },
+  "everte": {
+   "name": "에베르테 스타툼",
+   "tooltip": "피해 11 · 약화 1 · 취약 1.",
+   "tooltipUp": "피해 15 · 약화 2 · 취약 2."
+  },
+  "sectum": {
+   "name": "섹툼셈프라",
+   "tooltip": "피해 4를 3번.",
+   "tooltipUp": "피해 6을 3번."
+  },
+  "descendo": {
+   "name": "디센도",
+   "tooltip": "피해 10 · 카드 1장 뽑기.",
+   "tooltipUp": "피해 14 · 카드 2장 뽑기."
+  },
+  "frulgur": {
+   "name": "프룰구르",
+   "tooltip": "적 전체 피해 6 · 취약 1.",
+   "tooltipUp": "적 전체 피해 9 · 취약 2."
+  },
+  "sang_gladius": {
+   "name": "상귀니오 글라디우스",
+   "tooltip": "체력 2를 잃고 피해 16.",
+   "tooltipUp": "체력 2를 잃고 피해 22."
+  },
+  "quadru": {
+   "name": "쿠아드루플렉스",
+   "tooltip": "피해 3을 4번.",
+   "tooltipUp": "피해 5를 4번."
+  },
+  "ascendio": {
+   "name": "아스센디오",
+   "tooltip": "피해 7 · 취약 대상이면 카드 2장 뽑기.",
+   "tooltipUp": "피해 10 · 취약 대상이면 카드 3장 뽑기."
+  },
+  "aeternum": {
+   "name": "프로테고 아에테르눔",
+   "tooltip": "방어도 26.",
+   "tooltipUp": "방어도 35."
+  },
+  "sonorus": {
+   "name": "소노루스 막시마",
+   "tooltip": "적 전체 약화 3 · 취약 3.",
+   "tooltipUp": "적 전체 약화 4 · 취약 4."
+  },
+  "inc_protego": {
+   "name": "인센디오 프로테고",
+   "tooltip": "방어도 14 · 반격 8 · 체력 3 회복.",
+   "tooltipUp": "방어도 19 · 반격 8 · 체력 4 회복."
+  },
+  "feramentum": {
+   "name": "페라멘툼",
+   "tooltip": "파워: 턴 종료 시 방어도 6, 턴 시작 시 체력 2 회복.",
+   "tooltipUp": "파워: 턴 종료 시 방어도 7, 턴 시작 시 체력 3 회복."
+  },
+  "castellum": {
+   "name": "카스텔룸",
+   "tooltip": "방어도 20 · 파워: 방어도가 사라지지 않는다.",
+   "tooltipUp": "방어도 28 · 파워: 방어도가 사라지지 않는다."
+  },
+  "veritas": {
+   "name": "베리타스",
+   "tooltip": "방어도 14 · 카드 2장 뽑기 · 체력 4 회복.",
+   "tooltipUp": "방어도 19 · 카드 3장 뽑기 · 체력 5 회복."
+  },
+  "sang_ruptus": {
+   "name": "상귀니오 루프투스",
+   "tooltip": "파워: 체력을 잃을 때마다 힘 +2.",
+   "tooltipUp": "파워: 체력을 잃을 때마다 힘 +3."
+  },
+  "salvio_magnum": {
+   "name": "살비오 마그눔",
+   "tooltip": "방어도 18 · 체력 5 회복.",
+   "tooltipUp": "방어도 25 · 체력 6 회복."
+  },
+  "fianto_ruptus": {
+   "name": "피안토 루프투스",
+   "tooltip": "현재 방어도를 3배로 · 체력 3 회복.",
+   "tooltipUp": "현재 방어도를 4배로 · 체력 4 회복."
+  },
+  "ignis_magnum": {
+   "name": "이그니스 마그눔",
+   "tooltip": "방어도 10 · 카드 3장 뽑기 · 이번 턴 다음 공격 2회 발동.",
+   "tooltipUp": "방어도 13 · 카드 4장 뽑기 · 이번 턴 다음 공격 2회 발동."
+  },
+  "avada": {
+   "name": "아베다 카다브라",
+   "tooltip": "피해 34.",
+   "tooltipUp": "피해 46."
+  },
+  "friendfire": {
+   "name": "프리엔드파이어",
+   "tooltip": "적 전체 피해 22.",
+   "tooltipUp": "적 전체 피해 30."
+  },
+  "morsmod": {
+   "name": "모르스모르드",
+   "tooltip": "적 전체 피해 8 · 준 피해만큼 체력 회복.",
+   "tooltipUp": "적 전체 피해 11 · 준 피해만큼 체력 회복."
+  },
+  "debore": {
+   "name": "데보레",
+   "tooltip": "피해 28 · 처치 시 최대 체력 +3.",
+   "tooltipUp": "피해 38 · 처치 시 최대 체력 +4."
+  },
+  "gladius_magnus": {
+   "name": "글라디우스 마그누스",
+   "tooltip": "피해 26 · 힘 1당 추가 피해 3.",
+   "tooltipUp": "피해 35 · 힘 1당 추가 피해 3."
+  },
+  "ventus": {
+   "name": "벤투스",
+   "tooltip": "보드를 모두 비우고, 비운 칸마다 적 전체에 9 피해.",
+   "tooltipUp": "보드를 모두 비우고, 비운 칸마다 적 전체에 12 피해."
+  },
+  "draconis": {
+   "name": "드라코니스",
+   "tooltip": "파워: 턴 시작 시 적 전체 피해 8.",
+   "tooltipUp": "파워: 턴 시작 시 적 전체 피해 11."
+  },
+  "inc_ardens": {
+   "name": "인센디오 아르덴스",
+   "tooltip": "파워: 턴 종료 시 체력 1을 잃고 적 전체 피해 10.",
+   "tooltipUp": "파워: 턴 종료 시 체력 1을 잃고 적 전체 피해 14."
+  },
+  "imp_magnus": {
+   "name": "임페투스 마그누스",
+   "tooltip": "파워: 방어도를 얻을 때마다 무작위 적에게 피해 8.",
+   "tooltipUp": "파워: 방어도를 얻을 때마다 무작위 적에게 피해 11."
+  },
+  "lumen": {
+   "name": "루미너스 오쿨라",
+   "tooltip": "빈 칸을 모두 봉인석(O)으로 채운다. 봉인석은 턴 종료 시 적 전체에 6 피해를 주고 사라진다.",
+   "tooltipUp": "빈 칸을 모두 봉인석(O)으로 채운다. 봉인석은 턴 종료 시 적 전체에 9 피해를 주고 사라진다."
+  },
+  "castellum_magnum": {
+   "name": "카스텔룸 마그눔",
+   "tooltip": "방어도 45 · 파워: 방어도 유지, 턴 종료 시 방어도 10.",
+   "tooltipUp": "방어도 58 · 파워: 방어도 유지, 턴 종료 시 방어도 10."
+  },
+  "lumen_magnum": {
+   "name": "루미너스 오쿨라 마그눔",
+   "tooltip": "방어도 20 · 빈 칸을 모두 봉인석(O)으로 채운다 (턴 종료 시 칸당 12 피해).",
+   "tooltipUp": "방어도 26 · 빈 칸을 모두 봉인석(O)으로 채운다 (턴 종료 시 칸당 16 피해)."
+  },
+  "protego_immortalis": {
+   "name": "프로테고 이모르탈리스",
+   "tooltip": "방어도 40 · 체력 8 회복.",
+   "tooltipUp": "방어도 52 · 체력 11 회복."
+  },
+  "animo_fulgur": {
+   "name": "아니모 풀구르",
+   "tooltip": "파워: 턴 시작 시 취약 1을 받고 카드 2장 추가 드로우.",
+   "tooltipUp": "파워: 턴 시작 시 취약 1을 받고 카드 3장 추가 드로우."
+  },
+  "limitus": {
+   "name": "리미투스 프랑고",
+   "tooltip": "현재 힘을 2배로 · 방어도 20.",
+   "tooltipUp": "현재 힘을 2배로 · 방어도 26."
+  },
+  "debore_magnum": {
+   "name": "데보레 마그눔",
+   "tooltip": "피해 60 · 처치 시 최대 체력 +4 · 체력 8 회복.",
+   "tooltipUp": "피해 78 · 처치 시 최대 체력 +5 · 체력 11 회복."
+  },
+  "avada_adnic": {
+   "name": "아베다 아드니킬룸",
+   "tooltip": "피해 45 · 취약 3.",
+   "tooltipUp": "피해 58 · 취약 4."
+  },
+  "ventus_magnus": {
+   "name": "벤투스 마그눔",
+   "tooltip": "보드를 모두 비우고, 비운 칸마다 적 전체에 18 피해.",
+   "tooltipUp": "보드를 모두 비우고, 비운 칸마다 적 전체에 24 피해."
+  },
+  "anima_demonium": {
+   "name": "아니마 데모니움",
+   "tooltip": "파워: 턴 시작 시 힘 +3, 체력 3 회복.",
+   "tooltipUp": "파워: 턴 시작 시 힘 +4, 체력 4 회복."
+  },
+  "friendfire_magnus": {
+   "name": "프리엔드파이어 마그눔",
+   "tooltip": "적 전체 피해 40 · 약화 2.",
+   "tooltipUp": "적 전체 피해 52 · 약화 3."
+  },
+  "aeternum_inf": {
+   "name": "프로테고 아에테르눔 인피니툼",
+   "tooltip": "방어도 52.",
+   "tooltipUp": "방어도 70."
+  },
+  "sonorus_inf": {
+   "name": "소노루스 막시마 인피니툼",
+   "tooltip": "적 전체 약화 6 · 취약 6.",
+   "tooltipUp": "적 전체 약화 8 · 취약 8."
+  },
+  "inc_protego_inf": {
+   "name": "인센디오 프로테고 인피니툼",
+   "tooltip": "방어도 28 · 반격 16 · 체력 6 회복.",
+   "tooltipUp": "방어도 38 · 반격 16 · 체력 8 회복."
+  },
+  "feramentum_inf": {
+   "name": "페라멘툼 인피니툼",
+   "tooltip": "파워: 턴 종료 시 방어도 12, 턴 시작 시 체력 4 회복.",
+   "tooltipUp": "파워: 턴 종료 시 방어도 14, 턴 시작 시 체력 6 회복."
+  },
+  "castellum_inf": {
+   "name": "카스텔룸 인피니툼",
+   "tooltip": "방어도 40 · 파워: 방어도가 사라지지 않는다.",
+   "tooltipUp": "방어도 56 · 파워: 방어도가 사라지지 않는다."
+  },
+  "veritas_inf": {
+   "name": "베리타스 인피니툼",
+   "tooltip": "방어도 28 · 카드 4장 뽑기 · 체력 8 회복.",
+   "tooltipUp": "방어도 38 · 카드 6장 뽑기 · 체력 10 회복."
+  },
+  "sang_ruptus_inf": {
+   "name": "상귀니오 루프투스 인피니툼",
+   "tooltip": "파워: 체력을 잃을 때마다 힘 +4.",
+   "tooltipUp": "파워: 체력을 잃을 때마다 힘 +5."
+  },
+  "salvio_magnum_inf": {
+   "name": "살비오 마그눔 인피니툼",
+   "tooltip": "방어도 36 · 체력 10 회복.",
+   "tooltipUp": "방어도 50 · 체력 12 회복."
+  },
+  "fianto_ruptus_inf": {
+   "name": "피안토 루프투스 인피니툼",
+   "tooltip": "현재 방어도를 6배로 · 체력 6 회복.",
+   "tooltipUp": "현재 방어도를 8배로 · 체력 8 회복."
+  },
+  "ignis_magnum_inf": {
+   "name": "이그니스 마그눔 인피니툼",
+   "tooltip": "방어도 20 · 카드 6장 뽑기 · 이번 턴 다음 공격 2번이 2회 발동.",
+   "tooltipUp": "방어도 26 · 카드 8장 뽑기 · 이번 턴 다음 공격 3번이 2회 발동."
+  },
+  "avada_inf": {
+   "name": "아베다 카다브라 인피니툼",
+   "tooltip": "피해 68.",
+   "tooltipUp": "피해 92."
+  },
+  "friendfire_inf": {
+   "name": "프리엔드파이어 인피니툼",
+   "tooltip": "적 전체 피해 44.",
+   "tooltipUp": "적 전체 피해 60."
+  },
+  "morsmod_inf": {
+   "name": "모르스모르드 인피니툼",
+   "tooltip": "적 전체 피해 16 · 준 피해만큼 체력 회복.",
+   "tooltipUp": "적 전체 피해 22 · 준 피해만큼 체력 회복."
+  },
+  "debore_inf": {
+   "name": "데보레 인피니툼",
+   "tooltip": "피해 56 · 처치 시 최대 체력 +6.",
+   "tooltipUp": "피해 76 · 처치 시 최대 체력 +8."
+  },
+  "gladius_magnus_inf": {
+   "name": "글라디우스 마그누스 인피니툼",
+   "tooltip": "피해 52 · 힘 1당 추가 피해 6.",
+   "tooltipUp": "피해 70 · 힘 1당 추가 피해 6."
+  },
+  "ventus_inf": {
+   "name": "벤투스 인피니툼",
+   "tooltip": "보드를 모두 비우고, 비운 칸마다 적 전체에 18 피해.",
+   "tooltipUp": "보드를 모두 비우고, 비운 칸마다 적 전체에 24 피해."
+  },
+  "draconis_inf": {
+   "name": "드라코니스 인피니툼",
+   "tooltip": "파워: 턴 시작 시 적 전체 피해 16.",
+   "tooltipUp": "파워: 턴 시작 시 적 전체 피해 22."
+  },
+  "inc_ardens_inf": {
+   "name": "인센디오 아르덴스 인피니툼",
+   "tooltip": "파워: 턴 종료 시 체력 1을 잃고 적 전체 피해 20.",
+   "tooltipUp": "파워: 턴 종료 시 체력 1을 잃고 적 전체 피해 28."
+  },
+  "imp_magnus_inf": {
+   "name": "임페투스 마그누스 인피니툼",
+   "tooltip": "파워: 방어도를 얻을 때마다 무작위 적에게 피해 16.",
+   "tooltipUp": "파워: 방어도를 얻을 때마다 무작위 적에게 피해 22."
+  },
+  "lumen_inf": {
+   "name": "루미너스 오쿨라 인피니툼",
+   "tooltip": "빈 칸을 모두 봉인석(O)으로 채운다. 봉인석은 턴 종료 시 적 전체에 12 피해를 주고 사라진다.",
+   "tooltipUp": "빈 칸을 모두 봉인석(O)으로 채운다. 봉인석은 턴 종료 시 적 전체에 18 피해를 주고 사라진다."
+  },
+  "castellum_magnum_inf": {
+   "name": "카스텔룸 마그눔 인피니툼",
+   "tooltip": "방어도 90 · 파워: 방어도 유지, 턴 종료 시 방어도 20.",
+   "tooltipUp": "방어도 116 · 파워: 방어도 유지, 턴 종료 시 방어도 20."
+  },
+  "lumen_magnum_inf": {
+   "name": "루미너스 오쿨라 마그눔 인피니툼",
+   "tooltip": "방어도 40 · 빈 칸을 모두 봉인석(O)으로 채운다 (턴 종료 시 칸당 24 피해).",
+   "tooltipUp": "방어도 52 · 빈 칸을 모두 봉인석(O)으로 채운다 (턴 종료 시 칸당 32 피해)."
+  },
+  "protego_immortalis_inf": {
+   "name": "프로테고 이모르탈리스 인피니툼",
+   "tooltip": "방어도 80 · 체력 16 회복.",
+   "tooltipUp": "방어도 104 · 체력 22 회복."
+  },
+  "animo_fulgur_inf": {
+   "name": "아니모 풀구르 인피니툼",
+   "tooltip": "파워: 턴 시작 시 취약 1을 받고 카드 4장 추가 드로우.",
+   "tooltipUp": "파워: 턴 시작 시 취약 1을 받고 카드 5장 추가 드로우."
+  },
+  "limitus_inf": {
+   "name": "리미투스 프랑고 인피니툼",
+   "tooltip": "현재 힘을 2배로 · 방어도 40.",
+   "tooltipUp": "현재 힘을 2배로 · 방어도 52."
+  },
+  "debore_magnum_inf": {
+   "name": "데보레 마그눔 인피니툼",
+   "tooltip": "피해 120 · 처치 시 최대 체력 +8 · 체력 16 회복.",
+   "tooltipUp": "피해 156 · 처치 시 최대 체력 +10 · 체력 22 회복."
+  },
+  "avada_adnic_inf": {
+   "name": "아베다 아드니킬룸 인피니툼",
+   "tooltip": "피해 90 · 취약 6.",
+   "tooltipUp": "피해 116 · 취약 8."
+  },
+  "ventus_magnus_inf": {
+   "name": "벤투스 마그눔 인피니툼",
+   "tooltip": "보드를 모두 비우고, 비운 칸마다 적 전체에 36 피해.",
+   "tooltipUp": "보드를 모두 비우고, 비운 칸마다 적 전체에 48 피해."
+  },
+  "anima_demonium_inf": {
+   "name": "아니마 데모니움 인피니툼",
+   "tooltip": "파워: 턴 시작 시 힘 +6, 체력 6 회복.",
+   "tooltipUp": "파워: 턴 시작 시 힘 +8, 체력 8 회복."
+  },
+  "friendfire_magnus_inf": {
+   "name": "프리엔드파이어 마그눔 인피니툼",
+   "tooltip": "적 전체 피해 80 · 약화 4.",
+   "tooltipUp": "적 전체 피해 104 · 약화 6."
+  }
+ }
+}

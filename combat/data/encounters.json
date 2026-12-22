@@ -1,0 +1,1106 @@
+{
+  "version": 1,
+  "acts": {
+    "1": {
+      "name": "엑소디움 (1막)",
+      "region": "south",
+      "weak": [
+        {
+          "id": "cultist",
+          "name": "광신도",
+          "enemies": [
+            {
+              "id": "CULTIST",
+              "hp": 42,
+              "dmgMul": 0.85
+            }
+          ]
+        },
+        {
+          "id": "jaw_worm",
+          "name": "턱 벌레",
+          "enemies": [
+            {
+              "id": "JAWWORM",
+              "hp": 27,
+              "dmgMul": 1.0
+            }
+          ]
+        },
+        {
+          "id": "two_louse",
+          "name": "공벌레 두 마리",
+          "enemies": [
+            {
+              "id": "FUZZYLOUSENORMAL",
+              "hp": 12,
+              "dmgMul": 1.351
+            },
+            {
+              "id": "FUZZYLOUSEDEFENSIVE",
+              "hp": 14,
+              "dmgMul": 1.351
+            }
+          ]
+        },
+        {
+          "id": "small_slimes",
+          "name": "작은 슬라임",
+          "enemies": [
+            {
+              "id": "ACIDSLIME_M",
+              "hp": 30,
+              "dmgMul": 1.028
+            },
+            {
+              "id": "SPIKESLIME_S",
+              "hp": 12,
+              "dmgMul": 1.028
+            }
+          ]
+        }
+      ],
+      "strong": [
+        {
+          "id": "blue_slaver",
+          "name": "푸른 노예 상인",
+          "enemies": [
+            {
+              "id": "SLAVERBLUE",
+              "hp": 26,
+              "dmgMul": 1.337
+            }
+          ]
+        },
+        {
+          "id": "red_slaver",
+          "name": "붉은 노예 상인",
+          "enemies": [
+            {
+              "id": "SLAVERRED",
+              "hp": 38,
+              "dmgMul": 0.92
+            }
+          ]
+        },
+        {
+          "id": "gremlin_gang",
+          "name": "그렘린 패거리",
+          "enemies": [
+            {
+              "id": "GREMLINFAT",
+              "hp": 5,
+              "dmgMul": 1.178
+            },
+            {
+              "id": "GREMLINTHIEF",
+              "hp": 4,
+              "dmgMul": 1.178
+            },
+            {
+              "id": "GREMLINWIZARD",
+              "hp": 8,
+              "dmgMul": 1.178
+            },
+            {
+              "id": "GREMLINTSUNDERE",
+              "hp": 5,
+              "dmgMul": 1.178
+            }
+          ]
+        },
+        {
+          "id": "looter",
+          "name": "도적",
+          "enemies": [
+            {
+              "id": "LOOTER",
+              "hp": 46,
+              "dmgMul": 1.592
+            }
+          ]
+        },
+        {
+          "id": "large_slime",
+          "name": "큰 슬라임",
+          "enemies": [
+            {
+              "id": "ACIDSLIME_L",
+              "hp": 18,
+              "dmgMul": 0.322
+            }
+          ]
+        },
+        {
+          "id": "lots_of_slimes",
+          "name": "슬라임 떼",
+          "enemies": [
+            {
+              "id": "SPIKESLIME_S",
+              "hp": 8,
+              "dmgMul": 1.0
+            },
+            {
+              "id": "ACIDSLIME_S",
+              "hp": 6,
+              "dmgMul": 1.0
+            },
+            {
+              "id": "SPIKESLIME_S",
+              "hp": 8,
+              "dmgMul": 1.0
+            },
+            {
+              "id": "ACIDSLIME_S",
+              "hp": 6,
+              "dmgMul": 1.0
+            },
+            {
+              "id": "SPIKESLIME_S",
+              "hp": 8,
+              "dmgMul": 1.0
+            }
+          ]
+        },
+        {
+          "id": "exordium_thugs",
+          "name": "엑소디움 깡패",
+          "enemies": [
+            {
+              "id": "LOOTER",
+              "hp": 12,
+              "dmgMul": 0.877
+            },
+            {
+              "id": "CULTIST",
+              "hp": 13,
+              "dmgMul": 0.877
+            }
+          ]
+        },
+        {
+          "id": "exordium_wildlife",
+          "name": "엑소디움 야생",
+          "enemies": [
+            {
+              "id": "FUNGIBEAST",
+              "hp": 25,
+              "dmgMul": 1.086
+            },
+            {
+              "id": "LOOTER",
+              "hp": 46,
+              "dmgMul": 1.086
+            }
+          ]
+        },
+        {
+          "id": "three_louse",
+          "name": "공벌레 세 마리",
+          "enemies": [
+            {
+              "id": "FUZZYLOUSENORMAL",
+              "hp": 10,
+              "dmgMul": 1.0
+            },
+            {
+              "id": "FUZZYLOUSEDEFENSIVE",
+              "hp": 12,
+              "dmgMul": 1.0
+            },
+            {
+              "id": "FUZZYLOUSENORMAL",
+              "hp": 9,
+              "dmgMul": 1.0
+            }
+          ]
+        },
+        {
+          "id": "two_fungi_beasts",
+          "name": "동충하초 두 마리",
+          "enemies": [
+            {
+              "id": "FUNGIBEAST",
+              "hp": 20,
+              "dmgMul": 1.08
+            },
+            {
+              "id": "FUNGIBEAST",
+              "hp": 20,
+              "dmgMul": 1.08
+            }
+          ]
+        }
+      ],
+      "elite": [
+        {
+          "id": "gremlin_nob",
+          "name": "귀족 그렘린",
+          "enemies": [
+            {
+              "id": "GREMLINNOB",
+              "hp": 37,
+              "dmgMul": 0.85
+            }
+          ]
+        },
+        {
+          "id": "lagavulin",
+          "name": "라가불린",
+          "enemies": [
+            {
+              "id": "LAGAVULIN",
+              "hp": 41,
+              "dmgMul": 1.0
+            }
+          ]
+        },
+        {
+          "id": "three_sentries",
+          "name": "보초기 세 기",
+          "enemies": [
+            {
+              "id": "SENTRY",
+              "hp": 12,
+              "dmgMul": 0.486
+            },
+            {
+              "id": "SENTRY",
+              "hp": 12,
+              "dmgMul": 0.486
+            },
+            {
+              "id": "SENTRY",
+              "hp": 12,
+              "dmgMul": 0.486
+            }
+          ]
+        }
+      ],
+      "boss": [
+        {
+          "id": "slime_boss",
+          "name": "대왕 슬라임",
+          "enemies": [
+            {
+              "id": "SLIMEBOSS",
+              "hp": 22,
+              "dmgMul": 0.35
+            }
+          ]
+        },
+        {
+          "id": "the_guardian",
+          "name": "수호자",
+          "enemies": [
+            {
+              "id": "THEGUARDIAN",
+              "hp": 72,
+              "dmgMul": 0.35
+            }
+          ]
+        },
+        {
+          "id": "hexaghost",
+          "name": "육각령",
+          "enemies": [
+            {
+              "id": "HEXAGHOST",
+              "hp": 75,
+              "dmgMul": 0.384
+            }
+          ]
+        }
+      ]
+    },
+    "2": {
+      "name": "더 시티 (2막)",
+      "region": "east",
+      "weak": [
+        {
+          "id": "spheric_guardian",
+          "name": "구체 수호자",
+          "enemies": [
+            {
+              "id": "SPHERIC_GUARDIAN",
+              "hp": 54,
+              "dmgMul": 5.76
+            }
+          ]
+        },
+        {
+          "id": "chosen",
+          "name": "선택받은 자",
+          "enemies": [
+            {
+              "id": "CHOSEN",
+              "hp": 155,
+              "dmgMul": 3.666
+            }
+          ]
+        },
+        {
+          "id": "shelled_parasite",
+          "name": "껍질 기생충",
+          "enemies": [
+            {
+              "id": "SHELL_PARASITE",
+              "hp": 136,
+              "dmgMul": 2.592
+            }
+          ]
+        },
+        {
+          "id": "three_byrds",
+          "name": "버드 세 마리",
+          "enemies": [
+            {
+              "id": "BYRD",
+              "hp": 38,
+              "dmgMul": 2.592
+            },
+            {
+              "id": "BYRD",
+              "hp": 38,
+              "dmgMul": 2.592
+            },
+            {
+              "id": "BYRD",
+              "hp": 38,
+              "dmgMul": 2.592
+            }
+          ]
+        },
+        {
+          "id": "two_thieves",
+          "name": "도둑 두 명",
+          "enemies": [
+            {
+              "id": "LOOTER",
+              "hp": 46,
+              "dmgMul": 1.682
+            },
+            {
+              "id": "MUGGER",
+              "hp": 50,
+              "dmgMul": 1.682
+            }
+          ]
+        }
+      ],
+      "strong": [
+        {
+          "id": "chosen_and_byrds",
+          "name": "선택받은 자와 버드",
+          "enemies": [
+            {
+              "id": "CHOSEN",
+              "hp": 90,
+              "dmgMul": 2.335
+            },
+            {
+              "id": "BYRD",
+              "hp": 26,
+              "dmgMul": 2.335
+            },
+            {
+              "id": "BYRD",
+              "hp": 26,
+              "dmgMul": 2.335
+            }
+          ]
+        },
+        {
+          "id": "sentry_and_sphere",
+          "name": "보초기와 구체",
+          "enemies": [
+            {
+              "id": "SENTRY",
+              "hp": 39,
+              "dmgMul": 2.272
+            },
+            {
+              "id": "SPHERIC_GUARDIAN",
+              "hp": 20,
+              "dmgMul": 2.272
+            }
+          ]
+        },
+        {
+          "id": "snake_plant",
+          "name": "뱀덩굴",
+          "enemies": [
+            {
+              "id": "SNAKE_PLANT",
+              "hp": 105,
+              "dmgMul": 2.788
+            }
+          ]
+        },
+        {
+          "id": "snecko",
+          "name": "스네코",
+          "enemies": [
+            {
+              "id": "SNECKO",
+              "hp": 144,
+              "dmgMul": 2.467
+            }
+          ]
+        },
+        {
+          "id": "centurion_and_mystic",
+          "name": "백부장과 신비주의자",
+          "enemies": [
+            {
+              "id": "CENTURION",
+              "hp": 78,
+              "dmgMul": 1.719
+            },
+            {
+              "id": "MYSTIC",
+              "hp": 52,
+              "dmgMul": 1.719
+            }
+          ]
+        },
+        {
+          "id": "cultist_and_chosen",
+          "name": "광신도와 선택받은 자",
+          "enemies": [
+            {
+              "id": "CULTIST",
+              "hp": 61,
+              "dmgMul": 2.4
+            },
+            {
+              "id": "CHOSEN",
+              "hp": 116,
+              "dmgMul": 2.4
+            }
+          ]
+        },
+        {
+          "id": "three_cultists",
+          "name": "광신도 세 명",
+          "enemies": [
+            {
+              "id": "CULTIST",
+              "hp": 44,
+              "dmgMul": 1.467
+            },
+            {
+              "id": "CULTIST",
+              "hp": 44,
+              "dmgMul": 1.467
+            },
+            {
+              "id": "CULTIST",
+              "hp": 44,
+              "dmgMul": 1.467
+            }
+          ]
+        },
+        {
+          "id": "shelled_parasite_and_fungi",
+          "name": "기생충과 동충하초",
+          "enemies": [
+            {
+              "id": "SHELL_PARASITE",
+              "hp": 70,
+              "dmgMul": 1.425
+            },
+            {
+              "id": "FUNGIBEAST",
+              "hp": 25,
+              "dmgMul": 1.425
+            },
+            {
+              "id": "FUNGIBEAST",
+              "hp": 25,
+              "dmgMul": 1.425
+            }
+          ]
+        }
+      ],
+      "elite": [
+        {
+          "id": "gremlin_leader",
+          "name": "그렘린 두목",
+          "enemies": [
+            {
+              "id": "GREMLIN_LEADER",
+              "hp": 144,
+              "dmgMul": 1.928
+            },
+            {
+              "id": "GREMLINTSUNDERE",
+              "hp": 13,
+              "dmgMul": 1.928
+            },
+            {
+              "id": "GREMLINTHIEF",
+              "hp": 12,
+              "dmgMul": 1.928
+            }
+          ]
+        },
+        {
+          "id": "slavers",
+          "name": "노예 상인 무리",
+          "enemies": [
+            {
+              "id": "TASKMASTER",
+              "hp": 34,
+              "dmgMul": 1.0
+            },
+            {
+              "id": "SLAVERRED",
+              "hp": 29,
+              "dmgMul": 1.0
+            },
+            {
+              "id": "SLAVERBLUE",
+              "hp": 29,
+              "dmgMul": 1.0
+            }
+          ]
+        },
+        {
+          "id": "book_of_stabbing",
+          "name": "찌르기의 서",
+          "enemies": [
+            {
+              "id": "BOOK_OF_STABBING",
+              "hp": 162,
+              "dmgMul": 1.313
+            }
+          ]
+        }
+      ],
+      "boss": [
+        {
+          "id": "bronze_automaton",
+          "name": "청동 자동인형",
+          "enemies": [
+            {
+              "id": "BRONZE_AUTOMATON",
+              "hp": 210,
+              "dmgMul": 1.0
+            }
+          ]
+        },
+        {
+          "id": "the_collector",
+          "name": "수집가",
+          "enemies": [
+            {
+              "id": "THE_COLLECTOR",
+              "hp": 282,
+              "dmgMul": 1.826
+            }
+          ]
+        },
+        {
+          "id": "champ",
+          "name": "챔피언",
+          "enemies": [
+            {
+              "id": "CHAMP",
+              "hp": 253,
+              "dmgMul": 1.0
+            }
+          ]
+        }
+      ]
+    },
+    "3": {
+      "name": "더 비욘드 (3막)",
+      "region": "north",
+      "weak": [
+        {
+          "id": "three_darklings",
+          "name": "어둠의 정령 셋",
+          "enemies": [
+            {
+              "id": "DARKLING",
+              "hp": 30,
+              "dmgMul": 1.0
+            },
+            {
+              "id": "DARKLING",
+              "hp": 30,
+              "dmgMul": 1.0
+            },
+            {
+              "id": "DARKLING",
+              "hp": 30,
+              "dmgMul": 1.0
+            }
+          ]
+        },
+        {
+          "id": "orb_walker",
+          "name": "구체 방랑자",
+          "enemies": [
+            {
+              "id": "ORB_WALKER",
+              "hp": 74,
+              "dmgMul": 1.636
+            }
+          ]
+        },
+        {
+          "id": "three_shapes",
+          "name": "정령 셋",
+          "enemies": [
+            {
+              "id": "REPULSOR",
+              "hp": 12,
+              "dmgMul": 0.821
+            },
+            {
+              "id": "SPIKER",
+              "hp": 17,
+              "dmgMul": 0.821
+            },
+            {
+              "id": "EXPLODER",
+              "hp": 12,
+              "dmgMul": 0.821
+            }
+          ]
+        }
+      ],
+      "strong": [
+        {
+          "id": "spire_growth_strong",
+          "name": "첨탑 덩굴",
+          "enemies": [
+            {
+              "id": "SPIRE_GROWTH",
+              "hp": 138,
+              "dmgMul": 1.116
+            }
+          ]
+        },
+        {
+          "id": "transient_strong",
+          "name": "찰나",
+          "enemies": [
+            {
+              "id": "TRANSIENT",
+              "hp": 208,
+              "dmgMul": 0.35
+            }
+          ]
+        },
+        {
+          "id": "four_shapes",
+          "name": "정령 넷",
+          "enemies": [
+            {
+              "id": "REPULSOR",
+              "hp": 10,
+              "dmgMul": 0.72
+            },
+            {
+              "id": "SPIKER",
+              "hp": 15,
+              "dmgMul": 0.72
+            },
+            {
+              "id": "EXPLODER",
+              "hp": 10,
+              "dmgMul": 0.72
+            },
+            {
+              "id": "REPULSOR",
+              "hp": 10,
+              "dmgMul": 0.72
+            }
+          ]
+        },
+        {
+          "id": "maw",
+          "name": "아가리",
+          "enemies": [
+            {
+              "id": "MAW",
+              "hp": 73,
+              "dmgMul": 0.968
+            }
+          ]
+        },
+        {
+          "id": "sphere_and_two_shapes",
+          "name": "구체와 정령 둘",
+          "enemies": [
+            {
+              "id": "SPHERIC_GUARDIAN",
+              "hp": 20,
+              "dmgMul": 1.467
+            },
+            {
+              "id": "REPULSOR",
+              "hp": 32,
+              "dmgMul": 1.467
+            },
+            {
+              "id": "SPIKER",
+              "hp": 49,
+              "dmgMul": 1.467
+            }
+          ]
+        },
+        {
+          "id": "jaw_worm_horde",
+          "name": "턱 벌레 무리",
+          "enemies": [
+            {
+              "id": "JAWWORM",
+              "hp": 13,
+              "dmgMul": 0.554
+            },
+            {
+              "id": "JAWWORM",
+              "hp": 13,
+              "dmgMul": 0.554
+            },
+            {
+              "id": "JAWWORM",
+              "hp": 13,
+              "dmgMul": 0.554
+            },
+            {
+              "id": "JAWWORM",
+              "hp": 13,
+              "dmgMul": 0.554
+            }
+          ]
+        },
+        {
+          "id": "writhing_mass",
+          "name": "꿈틀덩어리",
+          "enemies": [
+            {
+              "id": "WRITHING_MASS",
+              "hp": 112,
+              "dmgMul": 1.389
+            }
+          ]
+        }
+      ],
+      "elite": [
+        {
+          "id": "giant_head",
+          "name": "거인 머리",
+          "enemies": [
+            {
+              "id": "GIANT_HEAD",
+              "hp": 112,
+              "dmgMul": 0.937
+            }
+          ]
+        },
+        {
+          "id": "nemesis",
+          "name": "네메시스",
+          "enemies": [
+            {
+              "id": "NEMESIS",
+              "hp": 158,
+              "dmgMul": 1.05
+            }
+          ]
+        },
+        {
+          "id": "reptomancer",
+          "name": "파충술사",
+          "enemies": [
+            {
+              "id": "REPTOMANCER",
+              "hp": 73,
+              "dmgMul": 0.632
+            },
+            {
+              "id": "DAGGER",
+              "hp": 9,
+              "dmgMul": 0.632
+            },
+            {
+              "id": "DAGGER",
+              "hp": 9,
+              "dmgMul": 0.632
+            }
+          ]
+        }
+      ],
+      "boss": [
+        {
+          "id": "awakened_one",
+          "name": "깨어난 자",
+          "enemies": [
+            {
+              "id": "AWAKENED_ONE",
+              "hp": 115,
+              "dmgMul": 1.0
+            }
+          ]
+        },
+        {
+          "id": "time_eater",
+          "name": "시간 포식자",
+          "enemies": [
+            {
+              "id": "TIME_EATER",
+              "hp": 137,
+              "dmgMul": 0.877
+            }
+          ]
+        },
+        {
+          "id": "donu_deca",
+          "name": "도누와 데카",
+          "enemies": [
+            {
+              "id": "DONU",
+              "hp": 64,
+              "dmgMul": 0.821
+            },
+            {
+              "id": "DECA",
+              "hp": 64,
+              "dmgMul": 0.821
+            }
+          ]
+        }
+      ]
+    },
+    "4": {
+      "name": "디 엔딩 (4막)",
+      "region": "west",
+      "weak": [
+        {
+          "id": "spire_growth_pair",
+          "name": "첨탑 덩굴과 반발 정령",
+          "enemies": [
+            {
+              "id": "SPIRE_GROWTH",
+              "hp": 284,
+              "dmgMul": 2.4
+            },
+            {
+              "id": "REPULSOR",
+              "hp": 50,
+              "dmgMul": 2.4
+            }
+          ]
+        },
+        {
+          "id": "orb_walker_pair",
+          "name": "구체 방랑자 둘",
+          "enemies": [
+            {
+              "id": "ORB_WALKER",
+              "hp": 93,
+              "dmgMul": 1.636
+            },
+            {
+              "id": "ORB_WALKER",
+              "hp": 93,
+              "dmgMul": 1.636
+            }
+          ]
+        },
+        {
+          "id": "darkling_quartet",
+          "name": "어둠의 정령 넷",
+          "enemies": [
+            {
+              "id": "DARKLING",
+              "hp": 37,
+              "dmgMul": 1.427
+            },
+            {
+              "id": "DARKLING",
+              "hp": 37,
+              "dmgMul": 1.427
+            },
+            {
+              "id": "DARKLING",
+              "hp": 37,
+              "dmgMul": 1.427
+            },
+            {
+              "id": "DARKLING",
+              "hp": 37,
+              "dmgMul": 1.427
+            }
+          ]
+        },
+        {
+          "id": "nemesis_solo",
+          "name": "네메시스",
+          "enemies": [
+            {
+              "id": "NEMESIS",
+              "hp": 382,
+              "dmgMul": 2.64
+            }
+          ]
+        },
+        {
+          "id": "maw_hunger",
+          "name": "아가리",
+          "enemies": [
+            {
+              "id": "MAW",
+              "hp": 300,
+              "dmgMul": 2.151
+            }
+          ]
+        }
+      ],
+      "strong": [
+        {
+          "id": "reptomancer_daggers",
+          "name": "파충술사와 단검",
+          "enemies": [
+            {
+              "id": "REPTOMANCER",
+              "hp": 185,
+              "dmgMul": 1.549
+            },
+            {
+              "id": "DAGGER",
+              "hp": 22,
+              "dmgMul": 1.549
+            },
+            {
+              "id": "DAGGER",
+              "hp": 22,
+              "dmgMul": 1.549
+            }
+          ]
+        },
+        {
+          "id": "nemesis_writhing",
+          "name": "네메시스와 꿈틀덩어리",
+          "enemies": [
+            {
+              "id": "NEMESIS",
+              "hp": 163,
+              "dmgMul": 1.728
+            },
+            {
+              "id": "WRITHING_MASS",
+              "hp": 141,
+              "dmgMul": 1.728
+            }
+          ]
+        },
+        {
+          "id": "maw_repulsor",
+          "name": "아가리와 반발 정령",
+          "enemies": [
+            {
+              "id": "MAW",
+              "hp": 300,
+              "dmgMul": 1.971
+            },
+            {
+              "id": "REPULSOR",
+              "hp": 32,
+              "dmgMul": 1.971
+            }
+          ]
+        }
+      ],
+      "elite": [
+        {
+          "id": "shield_and_spear",
+          "name": "첨탑의 방패와 창",
+          "enemies": [
+            {
+              "id": "SPIRE_SHIELD",
+              "hp": 81,
+              "dmgMul": 1.987
+            },
+            {
+              "id": "SPIRE_SPEAR",
+              "hp": 118,
+              "dmgMul": 1.987
+            }
+          ]
+        },
+        {
+          "id": "giant_head",
+          "name": "거인 머리",
+          "enemies": [
+            {
+              "id": "GIANT_HEAD",
+              "hp": 356,
+              "dmgMul": 1.928
+            }
+          ]
+        },
+        {
+          "id": "twin_nemesis",
+          "name": "쌍둥이 네메시스",
+          "enemies": [
+            {
+              "id": "NEMESIS",
+              "hp": 187,
+              "dmgMul": 1.592
+            },
+            {
+              "id": "NEMESIS",
+              "hp": 187,
+              "dmgMul": 1.592
+            }
+          ]
+        },
+        {
+          "id": "reptomancer_nemesis",
+          "name": "파충술사와 네메시스",
+          "enemies": [
+            {
+              "id": "REPTOMANCER",
+              "hp": 185,
+              "dmgMul": 1.147
+            },
+            {
+              "id": "DAGGER",
+              "hp": 22,
+              "dmgMul": 1.147
+            },
+            {
+              "id": "DAGGER",
+              "hp": 22,
+              "dmgMul": 1.147
+            },
+            {
+              "id": "NEMESIS",
+              "hp": 185,
+              "dmgMul": 1.147
+            }
+          ]
+        }
+      ],
+      "boss": [
+        {
+          "id": "corrupt_heart",
+          "name": "타락한 심장",
+          "enemies": [
+            {
+              "id": "CORRUPT_HEART",
+              "hp": 304,
+              "dmgMul": 1.0
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

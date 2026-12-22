@@ -1,0 +1,380 @@
+/* ── UI primitives (1080x1920 세로형 + 심볼 룬 렌더러) ── */
+(function () {
+  const UI = window.UI = {};
+  const F = 'serif';
+  const FS = 'sans-serif';
+
+  UI.col = {
+    bg: 0x0b0d12, panel: 0x1b1f2a, panel2: 0x252b39, edge: 0x5a6478,
+    gold: 0xd8b45a, gold2: 0xf0d489, red: 0x8e2b23, red2: 0xc04437,
+    blue: 0x2b4d78, blue2: 0x4a86c4, green: 0x3c7a4a,
+    attack: 0x8f2e35, skill: 0x2f5f7f, power: 0x6b5520, curse: 0x3a2a4a,
+    rare: 0xd8b45a, uncommon: 0x7fb0d8, common: 0xb8c0cc,
+    parchment: 0xc6bda9, ink: 0x3a3835,
+    symR: 0x38bdf8, symRHi: 0xbfe9ff,
+    symT: 0xf97316, symTHi: 0xffd9bf,
+    symC: 0xa855f7, symCHi: 0xe9d5ff
+  };
+
+  UI.panel = function (scene, x, y, w, h, o) {
+    o = o || {};
+    const g = scene.add.graphics();
+    g.fillStyle(o.fill != null ? o.fill : UI.col.panel, o.alpha != null ? o.alpha : 0.96);
+    g.fillRoundedRect(x, y, w, h, o.r != null ? o.r : 12);
+    g.lineStyle(o.lw || 2, o.stroke != null ? o.stroke : UI.col.edge, 1);
+    g.strokeRoundedRect(x, y, w, h, o.r != null ? o.r : 12);
+    if (o.glow) {
+      g.lineStyle(2, o.glow, 0.55);
+      g.strokeRoundedRect(x - 2, y - 2, w + 4, h + 4, (o.r || 12) + 2);
+    }
+    return g;
+  };
+
+  UI.label = function (scene, x, y, txt, size, color, o) {
+    o = o || {};
+    const t = scene.add.text(x, y, txt, {
+      fontFamily: o.serif ? F : FS,
+      fontSize: (size || 22) + 'px',
+      color: color || '#e8e6e1',
+      fontStyle: o.bold ? 'bold' : 'normal',
+      wordWrap: o.wrap ? { width: o.wrap } : undefined,
+      align: o.align || 'left',
+      lineSpacing: o.ls || 4
+    });
+    if (o.origin) t.setOrigin(o.origin[0], o.origin[1]);
+    if (o.shadow) t.setShadow(0, 2, '#000', 4, true, true);
+    if (o.stroke) t.setStroke(o.stroke, o.strokeW || 3);
+    return t;
+  };
+
+  UI.btn = function (scene, x, y, w, h, label, onClick, o) {
+    o = o || {};
+    const c = scene.add.container(x, y);
+    const g = scene.add.graphics();
+    const draw = (hover, down) => {
+      g.clear();
+      g.fillStyle(down ? 0x120f0c : (hover ? 0x3a2a1c : (o.fill || 0x241a12)), 1);
+      g.fillRoundedRect(0, 0, w, h, 10);
+      g.lineStyle(2.5, hover ? UI.col.gold2 : (o.stroke || UI.col.gold), 1);
+      g.strokeRoundedRect(0, 0, w, h, 10);
+      g.fillStyle(0xffffff, 0.06);
+      g.fillRoundedRect(4, 4, w - 8, 8, 4);
+    };
+    draw(false, false);
+    const t = UI.label(scene, w / 2, h / 2, label, o.size || 24, o.color || '#f2e6c8', { origin: [0.5, 0.5], bold: true, align: 'center' });
+    t.setShadow(0, 2, '#000', 4, true, true);
+    c.add([g, t]);
+    c.setSize(w, h);
+    c.setInteractive(new Phaser.Geom.Rectangle(w / 2, h / 2, w, h), Phaser.Geom.Rectangle.Contains);
+    c.on('pointerover', () => { draw(true, false); c.setScale(1.02); });
+    c.on('pointerout', () => { draw(false, false); c.setScale(1); });
+    c.on('pointerdown', () => { draw(true, true); });
+    c.on('pointerup', () => { draw(true, false); if (onClick) onClick(); });
+    c.label = t;
+    return c;
+  };
+
+  /* ── 심볼 룬 (TTT = 트라이포스, RRR = 성벽 배열) ── */
+  UI.drawRune = function (g, key, cx, cy, size, school) {
+    const SC = school || UI.col;
+    const COL = { c: SC.c != null ? SC.c : UI.col.symT, hi: SC.hi != null ? SC.hi : UI.col.symTHi };
+    const n = { R: 0, T: 0, C: 0 };
+    const s = String(key || '');
+    for (let i = 0; i < s.length; i++) if (n[s[i]] != null) n[s[i]]++;
+    const S = size;
+    const lw = Math.max(2, S * 0.042);
+
+    const tri = (x, y, r) => {
+      const pts = [];
+      for (let i = 0; i < 3; i++) {
+        const a = -Math.PI / 2 + i * Math.PI * 2 / 3;
+        pts.push(new Phaser.Geom.Point(x + Math.cos(a) * r, y + Math.sin(a) * r));
+      }
+      g.lineStyle(lw * 2.2, COL.c, 0.32);
+      g.beginPath(); g.moveTo(pts[0].x, pts[0].y); g.lineTo(pts[1].x, pts[1].y); g.lineTo(pts[2].x, pts[2].y); g.closePath(); g.strokePath();
+      g.fillStyle(COL.c, 0.16);
+      g.fillPoints(pts, true);
+      g.lineStyle(lw, COL.hi, 0.96);
+      g.beginPath(); g.moveTo(pts[0].x, pts[0].y); g.lineTo(pts[1].x, pts[1].y); g.lineTo(pts[2].x, pts[2].y); g.closePath(); g.strokePath();
+    };
+
+    const box = (x, y, w, h) => {
+      g.lineStyle(lw * 2.2, COL.c, 0.32);
+      g.strokeRect(x - w / 2, y - h / 2, w, h);
+      g.fillStyle(COL.c, 0.14);
+      g.fillRect(x - w / 2, y - h / 2, w, h);
+      g.lineStyle(lw, COL.hi, 0.96);
+      g.strokeRect(x - w / 2, y - h / 2, w, h);
+    };
+
+    /* C: 외곽 원 */
+    if (n.C > 0) {
+      const cr = S * 0.44;
+      g.lineStyle(lw * 2.4, COL.c, 0.32);
+      g.strokeCircle(cx, cy, cr);
+      g.fillStyle(COL.c, 0.10);
+      g.fillCircle(cx, cy, cr);
+      g.lineStyle(lw, COL.hi, 0.96);
+      g.strokeCircle(cx, cy, cr);
+    }
+
+    const scale = n.C > 0 ? 0.72 : 1.0;
+
+    /* T: 삼각형 (TTT = 위 1 + 아래 2 트라이포스) */
+    if (n.T === 1) {
+      tri(cx, cy + S * 0.04, S * 0.36 * scale);
+    } else if (n.T === 2) {
+      const r = S * 0.26 * scale;
+      tri(cx - r * 0.62, cy + S * 0.04, r);
+      tri(cx + r * 0.62, cy + S * 0.04, r);
+    } else if (n.T >= 3) {
+      const r = S * 0.21 * scale;
+      tri(cx, cy - r * 0.72, r);
+      tri(cx - r * 0.66, cy + r * 0.62, r);
+      tri(cx + r * 0.66, cy + r * 0.62, r);
+    }
+
+    /* R: 사각형 (RRR = 위 1 + 아래 2 성벽) */
+    if (n.T === 0 || n.R > 0) {
+      if (n.R === 1) {
+        const side = S * 0.56 * scale;
+        box(cx, cy, side, side);
+      } else if (n.R === 2) {
+        const side = S * 0.38 * scale;
+        box(cx - side * 0.58, cy, side, side);
+        box(cx + side * 0.58, cy, side, side);
+      } else if (n.R >= 3) {
+        const w = S * 0.34 * scale, h = S * 0.26 * scale;
+        box(cx, cy - h * 0.56, w, h);
+        box(cx - w * 0.56, cy + h * 0.56, w, h);
+        box(cx + w * 0.56, cy + h * 0.56, w, h);
+      }
+    }
+  };
+
+  /* ── 코덱스 스킬 카드 ── */
+  UI.codexCard = function (scene, sk, o) {
+    o = o || {};
+    const w = o.w || 280, h = o.h || 360;
+    const c = scene.add.container(0, 0);
+    const g = scene.add.graphics();
+    const L = -w / 2, T = -h / 2;
+    const SC = ENG.schoolOf(sk.sc);
+    const col = SC.c;                       /* 카드 상단 띠 = 마법 계열색 */
+    const rCol = sk.ra === 'R' ? UI.col.rare : sk.ra === 'U' ? UI.col.uncommon : UI.col.common;
+
+    g.fillStyle(0x000000, 0.45); g.fillRoundedRect(L + 4, T + 6, w, h, 16);
+    g.fillStyle(0x161224, 1); g.fillRoundedRect(L, T, w, h, 16);
+    g.lineStyle(3, rCol, 0.95); g.strokeRoundedRect(L, T, w, h, 16);
+    g.fillStyle(col, 0.9); g.fillRoundedRect(L + 8, T + 8, w - 16, 46, 10);
+    c.add(g);
+
+    const nm = sk.n + (sk.up ? '+' : '');
+    c.add(UI.label(scene, 0, T + 31, nm, o.ns || 24, sk.up ? '#a8f0a8' : '#fff6e0', { origin: [0.5, 0.5], bold: true, shadow: true }));
+
+    const rg = scene.add.graphics();
+    rg.fillStyle(0x0d0918, 0.9); rg.fillRoundedRect(-58, T + 68, 116, 116, 14);
+    rg.lineStyle(1.5, 0x5a6478, 0.7); rg.strokeRoundedRect(-58, T + 68, 116, 116, 14);
+    UI.drawRune(rg, sk.s, 0, T + 126, 94, SC);
+    c.add(rg);
+
+    c.add(UI.label(scene, 0, T + 196, '[' + sk.s + ']  ' + (sk.ty === 'A' ? '공격' : sk.ty === 'P' ? '파워' : '스킬') + ' · ' + SC.n, 16,
+      SC.css || '#ffd98a', { origin: [0.5, 0], bold: true }));
+    c.add(UI.label(scene, 0, T + 228, ENG.skillDesc(sk), o.ds || 18, '#e8e2f8', { origin: [0.5, 0], wrap: w - 28, align: 'center', ls: 5 }));
+    return c;
+  };
+
+  UI.potionIcon = function (scene, x, y, id, size) {
+    const c = scene.add.container(x, y);
+    const sz = size || 38;
+    const path = window.POTION_IMG && window.POTION_IMG[id];
+    if (path && scene.textures.exists(path)) {
+      const im = scene.add.image(0, 0, path);
+      im.setScale(Math.min(sz / im.width, sz / im.height));
+      c.add(im);
+    } else {
+      const g = scene.add.graphics();
+      g.fillStyle(0x3a4440, 1); g.fillCircle(0, 0, sz * 0.38);
+      g.fillStyle(0x66c48e, 1); g.fillCircle(0, 0, sz * 0.26);
+      c.add(g);
+    }
+    return c;
+  };
+
+  UI.hpBar = function (scene, x, y, w, hp, max, o) {
+    o = o || {};
+    const c = scene.add.container(x, y);
+    const g = scene.add.graphics();
+    const h = o.h || 22;
+    g.fillStyle(0x0a0a0f, 1); g.fillRoundedRect(0, 0, w, h, h / 2);
+    const f = Math.max(0, Math.min(1, hp / Math.max(1, max)));
+    g.fillStyle(o.col || 0xb03a34, 1);
+    g.fillRoundedRect(2, 2, Math.max(0, (w - 4) * f), h - 4, (h - 4) / 2);
+    g.lineStyle(1.5, 0x000000, 0.85); g.strokeRoundedRect(0, 0, w, h, h / 2);
+    c.add(g);
+    const t = UI.label(scene, w / 2, h / 2, hp + ' / ' + max, o.ts || 15, '#fff', { origin: [0.5, 0.5], bold: true });
+    t.setStroke('#000', 3);
+    c.add(t);
+    return c;
+  };
+
+  UI.intent = function (scene, x, y, kind, val, times) {
+    const c = scene.add.container(x, y);
+    const g = scene.add.graphics();
+    const red = 0xc4433a, blue = 0x4a86c4, gold = 0xd8b45a, purple = 0x8e6bb5;
+    g.fillStyle(0x0c0f15, 0.92); g.fillCircle(0, 0, 24);
+    if (kind && kind.indexOf('ATTACK') === 0) {
+      g.lineStyle(2.5, red, 1); g.strokeCircle(0, 0, 24);
+      g.fillStyle(red, 1);
+      g.beginPath(); g.moveTo(-10, 10); g.lineTo(9, -11); g.lineTo(13, -7); g.lineTo(-6, 13); g.closePath(); g.fillPath();
+      if (kind !== 'ATTACK') { g.fillStyle(gold, 1); g.fillCircle(14, -14, 5); }
+    } else if (kind === 'DEFEND' || kind === 'DEFEND_BUFF' || kind === 'ATTACK_DEFEND') {
+      g.lineStyle(2.5, blue, 1); g.strokeCircle(0, 0, 24);
+      g.fillStyle(blue, 1);
+      g.beginPath(); g.moveTo(0, -13); g.lineTo(11, -7); g.lineTo(11, 4); g.lineTo(0, 13); g.lineTo(-11, 4); g.lineTo(-11, -7); g.closePath(); g.fillPath();
+    } else if (kind === 'BUFF') {
+      g.lineStyle(2.5, gold, 1); g.strokeCircle(0, 0, 24);
+      g.fillStyle(gold, 1);
+      g.beginPath(); g.moveTo(0, -13); g.lineTo(11, 1); g.lineTo(4, 1); g.lineTo(4, 13); g.lineTo(-4, 13); g.lineTo(-4, 1); g.lineTo(-11, 1); g.closePath(); g.fillPath();
+    } else if (kind === 'DEBUFF' || kind === 'ATTACK_DEBUFF') {
+      g.lineStyle(2.5, purple, 1); g.strokeCircle(0, 0, 24);
+      g.fillStyle(purple, 1);
+      g.beginPath(); g.moveTo(0, 13); g.lineTo(11, -1); g.lineTo(4, -1); g.lineTo(4, -13); g.lineTo(-4, -13); g.lineTo(-4, -1); g.lineTo(-11, -1); g.closePath(); g.fillPath();
+    } else {
+      g.lineStyle(2.5, 0x8b94a5, 1); g.strokeCircle(0, 0, 24);
+      c.add(UI.label(scene, 0, 0, kind === 'SLEEP' ? 'Z' : '?', 20, '#aab4c4', { origin: [0.5, 0.5], bold: true }));
+    }
+    c.addAt(g, 0);
+    if (val != null) {
+      const txt = (times && times > 1) ? (val + 'x' + times) : String(val);
+      const t = UI.label(scene, 0, 28, txt, 20, '#ffb3a7', { origin: [0.5, 0], bold: true });
+      t.setStroke('#000', 4);
+      c.add(t);
+    }
+    return c;
+  };
+
+  /* ── 툴팁 ── */
+  UI._tip = null;
+  UI.tip = function (scene, x, y, title, body) {
+    UI.hideTip();
+    const w = 400;
+    const c = scene.add.container(x, y).setDepth(9999);
+    const t1 = UI.label(scene, 14, 12, title || '', 20, '#f0d489', { bold: true, wrap: w - 28 });
+    const t2 = UI.label(scene, 14, 12 + t1.height + 6, body || '', 16, '#dfe4ee', { wrap: w - 28, ls: 4 });
+    const h = 12 + t1.height + 6 + t2.height + 14;
+    const g = UI.panel(scene, 0, 0, w, h, { fill: 0x10131b, alpha: 0.98, r: 10, glow: UI.col.gold });
+    c.add([g, t1, t2]);
+    if (c.x + w > GW - 12) c.x = GW - w - 12;
+    if (c.x < 12) c.x = 12;
+    if (c.y + h > GH - 12) c.y = GH - h - 12;
+    if (c.y < 12) c.y = 12;
+    UI._tip = c;
+    return c;
+  };
+  UI.hideTip = function () { if (UI._tip) { UI._tip.destroy(true); UI._tip = null; } };
+
+  /* ── 1행: 상단 HUD ── */
+  UI.topBar = function (scene) {
+    const c = scene.add.container(0, 0).setDepth(460);
+    const g = scene.add.graphics();
+    g.fillStyle(0x0d1017, 0.97); g.fillRect(0, 0, GW, 130);
+    g.lineStyle(2, 0x353c52, 1); g.lineBetween(0, 130, GW, 130);
+    c.add(g);
+
+    const P = RUN;
+    if (!P) return c;
+
+    c.add(UI.label(scene, 22, 12, '아이언클래드', 19, '#e8d7b0', { bold: true }));
+    c.add(UI.hpBar(scene, 22, 38, 210, P.hp, P.maxhp, { h: 22, ts: 14 }));
+
+    c.add(UI.label(scene, 256, 12, '골드', 15, '#8f9bb0'));
+    c.add(UI.label(scene, 256, 34, String(P.gold), 24, '#f0d489', { bold: true }));
+
+    c.add(UI.label(scene, 350, 12, '층', 15, '#8f9bb0'));
+    c.add(UI.label(scene, 350, 34, (P.floor || 0) + '/15', 24, '#e8e6e1', { bold: true }));
+
+    /* 물약 슬롯 */
+    for (let i = 0; i < P.potionSlots; i++) {
+      const x = 470 + i * 62, y = 18;
+      const sg = scene.add.graphics();
+      sg.fillStyle(0x14171f, 1); sg.fillRoundedRect(x, y, 52, 52, 8);
+      sg.lineStyle(1.5, 0x5a6478, 1); sg.strokeRoundedRect(x, y, 52, 52, 8);
+      c.add(sg);
+      const pid = P.potions[i];
+      if (pid) {
+        c.add(UI.potionIcon(scene, x + 26, y + 26, pid, 42));
+        const hit = scene.add.zone(x + 26, y + 26, 52, 52).setInteractive({ useHandCursor: true });
+        hit.on('pointerdown', () => { if (scene.onPotionSlotClick) scene.onPotionSlotClick(i); });
+        c.add(hit);
+      }
+    }
+
+    /* 코덱스 버튼 */
+    const db = UI.btn(scene, GW - 196, 16, 176, 46, '코덱스 (' + Object.keys(P.codex).length + ')', () => {
+      scene.scene.pause();
+      scene.scene.launch('Deck', { from: scene.scene.key });
+    }, { size: 19 });
+    c.add(db);
+
+    c.add(UI.relicBar(scene, P.relics, 78));
+    return c;
+  };
+
+  UI.relicBar = function (scene, relics, y) {
+    const c = scene.add.container(0, 0);
+    c.add(UI.label(scene, 18, y + 16, '유물', 15, '#8f9bb0', { bold: true }));
+    relics.forEach((rid, i) => {
+      const r = ENG.relicInfo(rid);
+      if (!r) return;
+      const x = 66 + i * 46;
+      if (x > GW - 54) return;
+      const g = scene.add.graphics();
+      g.fillStyle(0x14171f, 1); g.fillRoundedRect(x, y, 42, 42, 8);
+      g.lineStyle(1.5, 0x7b6a48, 1); g.strokeRoundedRect(x, y, 42, 42, 8);
+      c.add(g);
+      if (r.img && scene.textures.exists(r.img)) {
+        const im = scene.add.image(x + 21, y + 21, r.img);
+        im.setScale(Math.min(34 / im.width, 34 / im.height));
+        c.add(im);
+      } else {
+        c.add(UI.label(scene, x + 21, y + 21, r.n.slice(0, 1), 17, '#f0d489', { origin: [0.5, 0.5], bold: true }));
+      }
+      const hit = scene.add.zone(x + 21, y + 21, 42, 42).setInteractive({ useHandCursor: true });
+      hit.on('pointerdown', () => UI.tip(scene, x, y + 50, r.n, r.desc));
+      c.add(hit);
+    });
+    return c;
+  };
+
+  /* ── 2행: 코덱스 횡배열 ── */
+  UI.codexBar = function (scene, y) {
+    const c = scene.add.container(0, 0).setDepth(450);
+    const g = scene.add.graphics();
+    g.fillStyle(0x10131e, 0.96); g.fillRect(0, y, GW, 106);
+    g.lineStyle(1.5, 0x353c52, 1); g.lineBetween(0, y + 106, GW, y + 106);
+    c.add(g);
+
+    if (!RUN || !RUN.codex) return c;
+    const keys = Object.keys(RUN.codex);
+    const itemW = Math.min(146, Math.floor((GW - 28) / Math.max(1, keys.length)) - 8);
+
+    keys.forEach((sym, i) => {
+      const sk = RUN.codex[sym];
+      const bx = 14 + i * (itemW + 8), by = y + 9, bh = 88;
+      const cg = scene.add.graphics();
+      const SC = ENG.schoolOf(sk.sc);
+      cg.fillStyle(0x10131e, 1); cg.fillRoundedRect(bx, by, itemW, bh, 10);
+      cg.fillStyle(SC.c, 0.16); cg.fillRoundedRect(bx, by, itemW, bh, 10);
+      cg.lineStyle(1.5, sk.up ? 0x66d98a : SC.c, 1); cg.strokeRoundedRect(bx, by, itemW, bh, 10);
+      UI.drawRune(cg, sym, bx + itemW / 2, by + 30, 44, SC);
+      c.add(cg);
+      c.add(UI.label(scene, bx + itemW / 2, by + 62, sk.n + (sk.up ? '+' : ''), 14, sk.up ? '#a8f0a8' : '#f2ece0', { origin: [0.5, 0.5], bold: true }));
+      c.add(UI.label(scene, bx + itemW / 2, by + 79, sym, 11, '#9fb0c8', { origin: [0.5, 0.5] }));
+      const z = scene.add.zone(bx + itemW / 2, by + bh / 2, itemW, bh).setInteractive({ useHandCursor: true });
+      z.on('pointerdown', () => UI.tip(scene, bx, by + bh + 8, sk.n + (sk.up ? '+' : '') + ' [' + sym + ']', ENG.skillDesc(sk)));
+      c.add(z);
+    });
+    return c;
+  };
+})();

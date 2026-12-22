@@ -1119,6 +1119,9 @@
         "cmd": "add_dialog_button",
         "text": "가차 없이 거절하고 예물만 챙긴다",
         "trigger_id": "proposal_pureblood_reject"
+      },
+      {
+        "cmd": "wait_for_dialog_choice"
       }
     ]
   },
@@ -1164,6 +1167,11 @@
         "cmd": "hide_dialog"
       },
       {
+        "cmd": "set_var",
+        "var": "fired_proposal_pureblood",
+        "val": 1
+      },
+      {
         "cmd": "run",
         "trigger_id": "set_idle"
       }
@@ -1204,6 +1212,11 @@
       },
       {
         "cmd": "hide_dialog"
+      },
+      {
+        "cmd": "set_var",
+        "var": "fired_proposal_pureblood",
+        "val": 1
       },
       {
         "cmd": "run",
@@ -1272,6 +1285,9 @@
         "cmd": "add_dialog_button",
         "text": "인간으로서의 삶을 위해 정중히 거절한다",
         "trigger_id": "proposal_dragon_reject"
+      },
+      {
+        "cmd": "wait_for_dialog_choice"
       }
     ]
   },

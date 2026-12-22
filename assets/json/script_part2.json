@@ -49,6 +49,9 @@
         "cmd": "add_dialog_button",
         "text": "교복 로브를 손질해 참석",
         "trigger_id": "yule_dress_cheap"
+      },
+      {
+        "cmd": "wait_for_dialog_choice"
       }
     ]
   },
@@ -233,6 +236,9 @@
         "cmd": "add_dialog_button",
         "text": "홀로 여왕처럼 당당히 입장",
         "trigger_id": "yule_partner_alone"
+      },
+      {
+        "cmd": "wait_for_dialog_choice"
       }
     ]
   },
@@ -671,6 +677,9 @@
         "cmd": "add_dialog_button",
         "text": "외투를 벗어 어깨에 덮어준다",
         "trigger_id": "yule_kiss_confess"
+      },
+      {
+        "cmd": "wait_for_dialog_choice"
       }
     ]
   },
@@ -1033,7 +1042,7 @@
     "action": [
       {
         "cmd": "run_if",
-        "condition": "fav_prefect < 30",
+        "condition": "fav_prefect < 10",
         "trigger_id_true": "visit_locked_generic",
         "trigger_id_false": "visit_prefect_2_main"
       }
@@ -1169,6 +1178,11 @@
         "val": 1
       },
       {
+        "cmd": "set_var",
+        "var": "fav_prefect",
+        "val": "fav_prefect + 20"
+      },
+      {
         "cmd": "run",
         "trigger_id": "set_idle"
       }
@@ -1179,7 +1193,7 @@
     "action": [
       {
         "cmd": "run_if",
-        "condition": "fav_prefect < 60",
+        "condition": "fav_prefect < 30",
         "trigger_id_true": "visit_locked_generic",
         "trigger_id_false": "visit_prefect_3_main"
       }
@@ -1260,6 +1274,11 @@
         "cmd": "set_var",
         "var": "fired_visit_prefect_3",
         "val": 1
+      },
+      {
+        "cmd": "set_var",
+        "var": "fav_prefect",
+        "val": "fav_prefect + 30"
       },
       {
         "cmd": "run",
@@ -1446,7 +1465,7 @@
     "action": [
       {
         "cmd": "run_if",
-        "condition": "fav_captain < 40",
+        "condition": "fav_captain < 10",
         "trigger_id_true": "visit_locked_generic",
         "trigger_id_false": "visit_captain_2_main"
       }
@@ -1519,6 +1538,11 @@
         "val": 1
       },
       {
+        "cmd": "set_var",
+        "var": "fav_captain",
+        "val": "fav_captain + 30"
+      },
+      {
         "cmd": "run",
         "trigger_id": "set_idle"
       }
@@ -1529,7 +1553,7 @@
     "action": [
       {
         "cmd": "run_if",
-        "condition": "_grade < 5 || fav_captain < 80 || quididch_cup_wins < 1",
+        "condition": "_grade < 5 || fav_captain < 40 || quididch_cup_wins < 1",
         "trigger_id_true": "visit_locked_generic",
         "trigger_id_false": "visit_captain_3_main"
       }
@@ -1615,6 +1639,11 @@
         "cmd": "set_var",
         "var": "fired_visit_captain_3",
         "val": 1
+      },
+      {
+        "cmd": "set_var",
+        "var": "fav_captain",
+        "val": "fav_captain + 40"
       },
       {
         "cmd": "run",
@@ -1801,7 +1830,7 @@
     "action": [
       {
         "cmd": "run_if",
-        "condition": "net_slughorn < 40",
+        "condition": "net_slughorn < 15",
         "trigger_id_true": "visit_locked_generic",
         "trigger_id_false": "visit_slughorn_2_main"
       }
@@ -1874,6 +1903,11 @@
         "val": 1
       },
       {
+        "cmd": "set_var",
+        "var": "net_slughorn",
+        "val": "net_slughorn + 25"
+      },
+      {
         "cmd": "run",
         "trigger_id": "set_idle"
       }
@@ -1884,7 +1918,7 @@
     "action": [
       {
         "cmd": "run_if",
-        "condition": "net_slughorn < 70",
+        "condition": "net_slughorn < 40",
         "trigger_id_true": "visit_locked_generic",
         "trigger_id_false": "visit_slughorn_3_main"
       }
@@ -1965,6 +1999,11 @@
         "cmd": "set_var",
         "var": "fired_visit_slughorn_3",
         "val": 1
+      },
+      {
+        "cmd": "set_var",
+        "var": "net_slughorn",
+        "val": "net_slughorn + 30"
       },
       {
         "cmd": "run",
@@ -2882,7 +2921,7 @@
     "action": [
       {
         "cmd": "run_if",
-        "condition": "fav_official < 50 || _int < 75",
+        "condition": "fav_official < 15 || _int < 75",
         "trigger_id_true": "visit_locked_generic",
         "trigger_id_false": "visit_official_2_main"
       }
@@ -2965,6 +3004,11 @@
         "val": 1
       },
       {
+        "cmd": "set_var",
+        "var": "fav_official",
+        "val": "fav_official + 35"
+      },
+      {
         "cmd": "run",
         "trigger_id": "set_idle"
       }
@@ -2975,7 +3019,7 @@
     "action": [
       {
         "cmd": "run_if",
-        "condition": "fav_official < 85 || eval_social < 300",
+        "condition": "fav_official < 50 || eval_social < 300",
         "trigger_id_true": "visit_locked_generic",
         "trigger_id_false": "visit_official_3_main"
       }
@@ -3042,6 +3086,11 @@
         "cmd": "set_var",
         "var": "fired_visit_official_3",
         "val": 1
+      },
+      {
+        "cmd": "set_var",
+        "var": "fav_official",
+        "val": "fav_official + 35"
       },
       {
         "cmd": "run",
@@ -3248,7 +3297,7 @@
     "action": [
       {
         "cmd": "run_if",
-        "condition": "fav_dumbledore < 60 || _mor < 75",
+        "condition": "fav_dumbledore < 15 || _mor < 75",
         "trigger_id_true": "visit_locked_generic",
         "trigger_id_false": "visit_dumbledore_2_main"
       }
@@ -3321,6 +3370,11 @@
         "val": 1
       },
       {
+        "cmd": "set_var",
+        "var": "fav_dumbledore",
+        "val": "fav_dumbledore + 45"
+      },
+      {
         "cmd": "run",
         "trigger_id": "set_idle"
       }
@@ -3331,7 +3385,7 @@
     "action": [
       {
         "cmd": "run_if",
-        "condition": "_grade < 6 || fav_dumbledore < 90 || _affection < 80",
+        "condition": "_grade < 6 || fav_dumbledore < 60 || _affection < 80",
         "trigger_id_true": "visit_locked_generic",
         "trigger_id_false": "visit_dumbledore_3_main"
       }
@@ -3440,6 +3494,11 @@
         "cmd": "set_var",
         "var": "fired_visit_dumbledore_3",
         "val": 1
+      },
+      {
+        "cmd": "set_var",
+        "var": "fav_dumbledore",
+        "val": "fav_dumbledore + 30"
       },
       {
         "cmd": "run",
@@ -3555,7 +3614,7 @@
     "action": [
       {
         "cmd": "run_if",
-        "condition": "fav_minister < 60 || _cha < 80",
+        "condition": "fav_minister < 15 || _cha < 80",
         "trigger_id_true": "visit_locked_generic",
         "trigger_id_false": "visit_minister_2_main"
       }
@@ -3643,6 +3702,11 @@
         "val": 1
       },
       {
+        "cmd": "set_var",
+        "var": "fav_minister",
+        "val": "fav_minister + 45"
+      },
+      {
         "cmd": "run",
         "trigger_id": "set_idle"
       }
@@ -3653,7 +3717,7 @@
     "action": [
       {
         "cmd": "run_if",
-        "condition": "fav_minister < 90",
+        "condition": "fav_minister < 60",
         "trigger_id_true": "visit_locked_generic",
         "trigger_id_false": "visit_minister_3_main"
       }
@@ -3729,6 +3793,11 @@
         "cmd": "set_var",
         "var": "fired_visit_minister_3",
         "val": 1
+      },
+      {
+        "cmd": "set_var",
+        "var": "fav_minister",
+        "val": "fav_minister + 30"
       },
       {
         "cmd": "run",

@@ -1940,6 +1940,11 @@
         "item": "_shop_selected_item"
       },
       {
+        "cmd": "run_if",
+        "condition": "_shop_selected_item == 'wand_polish_kit'",
+        "trigger_id_true": "sys_shop_wand_upgrade"
+      },
+      {
         "cmd": "toast",
         "text": "물품을 구매했습니다!",
         "duration": 2
@@ -3737,6 +3742,11 @@
   {
     "id": "sys_visit_peeves",
     "action": [
+      {
+        "cmd": "set_var",
+        "var": "peeves_meet_count",
+        "val": "peeves_meet_count + 1"
+      },
       {
         "cmd": "set_var",
         "var": "social_this_month",
@@ -7217,11 +7227,6 @@
       },
       {
         "cmd": "run_if",
-        "condition": "_month == 11 || _month == 2",
-        "trigger_id_true": "quididch_match_entry"
-      },
-      {
-        "cmd": "run_if",
         "condition": "_month == 12 && _grade >= 4 && fired_yule_ball_year != _year",
         "trigger_id_true": "sys_run_yule_ball_sequence"
       },
@@ -7241,6 +7246,26 @@
         "cmd": "run_if",
         "condition": "_month == 3",
         "trigger_id_true": "dual_prepare_entry"
+      },
+      {
+        "cmd": "run_if",
+        "condition": "_month == 11",
+        "trigger_id_true": "quididch_r1"
+      },
+      {
+        "cmd": "run_if",
+        "condition": "_month == 2 && fired_quididch_r1 == 1",
+        "trigger_id_true": "quididch_r2"
+      },
+      {
+        "cmd": "run_if",
+        "condition": "_month == 6 && fired_quididch_r2 == 1",
+        "trigger_id_true": "quididch_r3"
+      },
+      {
+        "cmd": "run_if",
+        "condition": "_month == 7",
+        "trigger_id_true": "vacation_order"
       }
     ]
   },
@@ -7263,6 +7288,10 @@
       {
         "cmd": "run",
         "trigger_id": "yule_ball_main"
+      },
+      {
+        "cmd": "run",
+        "trigger_id": "yule_kiss"
       }
     ]
   },
@@ -7388,6 +7417,41 @@
         "cmd": "run_if",
         "condition": "_mor >= 65 && fired_bress_of_h_r1 != 1",
         "trigger_id_true": "bress_of_h_r1"
+      },
+      {
+        "cmd": "run_if",
+        "condition": "_grade >= 4 && eval_duel >= 150 && fired_rival_cedric_1 != 1",
+        "trigger_id_true": "rival_cedric_1"
+      },
+      {
+        "cmd": "run_if",
+        "condition": "fired_rival_cedric_1 == 1 && cedric_final_defeated != 1",
+        "trigger_id_true": "rival_cedric_2"
+      },
+      {
+        "cmd": "run_if",
+        "condition": "_grade >= 6 && cedric_final_defeated == 1 && fired_rival_cedric_3 != 1",
+        "trigger_id_true": "rival_cedric_3"
+      },
+      {
+        "cmd": "run_if",
+        "condition": "_grade >= 4 && eval_magic >= 150 && fired_rival_hermione_1 != 1",
+        "trigger_id_true": "rival_hermione_1"
+      },
+      {
+        "cmd": "run_if",
+        "condition": "fired_rival_hermione_1 == 1 && fired_rival_hermione_2 != 1 && (_int + _mag >= 150)",
+        "trigger_id_true": "rival_hermione_2"
+      },
+      {
+        "cmd": "run_if",
+        "condition": "_grade >= 6 && hermione_exam_defeated == 1 && fired_rival_hermione_3 != 1",
+        "trigger_id_true": "rival_hermione_3"
+      },
+      {
+        "cmd": "run_if",
+        "condition": "_grade >= 5 && _chm >= 75 && fired_proposal_pureblood != 1",
+        "trigger_id_true": "proposal_pureblood_suitor"
       }
     ]
   },
@@ -9394,6 +9458,11 @@
         "trigger_id_true": "sys_grant_champions_strike"
       },
       {
+        "cmd": "set_var",
+        "var": "dual_cup_wins",
+        "val": "dual_cup_wins + 1"
+      },
+      {
         "cmd": "run",
         "trigger_id": "set_idle"
       }
@@ -9664,7 +9733,7 @@
     "action": [
       {
         "cmd": "run",
-        "trigger_id": "yule_champ"
+        "trigger_id": "yule_queen"
       }
     ]
   },
@@ -11091,6 +11160,21 @@
       {
         "cmd": "run",
         "trigger_id": "set_idle"
+      }
+    ]
+  },
+  {
+    "id": "sys_shop_wand_upgrade",
+    "action": [
+      {
+        "cmd": "set_var",
+        "var": "ollivander_deck_upgrade",
+        "val": 1
+      },
+      {
+        "cmd": "toast",
+        "text": "올리밴더의 손길로 지팡이 마력이 한 단계 깨어났습니다! (올리밴더 덱 강화)",
+        "duration": 2.4
       }
     ]
   }

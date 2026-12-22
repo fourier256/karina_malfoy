@@ -475,7 +475,7 @@
     "action": [
       {
         "cmd": "run_if",
-        "condition": "_chm >= 80 && net_ministry < 30 && net_house_family < 30",
+        "condition": "_chm >= 80 && net_ministry < 30 && net_house_family < 100",
         "trigger_id_true": "career_43",
         "trigger_id_false": "ej_norm_3"
       }

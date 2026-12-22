@@ -2126,6 +2126,11 @@
         "val": "net_dorm + 25"
       },
       {
+        "cmd": "set_var",
+        "var": "quididch_cup_wins",
+        "val": "quididch_cup_wins + 1"
+      },
+      {
         "cmd": "set_system_var",
         "var": "_stress",
         "val": "_stress - 20"

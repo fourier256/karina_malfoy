@@ -437,3 +437,17 @@ Boss: 청동 자동인형 300 / 수집가 282 / 챔피언 420 / 깨어난 자 30
 3) 호스팅 2342 동기화: combat/js/{bridge,combatui,scenes_main}.js · js/minigame/{quidditch_mount,combat_mount}.js · js/draw/{modal_shop,draw_text_crawl,modal_inventory,fullmodal_quidditch,draw_stand}.js · js/chips/chip_button_{dialog,long,text}.js. (`combat/index.html` ?v= 스탬프 갱신, `malfoy.html` BUILD_TAG 20261223-0125)
 - 검증(Playwright): 모험 지역 4종 evPool 전 이벤트(양쪽 선택지) 완주·전투 분기·보상 아이템·맵 복귀, 퀴디치 시리즈 2-0/2-1/중도 포기/단판/라인업 이탈, 토너먼트 달력 진입 4라운드 우승(지력·금화·유물)·패배·나가기. pageerror/console.error/404 0.
 - 남은 참고: `adv_east_unicorn`·`adv_west_cat_sith`·`adv_west_sealed_wraith`·`adv_west_water_spirit` 4개 루트는 선행 아이템 플래그(`has_*`)를 1로 주는 경로가 데이터에 없어 항상 조용히 스킵됨(원 기획 확인 필요).
+
+
+## 2026-12-23 02:16 전 엔딩(53종) 도달 가능화 — 검증·수정 (`74b0cf7`)
+정적 분석에서 엔딩 조건 변수의 작성 지점이 없거나 문턱이 게임 내 최대치와 모순돼 도달 불가였던 **14종**(진로 01·02·12·13·14·15·24·29·43·45 / 인연 01·03·04·05)을 연결·복구하고, 라이브 GitHub Pages 에서 53종 실화면 검증을 완료했습니다. 상세 판정표는 `ENDING_QA_LOG.md`.
+1) `dual_cup_wins` 미설정 → `duel_club_champion`(달력 3월 토너먼트 우승)에 `dual_cup_wins + 1` 추가.
+2) 퀴디치 시즌 미연결 → `sys_check_calendar_events` 끝에 `_month==11 → quididch_r1`, `_month==2&&fired_quididch_r1 → quididch_r2`, `_month==6&&fired_quididch_r2 → quididch_r3` 추가(월 3 결투 클럽처럼 배열 끝 배치 — 뒤따르는 `set_idle`이 선택지 버튼을 지우지 않도록). `quididch_champ`에 `quididch_cup_wins + 1` 추가.
+3) `ollivander_deck_upgrade` 미설정 → 지팡이 상점 `wand_polish_kit` 구매 시 `sys_shop_wand_upgrade` 실행(다이얼로그 토스트 + `ollivander_deck_upgrade=1`).
+4) NPC 3단계 방문 사슬의 호감/인맥 문턱(60/90 등)이 1단계 지급(+10~15)만으로 도달 불가 → 단계별 지급량·문턱 정렬(prefect 10→30→60, captain 10→40→80, slughorn 15→40→70, official 15→50→85, minister 15→60→90, dumbledore 15→60→90). 3단계 방문은 기존 라우팅대로 매월 반복 가능 → `visit_slughorn_3_main` 반복으로 `net_ministry +10/월`(진로 12·29, 인연 04).
+5) `peeves_meet_count` 미설정 → `sys_visit_peeves` 첫 액션에 `peeves_meet_count + 1` 추가(7/14/21회 문턱).
+6) 율무도회 → `yule_ball_main`을 점수 심사 `yule_queen`으로 되돌리고, `sys_run_yule_ball_sequence` 끝에 `yule_kiss` 연결. `yule_dress`·`yule_partner`·`yule_kiss_main` 끝에 `wait_for_dialog_choice` 추가(선택지가 다음 단계로 덮이던 문제).
+7) 고아 이벤트 연결 → `sys_check_special_milestones` 끝에 rival_cedric/hermione 1→2→3, `proposal_pureblood_suitor`(grade≥5·chm≥75) 추가. `proposal_pureblood_accept/reject`에 `fired_proposal_pureblood=1`, `proposal_pureblood_suitor`·`proposal_dragon_main`에 `wait_for_dialog_choice` 추가.
+8) 가문 인맥 문턱 모순(초기 100인데 `<30` 요구) → 7월 `vacation_order`를 캘린더에 연결(선택 시 -5)하고 `ej_norm_2` 문턱을 `<100`으로 보정.
+- 검증(Playwright, 로컬+라이브 `20261223-0216`): 엔딩 53종 전부 `ending_judge` 실화면 완주(career_ending_id·game_cleared·일러스트 슬라이드·대사·FIN) PASS, `console.error`/`pageerror`/4xx **0**. 자연 획득 루트 4종(퀴디치 3경기→컵 우승 `quididch_cup_wins=1` / 결투 클럽 챔피언 `dual_cup_wins=1` / 율무도회 `flag_clocktower=1`·`yule_queen_won=1` / 피브스 21회·덤블도어 15→60→90·지팡이 손질 구매)도 라이브에서 확인.
+- 범위 밖 남은 고아 트리거 251종: `class_acc_*`(75), `job_*`(54), 구 `dual_*`(25), 퀴디치 동반 이벤트(18), rival 지니·팬시(12) 등.

@@ -14,7 +14,13 @@
       w = w || DEF_W; h = h || DEF_H;
       const base = pushed ? (IMG.btn_text_push || IMG.btn_text) : IMG.btn_text;
       ctx.drawImage(base, x, y, w, h);
-      goldText(ctx, text||'', x+w/2, y+h/2, Math.min(40, h*0.34), TITLE_FONT,
+      let fs = Math.min(40, h*0.34);
+      ctx.save(); ctx.font = `700 ${fs}px ${TITLE_FONT}`;
+      const tw = ctx.measureText(text || '').width;
+      ctx.restore();
+      const maxW = w - 28;
+      if(tw > maxW) fs = Math.max(18, Math.floor(fs * maxW / tw));
+      goldText(ctx, text||'', x+w/2, y+h/2, fs, TITLE_FONT,
         {align:'center', baseline:'middle', weight:700});
       strokeBox(ctx, x, y, w, h, 'rgba(120,255,120,0.9)');
     },

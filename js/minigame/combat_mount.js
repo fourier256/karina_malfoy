@@ -16,7 +16,8 @@
     host.style.cssText = 'position:fixed;inset:0;z-index:9998;display:none;background:#07080b;';
     const root = host.attachShadow ? host.attachShadow({ mode: 'open' }) : host;
     const wrap = document.createElement('div');
-    wrap.style.cssText = 'position:fixed;inset:0;';
+    /* host(fixed, stage 크기) 안에 정확히 맞춘다 — fixed 로 두면 뷰포트를 잡아 캔버스가 밀린다 */
+    wrap.style.cssText = 'position:absolute;inset:0;';
     frame = document.createElement('iframe');
     frame.setAttribute('allow', 'autoplay');
     frame.style.cssText = 'width:100%;height:100%;border:0;display:block;background:#07080b;';

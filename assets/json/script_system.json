@@ -7222,11 +7222,6 @@
       },
       {
         "cmd": "run_if",
-        "condition": "_month == 3",
-        "trigger_id_true": "dual_prepare_entry"
-      },
-      {
-        "cmd": "run_if",
         "condition": "_month == 12 && _grade >= 4 && fired_yule_ball_year != _year",
         "trigger_id_true": "sys_run_yule_ball_sequence"
       },
@@ -7241,6 +7236,11 @@
       {
         "cmd": "all_fade_in",
         "color": "black"
+      },
+      {
+        "cmd": "run_if",
+        "condition": "_month == 3",
+        "trigger_id_true": "dual_prepare_entry"
       }
     ]
   },
@@ -9012,6 +9012,21 @@
     "id": "duel_club_tourney",
     "action": [
       {
+        "cmd": "set_system_var",
+        "var": "_tourney_active",
+        "val": 1
+      },
+      {
+        "cmd": "set_system_var",
+        "var": "_tourney_round",
+        "val": 0
+      },
+      {
+        "cmd": "set_system_var",
+        "var": "_hp_left",
+        "val": 0
+      },
+      {
         "cmd": "hide_control"
       },
       {
@@ -9040,6 +9055,20 @@
       {
         "cmd": "add_dialog_button",
         "text": "나가겠다",
+        "trigger_id": "duel_club_quit"
+      }
+    ]
+  },
+  {
+    "id": "duel_club_quit",
+    "action": [
+      {
+        "cmd": "set_system_var",
+        "var": "_tourney_active",
+        "val": 0
+      },
+      {
+        "cmd": "run",
         "trigger_id": "set_idle"
       }
     ]

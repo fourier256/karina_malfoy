@@ -423,3 +423,17 @@ Boss: 청동 자동인형 300 / 수집가 282 / 챔피언 420 / 깨어난 자 30
   · engine.skillPool: 1순위 습득 주문 → 고갈 시 전체 카드로 보충(런 내 한정, 본편 인벤토리 무변경).
   · RewardScene: `ENG.SKILLS[5]` 제거, 스킬→유물 순 안전망으로 옵션 최소 1개 보장.
   · 지역 '이벤트 노드' 전투도 보상 화면 경유 — `leaveReward()`가 선택 후 `region_fight_result` 통지.
+
+
+## 2026-12-23 01:25 QA 검증 수정 (모험 ? 이벤트 · 퀴디치 시리즈 · 결투 클럽 토너먼트)
+호스팅 20261222-2342 에서 누락돼 있던 13개 JS(23:35·23:55 패치분)를 함께 반영하고 아래를 수정.
+1) 퀴디치 3판 2선승 — 2경기부터 결과창이 '본편으로'로 돌아가고 시리즈가 끝나지 않던 문제
+   - `js/minigame/quidditch_mount.js` open(): `seriesInfo` 를 `api.reset()` **뒤에** 설정(open 직후 + loadCfg then 콜백의 reset 뒤). reset() 의 `seriesInfo = null` 이 방금 세운 값을 지우고 있었다.
+   - `js/draw/fullmodal_quidditch.js` onMatch(): 다음 경기 openMatch 전에 `series.counted = false` 초기화 — 2경기부터 countMatch 가 즉시 false 를 돌려줘 전적이 쌓이지 않고 over 가 절대 true 가 되지 않던 문제.
+2) 결투 클럽 토너먼트 진입(달력 `_month == 3` → dual_prepare_entry → duel_club_tourney)이 동작하지 않던 문제
+   - `assets/json/script_system.json` sys_check_calendar_events: `_month == 3` 분기를 `all_fade_in` 뒤로 이동 — 뒤이어 실행되는 `set_idle` 이 방금 띄운 「16강 시작/나가겠다」 대화 버튼을 지워버리던 문제.
+   - `duel_club_tourney`: 진입 시 `_tourney_active=1`, `_tourney_round=0`, `_hp_left=0` 을 직접 세움 — 달력 경로에는 토너먼트 상태가 없어 승리해도 일반 결투(duel_result_normal)로 처리되던 문제.
+   - `duel_club_quit` 신설: 「나가겠다」가 `_tourney_active=0` 후 set_idle — 중도 이탈 후에도 active=1 로 남아 다음 결투가 토너먼트로 오인되던 문제.
+3) 호스팅 2342 동기화: combat/js/{bridge,combatui,scenes_main}.js · js/minigame/{quidditch_mount,combat_mount}.js · js/draw/{modal_shop,draw_text_crawl,modal_inventory,fullmodal_quidditch,draw_stand}.js · js/chips/chip_button_{dialog,long,text}.js. (`combat/index.html` ?v= 스탬프 갱신, `malfoy.html` BUILD_TAG 20261223-0125)
+- 검증(Playwright): 모험 지역 4종 evPool 전 이벤트(양쪽 선택지) 완주·전투 분기·보상 아이템·맵 복귀, 퀴디치 시리즈 2-0/2-1/중도 포기/단판/라인업 이탈, 토너먼트 달력 진입 4라운드 우승(지력·금화·유물)·패배·나가기. pageerror/console.error/404 0.
+- 남은 참고: `adv_east_unicorn`·`adv_west_cat_sith`·`adv_west_sealed_wraith`·`adv_west_water_spirit` 4개 루트는 선행 아이템 플래그(`has_*`)를 1로 주는 경로가 데이터에 없어 항상 조용히 스킵됨(원 기획 확인 필요).

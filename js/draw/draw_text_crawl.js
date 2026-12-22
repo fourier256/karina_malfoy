@@ -18,6 +18,7 @@
   const SLIDE_DIST   = 42;    // 아래에서 위로 올라오는 슬라이드 거리(px)
   const LINE_SIZE    = 38;
   const LINE_GAP     = 30;
+  const MAX_TEXT_W   = SCENE_W - 80;   // 좌우 40px 여백 — 넘치는 줄은 폰트 자동 축소
 
   function normalizeLines(input){
     if(Array.isArray(input)){
@@ -112,10 +113,17 @@
         const p = instantDone ? 1 : smooth((el - appear) / LINE_DUR);
         if(p > 0){
           const yOffset = (1 - p) * SLIDE_DIST;
+          /* 줄 폭이 캔버스를 넘으면 이 줄만 폰트를 줄여 양끝 잘림 방지 (줄 간격은 LINE_SIZE 유지) */
+          let fs = LINE_SIZE;
+          ctx.save();
+          ctx.font = `600 ${fs}px ${TITLE_FONT}`;
+          const tw = ctx.measureText(lines[i]).width;
+          ctx.restore();
+          if(tw > MAX_TEXT_W) fs = Math.max(20, Math.floor(fs * MAX_TEXT_W / tw));
           goldTextAlpha(
             ctx, lines[i],
             SCENE_W / 2, baseY + yOffset,
-            LINE_SIZE, TITLE_FONT, p,
+            fs, TITLE_FONT, p,
             { align:'center', baseline:'middle', weight:600 }
           );
         }

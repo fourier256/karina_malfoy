@@ -114,7 +114,8 @@
    *  이름 규칙 / 시스템 변수 → 클립 조합
    * ==================================================================== */
   const AGE_YOUNG_MAX = 13;                                    // 11~13 young, 14~17 old
-  const AGES = ['y', 'o'], CLOTHS = ['u', 'd', 'l', 's', 'b'], MOODS = ['n', 'a', 's', 'k'];
+  /* b(무대의상) 전용 webm 8개가 아직 없어 404 를 유발하므로 로드 목록에서 제외 — 드레스 클립을 공유한다 */
+  const AGES = ['y', 'o'], CLOTHS = ['u', 'd', 'l', 's'], MOODS = ['n', 'a', 's', 'k'];
   const KINDS = ['b', 's0', 's1', 's2'];                       // 영상 안의 구간 순서 (start 앵커 i ↔ KINDS[i])
   // 숫자 id(0 교복 / 1 드레스)와 문자열 id(옷가게 6종) 모두 대응.
   //  u=교복, d=드레스, l=슬립/잠옷, s=수영복 — 웹툰 클립은 이 4계열만 존재하므로
@@ -127,7 +128,7 @@
     slip: 'l', silk_pajama: 'l', black_slip: 'l',
     swim: 's', swimsuit: 's',
     sports_swimsuit: 's', bikini: 's',
-    stage_costume: 'b',
+    stage_costume: 'd',   // 전용 클립(b) 확보 전까지 드레스 클립 공유
   };
   const MOOD_CODE = { neutral: 'n', calm: 'n', angry: 'a', smile: 's', sick: 'k', tired: 'k', mad: 'a' };
 

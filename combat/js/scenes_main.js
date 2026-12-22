@@ -279,6 +279,17 @@ class MapScene extends Phaser.Scene {
 }
 
 /* ── 전투 보상: 골드 자동 → 제안 중 1개 선택 → 즉시 맵 복귀 ── */
+/* 보상 화면 종료: 지역 '이벤트 노드' 전투였다면 부모에 결과를 통지한 뒤 지역 맵으로 돌아간다 */
+function leaveReward(scene) {
+  if (window.__rewardResumeRegion) {
+    window.__rewardResumeRegion = false;
+    try {
+      parent.postMessage({ type: 'region_fight_result', win: true, hp: RUN.hp, maxhp: RUN.maxhp }, '*');
+    } catch (e) {}
+  }
+  scene.scene.start(window.__REGION_RUN ? 'RegionRun' : 'Map');
+}
+
 class RewardScene extends Phaser.Scene {
   constructor() { super('Reward'); }
   init(d) { this.enc = (d && d.enc) || {}; }
@@ -306,7 +317,17 @@ class RewardScene extends Phaser.Scene {
       const relPool = Object.keys(ENG.RELIC_EFFECTS).filter(id => RUN.relics.indexOf(id) < 0 && ((STS.relics[id] || {}).img && this.textures.exists(STS.relics[id].img)));
       if (relPool.length) opts.push({ type: 'relic', rid: relPool[Math.floor(RUN.rng() * relPool.length)] });
     }
-    if (!opts.length && ENG.SKILLS[5]) opts.push({ type: 'skill', sk: ENG.SKILLS[5] });
+    /* 안전망: 어떤 경우에도 보상 칸이 비지 않도록 스킬 → 유물 순으로 보충
+     *  (기존 ENG.SKILLS[5] 하드코딩은 카드가 5장 이하로 필터되면 undefined → 빈 화면이 됐다) */
+    if (!opts.length) {
+      const sk = (ENG.SKILLS || []).filter(s => !s.inf && s.ra !== 'B')[0]
+        || ((ENG._ALL_SKILLS || []).filter(s => !s.inf && s.ra !== 'B')[0]);
+      if (sk) opts.push({ type: 'skill', sk: sk });
+    }
+    if (!opts.length) {
+      const relAll = Object.keys(ENG.RELIC_EFFECTS || {}).filter(id => RUN.relics.indexOf(id) < 0);
+      if (relAll.length) opts.push({ type: 'relic', rid: relAll[Math.floor(RUN.rng() * relAll.length)] });
+    }
 
     const n = opts.length;
     const w = n === 1 ? 420 : n === 2 ? 340 : 300;
@@ -343,12 +364,12 @@ class RewardScene extends Phaser.Scene {
         } else {
           RUN.relics.push(o.rid); ENG.relicOnPickup(o.rid);
         }
-        this.scene.start(window.__REGION_RUN ? 'RegionRun' : 'Map');
+        leaveReward(this);
       });
       root.add(z);
     });
 
-    root.add(UI.btn(this, GW / 2 - 160, 940, 320, 76, '건너뛰기', () => this.scene.start(window.__REGION_RUN ? 'RegionRun' : 'Map'), { size: 24 }));
+    root.add(UI.btn(this, GW / 2 - 160, 940, 320, 76, '건너뛰기', () => leaveReward(this), { size: 24 }));
   }
 }
 

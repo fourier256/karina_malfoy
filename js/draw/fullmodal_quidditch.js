@@ -32,28 +32,47 @@
     if (trig && D.trigger(trig)) I.run(trig);
   }
 
+  /* 시리즈 스냅샷 — 결과 화면이 '다음 경기'/'본편으로'를 고르게 한다 */
+  function seriesSnapshot() {
+    if (!series) return null;
+    return { active: true, wins: series.wins, losses: series.losses, played: series.played, need: series.need, best: series.best };
+  }
   function openMatch(opp, boost) {
     global.QuidditchGame.open({
       onDone: onMatch,
       opp: opp || null,
       boost: boost || 1,
+      series: seriesSnapshot(),
     });
+  }
+  /* 한 경기를 시리즈 전적에 반영. 반환값 = 시리즈 종료 여부 */
+  function countMatch(win) {
+    if (!series || series.counted) return false;
+    if (win) series.wins++; else series.losses++;
+    series.played++;
+    series.counted = true;
+    D.setSystemVar('_prac_wins', series.wins);
+    D.setSystemVar('_prac_losses', series.losses);
+    return series.wins >= series.need || series.losses >= series.need || series.played >= series.best;
+  }
+  function tryLastResult() {
+    const lr = global.QuidditchGame && global.QuidditchGame.lastResult;
+    if (!lr || !series || series.counted) return false;
+    return countMatch(lr.win > 0);
   }
 
   function onMatch(win) {
-    /* null = 중도 포기: 시리즈를 버리되, 지금까지의 전적으로 결과를 확정해 이야기를 막지 않는다 */
+    /* null = 시리즈 중도 포기(또는 라인업 이탈). 방금 끝난 경기 결과는 먼저 전적에 반영한다 */
     if (win === null) {
+      tryLastResult();
       const s = series; series = null;
       finish(!!(s && s.wins > s.losses));
       return;
     }
     if (!series) { finish(win); return; }
-    if (win) series.wins++; else series.losses++;
-    series.played++;
-    D.setSystemVar('_prac_wins', series.wins);
-    D.setSystemVar('_prac_losses', series.losses);
-    const over = series.wins >= series.need || series.losses >= series.need || series.played >= series.best;
+    const over = countMatch(!!win);
     if (over) { const s = series; series = null; finish(s.wins > s.losses); return; }
+    series.counted = false;   // 다음 경기의 결과를 다시 집계할 수 있도록 초기화 (경기당 1회)
     setTimeout(() => { if (launched) openMatch(series.opp, series.boost); }, 1100);
   }
 
@@ -78,7 +97,7 @@
       const opp = (opts && opts.opp) || D.getSystemVar('_qd_series_opp') || null;
       if (opp) {
         const lv = Number(D.getVar('qd_house_' + opp)) || 0;
-        series = { best: 3, need: 2, wins: 0, losses: 0, played: 0, opp: String(opp), boost: 1 + lv * 0.02 };
+        series = { best: 3, need: 2, wins: 0, losses: 0, played: 0, counted: false, opp: String(opp), boost: 1 + lv * 0.02 };
         D.setSystemVar('_prac_wins', 0);
         D.setSystemVar('_prac_losses', 0);
       } else {

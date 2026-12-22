@@ -274,6 +274,12 @@
           ctx.textAlign = 'center'; ctx.fillText('SOLD', r.x+r.w/2, r.y+30); ctx.restore();
         }
       }
+      /* 빈 목록 안내 — 판매할 귀중품이 없거나 진열 상품이 전부 품절일 때 */
+      if(list.length === 0){
+        const msg = (tab === 'sell') ? '판매할 수 있는 귀중품이 없습니다.' : '진열된 상품이 없습니다.';
+        goldText(ctx, msg, vp.x + vp.w/2, vp.y + vp.h/2, 30, TITLE_FONT,
+          {align:'center', baseline:'middle', weight:500});
+      }
       ctx.restore();
 
       // 스크롤바 (현재 위치 표시)

@@ -54,12 +54,18 @@
     const key = String(rel);
     let rec = iconCache.get(key);
     if(!rec){
-      rec = { im: new Image(), ok: false };
+      rec = { im: new Image(), ok: false, failed: false };
       iconCache.set(key, rec);
       rec.im.onload = () => { rec.ok = true; };
+      rec.im.onerror = () => { rec.failed = true; };
       rec.im.src = IMG_ROOT + key;
     }
     return rec.ok ? rec.im : null;
+  }
+  /* 아이콘 파일이 아예 없거나 로드 실패 → 문자 기호 폴백 (로딩 중에만 빈 육각형 유지) */
+  function iconFailed(rel){
+    const rec = rel ? iconCache.get(String(rel)) : null;
+    return !!(rec && rec.failed);
   }
 
   /* ── 전체 주문 카탈로그 (티어 순) ─────────────────────────────── */
@@ -332,8 +338,8 @@
     ctx.lineWidth = 1.5; ctx.strokeStyle = 'rgba(240,220,160,0.5)'; ctx.stroke();
     ctx.restore();
 
-    /* 아이콘 에셋이 배정된 주문은 아직 로딩 중이어도 문자 기호를 대신 그리지 않는다 */
-    if(entry.icon) return;
+    /* 로딩 중에는 빈 육각형 유지, 로드에 실패한 아이콘은 문자 기호로 폴백 */
+    if(entry.icon && !iconFailed(entry.icon)) return;
 
     const sym = entry.symbol || '✦';
     const fs = sym.length > 4 ? 22 : sym.length > 2 ? 28 : sym.length === 2 ? 32 : 38;

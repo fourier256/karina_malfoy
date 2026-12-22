@@ -816,10 +816,10 @@ class CombatScene extends Phaser.Scene {
         this.scene.start('Reward', { enc: this.enc }); // ← 바로 RegionRun으로 가지 않고 보상 선택 화면 경유!
         return;
       }
-      try {
-        parent.postMessage({ type: 'region_fight_result', win: true, hp: RUN.hp, maxhp: RUN.maxhp }, '*');
-      } catch (e) {}
-      this.scene.start('RegionRun');
+      /* 이벤트 노드 전투도 보상 선택을 거친다 — 선택 후 leaveReward()가 region_fight_result 를 통지 */
+      window.__rewardResumeRegion = true;
+      rr.busy = true;
+      this.scene.start('Reward', { enc: this.enc });
       return;
     }
     if (this._report(true)) return;

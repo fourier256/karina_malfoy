@@ -55,6 +55,8 @@
     (ENG.STARTER_CODEX || []).forEach(id => { set[id] = 1; });
     if (POOL) POOL.forEach(id => { set[id] = 1; });
 
+    /* 필터 전 원본 목록 — 습득 주문 풀이 바닥났을 때 보상/드래프트가 빈 화면이 되지 않도록 폴백에 쓴다 */
+    ENG._ALL_SKILLS = ENG.SKILLS.slice();
     if (POOL !== null) {
       ENG.SKILLS = ENG.SKILLS.filter(s => {
         if (set[s.i]) return true;

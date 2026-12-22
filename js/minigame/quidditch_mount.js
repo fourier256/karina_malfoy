@@ -190,7 +190,7 @@
           <div id="resTitle">승리!</div>
           <div id="resScore">0 : 0</div>
           <div id="resSub"></div>
-          <div class="rbtns"><button id="againBtn">재경기</button><button class="alt" id="backBtn">본편으로</button></div>
+          <div class="rbtns"><button id="againBtn">재경기</button><button id="backBtn">본편으로</button><button class="alt" id="seriesQuitBtn" style="display:none">시리즈 그만두기</button></div>
         </div>
       </div>
       <div id="myCards" class="cardrow"></div>
@@ -204,6 +204,8 @@
   let host = null, rootEl = null, booted = false, api = null, cfgCache = null;
   /* 결과는 getter(global.QuidditchGame.lastResult)에서도 읽어야 하므로 bootUI 밖 IIFE 스코프에 둔다 */
   let lastResult = null;
+  /* 시리즈(3판 2선승) 상태 스냅샷 — 결과 화면 버튼 라벨/노출 제어용 */
+  let seriesInfo = null;
   let finishCb = null, busy = false, pendingOpp = null, pendingBoost = 1;
 
   function ensureDom() {
@@ -423,6 +425,7 @@
   }
 
   function startMatch() {
+    lastResult = null;          // 이전 경기 결과가 다음 포기 판정에 새지 않게
     showScreen('match');
     $('#result').classList.remove('on');
     clearTimeout(resultTimer);
@@ -484,6 +487,10 @@
   function showResult(r) {
     lastResult = r;
     resultTimer = setTimeout(() => {
+      /* 시리즈 진행 중이면 1차 버튼은 '다음 경기', 아니면 '본편으로' */
+      const more = !!(seriesInfo && seriesInfo.active);
+      if ($('#backBtn')) $('#backBtn').textContent = more ? '다음 경기 ▶' : '본편으로';
+      if ($('#seriesQuitBtn')) $('#seriesQuitBtn').style.display = more ? '' : 'none';
       $('#resTitle').textContent = r.win > 0 ? '승리!' : r.win < 0 ? '패배' : '무승부';
       $('#resScore').textContent = `슬리데린 ${r.score[0]} : ${r.score[1]} ${r.house[1].name}`;
       $('#resSub').textContent = `${r.s.name}(${r.house[r.s.team].name}) 스니치 포획 · ${QD.fmt(r.time)}`;
@@ -493,7 +500,10 @@
 
   $('#exitBtn').onclick = () => fadeTo(() => { running = false; cancelAnimationFrame(rafId); showScreen('select'); });
   $('#againBtn').onclick = () => fadeTo(startMatch);
-  $('#backBtn').onclick = () => { running = false; cancelAnimationFrame(rafId); finish(null); };
+  /* 실제 경기 결과를 넘긴다 — 시리즈 기록/다음 경기 진행은 fullmodal 이 판단한다 */
+  $('#backBtn').onclick = () => { running = false; cancelAnimationFrame(rafId); finish(lastResult ? lastResult.win > 0 : null); };
+  /* 시리즈 중도 포기: 방금 끝난 경기까지는 전적에 남기고 시리즈를 접는다 */
+  $('#seriesQuitBtn').onclick = () => { running = false; cancelAnimationFrame(rafId); finish(null); };
   $('#exitSelBtn').onclick = () => fadeTo(() => { running = false; cancelAnimationFrame(rafId); finish(null); });
 
   buildSelect();
@@ -502,6 +512,8 @@
     show(){ showScreen('select'); },
     reset(){
       running = false; cancelAnimationFrame(rafId);
+      lastResult = null;          // 새 시리즈에서 이전 경기 결과가 포기 판정에 새지 않게
+      seriesInfo = null;
       $('#result').classList.remove('on'); clearTimeout(resultTimer);
       showScreen('select');
     },
@@ -527,10 +539,13 @@
     pendingOpp = (opts && opts.opp) || null;
     pendingBoost = (opts && opts.boost) || 1;
     host.style.display = 'block';
+    /* seriesInfo 는 api.reset() "뒤"에 세워야 한다 — reset() 이 seriesInfo = null 로 지워버린다 */
     if (api && api.reset) api.reset();
+    seriesInfo = (opts && opts.series) || null;
     return loadCfg().then(cfg => {
       if (!booted) api = bootUI(cfg);
       else if (api && api.reset) api.reset();
+      seriesInfo = (opts && opts.series) || null;
       return true;
     }).catch(e => {
       document.title = 'QD LOAD ERR: ' + e.message;

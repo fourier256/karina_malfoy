@@ -1,0 +1,870 @@
+[
+  {
+    "id": "work_roll_10days",
+    "action": [
+      {
+        "cmd": "set_var",
+        "var": "results",
+        "val": "[0, 0, 0]"
+      },
+      {
+        "cmd": "eval_chance",
+        "var": "results[0]",
+        "chance": 10,
+        "multiple": "work_mult"
+      },
+      {
+        "cmd": "eval_chance",
+        "var": "results[1]",
+        "chance": 10,
+        "multiple": "work_mult"
+      },
+      {
+        "cmd": "eval_chance",
+        "var": "results[2]",
+        "chance": 10,
+        "multiple": "work_mult"
+      }
+    ]
+  },
+  {
+    "id": "work_clerk",
+    "action": [
+      {
+        "cmd": "set_background",
+        "background": "office"
+      },
+      {
+        "cmd": "set_slide",
+        "slide": "work_clerk_progress"
+      },
+      {
+        "cmd": "open_modal_slide"
+      },
+      {
+        "cmd": "show_dialog"
+      },
+      {
+        "cmd": "all_fade_in",
+        "color": "black"
+      },
+      {
+        "cmd": "set_var",
+        "var": "work_mult",
+        "val": "4.5 + (_int - _fatigue * 0.6 - _stress * 0.3) / 15"
+      },
+      {
+        "cmd": "run",
+        "trigger_id": "work_roll_10days"
+      },
+      {
+        "cmd": "run_foreach",
+        "var": "result",
+        "list": "results",
+        "trigger_id": "work_clerk_day"
+      },
+      {
+        "cmd": "run",
+        "trigger_id": "sys_term_holiday"
+      },
+      {
+        "cmd": "toast",
+        "text": "서기실 실무 10일 완료!",
+        "duration": 2
+      }
+    ]
+  },
+  {
+    "id": "work_clerk_day",
+    "action": [
+      {
+        "cmd": "run_if",
+        "condition": "result == 1",
+        "trigger_id_true": "work_clerk_day_succ",
+        "trigger_id_false": "work_clerk_day_fail"
+      },
+      {
+        "cmd": "set_system_var",
+        "var": "_fatigue",
+        "val": "_fatigue + 6"
+      },
+      {
+        "cmd": "set_system_var",
+        "var": "_stress",
+        "val": "_stress + 3"
+      },
+      {
+        "cmd": "run",
+        "trigger_id": "sys_pass_one_day"
+      },
+      {
+        "cmd": "run",
+        "trigger_id": "sys_pass_one_day"
+      },
+      {
+        "cmd": "run",
+        "trigger_id": "sys_pass_one_day"
+      }
+    ]
+  },
+  {
+    "id": "work_clerk_day_succ",
+    "action": [
+      {
+        "cmd": "set_slide",
+        "slide": "work_clerk_progress"
+      },
+      {
+        "cmd": "set_dialog",
+        "name": "카리나 말포이",
+        "mug": "karina_neutral",
+        "text": "이번에는 잘 할 수 있을 거야."
+      },
+      {
+        "cmd": "wait",
+        "time": 3
+      },
+      {
+        "cmd": "set_dialog",
+        "name": "행정 담당관",
+        "mug": "npc_clerk",
+        "text": "이론은 잘 숙지하고 오셨겠지요, 말포이 양? 오늘 업무 분량부터 확인하시죠."
+      },
+      {
+        "cmd": "wait",
+        "time": 3
+      },
+      {
+        "cmd": "set_slide",
+        "slide": "work_clerk_success"
+      },
+      {
+        "cmd": "set_dialog",
+        "name": "카리나 말포이",
+        "mug": "karina_neutral",
+        "text": "완벽해."
+      },
+      {
+        "cmd": "wait",
+        "time": 3
+      },
+      {
+        "cmd": "set_dialog",
+        "name": "행정 담당관",
+        "mug": "npc_clerk",
+        "text": "기대한 것보다 잘 하시는군요. 다음에는 기대치를 더 높여 보겠습니다."
+      },
+      {
+        "cmd": "wait",
+        "time": 3
+      },
+      {
+        "cmd": "set_var",
+        "var": "term_succ_count",
+        "val": "term_succ_count + 1"
+      },
+      {
+        "cmd": "run",
+        "trigger_id": "work_bonus_int_mor_2"
+      }
+    ]
+  },
+  {
+    "id": "work_clerk_day_fail",
+    "action": [
+      {
+        "cmd": "set_slide",
+        "slide": "work_clerk_progress"
+      },
+      {
+        "cmd": "set_dialog",
+        "name": "카리나 말포이",
+        "mug": "karina_neutral",
+        "text": "몸이 근질근질하네. 오늘은 좀 벌어 보자고."
+      },
+      {
+        "cmd": "wait",
+        "time": 3
+      },
+      {
+        "cmd": "set_dialog",
+        "name": "행정 담당관",
+        "mug": "npc_clerk",
+        "text": "이론은 잘 숙지하고 오셨겠지요, 말포이 양? 오늘 업무 분량부터 확인하시죠."
+      },
+      {
+        "cmd": "wait",
+        "time": 3
+      },
+      {
+        "cmd": "set_slide",
+        "slide": "work_clerk_fail"
+      },
+      {
+        "cmd": "set_dialog",
+        "name": "카리나 말포이",
+        "mug": "karina_angry",
+        "text": "작은 실수가 있었어."
+      },
+      {
+        "cmd": "wait",
+        "time": 3
+      },
+      {
+        "cmd": "set_dialog",
+        "name": "행정 담당관",
+        "mug": "npc_clerk",
+        "text": "실망이군요. 말포이 양에게는 특별 과제를 드리겠습니다."
+      },
+      {
+        "cmd": "wait",
+        "time": 3
+      },
+      {
+        "cmd": "set_system_var",
+        "var": "_stress",
+        "val": "_stress + 3"
+      }
+    ]
+  },
+  {
+    "id": "work_library",
+    "action": [
+      {
+        "cmd": "set_background",
+        "background": "classroom"
+      },
+      {
+        "cmd": "set_slide",
+        "slide": "work_library_progress"
+      },
+      {
+        "cmd": "open_modal_slide"
+      },
+      {
+        "cmd": "show_dialog"
+      },
+      {
+        "cmd": "all_fade_in",
+        "color": "black"
+      },
+      {
+        "cmd": "set_var",
+        "var": "work_mult",
+        "val": "4.5 + ((_int + _mor) * 0.5 - _fatigue * 0.6) / 15"
+      },
+      {
+        "cmd": "run",
+        "trigger_id": "work_roll_10days"
+      },
+      {
+        "cmd": "run_foreach",
+        "var": "result",
+        "list": "results",
+        "trigger_id": "work_library_day"
+      },
+      {
+        "cmd": "run",
+        "trigger_id": "sys_term_holiday"
+      },
+      {
+        "cmd": "toast",
+        "text": "도서관 정리 근로 10일 완료!",
+        "duration": 2
+      }
+    ]
+  },
+  {
+    "id": "work_library_day",
+    "action": [
+      {
+        "cmd": "run_if",
+        "condition": "result == 1",
+        "trigger_id_true": "work_library_day_succ",
+        "trigger_id_false": "work_library_day_fail"
+      },
+      {
+        "cmd": "set_system_var",
+        "var": "_fatigue",
+        "val": "_fatigue + 6"
+      },
+      {
+        "cmd": "run",
+        "trigger_id": "sys_pass_one_day"
+      },
+      {
+        "cmd": "run",
+        "trigger_id": "sys_pass_one_day"
+      },
+      {
+        "cmd": "run",
+        "trigger_id": "sys_pass_one_day"
+      }
+    ]
+  },
+  {
+    "id": "work_library_day_succ",
+    "action": [
+      {
+        "cmd": "set_slide",
+        "slide": "work_library_progress"
+      },
+      {
+        "cmd": "set_dialog",
+        "name": "카리나 말포이",
+        "mug": "karina_neutral",
+        "text": "어제보다 나은 하루를 만들어야지."
+      },
+      {
+        "cmd": "wait",
+        "time": 3
+      },
+      {
+        "cmd": "set_dialog",
+        "name": "핀스 부인",
+        "mug": "npc_librarian",
+        "text": "이론은 잘 숙지하고 왔겠지? 서가 규칙부터 확인하렴."
+      },
+      {
+        "cmd": "wait",
+        "time": 3
+      },
+      {
+        "cmd": "set_slide",
+        "slide": "work_library_success"
+      },
+      {
+        "cmd": "set_dialog",
+        "name": "카리나 말포이",
+        "mug": "karina_smile",
+        "text": "완벽해."
+      },
+      {
+        "cmd": "wait",
+        "time": 3
+      },
+      {
+        "cmd": "set_dialog",
+        "name": "핀스 부인",
+        "mug": "npc_librarian",
+        "text": "기대한 것보다 잘 하는구나. 다음엔 기대치를 더 높여 보마."
+      },
+      {
+        "cmd": "wait",
+        "time": 3
+      },
+      {
+        "cmd": "set_var",
+        "var": "term_succ_count",
+        "val": "term_succ_count + 1"
+      },
+      {
+        "cmd": "run",
+        "trigger_id": "work_bonus_int_only_2"
+      }
+    ]
+  },
+  {
+    "id": "work_library_day_fail",
+    "action": [
+      {
+        "cmd": "set_slide",
+        "slide": "work_library_progress"
+      },
+      {
+        "cmd": "set_dialog",
+        "name": "카리나 말포이",
+        "mug": "karina_neutral",
+        "text": "이번에는 잘 할 수 있을 거야."
+      },
+      {
+        "cmd": "wait",
+        "time": 3
+      },
+      {
+        "cmd": "set_dialog",
+        "name": "핀스 부인",
+        "mug": "npc_librarian",
+        "text": "이론은 잘 숙지하고 왔겠지? 서가 규칙부터 확인하렴."
+      },
+      {
+        "cmd": "wait",
+        "time": 3
+      },
+      {
+        "cmd": "set_slide",
+        "slide": "work_library_fail"
+      },
+      {
+        "cmd": "set_dialog",
+        "name": "카리나 말포이",
+        "mug": "karina_angry",
+        "text": "작은 실수가 있었어."
+      },
+      {
+        "cmd": "wait",
+        "time": 3
+      },
+      {
+        "cmd": "set_dialog",
+        "name": "핀스 부인",
+        "mug": "npc_librarian",
+        "text": "실망이구나. 자네에게는 특별 과제를 주마."
+      },
+      {
+        "cmd": "wait",
+        "time": 3
+      },
+      {
+        "cmd": "set_system_var",
+        "var": "_stress",
+        "val": "_stress + 6"
+      }
+    ]
+  },
+  {
+    "id": "work_herb",
+    "action": [
+      {
+        "cmd": "set_background",
+        "background": "school_front"
+      },
+      {
+        "cmd": "set_slide",
+        "slide": "work_herb_progress"
+      },
+      {
+        "cmd": "open_modal_slide"
+      },
+      {
+        "cmd": "show_dialog"
+      },
+      {
+        "cmd": "all_fade_in",
+        "color": "black"
+      },
+      {
+        "cmd": "set_var",
+        "var": "work_mult",
+        "val": "4.5 + (_sta - _fatigue * 0.6 - _stress * 0.2) / 15"
+      },
+      {
+        "cmd": "run",
+        "trigger_id": "work_roll_10days"
+      },
+      {
+        "cmd": "run_foreach",
+        "var": "result",
+        "list": "results",
+        "trigger_id": "work_herb_day"
+      },
+      {
+        "cmd": "run",
+        "trigger_id": "sys_term_holiday"
+      },
+      {
+        "cmd": "toast",
+        "text": "온실 약초관리 10일 완료!",
+        "duration": 2
+      }
+    ]
+  },
+  {
+    "id": "work_herb_day",
+    "action": [
+      {
+        "cmd": "run_if",
+        "condition": "result == 1",
+        "trigger_id_true": "work_herb_day_succ",
+        "trigger_id_false": "work_herb_day_fail"
+      },
+      {
+        "cmd": "set_system_var",
+        "var": "_fatigue",
+        "val": "_fatigue + 9"
+      },
+      {
+        "cmd": "run",
+        "trigger_id": "sys_pass_one_day"
+      },
+      {
+        "cmd": "run",
+        "trigger_id": "sys_pass_one_day"
+      },
+      {
+        "cmd": "run",
+        "trigger_id": "sys_pass_one_day"
+      }
+    ]
+  },
+  {
+    "id": "work_herb_day_succ",
+    "action": [
+      {
+        "cmd": "set_slide",
+        "slide": "work_herb_progress"
+      },
+      {
+        "cmd": "set_dialog",
+        "name": "카리나 말포이",
+        "mug": "karina_neutral",
+        "text": "몸이 근질근질하네. 오늘은 좀 벌어 보자고."
+      },
+      {
+        "cmd": "wait",
+        "time": 3
+      },
+      {
+        "cmd": "set_dialog",
+        "name": "스프라우트 교수",
+        "mug": "prof_herb",
+        "text": "이론은 잘 숙지하고 왔겠지, 말포이 양? 자, 장갑부터 끼고 시작하자꾸나."
+      },
+      {
+        "cmd": "wait",
+        "time": 3
+      },
+      {
+        "cmd": "set_slide",
+        "slide": "work_herb_success"
+      },
+      {
+        "cmd": "set_dialog",
+        "name": "카리나 말포이",
+        "mug": "karina_neutral",
+        "text": "완벽해."
+      },
+      {
+        "cmd": "wait",
+        "time": 3
+      },
+      {
+        "cmd": "set_dialog",
+        "name": "스프라우트 교수",
+        "mug": "prof_herb",
+        "text": "기대한 것보다 잘 하는구나! 다음엔 기대치를 더 높여 보자꾸나."
+      },
+      {
+        "cmd": "wait",
+        "time": 3
+      },
+      {
+        "cmd": "set_var",
+        "var": "term_succ_count",
+        "val": "term_succ_count + 1"
+      },
+      {
+        "cmd": "run",
+        "trigger_id": "work_bonus_sta_mor_2"
+      }
+    ]
+  },
+  {
+    "id": "work_herb_day_fail",
+    "action": [
+      {
+        "cmd": "set_slide",
+        "slide": "work_herb_progress"
+      },
+      {
+        "cmd": "set_dialog",
+        "name": "카리나 말포이",
+        "mug": "karina_neutral",
+        "text": "어제보다 나은 하루를 만들어야지."
+      },
+      {
+        "cmd": "wait",
+        "time": 3
+      },
+      {
+        "cmd": "set_dialog",
+        "name": "스프라우트 교수",
+        "mug": "prof_herb",
+        "text": "이론은 잘 숙지하고 왔겠지, 말포이 양? 자, 장갑부터 끼고 시작하자꾸나."
+      },
+      {
+        "cmd": "wait",
+        "time": 3
+      },
+      {
+        "cmd": "set_slide",
+        "slide": "work_herb_fail"
+      },
+      {
+        "cmd": "set_dialog",
+        "name": "카리나 말포이",
+        "mug": "karina_angry",
+        "text": "작은 실수가 있었어."
+      },
+      {
+        "cmd": "wait",
+        "time": 3
+      },
+      {
+        "cmd": "set_dialog",
+        "name": "스프라우트 교수",
+        "mug": "prof_herb",
+        "text": "실망이구나. 자네에게는 특별 과제를 주마."
+      },
+      {
+        "cmd": "wait",
+        "time": 3
+      },
+      {
+        "cmd": "set_system_var",
+        "var": "_stress",
+        "val": "_stress + 6"
+      }
+    ]
+  },
+  {
+    "id": "work_potion",
+    "action": [
+      {
+        "cmd": "set_background",
+        "background": "shop_potion"
+      },
+      {
+        "cmd": "set_slide",
+        "slide": "work_potion_progress"
+      },
+      {
+        "cmd": "open_modal_slide"
+      },
+      {
+        "cmd": "show_dialog"
+      },
+      {
+        "cmd": "all_fade_in",
+        "color": "black"
+      },
+      {
+        "cmd": "set_var",
+        "var": "work_mult",
+        "val": "4 + (_mag - _fatigue * 0.7 - _stress * 0.3) / 15"
+      },
+      {
+        "cmd": "run",
+        "trigger_id": "work_roll_10days"
+      },
+      {
+        "cmd": "run_foreach",
+        "var": "result",
+        "list": "results",
+        "trigger_id": "work_potion_day"
+      },
+      {
+        "cmd": "run",
+        "trigger_id": "sys_term_holiday"
+      },
+      {
+        "cmd": "toast",
+        "text": "연금술 조수 10일 근무 완료!",
+        "duration": 2
+      }
+    ]
+  },
+  {
+    "id": "work_potion_day",
+    "action": [
+      {
+        "cmd": "run_if",
+        "condition": "result == 1",
+        "trigger_id_true": "work_potion_day_succ",
+        "trigger_id_false": "work_potion_day_fail"
+      },
+      {
+        "cmd": "set_system_var",
+        "var": "_fatigue",
+        "val": "_fatigue + 9"
+      },
+      {
+        "cmd": "set_system_var",
+        "var": "_stress",
+        "val": "_stress + 6"
+      },
+      {
+        "cmd": "run",
+        "trigger_id": "sys_pass_one_day"
+      },
+      {
+        "cmd": "run",
+        "trigger_id": "sys_pass_one_day"
+      },
+      {
+        "cmd": "run",
+        "trigger_id": "sys_pass_one_day"
+      }
+    ]
+  },
+  {
+    "id": "work_potion_day_succ",
+    "action": [
+      {
+        "cmd": "set_slide",
+        "slide": "work_potion_progress"
+      },
+      {
+        "cmd": "set_dialog",
+        "name": "카리나 말포이",
+        "mug": "karina_neutral",
+        "text": "이번에는 잘 할 수 있을 거야."
+      },
+      {
+        "cmd": "wait",
+        "time": 3
+      },
+      {
+        "cmd": "set_dialog",
+        "name": "연금술 장인",
+        "mug": "keeper_potion",
+        "text": "이론은 잘 숙지하고 왔겠지, 아가씨? 재료 값부터 계산해 봐야겠군."
+      },
+      {
+        "cmd": "wait",
+        "time": 3
+      },
+      {
+        "cmd": "set_slide",
+        "slide": "work_potion_success"
+      },
+      {
+        "cmd": "set_dialog",
+        "name": "카리나 말포이",
+        "mug": "karina_smile",
+        "text": "완벽해."
+      },
+      {
+        "cmd": "wait",
+        "time": 3
+      },
+      {
+        "cmd": "set_dialog",
+        "name": "연금술 장인",
+        "mug": "keeper_potion",
+        "text": "기대한 것보다 잘 하는군! 다음엔 기대치를 더 높여 보지."
+      },
+      {
+        "cmd": "wait",
+        "time": 3
+      },
+      {
+        "cmd": "set_var",
+        "var": "term_succ_count",
+        "val": "term_succ_count + 1"
+      },
+      {
+        "cmd": "run",
+        "trigger_id": "work_bonus_mag_only_2"
+      }
+    ]
+  },
+  {
+    "id": "work_potion_day_fail",
+    "action": [
+      {
+        "cmd": "set_slide",
+        "slide": "work_potion_progress"
+      },
+      {
+        "cmd": "set_dialog",
+        "name": "카리나 말포이",
+        "mug": "karina_neutral",
+        "text": "몸이 근질근질하네. 오늘은 좀 벌어 보자고."
+      },
+      {
+        "cmd": "wait",
+        "time": 3
+      },
+      {
+        "cmd": "set_dialog",
+        "name": "연금술 장인",
+        "mug": "keeper_potion",
+        "text": "이론은 잘 숙지하고 왔겠지, 아가씨? 재료 값부터 계산해 봐야겠군."
+      },
+      {
+        "cmd": "wait",
+        "time": 3
+      },
+      {
+        "cmd": "set_slide",
+        "slide": "work_potion_fail"
+      },
+      {
+        "cmd": "set_dialog",
+        "name": "카리나 말포이",
+        "mug": "karina_angry",
+        "text": "작은 실수가 있었어."
+      },
+      {
+        "cmd": "wait",
+        "time": 3
+      },
+      {
+        "cmd": "set_dialog",
+        "name": "연금술 장인",
+        "mug": "keeper_potion",
+        "text": "실망이군. 아가씨에게는 특별 과제를 주겠네."
+      },
+      {
+        "cmd": "wait",
+        "time": 3
+      },
+      {
+        "cmd": "set_system_var",
+        "var": "_stress",
+        "val": "_stress + 6"
+      }
+    ]
+  },
+  {
+    "id": "work_bonus_int_mor_2",
+    "action": [
+      {
+        "cmd": "set_system_var",
+        "var": "_int",
+        "val": "_int + 1"
+      },
+      {
+        "cmd": "set_system_var",
+        "var": "_mor",
+        "val": "_mor + 1"
+      }
+    ]
+  },
+  {
+    "id": "work_bonus_int_only_2",
+    "action": [
+      {
+        "cmd": "set_system_var",
+        "var": "_int",
+        "val": "_int + 1"
+      }
+    ]
+  },
+  {
+    "id": "work_bonus_sta_mor_2",
+    "action": [
+      {
+        "cmd": "set_system_var",
+        "var": "_sta",
+        "val": "_sta + 1"
+      },
+      {
+        "cmd": "set_system_var",
+        "var": "_mor",
+        "val": "_mor + 1"
+      }
+    ]
+  },
+  {
+    "id": "work_bonus_mag_only_2",
+    "action": [
+      {
+        "cmd": "set_system_var",
+        "var": "_mag",
+        "val": "_mag + 1"
+      }
+    ]
+  }
+]

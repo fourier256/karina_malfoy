@@ -1,0 +1,5109 @@
+[
+  {
+    "id": "adv_node_skip",
+    "action": [
+      {
+        "cmd": "close_modal_slide"
+      },
+      {
+        "cmd": "hide_dialog"
+      }
+    ]
+  },
+  {
+    "id": "adv_east_unicorn",
+    "action": [
+      {
+        "cmd": "run_if",
+        "condition": "has_unicorn_horn != 1",
+        "trigger_id_true": "adv_node_skip",
+        "trigger_id_false": "adv_east_unicorn_main"
+      }
+    ]
+  },
+  {
+    "id": "adv_east_unicorn_main",
+    "action": [
+      {
+        "cmd": "hide_control"
+      },
+      {
+        "cmd": "set_background",
+        "background": "victory"
+      },
+      {
+        "cmd": "set_system_var",
+        "var": "_mood",
+        "val": "'neutral'"
+      },
+      {
+        "cmd": "show_stand"
+      },
+      {
+        "cmd": "show_hub"
+      },
+      {
+        "cmd": "set_slide",
+        "slide": "ev_adv_unicorn_dawn",
+        "comment": "새벽안개가 자욱한 금지된 숲 야영지에 은백색 후광을 두른 순백의 야생 유니콘이 모습을 드러내어 카리나의 손등에 코끝을 가까이 대는 신비롭고 성스러운 일러스트."
+      },
+      {
+        "cmd": "open_modal_slide"
+      },
+      {
+        "cmd": "show_dialog"
+      },
+      {
+        "cmd": "set_dialog",
+        "name": "유니콘의 사념",
+        "mug": "unicorn_01",
+        "text": "(야영지에서 '유니콘의 뿔피리'를 불고 잠든 새벽, 은빛 광채와 함께 순백의 영물이 모습을 드러낸다.) 맑은 영혼을 지닌 소녀여… 그대가 지닌 그 뿔피리는 오래전 밀렵꾼에게 잃어버린 우리 동족의 유품이라오. 부디 그것을 숲의 품으로 돌려주지 않겠소?"
+      },
+      {
+        "cmd": "wait_for_dialog_touch"
+      },
+      {
+        "cmd": "add_dialog_button",
+        "text": "망설임 없이 뿔피리를 공손히 돌려준다",
+        "trigger_id": "adv_east_unicorn_return"
+      },
+      {
+        "cmd": "add_dialog_button",
+        "text": "비싼 돈 주고 산 물건이라며 거절한다",
+        "trigger_id": "adv_east_unicorn_keep"
+      }
+    ]
+  },
+  {
+    "id": "adv_east_unicorn_return",
+    "action": [
+      {
+        "cmd": "set_system_var",
+        "var": "_mood",
+        "val": "'smile'"
+      },
+      {
+        "cmd": "show_dialog"
+      },
+      {
+        "cmd": "set_dialog",
+        "name": "카리나 말포이",
+        "mug": "karina_smile",
+        "text": "(유니콘이 고맙다는 듯 카리나의 손등에 따스한 코끝을 비비더니 은빛 갈기 한 올을 남기고 사라진다.) …세상에, 순결한 처녀한테만 다가온다는 야생 유니콘이 내 손등에 인사를 했어, 포터! 가슴속에 낀 어두운 그늘까지 깨끗하게 씻겨 내려간 기분이야…"
+      },
+      {
+        "cmd": "wait_for_dialog_touch"
+      },
+      {
+        "cmd": "set_system_var",
+        "var": "_chm",
+        "val": "_chm + 25"
+      },
+      {
+        "cmd": "set_system_var",
+        "var": "_mor",
+        "val": "_mor + 20"
+      },
+      {
+        "cmd": "set_system_var",
+        "var": "_madness",
+        "val": "_madness - 20"
+      },
+      {
+        "cmd": "add_item",
+        "item": "unicorn_silver_hair",
+        "tab": "relic"
+      },
+      {
+        "cmd": "set_var",
+        "var": "has_unicorn_horn",
+        "val": 0
+      },
+      {
+        "cmd": "set_var",
+        "var": "consume_unicorn_horn",
+        "val": 1
+      },
+      {
+        "cmd": "run",
+        "trigger_id": "adv_east_unicorn_end"
+      }
+    ]
+  },
+  {
+    "id": "adv_east_unicorn_keep",
+    "action": [
+      {
+        "cmd": "set_system_var",
+        "var": "_mood",
+        "val": "'angry'"
+      },
+      {
+        "cmd": "show_dialog"
+      },
+      {
+        "cmd": "set_dialog",
+        "name": "유니콘의 사념",
+        "mug": "unicorn_01",
+        "text": "탐욕에 눈이 먼 가엾은 아이로구나…"
+      },
+      {
+        "cmd": "wait_for_dialog_touch"
+      },
+      {
+        "cmd": "set_dialog",
+        "name": "카리나 말포이",
+        "mug": "karina_angry",
+        "text": "앗…! 유니콘이 슬픈 눈으로 돌아서자마자 내 품위가 반토막 난 것처럼 얼굴이 화끈거려…!"
+      },
+      {
+        "cmd": "wait_for_dialog_touch"
+      },
+      {
+        "cmd": "set_system_var",
+        "var": "_cha",
+        "val": "_cha / 2"
+      },
+      {
+        "cmd": "set_system_var",
+        "var": "_madness",
+        "val": "_madness + 15"
+      },
+      {
+        "cmd": "run",
+        "trigger_id": "adv_east_unicorn_end"
+      }
+    ]
+  },
+  {
+    "id": "adv_east_unicorn_end",
+    "action": [
+      {
+        "cmd": "close_modal_slide"
+      },
+      {
+        "cmd": "hide_dialog"
+      },
+      {
+        "cmd": "set_var",
+        "var": "fired_adv_east_unicorn",
+        "val": 1
+      },
+      {
+        "cmd": "run",
+        "trigger_id": "set_idle"
+      }
+    ]
+  },
+  {
+    "id": "adv_east_firenze_shrine",
+    "action": [
+      {
+        "cmd": "run_if",
+        "condition": "_chm < 65 || _madness >= 10",
+        "trigger_id_true": "adv_node_skip",
+        "trigger_id_false": "adv_east_firenze_main"
+      }
+    ]
+  },
+  {
+    "id": "adv_east_firenze_main",
+    "action": [
+      {
+        "cmd": "hide_control"
+      },
+      {
+        "cmd": "set_background",
+        "background": "victory"
+      },
+      {
+        "cmd": "set_system_var",
+        "var": "_mood",
+        "val": "'neutral'"
+      },
+      {
+        "cmd": "show_stand"
+      },
+      {
+        "cmd": "show_hub"
+      },
+      {
+        "cmd": "set_slide",
+        "slide": "ev_adv_firenze_stars",
+        "comment": "별빛이 쏟아지는 숲속 공터 제단 앞에서 은백색 말 몸통의 켄타우로스 피렌체가 카리나의 지팡이 끝에 푸른 성좌의 마력을 깃들게 해주는 장면."
+      },
+      {
+        "cmd": "open_modal_slide"
+      },
+      {
+        "cmd": "show_dialog"
+      },
+      {
+        "cmd": "set_dialog",
+        "name": "켄타우로스 피렌체",
+        "mug": "firenze_01",
+        "text": "숲에 사악한 기운을 묻히지 않고 들어온 호그와트의 망아지들이로군. 특히 옆의 그 소년… 운명의 거센 소용돌이를 이미 한 번 건너온 눈빛을 하고 있구나. 좋다, 소녀여. 거친 힘 대신 별들의 순수한 마력을 네 지팡이에 깃들게 해 주마."
+      },
+      {
+        "cmd": "wait_for_dialog_touch"
+      },
+      {
+        "cmd": "add_dialog_button",
+        "text": "호전성을 덜어내고 별의 마법 가르침을 받는다",
+        "trigger_id": "adv_east_firenze_learn"
+      },
+      {
+        "cmd": "add_dialog_button",
+        "text": "정중히 인사만 올리고 지나친다",
+        "trigger_id": "adv_east_firenze_pass"
+      }
+    ]
+  },
+  {
+    "id": "adv_east_firenze_learn",
+    "action": [
+      {
+        "cmd": "set_system_var",
+        "var": "_mood",
+        "val": "'smile'"
+      },
+      {
+        "cmd": "show_dialog"
+      },
+      {
+        "cmd": "set_dialog",
+        "name": "카리나 말포이",
+        "mug": "karina_smile",
+        "text": "아아…! 머릿속으로 별자리의 궤도가 직접 흘러들어 오고 있어! 투박하던 기초 타격 주문이 영롱한 별빛 주문으로 다시 태어났어, 포터!"
+      },
+      {
+        "cmd": "wait_for_dialog_touch"
+      },
+      {
+        "cmd": "set_system_var",
+        "var": "_sta",
+        "val": "_sta - 5"
+      },
+      {
+        "cmd": "set_system_var",
+        "var": "_mag",
+        "val": "_mag + 10"
+      },
+      {
+        "cmd": "set_system_var",
+        "var": "_int",
+        "val": "_int + 10"
+      },
+      {
+        "cmd": "add_item",
+        "item": "starlight_arrow_card",
+        "tab": "magic"
+      },
+      {
+        "cmd": "set_var",
+        "var": "transform_basic_strike_to_starlight",
+        "val": 1
+      },
+      {
+        "cmd": "run",
+        "trigger_id": "adv_east_firenze_end"
+      }
+    ]
+  },
+  {
+    "id": "adv_east_firenze_pass",
+    "action": [
+      {
+        "cmd": "show_dialog"
+      },
+      {
+        "cmd": "set_dialog",
+        "name": "카리나 말포이",
+        "mug": "karina_default",
+        "text": "체력이 깎이는 건 퀴디치 시즌에 곤란하니까, 오늘은 인사만 드리고 가자."
+      },
+      {
+        "cmd": "wait_for_dialog_touch"
+      },
+      {
+        "cmd": "run",
+        "trigger_id": "adv_east_firenze_end"
+      }
+    ]
+  },
+  {
+    "id": "adv_east_firenze_end",
+    "action": [
+      {
+        "cmd": "close_modal_slide"
+      },
+      {
+        "cmd": "hide_dialog"
+      },
+      {
+        "cmd": "set_var",
+        "var": "fired_adv_east_firenze_shrine",
+        "val": 1
+      },
+      {
+        "cmd": "run",
+        "trigger_id": "set_idle"
+      }
+    ]
+  },
+  {
+    "id": "adv_east_pixie_box",
+    "action": [
+      {
+        "cmd": "hide_control"
+      },
+      {
+        "cmd": "set_background",
+        "background": "victory"
+      },
+      {
+        "cmd": "set_system_var",
+        "var": "_mood",
+        "val": "'neutral'"
+      },
+      {
+        "cmd": "show_stand"
+      },
+      {
+        "cmd": "show_hub"
+      },
+      {
+        "cmd": "set_slide",
+        "slide": "ev_adv_pixie_chest",
+        "comment": "이끼 낀 숲속 그루터기 위에 수상할 정도로 번쩍이는 낡은 보물 상자가 놓여 있고, 지팡이를 겨눈 채 경계하며 들여다보는 카리나와 해리."
+      },
+      {
+        "cmd": "open_modal_slide"
+      },
+      {
+        "cmd": "show_dialog"
+      },
+      {
+        "cmd": "set_dialog",
+        "name": "카리나 말포이",
+        "mug": "karina_default",
+        "text": "숲 한가운데에 저렇게 노골적인 보물 상자라니, 십중팔구 함정이겠지? 그래도 안에 유물이 들었을지 모르는데… 열어볼까, 서기?"
+      },
+      {
+        "cmd": "wait_for_dialog_touch"
+      },
+      {
+        "cmd": "add_dialog_button",
+        "text": "지팡이를 겨눈 채 과감하게 열어본다",
+        "trigger_id": "adv_east_pixie_open"
+      },
+      {
+        "cmd": "add_dialog_button",
+        "text": "건드리지 않고 지나친다",
+        "trigger_id": "adv_east_pixie_ignore"
+      }
+    ]
+  },
+  {
+    "id": "adv_east_pixie_open",
+    "action": [
+      {
+        "cmd": "eval_chance",
+        "var": "pixie_jackpot_hit",
+        "chance": 50,
+        "multiple": 1
+      },
+      {
+        "cmd": "run_if",
+        "condition": "pixie_jackpot_hit == 1",
+        "trigger_id_true": "adv_east_pixie_jackpot",
+        "trigger_id_false": "adv_east_pixie_trap"
+      }
+    ]
+  },
+  {
+    "id": "adv_east_pixie_jackpot",
+    "action": [
+      {
+        "cmd": "set_system_var",
+        "var": "_mood",
+        "val": "'smile'"
+      },
+      {
+        "cmd": "show_dialog"
+      },
+      {
+        "cmd": "set_dialog",
+        "name": "도비",
+        "mug": "dobby_01",
+        "text": "와아! 픽시들이 모아 둔 금화랑 마법 유물만 덩그러니 들어 있어요! 횡재했어요!"
+      },
+      {
+        "cmd": "wait_for_dialog_touch"
+      },
+      {
+        "cmd": "set_system_var",
+        "var": "_coin",
+        "val": "_coin + 150"
+      },
+      {
+        "cmd": "set_var",
+        "var": "random_common_relic_gain",
+        "val": 1
+      },
+      {
+        "cmd": "close_modal_slide"
+      },
+      {
+        "cmd": "hide_dialog"
+      },
+      {
+        "cmd": "run",
+        "trigger_id": "set_idle"
+      }
+    ]
+  },
+  {
+    "id": "adv_east_pixie_trap",
+    "action": [
+      {
+        "cmd": "set_system_var",
+        "var": "_mood",
+        "val": "'angry'"
+      },
+      {
+        "cmd": "show_dialog"
+      },
+      {
+        "cmd": "set_dialog",
+        "name": "카리나 말포이",
+        "mug": "karina_angry",
+        "text": "꺄아악! 상자 안에서 파란 픽시 떼가 튀어나와서 내 머리카락 잡아당기잖아! 당장 결투 준비해!!"
+      },
+      {
+        "cmd": "wait_for_dialog_touch"
+      },
+      {
+        "cmd": "close_modal_slide"
+      },
+      {
+        "cmd": "hide_dialog"
+      },
+      {
+        "cmd": "open_full_modal_adventure"
+      },
+      {
+        "cmd": "run",
+        "trigger_id": "set_idle"
+      }
+    ]
+  },
+  {
+    "id": "adv_east_pixie_ignore",
+    "action": [
+      {
+        "cmd": "show_dialog"
+      },
+      {
+        "cmd": "set_dialog",
+        "name": "카리나 말포이",
+        "mug": "karina_default",
+        "text": "흥, 말포이는 저런 천박한 미끼에 낚이지 않는 법이지!"
+      },
+      {
+        "cmd": "wait_for_dialog_touch"
+      },
+      {
+        "cmd": "close_modal_slide"
+      },
+      {
+        "cmd": "hide_dialog"
+      },
+      {
+        "cmd": "run",
+        "trigger_id": "set_idle"
+      }
+    ]
+  },
+  {
+    "id": "adv_east_thestral",
+    "action": [
+      {
+        "cmd": "hide_control"
+      },
+      {
+        "cmd": "set_background",
+        "background": "victory"
+      },
+      {
+        "cmd": "set_system_var",
+        "var": "_mood",
+        "val": "'neutral'"
+      },
+      {
+        "cmd": "show_stand"
+      },
+      {
+        "cmd": "show_hub"
+      },
+      {
+        "cmd": "set_slide",
+        "slide": "ev_adv_thestral_touch",
+        "comment": "해리의 눈에만 반투명한 날개 달린 검은 세스트랄이 보이고, 카리나의 시선에서는 허공에 손을 뻗은 카리나의 손끝이 보이지 않는 생명체의 따스한 숨결에 닿아 놀라며 해리의 옆얼굴을 바라보는 깊이 있는 감성 컷신."
+      },
+      {
+        "cmd": "open_modal_slide"
+      },
+      {
+        "cmd": "show_dialog"
+      },
+      {
+        "cmd": "set_dialog",
+        "name": "카리나 말포이",
+        "mug": "karina_default",
+        "text": "…포터? 거기 아무것도 없는데 왜 허공에다 대고 약초 붕대를 꺼내는 거야? 설마… 내 눈엔 안 보이는 '세스트랄'이 거기 누워 있는 거야?"
+      },
+      {
+        "cmd": "wait_for_dialog_touch"
+      },
+      {
+        "cmd": "add_dialog_button",
+        "text": "카리나의 손을 이끌어 함께 상처를 치료한다",
+        "trigger_id": "adv_east_thestral_heal"
+      },
+      {
+        "cmd": "add_dialog_button",
+        "text": "불안해하지 않도록 손을 저으며 우회한다",
+        "trigger_id": "adv_east_thestral_bypass"
+      }
+    ]
+  },
+  {
+    "id": "adv_east_thestral_heal",
+    "action": [
+      {
+        "cmd": "set_system_var",
+        "var": "_fatigue",
+        "val": "_fatigue + 5"
+      },
+      {
+        "cmd": "set_system_var",
+        "var": "_mood",
+        "val": "'smile'"
+      },
+      {
+        "cmd": "show_dialog"
+      },
+      {
+        "cmd": "set_dialog",
+        "name": "카리나 말포이",
+        "mug": "karina_smile",
+        "text": "(허공에서 따뜻하고 매끄러운 생명체의 숨결이 손끝에 닿자, 카리나가 숨을 멈춘 채 해리의 옆얼굴을 가만히 올려다본다.) …진짜로 만져져. 세스트랄은… 죽음을 직접 본 사람 눈에만 보인다던데."
+      },
+      {
+        "cmd": "wait_for_dialog_touch"
+      },
+      {
+        "cmd": "set_dialog",
+        "name": "카리나 말포이",
+        "mug": "karina_smile",
+        "text": "내 눈에는 평생 안 보였으면 좋겠고… 네가 왜 저 아이를 볼 수 있는지도 캐묻지 않을게. 대신 다 나을 때까지 내가 옆에서 마력으로 같이 감싸줄게, 해리."
+      },
+      {
+        "cmd": "wait_for_dialog_touch"
+      },
+      {
+        "cmd": "set_system_var",
+        "var": "_mor",
+        "val": "_mor + 10"
+      },
+      {
+        "cmd": "set_system_var",
+        "var": "_chm",
+        "val": "_chm + 10"
+      },
+      {
+        "cmd": "set_system_var",
+        "var": "_affection",
+        "val": "_affection + 8"
+      },
+      {
+        "cmd": "add_item",
+        "item": "reapers_gaze_card",
+        "tab": "magic"
+      },
+      {
+        "cmd": "close_modal_slide"
+      },
+      {
+        "cmd": "hide_dialog"
+      },
+      {
+        "cmd": "set_var",
+        "var": "fired_adv_east_thestral",
+        "val": 1
+      },
+      {
+        "cmd": "run",
+        "trigger_id": "set_idle"
+      }
+    ]
+  },
+  {
+    "id": "adv_east_thestral_bypass",
+    "action": [
+      {
+        "cmd": "show_dialog"
+      },
+      {
+        "cmd": "set_dialog",
+        "name": "카리나 말포이",
+        "mug": "karina_default",
+        "text": "…뭔가 숨기는 눈치인데. 뭐, 네가 가자면 갈게."
+      },
+      {
+        "cmd": "wait_for_dialog_touch"
+      },
+      {
+        "cmd": "close_modal_slide"
+      },
+      {
+        "cmd": "hide_dialog"
+      },
+      {
+        "cmd": "run",
+        "trigger_id": "set_idle"
+      }
+    ]
+  },
+  {
+    "id": "adv_east_bowtruckle",
+    "action": [
+      {
+        "cmd": "hide_control"
+      },
+      {
+        "cmd": "set_background",
+        "background": "victory"
+      },
+      {
+        "cmd": "set_system_var",
+        "var": "_mood",
+        "val": "'neutral'"
+      },
+      {
+        "cmd": "show_stand"
+      },
+      {
+        "cmd": "show_hub"
+      },
+      {
+        "cmd": "set_slide",
+        "slide": "ev_adv_bowtruckle",
+        "comment": "지팡이 나무 고목 가지 위에서 나뭇잎 몸체를 한 작은 보우트러클 무리가 앙증맞게 팔을 흔들며 경계하고 있는 숲속 풍경."
+      },
+      {
+        "cmd": "open_modal_slide"
+      },
+      {
+        "cmd": "show_dialog"
+      },
+      {
+        "cmd": "set_dialog",
+        "name": "도비",
+        "mug": "dobby_01",
+        "text": "서기님! 최고급 지팡이 목재가 자라는 고목 가지 위에서 보우트러클 무리가 경계하고 있어요!"
+      },
+      {
+        "cmd": "wait_for_dialog_touch"
+      },
+      {
+        "cmd": "add_dialog_button",
+        "text": "나무쥐며느리 간식을 나눠주며 달랜다 (30G)",
+        "trigger_id": "adv_east_bowtruckle_feed"
+      },
+      {
+        "cmd": "add_dialog_button",
+        "text": "생가지를 강제로 꺾어 챙긴다",
+        "trigger_id": "adv_east_bowtruckle_force"
+      }
+    ]
+  },
+  {
+    "id": "adv_east_bowtruckle_feed",
+    "action": [
+      {
+        "cmd": "set_system_var",
+        "var": "_coin",
+        "val": "_coin - 30"
+      },
+      {
+        "cmd": "set_system_var",
+        "var": "_mood",
+        "val": "'smile'"
+      },
+      {
+        "cmd": "show_dialog"
+      },
+      {
+        "cmd": "set_dialog",
+        "name": "카리나 말포이",
+        "mug": "karina_smile",
+        "text": "어머, 간식 먹느라 정신 팔린 사이에 저절로 떨어진 마력 나뭇가지를 선물로 내밀어 주네! 지팡이 출력 보조재로 딱이야!"
+      },
+      {
+        "cmd": "wait_for_dialog_touch"
+      },
+      {
+        "cmd": "add_item",
+        "item": "bowtruckle_twig",
+        "tab": "relic"
+      },
+      {
+        "cmd": "close_modal_slide"
+      },
+      {
+        "cmd": "hide_dialog"
+      },
+      {
+        "cmd": "run",
+        "trigger_id": "set_idle"
+      }
+    ]
+  },
+  {
+    "id": "adv_east_bowtruckle_force",
+    "action": [
+      {
+        "cmd": "set_system_var",
+        "var": "_mood",
+        "val": "'angry'"
+      },
+      {
+        "cmd": "show_dialog"
+      },
+      {
+        "cmd": "set_dialog",
+        "name": "카리나 말포이",
+        "mug": "karina_angry",
+        "text": "아야야!! 조그만 녀석들이 눈을 찌르려고 덤비잖아!!"
+      },
+      {
+        "cmd": "wait_for_dialog_touch"
+      },
+      {
+        "cmd": "set_system_var",
+        "var": "_madness",
+        "val": "_madness + 10"
+      },
+      {
+        "cmd": "close_modal_slide"
+      },
+      {
+        "cmd": "hide_dialog"
+      },
+      {
+        "cmd": "open_full_modal_adventure"
+      },
+      {
+        "cmd": "run",
+        "trigger_id": "set_idle"
+      }
+    ]
+  },
+  {
+    "id": "adv_east_lost_firstyear",
+    "action": [
+      {
+        "cmd": "hide_control"
+      },
+      {
+        "cmd": "set_background",
+        "background": "victory"
+      },
+      {
+        "cmd": "set_system_var",
+        "var": "_mood",
+        "val": "'neutral'"
+      },
+      {
+        "cmd": "show_stand"
+      },
+      {
+        "cmd": "show_hub"
+      },
+      {
+        "cmd": "set_slide",
+        "slide": "ev_adv_lost_firstyear",
+        "comment": "안개 자욱한 숲길에서 겁에 질려 훌쩍이는 타 기숙사 1학년 꼬마 학생 앞에 카리나가 손수건과 망토 끝자락을 내밀어 주는 츤데레 같은 선행 장면."
+      },
+      {
+        "cmd": "open_modal_slide"
+      },
+      {
+        "cmd": "show_dialog"
+      },
+      {
+        "cmd": "set_dialog",
+        "name": "도비",
+        "mug": "dobby_01",
+        "text": "저런! 안개 자욱한 숲길에서 다른 기숙사 1학년 꼬마가 길을 잃고 울먹이고 있어요!"
+      },
+      {
+        "cmd": "wait_for_dialog_touch"
+      },
+      {
+        "cmd": "add_dialog_button",
+        "text": "성 입구까지 직접 호위해 데려다준다",
+        "trigger_id": "adv_east_lost_escort"
+      },
+      {
+        "cmd": "add_dialog_button",
+        "text": "방향만 불꽃 신호로 알려주고 속행한다",
+        "trigger_id": "adv_east_lost_flare"
+      }
+    ]
+  },
+  {
+    "id": "adv_east_lost_escort",
+    "action": [
+      {
+        "cmd": "show_dialog"
+      },
+      {
+        "cmd": "set_dialog",
+        "name": "카리나 말포이",
+        "mug": "karina_default",
+        "text": "뚝 그쳐, 꼬맹아! 코 흘리면서 울면 괴물들이 더 좋아한단 말이야! …자, 내 망토 끝자락 꼭 잡아. 성문 앞까지 데려다줄 테니까!"
+      },
+      {
+        "cmd": "wait_for_dialog_touch"
+      },
+      {
+        "cmd": "set_system_var",
+        "var": "_mor",
+        "val": "_mor + 15"
+      },
+      {
+        "cmd": "set_var",
+        "var": "net_school",
+        "val": "net_school + 10"
+      },
+      {
+        "cmd": "set_system_var",
+        "var": "_cha",
+        "val": "_cha + 5"
+      },
+      {
+        "cmd": "set_var",
+        "var": "adv_consume_one_step",
+        "val": 1
+      },
+      {
+        "cmd": "close_modal_slide"
+      },
+      {
+        "cmd": "hide_dialog"
+      },
+      {
+        "cmd": "run",
+        "trigger_id": "set_idle"
+      }
+    ]
+  },
+  {
+    "id": "adv_east_lost_flare",
+    "action": [
+      {
+        "cmd": "show_dialog"
+      },
+      {
+        "cmd": "set_dialog",
+        "name": "카리나 말포이",
+        "mug": "karina_default",
+        "text": "저 붉은 불꽃 떨어진 쪽으로 쭉 뛰어가면 해그리드 오두막이 나올 거야. 뒤돌아보지 말고 뛰어!"
+      },
+      {
+        "cmd": "wait_for_dialog_touch"
+      },
+      {
+        "cmd": "set_system_var",
+        "var": "_mor",
+        "val": "_mor + 3"
+      },
+      {
+        "cmd": "close_modal_slide"
+      },
+      {
+        "cmd": "hide_dialog"
+      },
+      {
+        "cmd": "run",
+        "trigger_id": "set_idle"
+      }
+    ]
+  },
+  {
+    "id": "adv_east_elite_hippogriff",
+    "action": [
+      {
+        "cmd": "hide_control"
+      },
+      {
+        "cmd": "set_background",
+        "background": "victory"
+      },
+      {
+        "cmd": "set_system_var",
+        "var": "_mood",
+        "val": "'neutral'"
+      },
+      {
+        "cmd": "show_stand"
+      },
+      {
+        "cmd": "show_hub"
+      },
+      {
+        "cmd": "set_slide",
+        "slide": "ev_adv_wild_hippogriff",
+        "comment": "숲속 공터에서 거대한 야생 히포그리프가 황금빛 매의 눈을 번뜩이며 앞발을 치켜들고 카리나 일행의 앞길을 막아선 위압적인 장면."
+      },
+      {
+        "cmd": "open_modal_slide"
+      },
+      {
+        "cmd": "show_dialog"
+      },
+      {
+        "cmd": "set_dialog",
+        "name": "도비",
+        "mug": "dobby_01",
+        "text": "비상이에요! 거대한 야생 히포그리프가 날카로운 앞발을 세우고 앞길을 막아섰어요!"
+      },
+      {
+        "cmd": "wait_for_dialog_touch"
+      },
+      {
+        "cmd": "add_dialog_button",
+        "text": "눈을 맞추고 우아하게 먼저 인사한다 (카리스마·도덕)",
+        "trigger_id": "adv_east_hippogriff_bow"
+      },
+      {
+        "cmd": "add_dialog_button",
+        "text": "정면 엘리트 카드 전투로 제압한다",
+        "trigger_id": "adv_east_hippogriff_fight"
+      }
+    ]
+  },
+  {
+    "id": "adv_east_hippogriff_bow",
+    "action": [
+      {
+        "cmd": "run_if",
+        "condition": "_cha + _mor >= 120",
+        "trigger_id_true": "adv_east_hippogriff_bow_ok",
+        "trigger_id_false": "adv_east_hippogriff_fight"
+      }
+    ]
+  },
+  {
+    "id": "adv_east_hippogriff_bow_ok",
+    "action": [
+      {
+        "cmd": "set_system_var",
+        "var": "_mood",
+        "val": "'smile'"
+      },
+      {
+        "cmd": "show_dialog"
+      },
+      {
+        "cmd": "set_dialog",
+        "name": "카리나 말포이",
+        "mug": "karina_smile",
+        "text": "(히포그리프가 잠시 노려보더니 품위 있게 맞절을 하고는 둥지 옆의 반짝이는 유물을 내어준다!) 후우… 등줄기에 식은땀 났잖아! 역시 기품 있는 상대에겐 예의로 대하는 게 최고라니까!"
+      },
+      {
+        "cmd": "wait_for_dialog_touch"
+      },
+      {
+        "cmd": "set_system_var",
+        "var": "_cha",
+        "val": "_cha + 10"
+      },
+      {
+        "cmd": "set_var",
+        "var": "random_rare_relic_gain",
+        "val": 1
+      },
+      {
+        "cmd": "close_modal_slide"
+      },
+      {
+        "cmd": "hide_dialog"
+      },
+      {
+        "cmd": "run_if",
+        "condition": "claimed_hippogriff_strike != 1",
+        "trigger_id_true": "sys_grant_hippogriff_strike"
+      },
+      {
+        "cmd": "run",
+        "trigger_id": "set_idle"
+      }
+    ]
+  },
+  {
+    "id": "adv_east_hippogriff_fight",
+    "action": [
+      {
+        "cmd": "close_modal_slide"
+      },
+      {
+        "cmd": "hide_dialog"
+      },
+      {
+        "cmd": "open_full_modal_adventure"
+      },
+      {
+        "cmd": "run_if",
+        "condition": "_adventure_result == 1",
+        "trigger_id_true": "adv_east_hippogriff_win",
+        "trigger_id_false": "set_idle"
+      }
+    ]
+  },
+  {
+    "id": "adv_east_hippogriff_win",
+    "action": [
+      {
+        "cmd": "set_system_var",
+        "var": "_mood",
+        "val": "'smile'"
+      },
+      {
+        "cmd": "show_stand"
+      },
+      {
+        "cmd": "set_slide",
+        "slide": "ev_adv_wild_hippogriff",
+        "comment": "제압되어 물러나는 히포그리프 앞에서 지팡이를 거두며 승리 미소를 짓는 카리나 말포이."
+      },
+      {
+        "cmd": "open_modal_slide"
+      },
+      {
+        "cmd": "show_dialog"
+      },
+      {
+        "cmd": "set_dialog",
+        "name": "카리나 말포이",
+        "mug": "karina_smile",
+        "text": "강적이었지만 내 덱 회전력을 당해낼 순 없지!"
+      },
+      {
+        "cmd": "wait_for_dialog_touch"
+      },
+      {
+        "cmd": "set_var",
+        "var": "eval_duel",
+        "val": "eval_duel + 15"
+      },
+      {
+        "cmd": "set_system_var",
+        "var": "_coin",
+        "val": "_coin + 200"
+      },
+      {
+        "cmd": "set_var",
+        "var": "elite_reward_drop",
+        "val": 1
+      },
+      {
+        "cmd": "close_modal_slide"
+      },
+      {
+        "cmd": "hide_dialog"
+      },
+      {
+        "cmd": "run",
+        "trigger_id": "set_idle"
+      }
+    ]
+  },
+  {
+    "id": "adv_east_bounty_banazard",
+    "action": [
+      {
+        "cmd": "hide_control"
+      },
+      {
+        "cmd": "set_background",
+        "background": "victory"
+      },
+      {
+        "cmd": "set_system_var",
+        "var": "_mood",
+        "val": "'angry'"
+      },
+      {
+        "cmd": "show_stand"
+      },
+      {
+        "cmd": "show_hub"
+      },
+      {
+        "cmd": "set_slide",
+        "slide": "ev_adv_bounty_banazard",
+        "comment": "밀렵용 덫이 깔린 어두운 숲속에서 흉터 난 얼굴의 현상수배범 밀렵꾼 바나자드가 금화 주머니를 흔들며 비열하게 웃고, 카리나가 경멸 어린 눈으로 지팡이를 겨누는 장면."
+      },
+      {
+        "cmd": "open_modal_slide"
+      },
+      {
+        "cmd": "show_dialog"
+      },
+      {
+        "cmd": "set_dialog",
+        "name": "밀렵꾼 바나자드",
+        "mug": "banazard_01",
+        "text": "크하하! 마법부 현상수배 전단지를 보고 날 쫓아왔나 본데, 반반하게 생긴 귀족 아가씨로군! 눈 딱 감고 300갈레온 받아서 못 본 척 꺼지시지?"
+      },
+      {
+        "cmd": "wait_for_dialog_touch"
+      },
+      {
+        "cmd": "add_dialog_button",
+        "text": "타협 없이 현상범과 미니보스 결투",
+        "trigger_id": "adv_east_banazard_fight"
+      },
+      {
+        "cmd": "add_dialog_button",
+        "text": "300갈레온 뇌물을 받고 눈감아준다",
+        "trigger_id": "adv_east_banazard_bribe"
+      }
+    ]
+  },
+  {
+    "id": "adv_east_banazard_fight",
+    "action": [
+      {
+        "cmd": "close_modal_slide"
+      },
+      {
+        "cmd": "hide_dialog"
+      },
+      {
+        "cmd": "open_full_modal_adventure"
+      },
+      {
+        "cmd": "run_if",
+        "condition": "_adventure_result == 1",
+        "trigger_id_true": "adv_east_banazard_win",
+        "trigger_id_false": "adv_east_banazard_lose_check"
+      }
+    ]
+  },
+  {
+    "id": "adv_east_banazard_lose_check",
+    "action": [
+      {
+        "cmd": "run_if",
+        "condition": "_chm >= 65",
+        "trigger_id_true": "adv_harry_rescue_common",
+        "trigger_id_false": "set_idle"
+      }
+    ]
+  },
+  {
+    "id": "adv_east_banazard_win",
+    "action": [
+      {
+        "cmd": "set_system_var",
+        "var": "_mood",
+        "val": "'smile'"
+      },
+      {
+        "cmd": "show_stand"
+      },
+      {
+        "cmd": "set_slide",
+        "slide": "ev_adv_bounty_banazard",
+        "comment": "마법 포박줄에 꽁꽁 묶여 쓰러진 밀렵꾼 바나자드 앞에서 당당하게 승리를 선언하는 카리나 말포이."
+      },
+      {
+        "cmd": "open_modal_slide"
+      },
+      {
+        "cmd": "show_dialog"
+      },
+      {
+        "cmd": "set_dialog",
+        "name": "카리나 말포이",
+        "mug": "karina_smile",
+        "text": "유니콘 털끝 하나 못 건드리게 묶어놔, 포터! 마법부 순찰대에 넘기면 이번 달 표창장은 따 놓은 당상이야!"
+      },
+      {
+        "cmd": "wait_for_dialog_touch"
+      },
+      {
+        "cmd": "set_system_var",
+        "var": "_coin",
+        "val": "_coin + 500"
+      },
+      {
+        "cmd": "set_var",
+        "var": "eval_duel",
+        "val": "eval_duel + 30"
+      },
+      {
+        "cmd": "set_system_var",
+        "var": "_cha",
+        "val": "_cha + 10"
+      },
+      {
+        "cmd": "set_var",
+        "var": "bounty_banazard_captured",
+        "val": 1
+      },
+      {
+        "cmd": "close_modal_slide"
+      },
+      {
+        "cmd": "hide_dialog"
+      },
+      {
+        "cmd": "set_var",
+        "var": "fired_adv_east_bounty_banazard",
+        "val": 1
+      },
+      {
+        "cmd": "run",
+        "trigger_id": "set_idle"
+      }
+    ]
+  },
+  {
+    "id": "adv_harry_rescue_common",
+    "action": [
+      {
+        "cmd": "set_system_var",
+        "var": "_mood",
+        "val": "'neutral'"
+      },
+      {
+        "cmd": "show_stand"
+      },
+      {
+        "cmd": "set_slide",
+        "slide": "ev_adv_harry_princess_carry",
+        "comment": "프린세스 메이커 무사수행 구출 오마주 컷신! 눈부신 백색 무언 마법 섬광으로 적을 단숨에 날려버린 해리 포터가 지친 카리나 말포이를 두 팔로 번쩍 공주님 안기(브라이덜 캐리)로 안아 올리고, 품에 안긴 카리나가 심장 소리에 얼굴이 새빨개진 채 해리를 올려다보는 명장면."
+      },
+      {
+        "cmd": "open_modal_slide"
+      },
+      {
+        "cmd": "show_dialog"
+      },
+      {
+        "cmd": "set_dialog",
+        "name": "카리나 말포이",
+        "mug": "karina_default",
+        "text": "(지팡이가 튕겨 나가 위기에 처한 순간, 해리가 눈빛을 바꾸며 단 일격의 눈부신 무언 마법으로 적을 날려버리고 쓰러지는 카리나를 한 팔로 안아 올린다!) …헉, 하아… 포, 포터…? 너 방금 그 엄청난 마법은 대체… 아, 아니 지금 날 공주님 안기로 안고 있는 거야?!"
+      },
+      {
+        "cmd": "wait_for_dialog_touch"
+      },
+      {
+        "cmd": "set_system_var",
+        "var": "_mood",
+        "val": "'smile'"
+      },
+      {
+        "cmd": "set_dialog",
+        "name": "카리나 말포이",
+        "mug": "karina_smile",
+        "text": "심장이 너무 크게 뛰어서 기절할 것 같으니까… 성 입구 도착할 때까지만 절대 내려놓지 마… 바보야."
+      },
+      {
+        "cmd": "wait_for_dialog_touch"
+      },
+      {
+        "cmd": "set_var",
+        "var": "adv_defeat_penalty_nullified",
+        "val": 1
+      },
+      {
+        "cmd": "set_system_var",
+        "var": "_affection",
+        "val": "_affection + 25"
+      },
+      {
+        "cmd": "set_system_var",
+        "var": "_chm",
+        "val": "_chm + 20"
+      },
+      {
+        "cmd": "close_modal_slide"
+      },
+      {
+        "cmd": "hide_dialog"
+      },
+      {
+        "cmd": "run",
+        "trigger_id": "set_idle"
+      }
+    ]
+  },
+  {
+    "id": "adv_east_banazard_bribe",
+    "action": [
+      {
+        "cmd": "set_system_var",
+        "var": "_mood",
+        "val": "'neutral'"
+      },
+      {
+        "cmd": "show_dialog"
+      },
+      {
+        "cmd": "set_dialog",
+        "name": "카리나 말포이",
+        "mug": "karina_default",
+        "text": "…오늘 일은 피차 없던 걸로 하죠. 기분은 찝찝하지만 실리는 챙겼네."
+      },
+      {
+        "cmd": "wait_for_dialog_touch"
+      },
+      {
+        "cmd": "set_system_var",
+        "var": "_coin",
+        "val": "_coin + 300"
+      },
+      {
+        "cmd": "set_system_var",
+        "var": "_madness",
+        "val": "_madness + 30"
+      },
+      {
+        "cmd": "set_system_var",
+        "var": "_mor",
+        "val": "_mor - 15"
+      },
+      {
+        "cmd": "close_modal_slide"
+      },
+      {
+        "cmd": "hide_dialog"
+      },
+      {
+        "cmd": "run",
+        "trigger_id": "set_idle"
+      }
+    ]
+  },
+  {
+    "id": "adv_east_boss_acromantula",
+    "action": [
+      {
+        "cmd": "hide_control"
+      },
+      {
+        "cmd": "set_background",
+        "background": "victory"
+      },
+      {
+        "cmd": "set_system_var",
+        "var": "_mood",
+        "val": "'angry'"
+      },
+      {
+        "cmd": "show_stand"
+      },
+      {
+        "cmd": "show_hub"
+      },
+      {
+        "cmd": "set_slide",
+        "slide": "ev_adv_boss_acromantula",
+        "comment": "거대한 거미줄 둥지 한복판에서 집채만 한 괴물 거미 애크로맨툴라가 집게턱을 부딪치며 내려오고, 카리나가 지팡이 끝에 타오르는 화염 주문을 응축하는 보스전 도입부."
+      },
+      {
+        "cmd": "open_modal_slide"
+      },
+      {
+        "cmd": "show_dialog"
+      },
+      {
+        "cmd": "set_dialog",
+        "name": "카리나 말포이",
+        "mug": "karina_angry",
+        "text": "으으, 다리 많은 벌레는 세상에서 제일 질색인데!! 내 로브에 거미줄 한 가닥이라도 닿기 전에 잿더미로 만들어버릴 거야! 포터, 마나 계산 똑바로 해!"
+      },
+      {
+        "cmd": "wait_for_dialog_touch"
+      },
+      {
+        "cmd": "close_modal_slide"
+      },
+      {
+        "cmd": "hide_dialog"
+      },
+      {
+        "cmd": "open_full_modal_adventure"
+      },
+      {
+        "cmd": "run_if",
+        "condition": "_adventure_result == 1",
+        "trigger_id_true": "adv_east_boss_win",
+        "trigger_id_false": "set_idle"
+      }
+    ]
+  },
+  {
+    "id": "adv_east_boss_win",
+    "action": [
+      {
+        "cmd": "set_system_var",
+        "var": "_mood",
+        "val": "'smile'"
+      },
+      {
+        "cmd": "show_stand"
+      },
+      {
+        "cmd": "set_slide",
+        "slide": "ev_adv_boss_acromantula",
+        "comment": "불타는 거미줄 너머로 쓰러진 애크로맨툴라 보스 앞에서 도비가 만세를 부르고 카리나가 당당히 서 있는 승리 장면."
+      },
+      {
+        "cmd": "open_modal_slide"
+      },
+      {
+        "cmd": "show_dialog"
+      },
+      {
+        "cmd": "set_dialog",
+        "name": "도비",
+        "mug": "dobby_01",
+        "text": "해냈어요!! 동부 숲의 지배자를 완벽하게 물리치고 1구역 탐험을 완주했어요!!"
+      },
+      {
+        "cmd": "wait_for_dialog_touch"
+      },
+      {
+        "cmd": "set_var",
+        "var": "eval_duel",
+        "val": "eval_duel + 25"
+      },
+      {
+        "cmd": "set_var",
+        "var": "eval_magic",
+        "val": "eval_magic + 15"
+      },
+      {
+        "cmd": "set_system_var",
+        "var": "_coin",
+        "val": "_coin + 300"
+      },
+      {
+        "cmd": "add_item",
+        "item": "acromantula_venom_gland",
+        "tab": "relic"
+      },
+      {
+        "cmd": "set_var",
+        "var": "any_boss_cleared_once",
+        "val": 1
+      },
+      {
+        "cmd": "close_modal_slide"
+      },
+      {
+        "cmd": "hide_dialog"
+      },
+      {
+        "cmd": "set_var",
+        "var": "fired_adv_east_boss_acromantula",
+        "val": 1
+      },
+      {
+        "cmd": "run",
+        "trigger_id": "set_idle"
+      }
+    ]
+  },
+  {
+    "id": "adv_south_fairy_party",
+    "action": [
+      {
+        "cmd": "run_if",
+        "condition": "_chm < 65",
+        "trigger_id_true": "adv_node_skip",
+        "trigger_id_false": "adv_south_fairy_main"
+      }
+    ]
+  },
+  {
+    "id": "adv_south_fairy_main",
+    "action": [
+      {
+        "cmd": "hide_control"
+      },
+      {
+        "cmd": "set_background",
+        "background": "victory"
+      },
+      {
+        "cmd": "set_system_var",
+        "var": "_mood",
+        "val": "'smile'"
+      },
+      {
+        "cmd": "show_stand"
+      },
+      {
+        "cmd": "show_hub"
+      },
+      {
+        "cmd": "set_slide",
+        "slide": "ev_adv_fairy_dance",
+        "comment": "반딧불처럼 빛나는 숲의 요정들이 흩뿌리는 금빛 인분 속에서 카리나 말포이와 해리 포터가 달빛 야생화 꽃밭 한가운데에서 손을 맞잡고 해맑게 춤추는 동화 같은 일러스트."
+      },
+      {
+        "cmd": "open_modal_slide"
+      },
+      {
+        "cmd": "show_dialog"
+      },
+      {
+        "cmd": "set_dialog",
+        "name": "숲의 요정들",
+        "mug": "fairy_01",
+        "text": "까르르! 반짝이는 백금발 아가씨랑 초록 눈 소년이 우리 꽃밭에 놀러 왔어! 달빛 이슬 차 마시고 우리랑 같이 밤새도록 춤추자!"
+      },
+      {
+        "cmd": "wait_for_dialog_touch"
+      },
+      {
+        "cmd": "run_if",
+        "condition": "_chm >= 80",
+        "trigger_id_true": "adv_south_fairy_ball",
+        "trigger_id_false": "adv_south_fairy_tea"
+      }
+    ]
+  },
+  {
+    "id": "adv_south_fairy_tea",
+    "action": [
+      {
+        "cmd": "set_dialog",
+        "name": "카리나 말포이",
+        "mug": "karina_smile",
+        "text": "어머, 꽃잎 찻잔에 담긴 이 꿀차 향기 좀 봐… 한 모금 마셨을 뿐인데 그동안 쌓인 피로와 스트레스가 거짓말처럼 사라졌어!"
+      },
+      {
+        "cmd": "wait_for_dialog_touch"
+      },
+      {
+        "cmd": "set_system_var",
+        "var": "_mor",
+        "val": "_mor + 10"
+      },
+      {
+        "cmd": "set_system_var",
+        "var": "_chm",
+        "val": "_chm + 10"
+      },
+      {
+        "cmd": "set_system_var",
+        "var": "_stress",
+        "val": 0
+      },
+      {
+        "cmd": "set_system_var",
+        "var": "_fatigue",
+        "val": 0
+      },
+      {
+        "cmd": "close_modal_slide"
+      },
+      {
+        "cmd": "hide_dialog"
+      },
+      {
+        "cmd": "run",
+        "trigger_id": "set_idle"
+      }
+    ]
+  },
+  {
+    "id": "adv_south_fairy_ball",
+    "action": [
+      {
+        "cmd": "set_dialog",
+        "name": "카리나 말포이",
+        "mug": "karina_smile",
+        "text": "(요정들의 날갯짓 가루 속에서 해리의 손을 잡고 빙글빙글 돌며 아이처럼 해맑게 웃는다.) 후훗, 사교계 무도회처럼 격식 차릴 필요도 없고 너무 즐겁다! 포터, 오늘 밤 우리 둘이 요정들 앞에서 춘 춤은 평생 우리만의 비밀이야!"
+      },
+      {
+        "cmd": "wait_for_dialog_touch"
+      },
+      {
+        "cmd": "set_system_var",
+        "var": "_chm",
+        "val": "_chm + 20"
+      },
+      {
+        "cmd": "set_system_var",
+        "var": "_cha",
+        "val": "_cha + 10"
+      },
+      {
+        "cmd": "set_system_var",
+        "var": "_stress",
+        "val": 0
+      },
+      {
+        "cmd": "set_system_var",
+        "var": "_fatigue",
+        "val": 0
+      },
+      {
+        "cmd": "set_var",
+        "var": "adv_heal_full_hp",
+        "val": 1
+      },
+      {
+        "cmd": "close_modal_slide"
+      },
+      {
+        "cmd": "hide_dialog"
+      },
+      {
+        "cmd": "run",
+        "trigger_id": "set_idle"
+      }
+    ]
+  },
+  {
+    "id": "adv_south_witch_cauldron",
+    "action": [
+      {
+        "cmd": "hide_control"
+      },
+      {
+        "cmd": "set_background",
+        "background": "victory"
+      },
+      {
+        "cmd": "set_system_var",
+        "var": "_mood",
+        "val": "'neutral'"
+      },
+      {
+        "cmd": "show_stand"
+      },
+      {
+        "cmd": "show_hub"
+      },
+      {
+        "cmd": "set_slide",
+        "slide": "ev_adv_witch_cauldron",
+        "comment": "남부 숲 고목 뿌리 사이에 놓인 이끼 낀 고대 마녀의 돌 가마솥에서 에메랄드빛 연성 불꽃이 일렁이고 주문 카드를 손에 든 카리나가 내려다보는 장면."
+      },
+      {
+        "cmd": "open_modal_slide"
+      },
+      {
+        "cmd": "show_dialog"
+      },
+      {
+        "cmd": "set_dialog",
+        "name": "카리나 말포이",
+        "mug": "karina_default",
+        "text": "고대 변환 마력이 아직 살아 있는 가마솥이야! 안 쓰는 카드를 한 장 던져 넣으면 전혀 다른 상위 주문 카드로 연성될 것 같은데?"
+      },
+      {
+        "cmd": "wait_for_dialog_touch"
+      },
+      {
+        "cmd": "add_dialog_button",
+        "text": "선택한 카드 1장을 솥에 던져 변환한다",
+        "trigger_id": "adv_south_cauldron_transform"
+      },
+      {
+        "cmd": "add_dialog_button",
+        "text": "건드리지 않고 지나친다",
+        "trigger_id": "adv_node_skip"
+      }
+    ]
+  },
+  {
+    "id": "adv_south_cauldron_transform",
+    "action": [
+      {
+        "cmd": "set_var",
+        "var": "deck_transform_one_higher",
+        "val": 1
+      },
+      {
+        "cmd": "close_modal_slide"
+      },
+      {
+        "cmd": "hide_dialog"
+      },
+      {
+        "cmd": "run",
+        "trigger_id": "set_idle"
+      }
+    ]
+  },
+  {
+    "id": "adv_south_kelpie",
+    "action": [
+      {
+        "cmd": "hide_control"
+      },
+      {
+        "cmd": "set_background",
+        "background": "victory"
+      },
+      {
+        "cmd": "set_system_var",
+        "var": "_mood",
+        "val": "'neutral'"
+      },
+      {
+        "cmd": "show_stand"
+      },
+      {
+        "cmd": "show_hub"
+      },
+      {
+        "cmd": "set_slide",
+        "slide": "ev_adv_kelpie_swamp",
+        "comment": "물안개가 자욱한 남부 늪지 수면 위로 갈기가 수초처럼 빛나는 신비롭고도 위험한 백마 형상의 물귀신 켈피가 고개를 내밀어 일행을 유혹하는 장면."
+      },
+      {
+        "cmd": "open_modal_slide"
+      },
+      {
+        "cmd": "show_dialog"
+      },
+      {
+        "cmd": "set_dialog",
+        "name": "도비",
+        "mug": "dobby_01",
+        "text": "조심해요! 안개 늪 위로 물귀신 켈피가 백마 모습으로 고개를 내밀어 유혹하고 있어요!"
+      },
+      {
+        "cmd": "wait_for_dialog_touch"
+      },
+      {
+        "cmd": "add_dialog_button",
+        "text": "굴레 주문을 걸어 늪 바닥 보물을 탐색",
+        "trigger_id": "adv_south_kelpie_dive"
+      },
+      {
+        "cmd": "add_dialog_button",
+        "text": "유혹에 넘어가지 않고 주문으로 쫓아낸다",
+        "trigger_id": "adv_south_kelpie_banish"
+      }
+    ]
+  },
+  {
+    "id": "adv_south_kelpie_dive",
+    "action": [
+      {
+        "cmd": "set_system_var",
+        "var": "_sta",
+        "val": "_sta - 20"
+      },
+      {
+        "cmd": "eval_chance",
+        "var": "kelpie_ok_hit",
+        "chance": 50,
+        "multiple": 1
+      },
+      {
+        "cmd": "run_if",
+        "condition": "kelpie_ok_hit == 1",
+        "trigger_id_true": "adv_south_kelpie_ok",
+        "trigger_id_false": "adv_south_kelpie_fail"
+      }
+    ]
+  },
+  {
+    "id": "adv_south_kelpie_ok",
+    "action": [
+      {
+        "cmd": "set_system_var",
+        "var": "_mood",
+        "val": "'smile'"
+      },
+      {
+        "cmd": "show_dialog"
+      },
+      {
+        "cmd": "set_dialog",
+        "name": "카리나 말포이",
+        "mug": "karina_smile",
+        "text": "물이 차가워서 혼났지만 늪 밑바닥에 가라앉아 있던 보물함을 건져 올렸어!"
+      },
+      {
+        "cmd": "wait_for_dialog_touch"
+      },
+      {
+        "cmd": "set_system_var",
+        "var": "_coin",
+        "val": "_coin + 300"
+      },
+      {
+        "cmd": "set_var",
+        "var": "random_rare_relic_gain",
+        "val": 1
+      },
+      {
+        "cmd": "close_modal_slide"
+      },
+      {
+        "cmd": "hide_dialog"
+      },
+      {
+        "cmd": "run",
+        "trigger_id": "set_idle"
+      }
+    ]
+  },
+  {
+    "id": "adv_south_kelpie_fail",
+    "action": [
+      {
+        "cmd": "set_system_var",
+        "var": "_mood",
+        "val": "'angry'"
+      },
+      {
+        "cmd": "show_dialog"
+      },
+      {
+        "cmd": "set_dialog",
+        "name": "카리나 말포이",
+        "mug": "karina_angry",
+        "text": "콜록콜록! 물만 잔뜩 먹고 허탕 쳤잖아! 포터, 당장 건조 마법 걸어줘!!"
+      },
+      {
+        "cmd": "wait_for_dialog_touch"
+      },
+      {
+        "cmd": "set_system_var",
+        "var": "_stress",
+        "val": "_stress + 10"
+      },
+      {
+        "cmd": "close_modal_slide"
+      },
+      {
+        "cmd": "hide_dialog"
+      },
+      {
+        "cmd": "run",
+        "trigger_id": "set_idle"
+      }
+    ]
+  },
+  {
+    "id": "adv_south_kelpie_banish",
+    "action": [
+      {
+        "cmd": "set_system_var",
+        "var": "_int",
+        "val": "_int + 5"
+      },
+      {
+        "cmd": "close_modal_slide"
+      },
+      {
+        "cmd": "hide_dialog"
+      },
+      {
+        "cmd": "run",
+        "trigger_id": "set_idle"
+      }
+    ]
+  },
+  {
+    "id": "adv_south_moonherb_hill",
+    "action": [
+      {
+        "cmd": "hide_control"
+      },
+      {
+        "cmd": "set_background",
+        "background": "victory"
+      },
+      {
+        "cmd": "set_system_var",
+        "var": "_mood",
+        "val": "'neutral'"
+      },
+      {
+        "cmd": "show_stand"
+      },
+      {
+        "cmd": "show_hub"
+      },
+      {
+        "cmd": "set_slide",
+        "slide": "ev_adv_moonherb_hill",
+        "comment": "은은한 청백색 형광 빛을 내뿜는 달빛 약초들이 언덕 가득 피어나 밤바람에 물결치는 평화롭고 신비한 야영지 풍경."
+      },
+      {
+        "cmd": "open_modal_slide"
+      },
+      {
+        "cmd": "show_dialog"
+      },
+      {
+        "cmd": "set_dialog",
+        "name": "도비",
+        "mug": "dobby_01",
+        "text": "은은한 푸른 빛을 내는 달빛 약초 군락지에 도착했어요!"
+      },
+      {
+        "cmd": "wait_for_dialog_touch"
+      },
+      {
+        "cmd": "add_dialog_button",
+        "text": "달빛 약초를 채집해 포션을 즉석 조제",
+        "trigger_id": "adv_south_moonherb_brew"
+      },
+      {
+        "cmd": "add_dialog_button",
+        "text": "채집 대신 해리와 나란히 앉아 숨을 고른다",
+        "trigger_id": "adv_south_moonherb_rest"
+      }
+    ]
+  },
+  {
+    "id": "adv_south_moonherb_brew",
+    "action": [
+      {
+        "cmd": "set_system_var",
+        "var": "_mood",
+        "val": "'smile'"
+      },
+      {
+        "cmd": "show_dialog"
+      },
+      {
+        "cmd": "set_dialog",
+        "name": "카리나 말포이",
+        "mug": "karina_smile",
+        "text": "최상급 야생 약초야! 포션 가방이 든든해졌네!"
+      },
+      {
+        "cmd": "wait_for_dialog_touch"
+      },
+      {
+        "cmd": "set_var",
+        "var": "gain_two_combat_potions",
+        "val": 1
+      },
+      {
+        "cmd": "set_system_var",
+        "var": "_int",
+        "val": "_int + 5"
+      },
+      {
+        "cmd": "close_modal_slide"
+      },
+      {
+        "cmd": "hide_dialog"
+      },
+      {
+        "cmd": "run",
+        "trigger_id": "set_idle"
+      }
+    ]
+  },
+  {
+    "id": "adv_south_moonherb_rest",
+    "action": [
+      {
+        "cmd": "set_system_var",
+        "var": "_mood",
+        "val": "'smile'"
+      },
+      {
+        "cmd": "show_dialog"
+      },
+      {
+        "cmd": "set_dialog",
+        "name": "카리나 말포이",
+        "mug": "karina_smile",
+        "text": "…탐험하느라 다리 아팠는데 잘 됐다. 10분만 어깨 빌려줘, 서기."
+      },
+      {
+        "cmd": "wait_for_dialog_touch"
+      },
+      {
+        "cmd": "set_var",
+        "var": "adv_heal_30_percent",
+        "val": 1
+      },
+      {
+        "cmd": "set_system_var",
+        "var": "_stress",
+        "val": "_stress - 10"
+      },
+      {
+        "cmd": "set_system_var",
+        "var": "_fatigue",
+        "val": "_fatigue - 10"
+      },
+      {
+        "cmd": "set_system_var",
+        "var": "_affection",
+        "val": "_affection + 4"
+      },
+      {
+        "cmd": "close_modal_slide"
+      },
+      {
+        "cmd": "hide_dialog"
+      },
+      {
+        "cmd": "run",
+        "trigger_id": "set_idle"
+      }
+    ]
+  },
+  {
+    "id": "adv_south_fairy_portal",
+    "action": [
+      {
+        "cmd": "hide_control"
+      },
+      {
+        "cmd": "set_background",
+        "background": "victory"
+      },
+      {
+        "cmd": "set_system_var",
+        "var": "_mood",
+        "val": "'neutral'"
+      },
+      {
+        "cmd": "show_stand"
+      },
+      {
+        "cmd": "show_hub"
+      },
+      {
+        "cmd": "set_slide",
+        "slide": "ev_adv_fairy_portal",
+        "comment": "발광 버섯들이 원형으로 자라난 페어리 링 한가운데에 초록빛 차원 소용돌이 워프 포탈이 일렁이고 있는 환상적인 장면."
+      },
+      {
+        "cmd": "open_modal_slide"
+      },
+      {
+        "cmd": "show_dialog"
+      },
+      {
+        "cmd": "set_dialog",
+        "name": "도비",
+        "mug": "dobby_01",
+        "text": "버섯이 원형으로 자란 페어리 링 한가운데에 초록빛 소용돌이 워프 포탈이 열려 있어요!"
+      },
+      {
+        "cmd": "wait_for_dialog_touch"
+      },
+      {
+        "cmd": "add_dialog_button",
+        "text": "시간 단축을 위해 포탈 속으로 뛰어든다",
+        "trigger_id": "adv_south_portal_jump"
+      },
+      {
+        "cmd": "add_dialog_button",
+        "text": "정석 경로대로 걸어간다",
+        "trigger_id": "adv_node_skip"
+      }
+    ]
+  },
+  {
+    "id": "adv_south_portal_jump",
+    "action": [
+      {
+        "cmd": "eval_chance",
+        "var": "portal_boss_warp",
+        "chance": 80,
+        "multiple": 1
+      },
+      {
+        "cmd": "run_if",
+        "condition": "portal_boss_warp == 1",
+        "trigger_id_true": "adv_south_portal_boss",
+        "trigger_id_false": "adv_south_portal_elite"
+      }
+    ]
+  },
+  {
+    "id": "adv_south_portal_elite",
+    "action": [
+      {
+        "cmd": "set_var",
+        "var": "warp_to_south_elite",
+        "val": 1
+      },
+      {
+        "cmd": "close_modal_slide"
+      },
+      {
+        "cmd": "hide_dialog"
+      }
+    ]
+  },
+  {
+    "id": "adv_south_portal_boss",
+    "action": [
+      {
+        "cmd": "set_var",
+        "var": "warp_to_pre_boss",
+        "val": 1
+      },
+      {
+        "cmd": "close_modal_slide"
+      },
+      {
+        "cmd": "hide_dialog"
+      }
+    ]
+  },
+  {
+    "id": "adv_south_elite_redcap",
+    "action": [
+      {
+        "cmd": "hide_control"
+      },
+      {
+        "cmd": "set_background",
+        "background": "victory"
+      },
+      {
+        "cmd": "set_system_var",
+        "var": "_mood",
+        "val": "'angry'"
+      },
+      {
+        "cmd": "hide_dialog"
+      },
+      {
+        "cmd": "open_full_modal_adventure"
+      },
+      {
+        "cmd": "run_if",
+        "condition": "_adventure_result == 1",
+        "trigger_id_true": "adv_south_redcap_win",
+        "trigger_id_false": "set_idle"
+      }
+    ]
+  },
+  {
+    "id": "adv_south_redcap_win",
+    "action": [
+      {
+        "cmd": "set_system_var",
+        "var": "_mood",
+        "val": "'smile'"
+      },
+      {
+        "cmd": "show_stand"
+      },
+      {
+        "cmd": "set_slide",
+        "slide": "ev_adv_redcap_stud",
+        "comment": "진흙 웅덩이 옆에서 달아나는 붉은 모자 레드캡 무리와 바닥에 떨어진 마법 징 박힌 쇠구두 장식을 살펴보는 카리나."
+      },
+      {
+        "cmd": "open_modal_slide"
+      },
+      {
+        "cmd": "show_dialog"
+      },
+      {
+        "cmd": "set_dialog",
+        "name": "카리나 말포이",
+        "mug": "karina_smile",
+        "text": "어딜 진흙 묻은 몽둥이를 들이대! 어머, 저 우두머리가 떨어뜨린 마법 징 박힌 쇠구두 장식에서 강한 타격 마력이 느껴지네!"
+      },
+      {
+        "cmd": "wait_for_dialog_touch"
+      },
+      {
+        "cmd": "set_var",
+        "var": "eval_duel",
+        "val": "eval_duel + 15"
+      },
+      {
+        "cmd": "set_system_var",
+        "var": "_coin",
+        "val": "_coin + 250"
+      },
+      {
+        "cmd": "add_item",
+        "item": "redcap_iron_stud",
+        "tab": "relic"
+      },
+      {
+        "cmd": "close_modal_slide"
+      },
+      {
+        "cmd": "hide_dialog"
+      },
+      {
+        "cmd": "run",
+        "trigger_id": "set_idle"
+      }
+    ]
+  },
+  {
+    "id": "adv_south_bounty_banista",
+    "action": [
+      {
+        "cmd": "hide_control"
+      },
+      {
+        "cmd": "set_background",
+        "background": "victory"
+      },
+      {
+        "cmd": "set_system_var",
+        "var": "_mood",
+        "val": "'angry'"
+      },
+      {
+        "cmd": "show_stand"
+      },
+      {
+        "cmd": "show_hub"
+      },
+      {
+        "cmd": "set_slide",
+        "slide": "ev_adv_bounty_banista",
+        "comment": "보랏빛 맹독 안개가 피어오르는 늪지대에서 불법 마법약사 수배범 바니스타가 독병을 던지려 하고 카리나가 정화 마력 방벽을 펼치는 장면."
+      },
+      {
+        "cmd": "open_modal_slide"
+      },
+      {
+        "cmd": "show_dialog"
+      },
+      {
+        "cmd": "set_dialog",
+        "name": "약초상 바니스타",
+        "mug": "banista_01",
+        "text": "호호호! 쥐도 새도 모르게 늪지 비료로 만들어주마, 꼬마 아가씨!"
+      },
+      {
+        "cmd": "wait_for_dialog_touch"
+      },
+      {
+        "cmd": "close_modal_slide"
+      },
+      {
+        "cmd": "hide_dialog"
+      },
+      {
+        "cmd": "open_full_modal_adventure"
+      },
+      {
+        "cmd": "run_if",
+        "condition": "_adventure_result == 1",
+        "trigger_id_true": "adv_south_banista_win",
+        "trigger_id_false": "adv_east_banazard_lose_check"
+      }
+    ]
+  },
+  {
+    "id": "adv_south_banista_win",
+    "action": [
+      {
+        "cmd": "set_system_var",
+        "var": "_mood",
+        "val": "'smile'"
+      },
+      {
+        "cmd": "show_stand"
+      },
+      {
+        "cmd": "set_slide",
+        "slide": "ev_adv_bounty_banista",
+        "comment": "독안개를 바람으로 흩어버리고 제압당한 현상범 바니스타 앞에서 지팡이를 거두는 카리나 말포이."
+      },
+      {
+        "cmd": "open_modal_slide"
+      },
+      {
+        "cmd": "show_dialog"
+      },
+      {
+        "cmd": "set_dialog",
+        "name": "카리나 말포이",
+        "mug": "karina_smile",
+        "text": "독안개 따위 내 마력 방벽 앞에서는 산들바람 수준이지! 이번 달 마법부 표창 상금도 우리 거네, 포터!"
+      },
+      {
+        "cmd": "wait_for_dialog_touch"
+      },
+      {
+        "cmd": "set_system_var",
+        "var": "_coin",
+        "val": "_coin + 600"
+      },
+      {
+        "cmd": "set_var",
+        "var": "eval_magic",
+        "val": "eval_magic + 30"
+      },
+      {
+        "cmd": "set_system_var",
+        "var": "_int",
+        "val": "_int + 10"
+      },
+      {
+        "cmd": "set_var",
+        "var": "bounty_banista_captured",
+        "val": 1
+      },
+      {
+        "cmd": "close_modal_slide"
+      },
+      {
+        "cmd": "hide_dialog"
+      },
+      {
+        "cmd": "set_var",
+        "var": "fired_adv_south_bounty_banista",
+        "val": 1
+      },
+      {
+        "cmd": "run",
+        "trigger_id": "set_idle"
+      }
+    ]
+  },
+  {
+    "id": "adv_south_boss_troll_lord",
+    "action": [
+      {
+        "cmd": "hide_control"
+      },
+      {
+        "cmd": "set_background",
+        "background": "victory"
+      },
+      {
+        "cmd": "set_system_var",
+        "var": "_mood",
+        "val": "'neutral'"
+      },
+      {
+        "cmd": "hide_dialog"
+      },
+      {
+        "cmd": "open_full_modal_adventure"
+      },
+      {
+        "cmd": "run_if",
+        "condition": "_adventure_result == 1",
+        "trigger_id_true": "adv_south_boss_win",
+        "trigger_id_false": "set_idle"
+      }
+    ]
+  },
+  {
+    "id": "adv_south_boss_win",
+    "action": [
+      {
+        "cmd": "set_system_var",
+        "var": "_mood",
+        "val": "'smile'"
+      },
+      {
+        "cmd": "show_stand"
+      },
+      {
+        "cmd": "set_slide",
+        "slide": "ev_adv_boss_troll_lord",
+        "comment": "거대한 고목 곤봉을 떨어뜨리고 쓰러진 산악 트롤 군주 옆에서 붉은 마력 핵이 박힌 고대 부적을 회수하는 카리나와 해리."
+      },
+      {
+        "cmd": "open_modal_slide"
+      },
+      {
+        "cmd": "show_dialog"
+      },
+      {
+        "cmd": "set_dialog",
+        "name": "카리나 말포이",
+        "mug": "karina_smile",
+        "text": "덩치만 컸지 내 주문 연사를 따라오기엔 너무 느려! 포터, 트롤 군주의 마력 핵이 깃든 저 부적 챙겨. 리스크는 조금 있어도 마나 출력이 대단해!"
+      },
+      {
+        "cmd": "wait_for_dialog_touch"
+      },
+      {
+        "cmd": "set_var",
+        "var": "eval_duel",
+        "val": "eval_duel + 30"
+      },
+      {
+        "cmd": "set_system_var",
+        "var": "_coin",
+        "val": "_coin + 400"
+      },
+      {
+        "cmd": "add_item",
+        "item": "troll_lord_totem",
+        "tab": "relic"
+      },
+      {
+        "cmd": "set_var",
+        "var": "any_boss_cleared_once",
+        "val": 1
+      },
+      {
+        "cmd": "close_modal_slide"
+      },
+      {
+        "cmd": "hide_dialog"
+      },
+      {
+        "cmd": "set_var",
+        "var": "fired_adv_south_boss_troll_lord",
+        "val": 1
+      },
+      {
+        "cmd": "run",
+        "trigger_id": "set_idle"
+      }
+    ]
+  },
+  {
+    "id": "adv_west_water_spirit",
+    "action": [
+      {
+        "cmd": "run_if",
+        "condition": "has_water_spirit_ring != 1",
+        "trigger_id_true": "adv_node_skip",
+        "trigger_id_false": "adv_west_water_spirit_main"
+      }
+    ]
+  },
+  {
+    "id": "adv_west_water_spirit_main",
+    "action": [
+      {
+        "cmd": "hide_control"
+      },
+      {
+        "cmd": "set_background",
+        "background": "dorm"
+      },
+      {
+        "cmd": "set_system_var",
+        "var": "_mood",
+        "val": "'neutral'"
+      },
+      {
+        "cmd": "show_stand"
+      },
+      {
+        "cmd": "show_hub"
+      },
+      {
+        "cmd": "set_slide",
+        "slide": "ev_adv_water_spirit",
+        "comment": "서부 지하 수로 동굴의 투명한 지하호 위로 물방울들이 뭉쳐 빚어진 작고 가련한 물의 정령이 카리나의 손에 들린 푸른 사파이어 물방울 반지를 간절히 바라보는 장면."
+      },
+      {
+        "cmd": "open_modal_slide"
+      },
+      {
+        "cmd": "show_dialog"
+      },
+      {
+        "cmd": "set_dialog",
+        "name": "물의 정령",
+        "mug": "water_spirit_01",
+        "text": "아아, 제 잃어버린 물방울 반지를 가지고 계셨군요! 돌려주신다면 이 은혜는 결코 잊지 않겠습니다!"
+      },
+      {
+        "cmd": "wait_for_dialog_touch"
+      },
+      {
+        "cmd": "add_dialog_button",
+        "text": "대가를 바라지 않고 기꺼이 돌려준다",
+        "trigger_id": "adv_west_water_spirit_return"
+      },
+      {
+        "cmd": "add_dialog_button",
+        "text": "내 거라며 돌려주지 않는다",
+        "trigger_id": "adv_west_water_spirit_keep"
+      }
+    ]
+  },
+  {
+    "id": "adv_west_water_spirit_return",
+    "action": [
+      {
+        "cmd": "set_system_var",
+        "var": "_mood",
+        "val": "'smile'"
+      },
+      {
+        "cmd": "show_dialog"
+      },
+      {
+        "cmd": "set_dialog",
+        "name": "카리나 말포이",
+        "mug": "karina_smile",
+        "text": "원래 주인한테 돌아가는 게 맞는 거지. 다시는 잃어버리지 말고 잘 간직해, 꼬마 정령아."
+      },
+      {
+        "cmd": "wait_for_dialog_touch"
+      },
+      {
+        "cmd": "set_system_var",
+        "var": "_cha",
+        "val": "_cha + 25"
+      },
+      {
+        "cmd": "set_system_var",
+        "var": "_mor",
+        "val": "_mor + 15"
+      },
+      {
+        "cmd": "set_var",
+        "var": "has_water_spirit_ring",
+        "val": 0
+      },
+      {
+        "cmd": "set_var",
+        "var": "consume_water_spirit_ring",
+        "val": 1
+      },
+      {
+        "cmd": "set_var",
+        "var": "water_spirit_repay_timer",
+        "val": 12
+      },
+      {
+        "cmd": "close_modal_slide"
+      },
+      {
+        "cmd": "hide_dialog"
+      },
+      {
+        "cmd": "set_var",
+        "var": "fired_adv_west_water_spirit",
+        "val": 1
+      },
+      {
+        "cmd": "run",
+        "trigger_id": "set_idle"
+      }
+    ]
+  },
+  {
+    "id": "adv_west_water_spirit_keep",
+    "action": [
+      {
+        "cmd": "set_system_var",
+        "var": "_madness",
+        "val": "_madness + 15"
+      },
+      {
+        "cmd": "set_system_var",
+        "var": "_mor",
+        "val": "_mor - 10"
+      },
+      {
+        "cmd": "close_modal_slide"
+      },
+      {
+        "cmd": "hide_dialog"
+      },
+      {
+        "cmd": "run",
+        "trigger_id": "set_idle"
+      }
+    ]
+  },
+  {
+    "id": "adv_west_water_spirit_repay",
+    "action": [
+      {
+        "cmd": "hide_control"
+      },
+      {
+        "cmd": "set_background",
+        "background": "dorm"
+      },
+      {
+        "cmd": "set_system_var",
+        "var": "_mood",
+        "val": "'smile'"
+      },
+      {
+        "cmd": "show_stand"
+      },
+      {
+        "cmd": "show_hub"
+      },
+      {
+        "cmd": "set_slide",
+        "slide": "ev_adv_water_spirit_repay",
+        "comment": "창고 호실 창문으로 찾아온 물의 정령이 영롱한 진주빛 거품과 함께 황금 보물함을 내밀며 카리나의 머리 위로 축복의 물방울 왕관을 흩뿌리는 아름다운 보은 장면."
+      },
+      {
+        "cmd": "open_modal_slide"
+      },
+      {
+        "cmd": "show_dialog"
+      },
+      {
+        "cmd": "set_dialog",
+        "name": "물의 정령",
+        "mug": "water_spirit_01",
+        "text": "(창고 호실 창문을 두드리는 맑은 물방울 소리와 함께 1년 전의 정령이 찾아온다!) 1년 전 은혜를 갚으러 왔어요, 고운 아가씨와 서기님! 호수 깊은 곳에서 모은 보물과 축복을 받아주세요!"
+      },
+      {
+        "cmd": "wait_for_dialog_touch"
+      },
+      {
+        "cmd": "set_dialog",
+        "name": "도비",
+        "mug": "dobby_01",
+        "text": "세, 세상에!! 무려 2,000갈레온에 눈부신 정령의 가호까지! 착한 일을 하니까 이런 복이 굴러들어와요!!"
+      },
+      {
+        "cmd": "wait_for_dialog_touch"
+      },
+      {
+        "cmd": "set_system_var",
+        "var": "_coin",
+        "val": "_coin + 2000"
+      },
+      {
+        "cmd": "set_system_var",
+        "var": "_chm",
+        "val": "_chm + 35"
+      },
+      {
+        "cmd": "close_modal_slide"
+      },
+      {
+        "cmd": "hide_dialog"
+      },
+      {
+        "cmd": "set_var",
+        "var": "fired_adv_west_water_spirit_repay",
+        "val": 1
+      },
+      {
+        "cmd": "run",
+        "trigger_id": "set_idle"
+      }
+    ]
+  },
+  {
+    "id": "adv_west_abyss_altar",
+    "action": [
+      {
+        "cmd": "hide_control"
+      },
+      {
+        "cmd": "set_background",
+        "background": "dorm"
+      },
+      {
+        "cmd": "set_system_var",
+        "var": "_mood",
+        "val": "'neutral'"
+      },
+      {
+        "cmd": "show_stand"
+      },
+      {
+        "cmd": "show_hub"
+      },
+      {
+        "cmd": "set_slide",
+        "slide": "ev_adv_abyss_altar",
+        "comment": "지하 미궁 깊은 곳 흑요석 제단 위에 검붉은 액체가 담긴 황금 성배가 놓여 있고, 제단 뒤로 피어오른 심연의 그림자가 카리나에게 거래를 속삭이는 어두운 장면."
+      },
+      {
+        "cmd": "open_modal_slide"
+      },
+      {
+        "cmd": "show_dialog"
+      },
+      {
+        "cmd": "set_dialog",
+        "name": "심연의 그림자",
+        "mug": "abyss_shadow_01",
+        "text": "크흐흐… 더 높은 곳으로 오르고 싶어 하는 야망 가득한 말포이의 딸이여. 내 잔을 마시고 영혼의 순결함을 조금만 덜어낸다면, 네가 가장 갈망하는 재능을 단숨에 끌어올려 주마…"
+      },
+      {
+        "cmd": "wait_for_dialog_touch"
+      },
+      {
+        "cmd": "run_if",
+        "condition": "_int >= 65",
+        "trigger_id_true": "adv_west_altar_add_smart"
+      },
+      {
+        "cmd": "add_dialog_button",
+        "text": "유혹에 넘어가 붉은 잔을 들이켠다",
+        "trigger_id": "adv_west_altar_drink"
+      },
+      {
+        "cmd": "add_dialog_button",
+        "text": "꾸짖으며 지팡이로 제단을 박살 낸다",
+        "trigger_id": "adv_west_altar_smash"
+      }
+    ]
+  },
+  {
+    "id": "adv_west_altar_add_smart",
+    "action": [
+      {
+        "cmd": "add_dialog_button",
+        "text": "잔은 거절하되 원하는 능력치 등가교환 (지력)",
+        "trigger_id": "adv_west_altar_deal_menu"
+      }
+    ]
+  },
+  {
+    "id": "adv_west_altar_deal_menu",
+    "action": [
+      {
+        "cmd": "show_dialog"
+      },
+      {
+        "cmd": "set_dialog",
+        "name": "카리나 말포이",
+        "mug": "karina_default",
+        "text": "정신 흐려지는 수상한 음료는 사양이야! 대신 깔끔하게 계약으로 이야기하지. 내가 치를 대가만큼, 내 잠재력을 당장 깨워내 봐!"
+      },
+      {
+        "cmd": "wait_for_dialog_touch"
+      },
+      {
+        "cmd": "add_dialog_button",
+        "text": "체력 +25 교환",
+        "trigger_id": "adv_altar_stat_sta"
+      },
+      {
+        "cmd": "add_dialog_button",
+        "text": "지력 +25 교환",
+        "trigger_id": "adv_altar_stat_int"
+      },
+      {
+        "cmd": "add_dialog_button",
+        "text": "마력 +25 교환",
+        "trigger_id": "adv_altar_stat_mag"
+      },
+      {
+        "cmd": "add_dialog_button",
+        "text": "매력 +25 교환",
+        "trigger_id": "adv_altar_stat_chm"
+      },
+      {
+        "cmd": "add_dialog_button",
+        "text": "카리스마 +25 교환",
+        "trigger_id": "adv_altar_stat_cha"
+      }
+    ]
+  },
+  {
+    "id": "adv_altar_stat_sta",
+    "action": [
+      {
+        "cmd": "set_system_var",
+        "var": "_sta",
+        "val": "_sta + 25"
+      },
+      {
+        "cmd": "run",
+        "trigger_id": "adv_altar_deal_cost"
+      }
+    ]
+  },
+  {
+    "id": "adv_altar_stat_int",
+    "action": [
+      {
+        "cmd": "set_system_var",
+        "var": "_int",
+        "val": "_int + 25"
+      },
+      {
+        "cmd": "run",
+        "trigger_id": "adv_altar_deal_cost"
+      }
+    ]
+  },
+  {
+    "id": "adv_altar_stat_mag",
+    "action": [
+      {
+        "cmd": "set_system_var",
+        "var": "_mag",
+        "val": "_mag + 25"
+      },
+      {
+        "cmd": "run",
+        "trigger_id": "adv_altar_deal_cost"
+      }
+    ]
+  },
+  {
+    "id": "adv_altar_stat_chm",
+    "action": [
+      {
+        "cmd": "set_system_var",
+        "var": "_chm",
+        "val": "_chm + 25"
+      },
+      {
+        "cmd": "run",
+        "trigger_id": "adv_altar_deal_cost"
+      }
+    ]
+  },
+  {
+    "id": "adv_altar_stat_cha",
+    "action": [
+      {
+        "cmd": "set_system_var",
+        "var": "_cha",
+        "val": "_cha + 25"
+      },
+      {
+        "cmd": "run",
+        "trigger_id": "adv_altar_deal_cost"
+      }
+    ]
+  },
+  {
+    "id": "adv_altar_deal_cost",
+    "action": [
+      {
+        "cmd": "set_system_var",
+        "var": "_mor",
+        "val": "_mor - 20"
+      },
+      {
+        "cmd": "set_system_var",
+        "var": "_madness",
+        "val": "_madness + 25"
+      },
+      {
+        "cmd": "add_item",
+        "item": "greed_curse_card",
+        "tab": "magic"
+      },
+      {
+        "cmd": "close_modal_slide"
+      },
+      {
+        "cmd": "hide_dialog"
+      },
+      {
+        "cmd": "run_if",
+        "condition": "claimed_debore != 1",
+        "trigger_id_true": "sys_grant_debore"
+      },
+      {
+        "cmd": "run_if",
+        "condition": "claimed_debore_magnum != 1",
+        "trigger_id_true": "sys_grant_debore_magnum"
+      },
+      {
+        "cmd": "run_if",
+        "condition": "claimed_anima_demonium != 1",
+        "trigger_id_true": "sys_grant_anima_demonium"
+      },
+      {
+        "cmd": "run",
+        "trigger_id": "set_idle"
+      }
+    ]
+  },
+  {
+    "id": "adv_west_altar_drink",
+    "action": [
+      {
+        "cmd": "set_system_var",
+        "var": "_mood",
+        "val": "'angry'"
+      },
+      {
+        "cmd": "show_dialog"
+      },
+      {
+        "cmd": "set_dialog",
+        "name": "카리나 말포이",
+        "mug": "karina_angry",
+        "text": "으윽… 머리가 어지러워… 힘이 넘치는 것 같긴 한데 속이 울렁거려, 포터…"
+      },
+      {
+        "cmd": "wait_for_dialog_touch"
+      },
+      {
+        "cmd": "set_system_var",
+        "var": "_mag",
+        "val": "_mag + 20"
+      },
+      {
+        "cmd": "set_system_var",
+        "var": "_mor",
+        "val": "_mor - 40"
+      },
+      {
+        "cmd": "set_system_var",
+        "var": "_madness",
+        "val": "_madness + 40"
+      },
+      {
+        "cmd": "close_modal_slide"
+      },
+      {
+        "cmd": "hide_dialog"
+      },
+      {
+        "cmd": "run",
+        "trigger_id": "set_idle"
+      }
+    ]
+  },
+  {
+    "id": "adv_west_altar_smash",
+    "action": [
+      {
+        "cmd": "set_system_var",
+        "var": "_mood",
+        "val": "'smile'"
+      },
+      {
+        "cmd": "show_dialog"
+      },
+      {
+        "cmd": "set_dialog",
+        "name": "카리나 말포이",
+        "mug": "karina_smile",
+        "text": "내 실력은 내 손으로 키워! 어딜 감히 삼류 사기꾼 같은 거래를 들이밀어!"
+      },
+      {
+        "cmd": "wait_for_dialog_touch"
+      },
+      {
+        "cmd": "set_system_var",
+        "var": "_mor",
+        "val": "_mor + 15"
+      },
+      {
+        "cmd": "set_system_var",
+        "var": "_madness",
+        "val": "_madness - 10"
+      },
+      {
+        "cmd": "set_system_var",
+        "var": "_cha",
+        "val": "_cha + 5"
+      },
+      {
+        "cmd": "close_modal_slide"
+      },
+      {
+        "cmd": "hide_dialog"
+      },
+      {
+        "cmd": "run",
+        "trigger_id": "set_idle"
+      }
+    ]
+  },
+  {
+    "id": "adv_west_sealed_wraith",
+    "action": [
+      {
+        "cmd": "run_if",
+        "condition": "has_abyss_pendant != 1",
+        "trigger_id_true": "adv_node_skip",
+        "trigger_id_false": "adv_west_sealed_wraith_main"
+      }
+    ]
+  },
+  {
+    "id": "adv_west_sealed_wraith_main",
+    "action": [
+      {
+        "cmd": "hide_control"
+      },
+      {
+        "cmd": "set_background",
+        "background": "dorm"
+      },
+      {
+        "cmd": "set_system_var",
+        "var": "_mood",
+        "val": "'neutral'"
+      },
+      {
+        "cmd": "show_stand"
+      },
+      {
+        "cmd": "show_hub"
+      },
+      {
+        "cmd": "set_slide",
+        "slide": "ev_adv_sealed_wraith",
+        "comment": "사슬로 봉인된 고대 석관에서 심연의 펜던트에 공명한 보랏빛 마녀의 사념체가 깨어나 카리나에게 금단의 힘을 제안하는 위태로운 장면."
+      },
+      {
+        "cmd": "open_modal_slide"
+      },
+      {
+        "cmd": "show_dialog"
+      },
+      {
+        "cmd": "set_dialog",
+        "name": "고대의 사념체",
+        "mug": "abyss_shadow_01",
+        "text": "펜던트를 지닌 자여… 그대의 알량한 도덕심 따위를 내게 전부 바쳐라. 그리하면 누구도 거역할 수 없는 마녀의 위엄과 치명적인 매력을 안겨주리라!"
+      },
+      {
+        "cmd": "wait_for_dialog_touch"
+      },
+      {
+        "cmd": "add_dialog_button",
+        "text": "광기의 길을 각오하고 금단의 계약을 맺는다",
+        "trigger_id": "adv_west_wraith_pact"
+      },
+      {
+        "cmd": "add_dialog_button",
+        "text": "고난도 카드 전투로 사념체를 정화한다",
+        "trigger_id": "adv_west_wraith_purify"
+      }
+    ]
+  },
+  {
+    "id": "adv_west_wraith_pact",
+    "action": [
+      {
+        "cmd": "set_system_var",
+        "var": "_mood",
+        "val": "'smile'"
+      },
+      {
+        "cmd": "show_dialog"
+      },
+      {
+        "cmd": "set_dialog",
+        "name": "카리나 말포이",
+        "mug": "karina_smile",
+        "text": "…후훗, 착한 아이 노릇 따위 처음부터 말포이한테는 어울리지 않았는지도 모르지. 포터, 지금 날 보는 네 눈이 왜 그렇게 떨리고 있어?"
+      },
+      {
+        "cmd": "wait_for_dialog_touch"
+      },
+      {
+        "cmd": "set_system_var",
+        "var": "_mor",
+        "val": 0
+      },
+      {
+        "cmd": "set_system_var",
+        "var": "_madness",
+        "val": "_madness + 50"
+      },
+      {
+        "cmd": "set_system_var",
+        "var": "_mag",
+        "val": "_mag + 20"
+      },
+      {
+        "cmd": "set_system_var",
+        "var": "_chm",
+        "val": "_chm + 35"
+      },
+      {
+        "cmd": "set_system_var",
+        "var": "_cha",
+        "val": "_cha + 35"
+      },
+      {
+        "cmd": "set_var",
+        "var": "has_abyss_pendant",
+        "val": 0
+      },
+      {
+        "cmd": "close_modal_slide"
+      },
+      {
+        "cmd": "hide_dialog"
+      },
+      {
+        "cmd": "set_var",
+        "var": "fired_adv_west_sealed_wraith",
+        "val": 1
+      },
+      {
+        "cmd": "run",
+        "trigger_id": "set_idle"
+      }
+    ]
+  },
+  {
+    "id": "adv_west_wraith_purify",
+    "action": [
+      {
+        "cmd": "close_modal_slide"
+      },
+      {
+        "cmd": "hide_dialog"
+      },
+      {
+        "cmd": "open_full_modal_adventure"
+      },
+      {
+        "cmd": "run_if",
+        "condition": "_adventure_result == 1",
+        "trigger_id_true": "adv_west_wraith_purify_win",
+        "trigger_id_false": "set_idle"
+      }
+    ]
+  },
+  {
+    "id": "adv_west_wraith_purify_win",
+    "action": [
+      {
+        "cmd": "set_var",
+        "var": "eval_magic",
+        "val": "eval_magic + 25"
+      },
+      {
+        "cmd": "set_system_var",
+        "var": "_mor",
+        "val": "_mor + 20"
+      },
+      {
+        "cmd": "set_system_var",
+        "var": "_madness",
+        "val": "_madness - 15"
+      },
+      {
+        "cmd": "set_var",
+        "var": "has_abyss_pendant",
+        "val": 0
+      },
+      {
+        "cmd": "set_var",
+        "var": "fired_adv_west_sealed_wraith",
+        "val": 1
+      },
+      {
+        "cmd": "run",
+        "trigger_id": "set_idle"
+      }
+    ]
+  },
+  {
+    "id": "adv_west_dragon_lair",
+    "action": [
+      {
+        "cmd": "hide_control"
+      },
+      {
+        "cmd": "set_background",
+        "background": "dorm"
+      },
+      {
+        "cmd": "set_system_var",
+        "var": "_mood",
+        "val": "'neutral'"
+      },
+      {
+        "cmd": "show_stand"
+      },
+      {
+        "cmd": "show_hub"
+      },
+      {
+        "cmd": "set_slide",
+        "slide": "ev_adv_dragon_youth",
+        "comment": "황금 보화 더미가 쌓인 지하 용의 동굴 입구에서 붉은 비늘의 어린 드래곤 유스가 콧김으로 불꽃을 뿜으며 기세등등하게 앞을 가로막는 장면."
+      },
+      {
+        "cmd": "open_modal_slide"
+      },
+      {
+        "cmd": "show_dialog"
+      },
+      {
+        "cmd": "set_dialog",
+        "name": "어린 드래곤 유스",
+        "mug": "dragon_youth_01",
+        "text": "크르르! 할아버지 침소에 함부로 발을 들이다니 겁도 없는 인간 꼬맹이로군! 내 불길부터 뚫고 지나가 봐라, 아니면 통행료 200갈레온을 내놓든지!"
+      },
+      {
+        "cmd": "wait_for_dialog_touch"
+      },
+      {
+        "cmd": "add_dialog_button",
+        "text": "카드 결투로 유스를 꺾고 안쪽 석실 진입",
+        "trigger_id": "adv_west_dragon_fight"
+      },
+      {
+        "cmd": "add_dialog_button",
+        "text": "통행료 200갈레온을 내고 물러난다",
+        "trigger_id": "adv_west_dragon_pay"
+      }
+    ]
+  },
+  {
+    "id": "adv_west_dragon_fight",
+    "action": [
+      {
+        "cmd": "close_modal_slide"
+      },
+      {
+        "cmd": "hide_dialog"
+      },
+      {
+        "cmd": "open_full_modal_adventure"
+      },
+      {
+        "cmd": "run_if",
+        "condition": "_adventure_result == 1",
+        "trigger_id_true": "adv_west_dragon_youth_win",
+        "trigger_id_false": "set_idle"
+      }
+    ]
+  },
+  {
+    "id": "adv_west_dragon_youth_win",
+    "action": [
+      {
+        "cmd": "set_var",
+        "var": "dragon_lair_visits",
+        "val": "dragon_lair_visits + 1"
+      },
+      {
+        "cmd": "set_var",
+        "var": "dragon_youth_defeated",
+        "val": 1
+      },
+      {
+        "cmd": "run_if",
+        "condition": "_grade >= 5 && _chm >= 65 && dragon_lair_visits >= 2",
+        "trigger_id_true": "adv_west_dragon_grandpa",
+        "trigger_id_false": "set_idle"
+      }
+    ]
+  },
+  {
+    "id": "adv_west_dragon_grandpa",
+    "action": [
+      {
+        "cmd": "set_system_var",
+        "var": "_mood",
+        "val": "'smile'"
+      },
+      {
+        "cmd": "show_stand"
+      },
+      {
+        "cmd": "set_slide",
+        "slide": "ev_adv_dragon_grandpa_dress",
+        "comment": "프린세스 메이커2 노룡 그랑파 오마주 컷신! 산처럼 거대하고 인자한 은백색 장로 드래곤이 영롱하게 빛나는 은청색 드래곤 비늘 드레스와 금화 더미를 카리나 말포이 앞에 선물로 내려놓는 명장면."
+      },
+      {
+        "cmd": "open_modal_slide"
+      },
+      {
+        "cmd": "show_dialog"
+      },
+      {
+        "cmd": "set_dialog",
+        "name": "장로 드래곤 그랑파",
+        "mug": "dragon_grandpa_01",
+        "text": "허허허… 오랜 세월 잠들어 있었건만 이토록 기품 있고 어여쁜 인간 아가씨는 실로 오랜만이구나. 내 손자 녀석의 코까지 납작하게 눌러주다니 기특하기 짝이 없어! 자, 내 젊은 날의 비늘로 짠 옷과 용돈을 선물하마!"
+      },
+      {
+        "cmd": "wait_for_dialog_touch"
+      },
+      {
+        "cmd": "set_dialog",
+        "name": "카리나 말포이",
+        "mug": "karina_smile",
+        "text": "세상에… 어떤 주문도 튕겨낼 것 같은 은청색 드래곤 비늘 드레스잖아! 어머, 할아버님(?) 안목이 정말 훌륭하시네요! 포터, 금화 주머니도 터지려고 해!"
+      },
+      {
+        "cmd": "wait_for_dialog_touch"
+      },
+      {
+        "cmd": "run_if",
+        "condition": "has_dragon_scale_dress != 1",
+        "trigger_id_true": "adv_west_dragon_dress_grant"
+      },
+      {
+        "cmd": "set_system_var",
+        "var": "_coin",
+        "val": "_coin + (_chm * 5)"
+      },
+      {
+        "cmd": "close_modal_slide"
+      },
+      {
+        "cmd": "hide_dialog"
+      },
+      {
+        "cmd": "run",
+        "trigger_id": "set_idle"
+      }
+    ]
+  },
+  {
+    "id": "adv_west_dragon_dress_grant",
+    "action": [
+      {
+        "cmd": "set_var",
+        "var": "has_dragon_scale_dress",
+        "val": 1
+      },
+      {
+        "cmd": "add_item",
+        "item": "dragon_scale_dress",
+        "tab": "cloth"
+      },
+      {
+        "cmd": "set_system_var",
+        "var": "_sta",
+        "val": "_sta + 20"
+      },
+      {
+        "cmd": "set_system_var",
+        "var": "_chm",
+        "val": "_chm + 20"
+      }
+    ]
+  },
+  {
+    "id": "adv_west_dragon_pay",
+    "action": [
+      {
+        "cmd": "set_system_var",
+        "var": "_coin",
+        "val": "_coin - 200"
+      },
+      {
+        "cmd": "close_modal_slide"
+      },
+      {
+        "cmd": "hide_dialog"
+      },
+      {
+        "cmd": "run",
+        "trigger_id": "set_idle"
+      }
+    ]
+  },
+  {
+    "id": "adv_west_parseltongue",
+    "action": [
+      {
+        "cmd": "run_if",
+        "condition": "_affection < 60",
+        "trigger_id_true": "adv_node_skip",
+        "trigger_id_false": "adv_west_parseltongue_main"
+      }
+    ]
+  },
+  {
+    "id": "adv_west_parseltongue_main",
+    "action": [
+      {
+        "cmd": "hide_control"
+      },
+      {
+        "cmd": "set_background",
+        "background": "dorm"
+      },
+      {
+        "cmd": "set_system_var",
+        "var": "_mood",
+        "val": "'neutral'"
+      },
+      {
+        "cmd": "show_stand"
+      },
+      {
+        "cmd": "show_hub"
+      },
+      {
+        "cmd": "set_slide",
+        "slide": "ev_adv_parseltongue_door",
+        "comment": "일곱 마리 청동 뱀이 얽힌 지하 비밀 석문 앞에서 해리가 파셀통그를 속삭여 자물쇠가 스르르 열리고, 옆에 선 카리나가 눈을 크게 뜨고 해리를 바라보는 놀라운 순간."
+      },
+      {
+        "cmd": "open_modal_slide"
+      },
+      {
+        "cmd": "show_dialog"
+      },
+      {
+        "cmd": "set_dialog",
+        "name": "카리나 말포이",
+        "mug": "karina_default",
+        "text": "(석문의 뱀 문양 앞에서 해리의 입술로부터 스스스— 하는 뱀의 언어가 흘러나오자 숨겨진 보물고가 열린다!) …잠깐만, 포터!! 너 방금… 살라자르 슬리데린의 후예만 할 수 있다는 '파셀통그'를 한 거야?! 그리핀도르인 네가 대체 어떻게…?!"
+      },
+      {
+        "cmd": "wait_for_dialog_touch"
+      },
+      {
+        "cmd": "set_system_var",
+        "var": "_mood",
+        "val": "'smile'"
+      },
+      {
+        "cmd": "set_dialog",
+        "name": "카리나 말포이",
+        "mug": "karina_smile",
+        "text": "하아… 진짜 넌 알면 알수록 정체불명인 서기라니까! 비밀 투성이인 녀석… 일단 저 안의 슬리데린 비전 카드부터 챙기고 나중에 차 마시면서 추궁할 거야!"
+      },
+      {
+        "cmd": "wait_for_dialog_touch"
+      },
+      {
+        "cmd": "set_system_var",
+        "var": "_coin",
+        "val": "_coin + 300"
+      },
+      {
+        "cmd": "add_item",
+        "item": "basilisk_gaze_card",
+        "tab": "magic"
+      },
+      {
+        "cmd": "set_system_var",
+        "var": "_affection",
+        "val": "_affection + 5"
+      },
+      {
+        "cmd": "close_modal_slide"
+      },
+      {
+        "cmd": "hide_dialog"
+      },
+      {
+        "cmd": "set_var",
+        "var": "fired_adv_west_parseltongue",
+        "val": 1
+      },
+      {
+        "cmd": "run_if",
+        "condition": "claimed_sang_gladius != 1",
+        "trigger_id_true": "sys_grant_sang_gladius"
+      },
+      {
+        "cmd": "run",
+        "trigger_id": "set_idle"
+      }
+    ]
+  },
+  {
+    "id": "adv_west_cat_sith",
+    "action": [
+      {
+        "cmd": "run_if",
+        "condition": "has_cats_eye_gem != 1",
+        "trigger_id_true": "adv_node_skip",
+        "trigger_id_false": "adv_west_cat_sith_main"
+      }
+    ]
+  },
+  {
+    "id": "adv_west_cat_sith_main",
+    "action": [
+      {
+        "cmd": "hide_control"
+      },
+      {
+        "cmd": "set_background",
+        "background": "dorm"
+      },
+      {
+        "cmd": "set_system_var",
+        "var": "_mood",
+        "val": "'smile'"
+      },
+      {
+        "cmd": "show_stand"
+      },
+      {
+        "cmd": "show_hub"
+      },
+      {
+        "cmd": "set_slide",
+        "slide": "ev_adv_cat_sith",
+        "comment": "가슴에 흰 반점이 있는 신비한 검은 요정 고양이 캣시가 묘안석 보석을 안고 기뻐하며 카리나의 주변에 반짝이는 은빛 축복 가루를 뿌려주는 귀여운 장면."
+      },
+      {
+        "cmd": "open_modal_slide"
+      },
+      {
+        "cmd": "show_dialog"
+      },
+      {
+        "cmd": "set_dialog",
+        "name": "유령 고양이 캣시",
+        "mug": "catsith_01",
+        "text": "야옹~ 내가 가장 아끼던 눈동자 보석을 가져왔냥! 보답으로 아가씨의 몸매 균형을 가장 이상적인 황금 비율로 다듬어주고 날렵한 고양이의 반사신경을 선물하겠다냥!"
+      },
+      {
+        "cmd": "wait_for_dialog_touch"
+      },
+      {
+        "cmd": "set_dialog",
+        "name": "카리나 말포이",
+        "mug": "karina_smile",
+        "text": "어머, 온몸의 붓기와 피로가 싹 빠지면서 몸이 깃털처럼 가벼워졌어! 드레스 핏이 훨씬 더 살아나겠는걸?"
+      },
+      {
+        "cmd": "wait_for_dialog_touch"
+      },
+      {
+        "cmd": "set_system_var",
+        "var": "_chm",
+        "val": "_chm + 15"
+      },
+      {
+        "cmd": "set_system_var",
+        "var": "_sta",
+        "val": "_sta + 10"
+      },
+      {
+        "cmd": "set_system_var",
+        "var": "_fatigue",
+        "val": "_fatigue - 20"
+      },
+      {
+        "cmd": "set_var",
+        "var": "catsith_turn1_draw_passive",
+        "val": 1
+      },
+      {
+        "cmd": "set_var",
+        "var": "has_cats_eye_gem",
+        "val": 0
+      },
+      {
+        "cmd": "set_var",
+        "var": "consume_cats_eye_gem",
+        "val": 1
+      },
+      {
+        "cmd": "close_modal_slide"
+      },
+      {
+        "cmd": "hide_dialog"
+      },
+      {
+        "cmd": "set_var",
+        "var": "fired_adv_west_cat_sith",
+        "val": 1
+      },
+      {
+        "cmd": "run",
+        "trigger_id": "set_idle"
+      }
+    ]
+  },
+  {
+    "id": "adv_west_smuggler",
+    "action": [
+      {
+        "cmd": "hide_control"
+      },
+      {
+        "cmd": "set_background",
+        "background": "dorm"
+      },
+      {
+        "cmd": "set_system_var",
+        "var": "_mood",
+        "val": "'neutral'"
+      },
+      {
+        "cmd": "show_stand"
+      },
+      {
+        "cmd": "show_hub"
+      },
+      {
+        "cmd": "set_slide",
+        "slide": "ev_adv_smuggler",
+        "comment": "지하 비밀통로 모퉁이에서 큼직한 장물 보따리를 짊어진 복면 밀수 도굴꾼과 딱 마주쳐 긴장감이 흐르는 장면."
+      },
+      {
+        "cmd": "open_modal_slide"
+      },
+      {
+        "cmd": "show_dialog"
+      },
+      {
+        "cmd": "set_dialog",
+        "name": "도비",
+        "mug": "dobby_01",
+        "text": "좁은 비밀통로 모퉁이에서 보따리를 짊어진 밀수 도굴꾼과 딱 마주쳤어요!"
+      },
+      {
+        "cmd": "wait_for_dialog_touch"
+      },
+      {
+        "cmd": "add_dialog_button",
+        "text": "정당한 가격에 흥정해 유물 구매 (150G)",
+        "trigger_id": "adv_west_smuggler_buy"
+      },
+      {
+        "cmd": "add_dialog_button",
+        "text": "지팡이로 위협해 물건과 금화를 강탈한다",
+        "trigger_id": "adv_west_smuggler_rob"
+      }
+    ]
+  },
+  {
+    "id": "adv_west_smuggler_buy",
+    "action": [
+      {
+        "cmd": "set_system_var",
+        "var": "_coin",
+        "val": "_coin - 150"
+      },
+      {
+        "cmd": "set_var",
+        "var": "random_rare_relic_gain",
+        "val": 1
+      },
+      {
+        "cmd": "close_modal_slide"
+      },
+      {
+        "cmd": "hide_dialog"
+      },
+      {
+        "cmd": "run",
+        "trigger_id": "set_idle"
+      }
+    ]
+  },
+  {
+    "id": "adv_west_smuggler_rob",
+    "action": [
+      {
+        "cmd": "set_system_var",
+        "var": "_mood",
+        "val": "'smile'"
+      },
+      {
+        "cmd": "show_dialog"
+      },
+      {
+        "cmd": "set_dialog",
+        "name": "카리나 말포이",
+        "mug": "karina_smile",
+        "text": "어차피 훔친 장물이잖아? 압수하는 셈 치고 우리가 갖자고!"
+      },
+      {
+        "cmd": "wait_for_dialog_touch"
+      },
+      {
+        "cmd": "set_system_var",
+        "var": "_coin",
+        "val": "_coin + 250"
+      },
+      {
+        "cmd": "set_system_var",
+        "var": "_madness",
+        "val": "_madness + 25"
+      },
+      {
+        "cmd": "set_system_var",
+        "var": "_mor",
+        "val": "_mor - 20"
+      },
+      {
+        "cmd": "set_var",
+        "var": "robbery_count",
+        "val": "robbery_count + 1"
+      },
+      {
+        "cmd": "close_modal_slide"
+      },
+      {
+        "cmd": "hide_dialog"
+      },
+      {
+        "cmd": "run",
+        "trigger_id": "set_idle"
+      }
+    ]
+  },
+  {
+    "id": "adv_west_elite_cursed_armor",
+    "action": [
+      {
+        "cmd": "hide_control"
+      },
+      {
+        "cmd": "set_background",
+        "background": "dorm"
+      },
+      {
+        "cmd": "hide_dialog"
+      },
+      {
+        "cmd": "open_full_modal_adventure"
+      },
+      {
+        "cmd": "run_if",
+        "condition": "_adventure_result == 1",
+        "trigger_id_true": "adv_west_armor_win",
+        "trigger_id_false": "set_idle"
+      }
+    ]
+  },
+  {
+    "id": "adv_west_armor_win",
+    "action": [
+      {
+        "cmd": "set_system_var",
+        "var": "_mood",
+        "val": "'smile'"
+      },
+      {
+        "cmd": "show_stand"
+      },
+      {
+        "cmd": "set_slide",
+        "slide": "ev_adv_cursed_armor",
+        "comment": "지하 회랑 바닥에 요란한 소리와 함께 무너져 내린 살아 움직이는 마법 판금 갑옷 잔해에서 푸른 마력이 깃든 흉갑 조각을 주워 드는 카리나."
+      },
+      {
+        "cmd": "open_modal_slide"
+      },
+      {
+        "cmd": "show_dialog"
+      },
+      {
+        "cmd": "set_dialog",
+        "name": "카리나 말포이",
+        "mug": "karina_smile",
+        "text": "단단하기만 한 고철 덩어리들! 마력이 깃든 이 흉갑 조각은 우리 방어 유물로 재활용하면 딱이겠어!"
+      },
+      {
+        "cmd": "wait_for_dialog_touch"
+      },
+      {
+        "cmd": "set_var",
+        "var": "eval_duel",
+        "val": "eval_duel + 20"
+      },
+      {
+        "cmd": "add_item",
+        "item": "enchanted_plate_shard",
+        "tab": "relic"
+      },
+      {
+        "cmd": "close_modal_slide"
+      },
+      {
+        "cmd": "hide_dialog"
+      },
+      {
+        "cmd": "run",
+        "trigger_id": "set_idle"
+      }
+    ]
+  },
+  {
+    "id": "adv_west_boss_basilisk",
+    "action": [
+      {
+        "cmd": "hide_control"
+      },
+      {
+        "cmd": "set_background",
+        "background": "dorm"
+      },
+      {
+        "cmd": "set_system_var",
+        "var": "_mood",
+        "val": "'angry'"
+      },
+      {
+        "cmd": "show_stand"
+      },
+      {
+        "cmd": "show_hub"
+      },
+      {
+        "cmd": "set_slide",
+        "slide": "ev_adv_boss_basilisk",
+        "comment": "거대한 뱀 석상이 늘어선 비밀의 방 지하 신전에서 바실리스크의 거대한 환영이 솟아오르고, 손거울로 시야각을 비추는 해리와 등 맞대고 최대 출력 마법을 쏘아 올리는 카리나."
+      },
+      {
+        "cmd": "open_modal_slide"
+      },
+      {
+        "cmd": "show_dialog"
+      },
+      {
+        "cmd": "set_dialog",
+        "name": "카리나 말포이",
+        "mug": "karina_angry",
+        "text": "눈을 직접 마주치면 안 돼, 포터! 네가 거울 각도로 위치를 불러주면 내가 그 자리로 최대 출력 마법을 꽂아 넣을게! 간다!!"
+      },
+      {
+        "cmd": "wait_for_dialog_touch"
+      },
+      {
+        "cmd": "close_modal_slide"
+      },
+      {
+        "cmd": "hide_dialog"
+      },
+      {
+        "cmd": "open_full_modal_adventure"
+      },
+      {
+        "cmd": "run_if",
+        "condition": "_adventure_result == 1",
+        "trigger_id_true": "adv_west_boss_win",
+        "trigger_id_false": "set_idle"
+      }
+    ]
+  },
+  {
+    "id": "adv_west_boss_win",
+    "action": [
+      {
+        "cmd": "set_system_var",
+        "var": "_mood",
+        "val": "'smile'"
+      },
+      {
+        "cmd": "show_stand"
+      },
+      {
+        "cmd": "set_slide",
+        "slide": "ev_adv_boss_basilisk",
+        "comment": "소멸하는 바실리스크 환영 너머로 은백색으로 빛나는 바실리스크의 송곳니 유물을 손에 넣은 카리나와 환호하는 도비."
+      },
+      {
+        "cmd": "open_modal_slide"
+      },
+      {
+        "cmd": "show_dialog"
+      },
+      {
+        "cmd": "set_dialog",
+        "name": "도비",
+        "mug": "dobby_01",
+        "text": "대단해요!! 서부 지하 미궁의 최강 수호 환영마저 아가씨 발밑에 쓰러졌어요!!"
+      },
+      {
+        "cmd": "wait_for_dialog_touch"
+      },
+      {
+        "cmd": "set_var",
+        "var": "eval_magic",
+        "val": "eval_magic + 35"
+      },
+      {
+        "cmd": "set_var",
+        "var": "eval_duel",
+        "val": "eval_duel + 35"
+      },
+      {
+        "cmd": "set_system_var",
+        "var": "_coin",
+        "val": "_coin + 500"
+      },
+      {
+        "cmd": "add_item",
+        "item": "basilisk_fang",
+        "tab": "relic"
+      },
+      {
+        "cmd": "set_var",
+        "var": "any_boss_cleared_once",
+        "val": 1
+      },
+      {
+        "cmd": "close_modal_slide"
+      },
+      {
+        "cmd": "hide_dialog"
+      },
+      {
+        "cmd": "set_var",
+        "var": "fired_adv_west_boss_basilisk",
+        "val": 1
+      },
+      {
+        "cmd": "run",
+        "trigger_id": "set_idle"
+      }
+    ]
+  },
+  {
+    "id": "adv_north_ancient_library",
+    "action": [
+      {
+        "cmd": "hide_control"
+      },
+      {
+        "cmd": "set_background",
+        "background": "empty_office"
+      },
+      {
+        "cmd": "set_system_var",
+        "var": "_mood",
+        "val": "'smile'"
+      },
+      {
+        "cmd": "show_stand"
+      },
+      {
+        "cmd": "show_hub"
+      },
+      {
+        "cmd": "set_slide",
+        "slide": "ev_adv_ancient_library",
+        "comment": "북부 고대 유적의 공중 부양 서고에서 빛나는 황금 마법서들이 펼쳐지며 고대 주문 지식이 금빛 문자열이 되어 눈을 감은 카리나에게 스며드는 신비로운 장면."
+      },
+      {
+        "cmd": "open_modal_slide"
+      },
+      {
+        "cmd": "show_dialog"
+      },
+      {
+        "cmd": "set_dialog",
+        "name": "카리나 말포이",
+        "mug": "karina_smile",
+        "text": "이봐, 포터. 여기 고서들, 그냥 읽는 게 아니라 마법으로 내용을 직접 주입하는 방식이야. 잠깐만 눈 감아 봐… 어머, 고대 주문들이 한꺼번에 이해되기 시작했어!"
+      },
+      {
+        "cmd": "wait_for_dialog_touch"
+      },
+      {
+        "cmd": "set_system_var",
+        "var": "_int",
+        "val": "_int + 15"
+      },
+      {
+        "cmd": "set_var",
+        "var": "eval_magic",
+        "val": "eval_magic + 10"
+      },
+      {
+        "cmd": "set_var",
+        "var": "upgrade_all_basic_cards",
+        "val": 1
+      },
+      {
+        "cmd": "close_modal_slide"
+      },
+      {
+        "cmd": "hide_dialog"
+      },
+      {
+        "cmd": "run_if",
+        "condition": "claimed_ancient_rune_ward != 1",
+        "trigger_id_true": "sys_grant_ancient_rune_ward"
+      },
+      {
+        "cmd": "run",
+        "trigger_id": "set_idle"
+      }
+    ]
+  },
+  {
+    "id": "adv_north_mirror_erised",
+    "action": [
+      {
+        "cmd": "hide_control"
+      },
+      {
+        "cmd": "set_background",
+        "background": "empty_office"
+      },
+      {
+        "cmd": "set_system_var",
+        "var": "_mood",
+        "val": "'neutral'"
+      },
+      {
+        "cmd": "show_stand"
+      },
+      {
+        "cmd": "show_hub"
+      },
+      {
+        "cmd": "set_slide",
+        "slide": "ev_adv_mirror_erised",
+        "comment": "천장까지 닿을 듯 거대하고 고풍스러운 황금 테두리의 소망의 거울(소망을 비추는 거울) 앞에 멈춰 선 카리나 말포이와 해리 포터."
+      },
+      {
+        "cmd": "open_modal_slide"
+      },
+      {
+        "cmd": "show_dialog"
+      },
+      {
+        "cmd": "set_dialog",
+        "name": "카리나 말포이",
+        "mug": "karina_default",
+        "text": "이 거대한 거울은 뭐지…? '마음속 가장 깊고 간절한 소망을 비추는 거울'이라고 적혀 있어."
+      },
+      {
+        "cmd": "wait_for_dialog_touch"
+      },
+      {
+        "cmd": "add_dialog_button",
+        "text": "카리나가 거울 속에서 진짜 소망을 보게 한다",
+        "trigger_id": "adv_north_erised_look"
+      },
+      {
+        "cmd": "add_dialog_button",
+        "text": "손을 꼭 잡고 미소 지으며 거울을 지나친다",
+        "trigger_id": "adv_north_erised_hold_hand"
+      }
+    ]
+  },
+  {
+    "id": "adv_north_erised_look",
+    "action": [
+      {
+        "cmd": "set_system_var",
+        "var": "_mood",
+        "val": "'angry'"
+      },
+      {
+        "cmd": "set_slide",
+        "slide": "ev_adv_erised_blush",
+        "comment": "소망의 거울 표면에 성인이 된 해리와 다정하게 팔짱을 낀 채 웨딩 티아라(혹은 장관 정장)를 입고 환하게 웃는 미래의 모습이 어렴풋이 비치자, 귀까지 새빨개진 카리나가 양팔을 벌려 거울을 허둥지둥 가리는 사랑스러운 장면."
+      },
+      {
+        "cmd": "show_dialog"
+      },
+      {
+        "cmd": "set_dialog",
+        "name": "카리나 말포이",
+        "mug": "karina_angry",
+        "text": "(거울 속에 어른이 된 해리 포터의 팔짱을 낀 채 행복하게 웃는 자신의 모습이 비치자, 화들짝 놀라 두 팔로 거울 앞을 가로막는다!) 보, 보지 마!! 한 발짝도 가까이 오지 마, 포터!!"
+      },
+      {
+        "cmd": "wait_for_dialog_touch"
+      },
+      {
+        "cmd": "set_dialog",
+        "name": "카리나 말포이",
+        "mug": "karina_angry",
+        "text": "거울에는… 그, 그냥 내가 마법부 장관이 돼서 너한테 평생 월급 안 주고 부려먹는 미래가 비쳤을 뿐이거든?! 아, 아무튼 그런 거니까 절대 들여다보지 마!!"
+      },
+      {
+        "cmd": "wait_for_dialog_touch"
+      },
+      {
+        "cmd": "set_system_var",
+        "var": "_chm",
+        "val": "_chm + 20"
+      },
+      {
+        "cmd": "set_system_var",
+        "var": "_stress",
+        "val": 0
+      },
+      {
+        "cmd": "set_system_var",
+        "var": "_affection",
+        "val": "_affection + 10"
+      },
+      {
+        "cmd": "run",
+        "trigger_id": "adv_north_erised_end"
+      }
+    ]
+  },
+  {
+    "id": "adv_north_erised_hold_hand",
+    "action": [
+      {
+        "cmd": "set_system_var",
+        "var": "_mood",
+        "val": "'smile'"
+      },
+      {
+        "cmd": "show_dialog"
+      },
+      {
+        "cmd": "set_dialog",
+        "name": "카리나 말포이",
+        "mug": "karina_smile",
+        "text": "(자신의 손을 단단히 감싸 쥔 해리의 현실의 온기를 느낀 카리나가, 거울 대신 눈앞의 해리를 바라보며 살포시 미소 짓는다.) …그래, 가짜 거울 따위 안 봐도 돼. 내가 원하는 미래는… 지금 내 손 잡고 있는 네 옆에서 직접 만들어갈 거니까."
+      },
+      {
+        "cmd": "wait_for_dialog_touch"
+      },
+      {
+        "cmd": "set_system_var",
+        "var": "_affection",
+        "val": "_affection + 15"
+      },
+      {
+        "cmd": "set_system_var",
+        "var": "_mor",
+        "val": "_mor + 15"
+      },
+      {
+        "cmd": "run",
+        "trigger_id": "adv_north_erised_end"
+      }
+    ]
+  },
+  {
+    "id": "adv_north_erised_end",
+    "action": [
+      {
+        "cmd": "close_modal_slide"
+      },
+      {
+        "cmd": "hide_dialog"
+      },
+      {
+        "cmd": "set_var",
+        "var": "fired_adv_north_mirror_erised",
+        "val": 1
+      },
+      {
+        "cmd": "run",
+        "trigger_id": "set_idle"
+      }
+    ]
+  },
+  {
+    "id": "adv_north_holy_font",
+    "action": [
+      {
+        "cmd": "hide_control"
+      },
+      {
+        "cmd": "set_background",
+        "background": "empty_office"
+      },
+      {
+        "cmd": "set_system_var",
+        "var": "_mood",
+        "val": "'neutral'"
+      },
+      {
+        "cmd": "show_stand"
+      },
+      {
+        "cmd": "show_hub"
+      },
+      {
+        "cmd": "set_slide",
+        "slide": "ev_adv_holy_font",
+        "comment": "북부 유적 성당 한가운데에서 맑은 은빛 생명수가 흘러넘치는 고대 창립자들의 백대리석 정화 성수대."
+      },
+      {
+        "cmd": "open_modal_slide"
+      },
+      {
+        "cmd": "show_dialog"
+      },
+      {
+        "cmd": "set_dialog",
+        "name": "도비",
+        "mug": "dobby_01",
+        "text": "맑은 은빛 샘물이 흐르는 고대 창립자들의 정화 성수대를 발견했어요!"
+      },
+      {
+        "cmd": "wait_for_dialog_touch"
+      },
+      {
+        "cmd": "add_dialog_button",
+        "text": "헌금 100G를 바쳐 모든 저주 카드 일괄 정화",
+        "trigger_id": "adv_north_holy_cleanse"
+      },
+      {
+        "cmd": "add_dialog_button",
+        "text": "그냥 지나친다",
+        "trigger_id": "adv_node_skip"
+      }
+    ]
+  },
+  {
+    "id": "adv_north_holy_cleanse",
+    "action": [
+      {
+        "cmd": "set_system_var",
+        "var": "_coin",
+        "val": "_coin - 100"
+      },
+      {
+        "cmd": "set_system_var",
+        "var": "_madness",
+        "val": "_madness - 20"
+      },
+      {
+        "cmd": "set_var",
+        "var": "remove_all_curse_cards",
+        "val": 1
+      },
+      {
+        "cmd": "close_modal_slide"
+      },
+      {
+        "cmd": "hide_dialog"
+      },
+      {
+        "cmd": "run",
+        "trigger_id": "set_idle"
+      }
+    ]
+  },
+  {
+    "id": "adv_north_elite_dementor",
+    "action": [
+      {
+        "cmd": "hide_control"
+      },
+      {
+        "cmd": "set_background",
+        "background": "empty_office"
+      },
+      {
+        "cmd": "hide_dialog"
+      },
+      {
+        "cmd": "open_full_modal_adventure"
+      },
+      {
+        "cmd": "run_if",
+        "condition": "_adventure_result == 1",
+        "trigger_id_true": "adv_north_dementor_win",
+        "trigger_id_false": "set_idle"
+      }
+    ]
+  },
+  {
+    "id": "adv_north_dementor_win",
+    "action": [
+      {
+        "cmd": "set_system_var",
+        "var": "_mood",
+        "val": "'smile'"
+      },
+      {
+        "cmd": "show_stand"
+      },
+      {
+        "cmd": "set_slide",
+        "slide": "ev_promo_dada_patronus",
+        "comment": "얼어붙은 북부 유적 회랑에서 디멘터의 검은 망토 그림자를 눈부신 은빛 수호령의 빛으로 단숨에 몰아내는 카리나 말포이."
+      },
+      {
+        "cmd": "open_modal_slide"
+      },
+      {
+        "cmd": "show_dialog"
+      },
+      {
+        "cmd": "set_dialog",
+        "name": "카리나 말포이",
+        "mug": "karina_smile",
+        "text": "내 행복한 기억들은 네 따위가 빨아먹을 수 없어! 포터랑 쌓은 시간이 얼마나 단단한 줄 알아?!"
+      },
+      {
+        "cmd": "wait_for_dialog_touch"
+      },
+      {
+        "cmd": "set_system_var",
+        "var": "_mag",
+        "val": "_mag + 20"
+      },
+      {
+        "cmd": "set_var",
+        "var": "eval_magic",
+        "val": "eval_magic + 20"
+      },
+      {
+        "cmd": "add_item",
+        "item": "silver_patronus_crystal",
+        "tab": "relic"
+      },
+      {
+        "cmd": "close_modal_slide"
+      },
+      {
+        "cmd": "hide_dialog"
+      },
+      {
+        "cmd": "run_if",
+        "condition": "claimed_expecto_patronum != 1",
+        "trigger_id_true": "sys_grant_expecto_patronum"
+      },
+      {
+        "cmd": "run",
+        "trigger_id": "set_idle"
+      }
+    ]
+  },
+  {
+    "id": "adv_north_bounty_castille",
+    "action": [
+      {
+        "cmd": "hide_control"
+      },
+      {
+        "cmd": "set_background",
+        "background": "empty_office"
+      },
+      {
+        "cmd": "set_system_var",
+        "var": "_mood",
+        "val": "'angry'"
+      },
+      {
+        "cmd": "show_stand"
+      },
+      {
+        "cmd": "show_hub"
+      },
+      {
+        "cmd": "set_slide",
+        "slide": "ev_adv_bounty_castille",
+        "comment": "무너진 북부 탑 폐허 위에서 일급 수배 흑마법사 카스티유가 검푸른 번개 저주를 내리꽂으려 하고 카리나가 정면에서 마력을 격돌시키는 클라이맥스 결투 장면."
+      },
+      {
+        "cmd": "open_modal_slide"
+      },
+      {
+        "cmd": "show_dialog"
+      },
+      {
+        "cmd": "set_dialog",
+        "name": "흑마법사 카스티유",
+        "mug": "castille_01",
+        "text": "호그와트 애송이들이 내 은신처까지 기어들어 오다니, 산 채로 돌아갈 생각 마라!"
+      },
+      {
+        "cmd": "wait_for_dialog_touch"
+      },
+      {
+        "cmd": "close_modal_slide"
+      },
+      {
+        "cmd": "hide_dialog"
+      },
+      {
+        "cmd": "open_full_modal_adventure"
+      },
+      {
+        "cmd": "run_if",
+        "condition": "_adventure_result == 1",
+        "trigger_id_true": "adv_north_castille_win",
+        "trigger_id_false": "adv_east_banazard_lose_check"
+      }
+    ]
+  },
+  {
+    "id": "adv_north_castille_win",
+    "action": [
+      {
+        "cmd": "set_system_var",
+        "var": "_mood",
+        "val": "'smile'"
+      },
+      {
+        "cmd": "show_stand"
+      },
+      {
+        "cmd": "set_slide",
+        "slide": "ev_adv_bounty_castille",
+        "comment": "지팡이를 빼앗기고 제압된 일급 흑마법사 카스티유 앞에서 승리의 미소를 짓는 카리나 말포이."
+      },
+      {
+        "cmd": "open_modal_slide"
+      },
+      {
+        "cmd": "show_dialog"
+      },
+      {
+        "cmd": "set_dialog",
+        "name": "카리나 말포이",
+        "mug": "karina_smile",
+        "text": "오러들도 놓친 일급 수배범을 내 손으로 잡았어! 마법부 장관님이 직접 상패 들고 달려오시겠는데?!"
+      },
+      {
+        "cmd": "wait_for_dialog_touch"
+      },
+      {
+        "cmd": "set_system_var",
+        "var": "_coin",
+        "val": "_coin + 1000"
+      },
+      {
+        "cmd": "set_var",
+        "var": "eval_duel",
+        "val": "eval_duel + 40"
+      },
+      {
+        "cmd": "set_var",
+        "var": "eval_magic",
+        "val": "eval_magic + 40"
+      },
+      {
+        "cmd": "set_system_var",
+        "var": "_cha",
+        "val": "_cha + 15"
+      },
+      {
+        "cmd": "set_var",
+        "var": "bounty_castille_captured",
+        "val": 1
+      },
+      {
+        "cmd": "close_modal_slide"
+      },
+      {
+        "cmd": "hide_dialog"
+      },
+      {
+        "cmd": "set_var",
+        "var": "fired_adv_north_bounty_castille",
+        "val": 1
+      },
+      {
+        "cmd": "run",
+        "trigger_id": "set_idle"
+      }
+    ]
+  },
+  {
+    "id": "adv_north_boss_academia",
+    "action": [
+      {
+        "cmd": "hide_control"
+      },
+      {
+        "cmd": "set_background",
+        "background": "empty_office"
+      },
+      {
+        "cmd": "set_system_var",
+        "var": "_mood",
+        "val": "'neutral'"
+      },
+      {
+        "cmd": "show_stand"
+      },
+      {
+        "cmd": "show_hub"
+      },
+      {
+        "cmd": "set_slide",
+        "slide": "ev_adv_boss_academia",
+        "comment": "호그와트 최심부 성역 문 앞을 지키는 거대한 황금·백석 수호 기사 석상이 푸른 룬 문자 눈을 빛내며 검을 들어 올리고, 카리나와 해리가 나란히 맞서는 최종 시련 장면."
+      },
+      {
+        "cmd": "open_modal_slide"
+      },
+      {
+        "cmd": "show_dialog"
+      },
+      {
+        "cmd": "set_dialog",
+        "name": "고대 수호 석상",
+        "mug": "academia_statue_01",
+        "text": "가장 깊은 성역에 당도한 도전자의 자격을 묻겠다. 그대의 지팡이와 지혜, 그리고 곁을 지키는 동반자와의 유대를 나에게 증명해 보라!"
+      },
+      {
+        "cmd": "wait_for_dialog_touch"
+      },
+      {
+        "cmd": "set_system_var",
+        "var": "_mood",
+        "val": "'smile'"
+      },
+      {
+        "cmd": "set_dialog",
+        "name": "카리나 말포이",
+        "mug": "karina_smile",
+        "text": "드디어 호그와트 최심부의 마지막 시험이야, 포터! 우리가 그동안 모은 카드와 유물의 모든 시너지를 여기에 쏟아붓자!"
+      },
+      {
+        "cmd": "wait_for_dialog_touch"
+      },
+      {
+        "cmd": "close_modal_slide"
+      },
+      {
+        "cmd": "hide_dialog"
+      },
+      {
+        "cmd": "open_full_modal_adventure"
+      },
+      {
+        "cmd": "run_if",
+        "condition": "_adventure_result == 1",
+        "trigger_id_true": "adv_north_academia_win",
+        "trigger_id_false": "set_idle"
+      }
+    ]
+  },
+  {
+    "id": "adv_north_academia_win",
+    "action": [
+      {
+        "cmd": "set_system_var",
+        "var": "_mood",
+        "val": "'smile'"
+      },
+      {
+        "cmd": "show_stand"
+      },
+      {
+        "cmd": "set_slide",
+        "slide": "ev_adv_boss_academia",
+        "comment": "무릎을 꿇고 옆으로 비켜서며 등 뒤의 눈부신 창립자의 성소 계단을 열어주는 고대 수호 석상."
+      },
+      {
+        "cmd": "open_modal_slide"
+      },
+      {
+        "cmd": "show_dialog"
+      },
+      {
+        "cmd": "set_dialog",
+        "name": "고대 수호 석상",
+        "mug": "academia_statue_01",
+        "text": "…경이롭도다. 천 년의 세월 동안 나의 모든 합을 깨뜨린 학생은 그대가 처음이니. 저 뒤편 창립자의 성소로 오르는 계단을 열겠노라!"
+      },
+      {
+        "cmd": "wait_for_dialog_touch"
+      },
+      {
+        "cmd": "set_var",
+        "var": "eval_duel",
+        "val": "eval_duel + 50"
+      },
+      {
+        "cmd": "set_var",
+        "var": "eval_magic",
+        "val": "eval_magic + 50"
+      },
+      {
+        "cmd": "set_var",
+        "var": "any_boss_cleared_once",
+        "val": 1
+      },
+      {
+        "cmd": "set_var",
+        "var": "fired_adv_north_boss_academia",
+        "val": 1
+      },
+      {
+        "cmd": "run_if",
+        "condition": "founders_sanctuary_visited != 1",
+        "trigger_id_true": "adv_north_founders_sanctuary",
+        "trigger_id_false": "adv_north_academia_finish"
+      }
+    ]
+  },
+  {
+    "id": "adv_north_academia_finish",
+    "action": [
+      {
+        "cmd": "close_modal_slide"
+      },
+      {
+        "cmd": "hide_dialog"
+      },
+      {
+        "cmd": "run",
+        "trigger_id": "set_idle"
+      }
+    ]
+  },
+  {
+    "id": "adv_north_founders_sanctuary",
+    "action": [
+      {
+        "cmd": "set_var",
+        "var": "founders_sanctuary_visited",
+        "val": 1
+      },
+      {
+        "cmd": "set_slide",
+        "slide": "ev_adv_founders_sanctuary",
+        "comment": "그리핀도르·슬리데린·래번클로·후플푸프 4대 기숙사의 스테인드글라스 빛기둥이 교차하는 태초의 마법 성소 한가운데에서 신성한 각성의 빛을 받는 카리나 말포이."
+      },
+      {
+        "cmd": "open_modal_slide"
+      },
+      {
+        "cmd": "show_dialog"
+      },
+      {
+        "cmd": "set_dialog",
+        "name": "창립자들의 메아리",
+        "mug": "gryffindor_01",
+        "text": "위대한 시련을 넘어 성소에 닿은 호그와트의 별이여. 혈통의 굴레를 넘어 스스로의 운명을 개척한 그대에게, 태초의 마법이 지닌 최상위 축복을 내리노라!"
+      },
+      {
+        "cmd": "wait_for_dialog_touch"
+      },
+      {
+        "cmd": "add_dialog_button",
+        "text": "지력 최대 각성 (+50)",
+        "trigger_id": "sanctuary_stat_int"
+      },
+      {
+        "cmd": "add_dialog_button",
+        "text": "도덕 최대 각성 (+50)",
+        "trigger_id": "sanctuary_stat_mor"
+      },
+      {
+        "cmd": "add_dialog_button",
+        "text": "체력 최대 각성 (+50)",
+        "trigger_id": "sanctuary_stat_sta"
+      },
+      {
+        "cmd": "add_dialog_button",
+        "text": "마력 최대 각성 (+50)",
+        "trigger_id": "sanctuary_stat_mag"
+      },
+      {
+        "cmd": "add_dialog_button",
+        "text": "매력 최대 각성 (+50)",
+        "trigger_id": "sanctuary_stat_chm"
+      },
+      {
+        "cmd": "add_dialog_button",
+        "text": "카리스마 최대 각성 (+50)",
+        "trigger_id": "sanctuary_stat_cha"
+      }
+    ]
+  },
+  {
+    "id": "sanctuary_stat_int",
+    "action": [
+      {
+        "cmd": "set_system_var",
+        "var": "_int",
+        "val": "_int + 50"
+      },
+      {
+        "cmd": "run",
+        "trigger_id": "sanctuary_awaken_done"
+      }
+    ]
+  },
+  {
+    "id": "sanctuary_stat_mor",
+    "action": [
+      {
+        "cmd": "set_system_var",
+        "var": "_mor",
+        "val": "_mor + 50"
+      },
+      {
+        "cmd": "run",
+        "trigger_id": "sanctuary_awaken_done"
+      }
+    ]
+  },
+  {
+    "id": "sanctuary_stat_sta",
+    "action": [
+      {
+        "cmd": "set_system_var",
+        "var": "_sta",
+        "val": "_sta + 50"
+      },
+      {
+        "cmd": "run",
+        "trigger_id": "sanctuary_awaken_done"
+      }
+    ]
+  },
+  {
+    "id": "sanctuary_stat_mag",
+    "action": [
+      {
+        "cmd": "set_system_var",
+        "var": "_mag",
+        "val": "_mag + 50"
+      },
+      {
+        "cmd": "run",
+        "trigger_id": "sanctuary_awaken_done"
+      }
+    ]
+  },
+  {
+    "id": "sanctuary_stat_chm",
+    "action": [
+      {
+        "cmd": "set_system_var",
+        "var": "_chm",
+        "val": "_chm + 50"
+      },
+      {
+        "cmd": "run",
+        "trigger_id": "sanctuary_awaken_done"
+      }
+    ]
+  },
+  {
+    "id": "sanctuary_stat_cha",
+    "action": [
+      {
+        "cmd": "set_system_var",
+        "var": "_cha",
+        "val": "_cha + 50"
+      },
+      {
+        "cmd": "run",
+        "trigger_id": "sanctuary_awaken_done"
+      }
+    ]
+  },
+  {
+    "id": "sanctuary_awaken_done",
+    "action": [
+      {
+        "cmd": "show_dialog"
+      },
+      {
+        "cmd": "set_dialog",
+        "name": "카리나 말포이",
+        "mug": "karina_smile",
+        "text": "온몸의 마력 회로가 완전히 새로운 차원으로 열린 기분이야… 포터, 나 방금 진짜 전설 속 대마녀들과 어깨를 나란히 한 거 맞지?!"
+      },
+      {
+        "cmd": "wait_for_dialog_touch"
+      },
+      {
+        "cmd": "close_modal_slide"
+      },
+      {
+        "cmd": "hide_dialog"
+      },
+      {
+        "cmd": "set_var",
+        "var": "fired_adv_north_founders_sanctuary",
+        "val": 1
+      },
+      {
+        "cmd": "run",
+        "trigger_id": "set_idle"
+      }
+    ]
+  },
+  {
+    "id": "adv_common_find_loot",
+    "action": [
+      {
+        "cmd": "hide_control"
+      },
+      {
+        "cmd": "set_system_var",
+        "var": "_mood",
+        "val": "'smile'"
+      },
+      {
+        "cmd": "show_stand"
+      },
+      {
+        "cmd": "show_hub"
+      },
+      {
+        "cmd": "set_slide",
+        "slide": "adv_forest_slide",
+        "comment": "이끼 낀 바위 틈새에서 반짝이는 마법 물약 병과 금화 주머니를 발견하고 미소 짓는 카리나 말포이."
+      },
+      {
+        "cmd": "open_modal_slide"
+      },
+      {
+        "cmd": "show_dialog"
+      },
+      {
+        "cmd": "set_dialog",
+        "name": "카리나 말포이",
+        "mug": "karina_smile",
+        "text": "잠깐 멈춰 봐, 포터! 저기 이끼 낀 바위 틈에 누군가 흘리고 간 물건이 반짝이잖아!"
+      },
+      {
+        "cmd": "wait_for_dialog_touch"
+      },
+      {
+        "cmd": "set_dialog",
+        "name": "도비",
+        "mug": "dobby_01",
+        "text": "역시 아가씨 눈썰미는 매보다 날카로워요! 마법 물약이랑 금화 주머니를 주웠어요!"
+      },
+      {
+        "cmd": "wait_for_dialog_touch"
+      },
+      {
+        "cmd": "set_system_var",
+        "var": "_coin",
+        "val": "_coin + 100"
+      },
+      {
+        "cmd": "set_var",
+        "var": "random_ground_loot_bonus",
+        "val": 1
+      },
+      {
+        "cmd": "close_modal_slide"
+      },
+      {
+        "cmd": "hide_dialog"
+      },
+      {
+        "cmd": "run",
+        "trigger_id": "set_idle"
+      }
+    ]
+  },
+  {
+    "id": "adv_common_hagrid_congrats",
+    "action": [
+      {
+        "cmd": "run_if",
+        "condition": "hagrid_congrats_done == 1 || any_boss_cleared_once != 1",
+        "trigger_id_true": "adv_node_skip",
+        "trigger_id_false": "adv_common_hagrid_main"
+      }
+    ]
+  },
+  {
+    "id": "adv_common_hagrid_main",
+    "action": [
+      {
+        "cmd": "hide_control"
+      },
+      {
+        "cmd": "set_var",
+        "var": "hagrid_congrats_done",
+        "val": 1
+      },
+      {
+        "cmd": "set_background",
+        "background": "dorm"
+      },
+      {
+        "cmd": "set_system_var",
+        "var": "_mood",
+        "val": "'smile'"
+      },
+      {
+        "cmd": "show_stand"
+      },
+      {
+        "cmd": "show_hub"
+      },
+      {
+        "cmd": "set_slide",
+        "slide": "ev_adv_hagrid_gift",
+        "comment": "창고 호실 문 앞에 찾아온 덩치 큰 해그리드가 투박한 바위 케이크 접시와 튼튼한 가죽 마법 주머니를 선물로 건네고 카리나가 난감하면서도 반갑게 웃는 장면."
+      },
+      {
+        "cmd": "open_modal_slide"
+      },
+      {
+        "cmd": "show_dialog"
+      },
+      {
+        "cmd": "set_dialog",
+        "name": "해그리드",
+        "mug": "hagrid_01",
+        "text": "허허허! 해리, 그리고 말포이 아가씨! 금지된 숲 끝자락 보스까지 거뜬히 돌고 왔다며? 1학년 때부터 창고 방에서 투닥거리더니 어느새 이렇게 든든한 모험가가 다 됐구먼유! 자, 내가 직접 구운 축하용 바위 케이크랑 튼튼한 마법 주머니니께 탐험 갈 때 요긴하게 쓰슈!"
+      },
+      {
+        "cmd": "wait_for_dialog_touch"
+      },
+      {
+        "cmd": "set_dialog",
+        "name": "카리나 말포이",
+        "mug": "karina_smile",
+        "text": "어머… 케이크는 포크가 튕겨 나갈 것 같지만… 이 마법 가방은 정말 실용적이네요! 고마워요, 해그리드!"
+      },
+      {
+        "cmd": "wait_for_dialog_touch"
+      },
+      {
+        "cmd": "set_var",
+        "var": "potion_capacity_plus_one",
+        "val": 1
+      },
+      {
+        "cmd": "set_system_var",
+        "var": "_mor",
+        "val": "_mor + 5"
+      },
+      {
+        "cmd": "set_system_var",
+        "var": "_stress",
+        "val": "_stress - 10"
+      },
+      {
+        "cmd": "close_modal_slide"
+      },
+      {
+        "cmd": "hide_dialog"
+      },
+      {
+        "cmd": "set_var",
+        "var": "fired_adv_common_hagrid_congrats",
+        "val": 1
+      },
+      {
+        "cmd": "run",
+        "trigger_id": "set_idle"
+      }
+    ]
+  },
+  {
+    "id": "sys_grant_debore",
+    "action": [
+      {
+        "cmd": "set_var",
+        "var": "claimed_debore",
+        "val": 1
+      },
+      {
+        "cmd": "add_item",
+        "item": "debore",
+        "tab": "magic"
+      }
+    ]
+  },
+  {
+    "id": "sys_grant_debore_magnum",
+    "action": [
+      {
+        "cmd": "set_var",
+        "var": "claimed_debore_magnum",
+        "val": 1
+      },
+      {
+        "cmd": "add_item",
+        "item": "debore_magnum",
+        "tab": "magic"
+      }
+    ]
+  },
+  {
+    "id": "sys_grant_anima_demonium",
+    "action": [
+      {
+        "cmd": "set_var",
+        "var": "claimed_anima_demonium",
+        "val": 1
+      },
+      {
+        "cmd": "add_item",
+        "item": "anima_demonium",
+        "tab": "magic"
+      }
+    ]
+  },
+  {
+    "id": "sys_grant_sang_gladius",
+    "action": [
+      {
+        "cmd": "set_var",
+        "var": "claimed_sang_gladius",
+        "val": 1
+      },
+      {
+        "cmd": "add_item",
+        "item": "sang_gladius",
+        "tab": "magic"
+      }
+    ]
+  },
+  {
+    "id": "sys_grant_expecto_patronum",
+    "action": [
+      {
+        "cmd": "set_var",
+        "var": "claimed_expecto_patronum",
+        "val": 1
+      },
+      {
+        "cmd": "add_item",
+        "item": "expecto_patronum_card",
+        "tab": "magic"
+      }
+    ]
+  },
+  {
+    "id": "sys_grant_hippogriff_strike",
+    "action": [
+      {
+        "cmd": "set_var",
+        "var": "claimed_hippogriff_strike",
+        "val": 1
+      },
+      {
+        "cmd": "add_item",
+        "item": "hippogriff_strike_card",
+        "tab": "magic"
+      }
+    ]
+  },
+  {
+    "id": "sys_grant_ancient_rune_ward",
+    "action": [
+      {
+        "cmd": "set_var",
+        "var": "claimed_ancient_rune_ward",
+        "val": 1
+      },
+      {
+        "cmd": "add_item",
+        "item": "ancient_rune_ward_card",
+        "tab": "magic"
+      }
+    ]
+  }
+]

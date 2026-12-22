@@ -1,0 +1,23 @@
+{
+  "hex": [
+    "intellect",
+    "stamina",
+    "magic",
+    "charisma",
+    "charm",
+    "morality"
+  ],
+  "aux": [
+    "stress",
+    "fatigue",
+    "affection"
+  ],
+  "initial": {
+    "intellect": 30,
+    "stamina": 30,
+    "magic": 30,
+    "charisma": 30,
+    "charm": 30,
+    "morality": 50
+  }
+}

@@ -1,0 +1,1359 @@
+[
+  {
+    "id": "ui_inventory",
+    "action": [
+      { "cmd": "hide_control" },
+      { "cmd": "set_system_var", "var": "_inv_tab", "val": "'cloth'" },
+      { "cmd": "set_system_var", "var": "_inv_selected_slot", "val": -1 },
+      { "cmd": "set_system_var", "var": "_inv_selected_item", "val": "null" },
+      { "cmd": "set_system_var", "var": "_inv_selected_equipped", "val": 0 },
+      { "cmd": "open_modal_inventory", "tab": "cloth" },
+      { "cmd": "show_dialog" },
+      { "cmd": "eval_chance", "var": "dobby_inv_line", "chance": 35, "multiple": 1 },
+      {
+        "cmd": "run_if",
+        "condition": "dobby_inv_line == 1",
+        "trigger_id_true": "inv_greet_dobby",
+        "trigger_id_false": "inv_greet_karina"
+      },
+      { "cmd": "run", "trigger_id": "inv_idle_buttons" }
+    ]
+  },
+  {
+    "id": "inv_greet_dobby",
+    "action": [
+      {
+        "cmd": "set_dialog",
+        "name": "도비",
+        "mug": "dobby_01",
+        "text": "서기님! 아가씨의 트렁크랑 전술 가방을 정리해 뒀어요. 살펴보실 물건을 골라 주세요!"
+      }
+    ]
+  },
+  {
+    "id": "inv_greet_karina",
+    "action": [
+      {
+        "cmd": "set_dialog",
+        "name": "카리나 말포이",
+        "mug": "karina_neutral",
+        "text": "내 트렁크 목록 좀 확인해 볼까, 포터? 지금 갈아입거나 살펴볼 물건을 골라 봐."
+      }
+    ]
+  },
+  {
+    "id": "inv_idle_buttons",
+    "action": [
+      { "cmd": "set_var", "var": "btn_idx", "val": 5 },
+      { "cmd": "set_var", "var": "btn_text", "val": "'닫기'" },
+      { "cmd": "set_var", "var": "btn_trig", "val": "'inv_close'" },
+      { "cmd": "run", "trigger_id": "add_sys_button" }
+    ]
+  },
+  {
+    "id": "inv_close",
+    "action": [
+      { "cmd": "close_modal_inventory" },
+      { "cmd": "run", "trigger_id": "set_idle" }
+    ]
+  },
+  {
+    "id": "inv_on_tab_change",
+    "action": [
+      { "cmd": "show_dialog" },
+      {
+        "cmd": "run_if",
+        "condition": "_inv_tab == 'cloth'",
+        "trigger_id_true": "inv_tab_msg_cloth",
+        "trigger_id_false": "inv_on_tab_change_chk2"
+      },
+      { "cmd": "run", "trigger_id": "inv_idle_buttons" }
+    ]
+  },
+  {
+    "id": "inv_on_tab_change_chk2",
+    "action": [
+      {
+        "cmd": "run_if",
+        "condition": "_inv_tab == 'magic'",
+        "trigger_id_true": "inv_tab_msg_magic",
+        "trigger_id_false": "inv_on_tab_change_chk3"
+      }
+    ]
+  },
+  {
+    "id": "inv_on_tab_change_chk3",
+    "action": [
+      {
+        "cmd": "run_if",
+        "condition": "_inv_tab == 'relic'",
+        "trigger_id_true": "inv_tab_msg_relic",
+        "trigger_id_false": "inv_tab_msg_valuable"
+      }
+    ]
+  },
+  {
+    "id": "inv_tab_msg_cloth",
+    "action": [
+      {
+        "cmd": "set_dialog",
+        "name": "카리나 말포이",
+        "mug": "karina_neutral",
+        "text": "의상 칸이네. 말포이의 품위는 옷매무새에서 나오는 법이지."
+      }
+    ]
+  },
+  {
+    "id": "inv_tab_msg_magic",
+    "action": [
+      {
+        "cmd": "set_dialog",
+        "name": "카리나 말포이",
+        "mug": "karina_neutral",
+        "text": "내가 익혀 둔 마법 도감이야. 여기서 익힌 주문들은 실전 탐험에서 코덱스에 새길 수 있어."
+      }
+    ]
+  },
+  {
+    "id": "inv_tab_msg_relic",
+    "action": [
+      {
+        "cmd": "set_dialog",
+        "name": "카리나 말포이",
+        "mug": "karina_neutral",
+        "text": "마법 유물이랑 보조 장비들이네. 몸에 지니고 있으면 마력이나 지력에 도움이 될 거야."
+      }
+    ]
+  },
+  {
+    "id": "inv_tab_msg_valuable",
+    "action": [
+      {
+        "cmd": "set_dialog",
+        "name": "카리나 말포이",
+        "mug": "karina_smile",
+        "text": "귀중품과 소모품 보관함이네! 급전이 필요할 땐 상점에 내다 팔아도 되겠어."
+      }
+    ]
+  },
+  {
+    "id": "inv_on_empty_click",
+    "action": [
+      { "cmd": "show_dialog" },
+      {
+        "cmd": "set_dialog",
+        "name": "카리나 말포이",
+        "mug": "karina_neutral",
+        "text": "그 칸은 비어 있잖아, 포터. 들어 있는 물건을 똑바로 골라 봐."
+      },
+      { "cmd": "run", "trigger_id": "inv_idle_buttons" }
+    ]
+  },
+  {
+    "id": "inv_locked_spell_click",
+    "action": [
+      { "cmd": "show_dialog" },
+      {
+        "cmd": "set_dialog",
+        "name": "카리나 말포이",
+        "mug": "karina_neutral",
+        "text": "아직 습득하지 못한 주문이야."
+      },
+      { "cmd": "run", "trigger_id": "inv_idle_buttons" }
+    ]
+  },
+  {
+    "id": "inv_on_item_click",
+    "action": [
+      { "cmd": "show_dialog" },
+      { "cmd": "set_var", "var": "inv_item_mode", "val": "'none'" },
+      { "cmd": "set_var", "var": "inv_item_line", "val": "''" },
+      { "cmd": "run", "trigger_id": "inv_resolve_item_info" },
+      { "cmd": "run", "trigger_id": "inv_present_choice" }
+    ]
+  },
+  {
+    "id": "inv_resolve_item_info",
+    "action": [
+      {
+        "cmd": "run_if",
+        "condition": "_inv_tab == 'magic'",
+        "trigger_id_true": "inv_info_spell_or_book",
+        "trigger_id_false": "inv_chk_uniform_1"
+      }
+    ]
+  },
+  {
+    "id": "inv_info_spell_or_book",
+    "action": [
+      {
+        "cmd": "run_if",
+        "condition": "_inv_selected_item == 2 || _inv_selected_item == '2'",
+        "trigger_id_true": "inv_info_spellbook",
+        "trigger_id_false": "inv_info_spell_dispatch"
+      }
+    ]
+  },
+  {
+    "id": "inv_info_spell_dispatch",
+    "action": [
+      { "cmd": "set_var", "var": "inv_item_mode", "val": "'view'" },
+      {
+        "cmd": "set_var",
+        "var": "inv_item_line",
+        "val": "'내 마력 회로에 기록해 둔 실전 주문이야. 모험에 나설 때 코덱스에 엮어 쓸 수 있겠어.'"
+      },
+      { "cmd": "run_if", "condition": "_inv_selected_item == 'defend'", "trigger_id_true": "inv_sp_defend" },
+      { "cmd": "run_if", "condition": "_inv_selected_item == 'strike'", "trigger_id_true": "inv_sp_strike" },
+      { "cmd": "run_if", "condition": "_inv_selected_item == 'confusion'", "trigger_id_true": "inv_sp_confusion" },
+      { "cmd": "run_if", "condition": "_inv_selected_item == 'salvio'", "trigger_id_true": "inv_sp_salvio" },
+      { "cmd": "run_if", "condition": "_inv_selected_item == 'depulso'", "trigger_id_true": "inv_sp_depulso" },
+      { "cmd": "run_if", "condition": "_inv_selected_item == 'fianto'", "trigger_id_true": "inv_sp_fianto" },
+      { "cmd": "run_if", "condition": "_inv_selected_item == 'kabe'", "trigger_id_true": "inv_sp_kabe" },
+      { "cmd": "run_if", "condition": "_inv_selected_item == 'impetus'", "trigger_id_true": "inv_sp_impetus" },
+      { "cmd": "run_if", "condition": "_inv_selected_item == 'repello'", "trigger_id_true": "inv_sp_repello" },
+      { "cmd": "run_if", "condition": "_inv_selected_item == 'desarmo'", "trigger_id_true": "inv_sp_desarmo" },
+      { "cmd": "run_if", "condition": "_inv_selected_item == 'regimen'", "trigger_id_true": "inv_sp_regimen" },
+      { "cmd": "run_if", "condition": "_inv_selected_item == 'ignis'", "trigger_id_true": "inv_sp_ignis" },
+      { "cmd": "run_if", "condition": "_inv_selected_item == 'incendio'", "trigger_id_true": "inv_sp_incendio" },
+      { "cmd": "run_if", "condition": "_inv_selected_item == 'occulum'", "trigger_id_true": "inv_sp_occulum" },
+      { "cmd": "run_if", "condition": "_inv_selected_item == 'reductor'", "trigger_id_true": "inv_sp_reductor" },
+      { "cmd": "run_if", "condition": "_inv_selected_item == 'gladius'", "trigger_id_true": "inv_sp_gladius" },
+      { "cmd": "run_if", "condition": "_inv_selected_item == 'everte'", "trigger_id_true": "inv_sp_everte" },
+      { "cmd": "run_if", "condition": "_inv_selected_item == 'sectum'", "trigger_id_true": "inv_sp_sectum" },
+      { "cmd": "run_if", "condition": "_inv_selected_item == 'descendo'", "trigger_id_true": "inv_sp_descendo" },
+      { "cmd": "run_if", "condition": "_inv_selected_item == 'frulgur'", "trigger_id_true": "inv_sp_frulgur" },
+      { "cmd": "run_if", "condition": "_inv_selected_item == 'sang_gladius'", "trigger_id_true": "inv_sp_sang_gladius" },
+      { "cmd": "run_if", "condition": "_inv_selected_item == 'quadru'", "trigger_id_true": "inv_sp_quadru" },
+      { "cmd": "run_if", "condition": "_inv_selected_item == 'ascendio'", "trigger_id_true": "inv_sp_ascendio" },
+      { "cmd": "run_if", "condition": "_inv_selected_item == 'aeternum'", "trigger_id_true": "inv_sp_aeternum" },
+      { "cmd": "run_if", "condition": "_inv_selected_item == 'sonorus'", "trigger_id_true": "inv_sp_sonorus" },
+      { "cmd": "run_if", "condition": "_inv_selected_item == 'inc_protego'", "trigger_id_true": "inv_sp_inc_protego" },
+      { "cmd": "run_if", "condition": "_inv_selected_item == 'feramentum'", "trigger_id_true": "inv_sp_feramentum" },
+      { "cmd": "run_if", "condition": "_inv_selected_item == 'castellum'", "trigger_id_true": "inv_sp_castellum" },
+      { "cmd": "run_if", "condition": "_inv_selected_item == 'veritas'", "trigger_id_true": "inv_sp_veritas" },
+      { "cmd": "run_if", "condition": "_inv_selected_item == 'sang_ruptus'", "trigger_id_true": "inv_sp_sang_ruptus" },
+      { "cmd": "run_if", "condition": "_inv_selected_item == 'salvio_magnum'", "trigger_id_true": "inv_sp_salvio_magnum" },
+      { "cmd": "run_if", "condition": "_inv_selected_item == 'fianto_ruptus'", "trigger_id_true": "inv_sp_fianto_ruptus" },
+      { "cmd": "run_if", "condition": "_inv_selected_item == 'ignis_magnum'", "trigger_id_true": "inv_sp_ignis_magnum" },
+      { "cmd": "run_if", "condition": "_inv_selected_item == 'avada'", "trigger_id_true": "inv_sp_avada" },
+      { "cmd": "run_if", "condition": "_inv_selected_item == 'friendfire'", "trigger_id_true": "inv_sp_friendfire" },
+      { "cmd": "run_if", "condition": "_inv_selected_item == 'morsmod'", "trigger_id_true": "inv_sp_morsmod" },
+      { "cmd": "run_if", "condition": "_inv_selected_item == 'debore'", "trigger_id_true": "inv_sp_debore" },
+      { "cmd": "run_if", "condition": "_inv_selected_item == 'gladius_magnus'", "trigger_id_true": "inv_sp_gladius_magnus" },
+      { "cmd": "run_if", "condition": "_inv_selected_item == 'ventus'", "trigger_id_true": "inv_sp_ventus" },
+      { "cmd": "run_if", "condition": "_inv_selected_item == 'draconis'", "trigger_id_true": "inv_sp_draconis" },
+      { "cmd": "run_if", "condition": "_inv_selected_item == 'inc_ardens'", "trigger_id_true": "inv_sp_inc_ardens" },
+      { "cmd": "run_if", "condition": "_inv_selected_item == 'imp_magnus'", "trigger_id_true": "inv_sp_imp_magnus" },
+      { "cmd": "run_if", "condition": "_inv_selected_item == 'lumen'", "trigger_id_true": "inv_sp_lumen" },
+      { "cmd": "run_if", "condition": "_inv_selected_item == 'castellum_magnum'", "trigger_id_true": "inv_sp_castellum_magnum" },
+      { "cmd": "run_if", "condition": "_inv_selected_item == 'lumen_magnum'", "trigger_id_true": "inv_sp_lumen_magnum" },
+      { "cmd": "run_if", "condition": "_inv_selected_item == 'protego_immortalis'", "trigger_id_true": "inv_sp_protego_immortalis" },
+      { "cmd": "run_if", "condition": "_inv_selected_item == 'animo_fulgur'", "trigger_id_true": "inv_sp_animo_fulgur" },
+      { "cmd": "run_if", "condition": "_inv_selected_item == 'limitus'", "trigger_id_true": "inv_sp_limitus" },
+      { "cmd": "run_if", "condition": "_inv_selected_item == 'debore_magnum'", "trigger_id_true": "inv_sp_debore_magnum" },
+      { "cmd": "run_if", "condition": "_inv_selected_item == 'avada_adnic'", "trigger_id_true": "inv_sp_avada_adnic" },
+      { "cmd": "run_if", "condition": "_inv_selected_item == 'ventus_magnus'", "trigger_id_true": "inv_sp_ventus_magnus" },
+      { "cmd": "run_if", "condition": "_inv_selected_item == 'anima_demonium'", "trigger_id_true": "inv_sp_anima_demonium" },
+      { "cmd": "run_if", "condition": "_inv_selected_item == 'friendfire_magnus'", "trigger_id_true": "inv_sp_friendfire_magnus" },
+      { "cmd": "run_if", "condition": "_inv_selected_item == 'aeternum_inf'", "trigger_id_true": "inv_sp_aeternum_inf" },
+      { "cmd": "run_if", "condition": "_inv_selected_item == 'sonorus_inf'", "trigger_id_true": "inv_sp_sonorus_inf" },
+      { "cmd": "run_if", "condition": "_inv_selected_item == 'inc_protego_inf'", "trigger_id_true": "inv_sp_inc_protego_inf" },
+      { "cmd": "run_if", "condition": "_inv_selected_item == 'feramentum_inf'", "trigger_id_true": "inv_sp_feramentum_inf" },
+      { "cmd": "run_if", "condition": "_inv_selected_item == 'castellum_inf'", "trigger_id_true": "inv_sp_castellum_inf" },
+      { "cmd": "run_if", "condition": "_inv_selected_item == 'veritas_inf'", "trigger_id_true": "inv_sp_veritas_inf" },
+      { "cmd": "run_if", "condition": "_inv_selected_item == 'sang_ruptus_inf'", "trigger_id_true": "inv_sp_sang_ruptus_inf" },
+      { "cmd": "run_if", "condition": "_inv_selected_item == 'salvio_magnum_inf'", "trigger_id_true": "inv_sp_salvio_magnum_inf" },
+      { "cmd": "run_if", "condition": "_inv_selected_item == 'fianto_ruptus_inf'", "trigger_id_true": "inv_sp_fianto_ruptus_inf" },
+      { "cmd": "run_if", "condition": "_inv_selected_item == 'ignis_magnum_inf'", "trigger_id_true": "inv_sp_ignis_magnum_inf" },
+      { "cmd": "run_if", "condition": "_inv_selected_item == 'avada_inf'", "trigger_id_true": "inv_sp_avada_inf" },
+      { "cmd": "run_if", "condition": "_inv_selected_item == 'friendfire_inf'", "trigger_id_true": "inv_sp_friendfire_inf" },
+      { "cmd": "run_if", "condition": "_inv_selected_item == 'morsmod_inf'", "trigger_id_true": "inv_sp_morsmod_inf" },
+      { "cmd": "run_if", "condition": "_inv_selected_item == 'debore_inf'", "trigger_id_true": "inv_sp_debore_inf" },
+      { "cmd": "run_if", "condition": "_inv_selected_item == 'gladius_magnus_inf'", "trigger_id_true": "inv_sp_gladius_magnus_inf" },
+      { "cmd": "run_if", "condition": "_inv_selected_item == 'ventus_inf'", "trigger_id_true": "inv_sp_ventus_inf" },
+      { "cmd": "run_if", "condition": "_inv_selected_item == 'draconis_inf'", "trigger_id_true": "inv_sp_draconis_inf" },
+      { "cmd": "run_if", "condition": "_inv_selected_item == 'inc_ardens_inf'", "trigger_id_true": "inv_sp_inc_ardens_inf" },
+      { "cmd": "run_if", "condition": "_inv_selected_item == 'imp_magnus_inf'", "trigger_id_true": "inv_sp_imp_magnus_inf" },
+      { "cmd": "run_if", "condition": "_inv_selected_item == 'lumen_inf'", "trigger_id_true": "inv_sp_lumen_inf" },
+      { "cmd": "run_if", "condition": "_inv_selected_item == 'castellum_magnum_inf'", "trigger_id_true": "inv_sp_castellum_magnum_inf" },
+      { "cmd": "run_if", "condition": "_inv_selected_item == 'lumen_magnum_inf'", "trigger_id_true": "inv_sp_lumen_magnum_inf" },
+      { "cmd": "run_if", "condition": "_inv_selected_item == 'protego_immortalis_inf'", "trigger_id_true": "inv_sp_protego_immortalis_inf" },
+      { "cmd": "run_if", "condition": "_inv_selected_item == 'animo_fulgur_inf'", "trigger_id_true": "inv_sp_animo_fulgur_inf" },
+      { "cmd": "run_if", "condition": "_inv_selected_item == 'limitus_inf'", "trigger_id_true": "inv_sp_limitus_inf" },
+      { "cmd": "run_if", "condition": "_inv_selected_item == 'debore_magnum_inf'", "trigger_id_true": "inv_sp_debore_magnum_inf" },
+      { "cmd": "run_if", "condition": "_inv_selected_item == 'avada_adnic_inf'", "trigger_id_true": "inv_sp_avada_adnic_inf" },
+      { "cmd": "run_if", "condition": "_inv_selected_item == 'ventus_magnus_inf'", "trigger_id_true": "inv_sp_ventus_magnus_inf" },
+      { "cmd": "run_if", "condition": "_inv_selected_item == 'anima_demonium_inf'", "trigger_id_true": "inv_sp_anima_demonium_inf" },
+      { "cmd": "run_if", "condition": "_inv_selected_item == 'friendfire_magnus_inf'", "trigger_id_true": "inv_sp_friendfire_magnus_inf" },
+      { "cmd": "run_if", "condition": "_inv_selected_item == 'corruption_curse_card'", "trigger_id_true": "inv_sp_corruption_curse_card" },
+      { "cmd": "run_if", "condition": "_inv_selected_item == 'champions_strike_card'", "trigger_id_true": "inv_sp_champions_strike_card" },
+      { "cmd": "run_if", "condition": "_inv_selected_item == 'sectumsempra_card'", "trigger_id_true": "inv_sp_sectumsempra_card" },
+      { "cmd": "run_if", "condition": "_inv_selected_item == 'insight_of_wisdom_card'", "trigger_id_true": "inv_sp_insight_of_wisdom_card" },
+      { "cmd": "run_if", "condition": "_inv_selected_item == 'serpent_whisper_card'", "trigger_id_true": "inv_sp_serpent_whisper_card" },
+      { "cmd": "run_if", "condition": "_inv_selected_item == 'expelliarmus_card'", "trigger_id_true": "inv_sp_expelliarmus_card" },
+      { "cmd": "run_if", "condition": "_inv_selected_item == 'expecto_patronum_card'", "trigger_id_true": "inv_sp_expecto_patronum_card" },
+      { "cmd": "run_if", "condition": "_inv_selected_item == 'stupefy_card'", "trigger_id_true": "inv_sp_stupefy_card" },
+      { "cmd": "run_if", "condition": "_inv_selected_item == 'accio_arcane_card'", "trigger_id_true": "inv_sp_accio_arcane_card" },
+      { "cmd": "run_if", "condition": "_inv_selected_item == 'object_transfig_card'", "trigger_id_true": "inv_sp_object_transfig_card" },
+      { "cmd": "run_if", "condition": "_inv_selected_item == 'animagus_sense_card'", "trigger_id_true": "inv_sp_animagus_sense_card" },
+      { "cmd": "run_if", "condition": "_inv_selected_item == 'devils_snare_card'", "trigger_id_true": "inv_sp_devils_snare_card" },
+      { "cmd": "run_if", "condition": "_inv_selected_item == 'hippogriff_strike_card'", "trigger_id_true": "inv_sp_hippogriff_strike_card" },
+      { "cmd": "run_if", "condition": "_inv_selected_item == 'ancient_rune_ward_card'", "trigger_id_true": "inv_sp_ancient_rune_ward_card" },
+      { "cmd": "run_if", "condition": "_inv_selected_item == 'starlight_arrow_card'", "trigger_id_true": "inv_sp_starlight_arrow_card" },
+      { "cmd": "run_if", "condition": "_inv_selected_item == 'reapers_gaze_card'", "trigger_id_true": "inv_sp_reapers_gaze_card" },
+      { "cmd": "run_if", "condition": "_inv_selected_item == 'greed_curse_card'", "trigger_id_true": "inv_sp_greed_curse_card" },
+      { "cmd": "run_if", "condition": "_inv_selected_item == 'basilisk_gaze_card'", "trigger_id_true": "inv_sp_basilisk_gaze_card" },
+      { "cmd": "run_if", "condition": "_inv_selected_item == 'chant_of_abyss_card'", "trigger_id_true": "inv_sp_chant_of_abyss_card" },
+      { "cmd": "run_if", "condition": "_inv_selected_item == 'hallucination_curse_card'", "trigger_id_true": "inv_sp_hallucination_curse_card" }
+    ]
+  },
+
+  { "id": "inv_sp_defend", "action": [{ "cmd": "set_var", "var": "inv_item_line", "val": "'기초 방패 마법, 프로테고. 지팡이 끝에서 얇은 투명 막을 펼쳐 내는 가장 기본적인 수호 주문이야. 아직 단일 룬 상태라 충격파가 상대에게도 흘러가지만, 모든 상급 결계의 주춧돌이 되어 주지.'" }] },
+  { "id": "inv_sp_strike", "action": [{ "cmd": "set_var", "var": "inv_item_line", "val": "'기초 타격 주문, 스투페파이. 붉은 섬광을 쏘아 상대를 흔들어 놓는 입문용 결투 마법이야. 급하게 휘두르면 내 방어 자세까지 흐트러지니, 가급적 상위 룬으로 엮어 쓰는 편이 우아해.'" }] },
+  { "id": "inv_sp_confusion", "action": [{ "cmd": "set_var", "var": "inv_item_line", "val": "'혼란 마법, 콘푼도. 원래는 상대의 인식을 흐트러뜨리는 주문이지만, 실전에서는 막힌 마력 흐름을 뒤섞어 새로운 배열을 끌어낼 때 유용하게 쓰여.'" }] },
+  { "id": "inv_sp_salvio", "action": [{ "cmd": "set_var", "var": "inv_item_line", "val": "'수호 진언, 살비오 헥시아. 야영지나 기숙사 침대 주변에 둘러 잡스러운 저주를 튕겨 내는 실용적인 방호 주문이야. 호흡을 가다듬으며 다음 수를 준비하기에 딱이지.'" }] },
+  { "id": "inv_sp_depulso", "action": [{ "cmd": "set_var", "var": "inv_item_line", "val": "'충격 반발 주문, 디펄소. 아씨오의 정반대 원리로 상대를 거세게 밀쳐 내어 균형을 무너뜨리지. 빈틈을 만든 뒤 후속타를 꽂아 넣는 결투의 정석이야.'" }] },
+
+  { "id": "inv_sp_fianto", "action": [{ "cmd": "set_var", "var": "inv_item_line", "val": "'결계 경화 마법, 피안토 두리. 이미 펼쳐 둔 방패막 위에 마력을 덧입혀 강철처럼 단단하게 굳히는 상급 보강 술식이야. 미리 쌓아 둔 방어가 두터울수록 진가를 발휘해.'" }] },
+  { "id": "inv_sp_kabe", "action": [{ "cmd": "set_var", "var": "inv_item_line", "val": "'경계 봉쇄 주문, 카베 이니미쿰. 적의 시선과 접근을 차단하고, 감히 결계를 건드리는 자에게 날카로운 마력 반동을 되돌려 주는 까칠한 방벽이지. 내 성미랑 꽤 잘 맞아.'" }] },
+  { "id": "inv_sp_impetus", "action": [{ "cmd": "set_var", "var": "inv_item_line", "val": "'질량 역전 변환술, 임페투스. 나를 감싸고 있던 방어 마력의 무게를 고스란히 충격량으로 치환해 적에게 들이박는 기술이야. 수비를 곧장 공격으로 바꾸는 우아한 공식이지.'" }] },
+  { "id": "inv_sp_repello", "action": [{ "cmd": "set_var", "var": "inv_item_line", "val": "'광역 퇴거 결계, 레펠로 이니미쿰. 성벽을 세우듯 묵직한 보호막을 두르면서 주변 적들의 발목까지 흔들어 놓는 공방 일체의 방어 마법이야.'" }] },
+  { "id": "inv_sp_desarmo", "action": [{ "cmd": "set_var", "var": "inv_item_line", "val": "'위력 감쇄 주문, 데스아르모. 거칠게 날뛰는 적의 손목 마력선을 비틀어 공격의 예봉을 꺾어 버리지. 힘만 앞세우는 야만적인 상대에게 특히 잘 먹혀.'" }] },
+  { "id": "inv_sp_regimen", "action": [{ "cmd": "set_var", "var": "inv_item_line", "val": "'전투 독심술, 레지멘툼. 상대가 공격하려는 살기를 미리 읽어내고, 그 긴장감을 역이용해 내 마력을 끌어올리는 냉철한 심리전 주문이야.'" }] },
+  { "id": "inv_sp_ignis", "action": [{ "cmd": "set_var", "var": "inv_item_line", "val": "'불씨 장막, 이그니스. 따뜻한 화염의 외투로 몸을 감싸 추위와 충격을 막아 내고, 손끝의 감각을 빠르게 깨워 다음 주문을 매끄럽게 이어 주지.'" }] },
+  { "id": "inv_sp_incendio", "action": [{ "cmd": "set_var", "var": "inv_item_line", "val": "'점화 주문, 인센디오. 지팡이 끝에 타오르는 불꽃을 머금어 전투 내내 내 모든 마법에 뜨거운 파괴력을 실어 주는 기본 중의 기본 화염술이야.'" }] },
+  { "id": "inv_sp_occulum", "action": [{ "cmd": "set_var", "var": "inv_item_line", "val": "'시야 차폐술, 카베 오쿨룸. 오클러먼시의 기초 원리를 응용해 내 패를 숨기고 사고를 재정렬하는 주문이야. 말포이 가문의 후계자라면 속내를 읽혀선 안 되니까.'" }] },
+  { "id": "inv_sp_reductor", "action": [{ "cmd": "set_var", "var": "inv_item_line", "val": "'분쇄 저주, 레덕토. 앞길을 가로막는 장애물이든 몰려드는 적들이든 가루로 부숴 버리는 호쾌한 폭파 주문이야. 가끔 스트레스가 쌓일 때 쓰면 속이 다 시원해진다니까.'" }] },
+  { "id": "inv_sp_gladius", "action": [{ "cmd": "set_var", "var": "inv_item_line", "val": "'마력검 조형술, 글라디우스. 허공의 마력을 벼려 예리한 은빛 검신으로 쏘아 보내는 변환 마법이야. 시전자의 마력 근력이 강할수록 칼날이 배로 날카로워져.'" }] },
+  { "id": "inv_sp_everte", "action": [{ "cmd": "set_var", "var": "inv_item_line", "val": "'급회전 타격 주문, 에베르테 스타툼. 결투 클럽에서 상대의 체면을 구겨 놓기에 이만한 게 없지. 공중에서 빙글 돌며 나동그라진 적은 한동안 제대로 서지도 못할 거야.'" }] },
+  { "id": "inv_sp_sectum", "action": [{ "cmd": "set_var", "var": "inv_item_line", "val": "'보이지 않는 칼날, 섹툼셈프라. 지팡이를 채찍처럼 그으면 허공에 서늘한 궤적이 세 번 그어지며 적을 베어 넘기는 어둠의 베기 주문이야. 피 냄새가 짙게 배어 있으니 남용하진 마.'" }] },
+  { "id": "inv_sp_descendo", "action": [{ "cmd": "set_var", "var": "inv_item_line", "val": "'중압 낙하 주문, 디센도. 보이지 않는 마력의 손으로 상대를 바닥에 짓눌러 버리고, 그 반동으로 내 마력 회전 속도를 한 박자 당겨 오는 영리한 연타기야.'" }] },
+  { "id": "inv_sp_frulgur", "action": [{ "cmd": "set_var", "var": "inv_item_line", "val": "'연쇄 섬광 주문, 프룰구르. 눈부신 청백색 번개를 흩뿌려 적들의 신경을 마비시키고 방어에 틈을 벌려 놓는 견제용 마법이지.'" }] },
+  { "id": "inv_sp_sang_gladius", "action": [{ "cmd": "set_var", "var": "inv_item_line", "val": "'선혈의 검, 상귀니오 글라디우스. 내 손끝의 피를 조금 매개로 삼아 흉폭한 진홍빛 참격을 날리는 금기시된 혈마법이야. 아프긴 해도 위력 하나는 확실해.'" }] },
+  { "id": "inv_sp_quadru", "action": [{ "cmd": "set_var", "var": "inv_item_line", "val": "'사중 분열 변환술, 쿠아드루플렉스. 하나의 마력 탄환을 네 갈래로 정밀하게 쪼개어 숨 쉴 틈 없이 몰아치는 기술이야. 손목 스냅이 조금이라도 흐트러지면 안 돼.'" }] },
+  { "id": "inv_sp_ascendio", "action": [{ "cmd": "set_var", "var": "inv_item_line", "val": "'비상 반동 주문, 아스센디오. 원래는 시전자를 물 위로 솟구치게 하는 마법이지만, 이미 중심이 무너진 적에게 꽂아 넣으면 흐트러진 마력을 단숨에 끌어올릴 수 있어.'" }] },
+
+  { "id": "inv_sp_aeternum", "action": [{ "cmd": "set_var", "var": "inv_item_line", "val": "'영원 방패, 프로테고 아에테르눔. 은청색 마력을 겹겹이 압축해 웬만한 대형 마법 생물의 일격조차 정면에서 받아내는 고위 수호 결계야.'" }] },
+  { "id": "inv_sp_sonorus", "action": [{ "cmd": "set_var", "var": "inv_item_line", "val": "'굉음 증폭 술식, 소노루스 막시마. 목소리를 키우는 기초 마법을 극한까지 뒤틀어 고막과 마력 회로를 동시에 뒤흔드는 충격파로 바꾼 응용기지.'" }] },
+  { "id": "inv_sp_inc_protego", "action": [{ "cmd": "set_var", "var": "inv_item_line", "val": "'화염 방벽, 인센디오 프로테고. 일렁이는 불꽃의 장막이 적의 칼날을 태워 되받아치고, 안쪽에 선 내 몸에는 따뜻한 온기를 불어넣어 상처까지 아물게 해 줘.'" }] },
+  { "id": "inv_sp_feramentum", "action": [{ "cmd": "set_var", "var": "inv_item_line", "val": "'강철 연성장, 페라멘툼. 주변의 미세한 금속 입자와 마력을 동조시켜, 가만히 서 있어도 매 순간 갑옷이 스스로 덧대어지고 생기가 돌아오는 지속 변환술이야.'" }] },
+  { "id": "inv_sp_castellum", "action": [{ "cmd": "set_var", "var": "inv_item_line", "val": "'불락의 요새, 카스텔룸. 한 번 쌓아 올린 방어 마력이 턴이 지나도 흩어지지 않게 영구 고정하는 절대 수비의 핵심 진언이야. 장기전에서는 이보다 든든한 성채가 없지.'" }] },
+  { "id": "inv_sp_veritas", "action": [{ "cmd": "set_var", "var": "inv_item_line", "val": "'진실의 거울, 베리타스. 흐려진 전황을 맑게 비추어 호흡을 고르고, 몸을 지키면서 다음 마법 공식을 매끄럽게 끌어오는 정통 학파의 비전이야.'" }] },
+  { "id": "inv_sp_sang_ruptus", "action": [{ "cmd": "set_var", "var": "inv_item_line", "val": "'파열하는 혈맥, 상귀니오 루프투스. 상처를 입을 때마다 흘러나온 고통을 순수한 마력 증폭으로 치환하는 위험한 어둠의 각인이야. 말포이 가문의 고서고 구석에서나 볼 법한 술식이지.'" }] },
+  { "id": "inv_sp_salvio_magnum", "action": [{ "cmd": "set_var", "var": "inv_item_line", "val": "'대수호 진언, 살비오 마그눔. 성소 전체를 감쌀 만큼 부드럽고도 견고한 빛의 장막을 내려, 치명적인 위협을 막음과 동시에 지친 기력을 회복시켜 주는 고결한 방호술이야.'" }] },
+  { "id": "inv_sp_fianto_ruptus", "action": [{ "cmd": "set_var", "var": "inv_item_line", "val": "'삼중 경화 술식, 피안토 루프투스. 결계의 밀도를 단숨에 세 배로 폭증시켜 어떤 공격도 뚫지 못할 다이아몬드 성벽을 빚어내는 궁극의 보강 마법이야.'" }] },
+  { "id": "inv_sp_ignis_magnum", "action": [{ "cmd": "set_var", "var": "inv_item_line", "val": "'연쇄 홍련, 이그니스 마그눔. 심장 박동처럼 빠르게 타오르는 불꽃이 마력 회로를 가속해, 다음에 쏘아 올리는 공격 마법을 두 번 연속으로 작렬시키는 비기야.'" }] },
+  { "id": "inv_sp_avada", "action": [{ "cmd": "set_var", "var": "inv_item_line", "val": "'즉사의 저주, 아베다 카다브라. 죽음을 먹는 자들이 즐겨 사용하는 용서받지 못할 주문이야. 서늘한 초록빛 섬광은 아주 강력하지만, 이 주문을 사용할 때마다 내 영혼도 조금씩 깎여 나갈지 몰라.'" }] },
+  { "id": "inv_sp_friendfire", "action": [{ "cmd": "set_var", "var": "inv_item_line", "val": "'악마의 화염, 프리엔드파이어. 살아 움직이는 화염의 괴수들이 전장을 집어삼키며 눈에 보이는 모든 것을 재로 태워 버리는 저주받은 불꽃이야. 고삐를 놓치지 않도록 정신 똑바로 차려야 해.'" }] },
+  { "id": "inv_sp_morsmod", "action": [{ "cmd": "set_var", "var": "inv_item_line", "val": "'어둠의 표식, 모르스모르드. 하늘에 창백한 해골과 뱀의 형상을 쏘아 올려 적들의 생명력을 갉아먹고 그 기운을 내 것으로 빨아들이는 섬뜩한 흑마법이야.'" }] },
+  { "id": "inv_sp_debore", "action": [{ "cmd": "set_var", "var": "inv_item_line", "val": "'포식의 저주, 데보레. 쓰러뜨린 적의 잔류 마력과 생명력을 통째로 삼켜 내 영구적인 그릇을 키우는 탐욕스러운 어둠의 술식이야. 기분 좋은 감각은 아니지만… 살아남기엔 확실하지.'" }] },
+  { "id": "inv_sp_gladius_magnus", "action": [{ "cmd": "set_var", "var": "inv_item_line", "val": "'대검 연성, 글라디우스 마그누스. 응축된 마력을 거대한 대검의 형상으로 벼려 내리꽂는 고위 변환 마법이야. 힘을 쌓아 둔 상태라면 단 일격에 결판을 낼 수 있어.'" }] },
+  { "id": "inv_sp_ventus", "action": [{ "cmd": "set_var", "var": "inv_item_line", "val": "'폭풍 해방, 벤투스. 보드 위에 응집된 모든 룬의 마력을 사나운 소용돌이로 단숨에 터뜨려 적 전체를 휩쓸어 버리는 대기 마법이야. 판을 깨끗이 뒤집고 싶을 때 최고지.'" }] },
+  { "id": "inv_sp_draconis", "action": [{ "cmd": "set_var", "var": "inv_item_line", "val": "'용의 숨결, 드라코니스. 말포이의 문장에도 새겨진 용의 포효를 본뜬 화염 진언이야. 한 번 깨워 두면 매 턴이 시작될 때마다 전장을 뜨거운 숨결로 지져 놓지.'" }] },
+  { "id": "inv_sp_inc_ardens", "action": [{ "cmd": "set_var", "var": "inv_item_line", "val": "'작열하는 심장, 인센디오 아르덴스. 내 생명력을 불씨 삼아 주변 전체에 끊임없이 열파를 뿜어내는 양날의 화염 술식이야. 오래 끌기 전에 적들을 먼저 태워 버려야 해.'" }] },
+  { "id": "inv_sp_imp_magnus", "action": [{ "cmd": "set_var", "var": "inv_item_line", "val": "'파성추의 진언, 임페투스 마그누스. 방어막을 두를 때마다 그 여파가 강철 망치처럼 튀어 나가 적을 자동으로 타격하는 고위 변환 파워야. 수비가 곧 폭격이 되는 셈이지.'" }] },
+  { "id": "inv_sp_lumen", "action": [{ "cmd": "set_var", "var": "inv_item_line", "val": "'봉인의 눈동자, 루미너스 오쿨라. 비어 있는 마법진의 틈새를 빛나는 봉인석으로 가득 메워, 턴이 끝나는 순간 일제히 연쇄 폭발을 일으키는 정교한 정신 계열 비전이야.'" }] },
+
+  { "id": "inv_sp_castellum_magnum", "action": [{ "cmd": "set_var", "var": "inv_item_line", "val": "'절대 성채, 카스텔룸 마그눔. 호그와트 성벽에 걸린 고대 수호 마법에 비견될 만큼 완벽한 요새화 주문이야. 무너지지 않는 철벽 위에 매 순간 새로운 장갑이 덧입혀지지.'" }] },
+  { "id": "inv_sp_lumen_magnum", "action": [{ "cmd": "set_var", "var": "inv_item_line", "val": "'천개의 봉인안, 루미너스 오쿨라 마그눔. 두터운 정신 방벽을 세움과 동시에 전장의 모든 빈틈을 고출력 봉인석으로 수놓아 피할 곳 없는 빛의 심판을 내리는 4티어 비전이야.'" }] },
+  { "id": "inv_sp_protego_immortalis", "action": [{ "cmd": "set_var", "var": "inv_item_line", "val": "'불멸의 방패, 프로테고 이모르탈리스. 죽음의 문턱에서도 시전자를 지켜낸다는 전설적인 성역 마법이야. 압도적인 방벽과 치유의 빛이 동시에 내려앉아.'" }] },
+  { "id": "inv_sp_animo_fulgur", "action": [{ "cmd": "set_var", "var": "inv_item_line", "val": "'뇌신 각성, 아니모 풀구르. 방어의 틈을 감수하는 대신 신경계를 번개처럼 가속해 매 턴 주문을 폭포수처럼 끌어오는 초고속 영창 태세야.'" }] },
+  { "id": "inv_sp_limitus", "action": [{ "cmd": "set_var", "var": "inv_item_line", "val": "'한계 파쇄, 리미투스 프랑고. 육체와 지팡이가 견딜 수 있는 마력 출력의 족쇄를 부숴 힘을 단숨에 두 배로 끌어올리는 초월 변환술이야.'" }] },
+  { "id": "inv_sp_debore_magnum", "action": [{ "cmd": "set_var", "var": "inv_item_line", "val": "'대포식, 데보레 마그눔. 심연의 아가리를 열어 상대를 집어삼키고 그 생명력의 정수를 온전히 내 피와 살로 치환하는 금지된 4티어 흑마법이야.'" }] },
+  { "id": "inv_sp_avada_adnic", "action": [{ "cmd": "set_var", "var": "inv_item_line", "val": "'소멸의 저주, 아베다 아드니킬룸. 살인 저주를 넘어 존재의 마력 저항선 자체를 붕괴시키는 극한의 파멸 주문이야. 스치기만 해도 상대는 산산이 무너져 내려.'" }] },
+  { "id": "inv_sp_ventus_magnus", "action": [{ "cmd": "set_var", "var": "inv_item_line", "val": "'대폭풍, 벤투스 마그눔. 마법진에 깃든 모든 원소를 거대한 태풍으로 해방해 하늘과 땅을 통째로 갈아엎는 대재앙급 바람 마법이야.'" }] },
+  { "id": "inv_sp_anima_demonium", "action": [{ "cmd": "set_var", "var": "inv_item_line", "val": "'마신 강림, 아니마 데모니움. 심연의 고대 마력을 혈관에 직접 각인시켜, 숨을 쉴 때마다 힘과 생명력이 끝없이 차오르는 어둠의 화신으로 거듭나는 금기 술식이야.'" }] },
+  { "id": "inv_sp_friendfire_magnus", "action": [{ "cmd": "set_var", "var": "inv_item_line", "val": "'업화의 군주, 프리엔드파이어 마그눔. 지옥불의 화룡들을 군단째로 불러내어 전장을 불바다로 만들고 적들의 전의마저 잿더미로 태워 버리는 궁극의 화염 저주야.'" }] },
+
+  { "id": "inv_sp_aeternum_inf", "action": [{ "cmd": "set_var", "var": "inv_item_line", "val": "'무한 영원 방패, 프로테고 아에테르눔 인피니툼. 두 겹의 영원 결계를 하나로 중첩시켜 완성한 무결점의 차원 방벽이야. 이 방패 앞에선 어떤 폭격도 잔물결에 불과해.'" }] },
+  { "id": "inv_sp_sonorus_inf", "action": [{ "cmd": "set_var", "var": "inv_item_line", "val": "'무한 공명파, 소노루스 막시마 인피니툼. 대기 자체가 찢어질 듯한 초음파 진동으로 모든 적의 무장과 전의를 뿌리째 무너뜨리는 인피니툼 공명 마법이야.'" }] },
+  { "id": "inv_sp_inc_protego_inf", "action": [{ "cmd": "set_var", "var": "inv_item_line", "val": "'무한 홍련 방벽, 인센디오 프로테고 인피니툼. 불사조의 날개처럼 타오르는 성화가 나를 치유하고, 덤벼드는 적에게는 배로 매서운 업화를 되돌려 주는 극의의 방벽이야.'" }] },
+  { "id": "inv_sp_feramentum_inf", "action": [{ "cmd": "set_var", "var": "inv_item_line", "val": "'무한 강철 연성, 페라멘툼 인피니툼. 살아 숨 쉬는 신비의 금속이 매 턴 스스로 두꺼운 갑주를 빚어내고 상처를 아물게 하는 영구 기관급 변환 비전이야.'" }] },
+  { "id": "inv_sp_castellum_inf", "action": [{ "cmd": "set_var", "var": "inv_item_line", "val": "'무한 성채, 카스텔룸 인피니툼. 시작과 동시에 거대한 성벽을 세우고 영원히 허물어지지 않게 봉인하는, 수호 마법이 닿을 수 있는 정점의 결계야.'" }] },
+  { "id": "inv_sp_veritas_inf", "action": [{ "cmd": "set_var", "var": "inv_item_line", "val": "'무한의 진리, 베리타스 인피니툼. 만물의 마력 공식을 한눈에 꿰뚫어 보며 방어와 치유, 대량의 마법 전개를 한 호흡에 끝마치는 완전무결한 비전이야.'" }] },
+  { "id": "inv_sp_sang_ruptus_inf", "action": [{ "cmd": "set_var", "var": "inv_item_line", "val": "'무한 혈맥 파열, 상귀니오 루프투스 인피니툼. 한 방울의 피를 흘릴 때마다 폭풍 같은 마력이 솟구치도록 개조된 극한의 광전사 각인이야.'" }] },
+  { "id": "inv_sp_salvio_magnum_inf", "action": [{ "cmd": "set_var", "var": "inv_item_line", "val": "'무한 대수호, 살비오 마그눔 인피니툼. 겹겹이 내려앉는 은빛 축복이 치명상을 씻어 내고 난공불락의 수호막을 두르는 성스러운 인피니툼 진언이야.'" }] },
+  { "id": "inv_sp_fianto_ruptus_inf", "action": [{ "cmd": "set_var", "var": "inv_item_line", "val": "'무한 육중 경화, 피안토 루프투스 인피니툼. 방어 마력을 무려 여섯 배로 증폭시켜 신화 속 거인의 일격조차 튕겨 내는 초월 보강 술식이야.'" }] },
+  { "id": "inv_sp_ignis_magnum_inf", "action": [{ "cmd": "set_var", "var": "inv_item_line", "val": "'무한 연쇄 홍련, 이그니스 마그눔 인피니툼. 마력 회로를 극한까지 과열시켜 손패를 가득 채우고 다음 두 번의 공격 주문을 연달아 복제해 터뜨리는 섬광 같은 오의야.'" }] },
+  { "id": "inv_sp_avada_inf", "action": [{ "cmd": "set_var", "var": "inv_item_line", "val": "'진·즉사의 저주, 아베다 카다브라 인피니툼. 두 줄기의 사령 섬광을 하나로 꼬아 낸 심연의 극점… 지팡이 끝에서 이 초록빛이 뿜어져 나올 땐, 나조차 등줄기가 서늘해져.'" }] },
+  { "id": "inv_sp_friendfire_inf", "action": [{ "cmd": "set_var", "var": "inv_item_line", "val": "'진·악마의 화염, 프리엔드파이어 인피니툼. 고삐 풀린 지옥의 불짐승들이 화면 가득 날뛰며 적들을 흔적도 없이 집어삼키는 인피니툼 화염 저주야.'" }] },
+  { "id": "inv_sp_morsmod_inf", "action": [{ "cmd": "set_var", "var": "inv_item_line", "val": "'진·어둠의 표식, 모르스모르드 인피니툼. 창공을 뒤덮은 거대한 칠흑의 문양이 적 전체의 생기를 송두리째 갈취해 내 생명력으로 되돌리는 마도의 극치야.'" }] },
+  { "id": "inv_sp_debore_inf", "action": [{ "cmd": "set_var", "var": "inv_item_line", "val": "'진·포식의 저주, 데보레 인피니툼. 쓰러진 적의 영혼과 마력 그릇까지 남김없이 집어삼켜 내 한계를 폭발적으로 넓히는 금단의 인피니툼 주문이야.'" }] },
+  { "id": "inv_sp_gladius_magnus_inf", "action": [{ "cmd": "set_var", "var": "inv_item_line", "val": "'무한 신검 연성, 글라디우스 마그누스 인피니툼. 응축된 힘 하나하나가 여섯 배의 칼날이 되어 떨어지는, 변환 검술의 궁극 형태야.'" }] },
+  { "id": "inv_sp_ventus_inf", "action": [{ "cmd": "set_var", "var": "inv_item_line", "val": "'무한 폭풍 해방, 벤투스 인피니툼. 보드 위의 모든 룬을 초고압 칼바람으로 치환해 적들의 숨통을 단번에 끊어 놓는 천공의 심판이야.'" }] },
+  { "id": "inv_sp_draconis_inf", "action": [{ "cmd": "set_var", "var": "inv_item_line", "val": "'고룡의 숨결, 드라코니스 인피니툼. 깨어난 고대 화룡의 브레스가 매 턴 전장을 휩쓸며 적들을 서서히 녹여 버리는 장엄한 인피니툼 파워야.'" }] },
+  { "id": "inv_sp_inc_ardens_inf", "action": [{ "cmd": "set_var", "var": "inv_item_line", "val": "'무한 작열 심장, 인센디오 아르덴스 인피니툼. 작은 출혈 하나로 전장 전체에 태양 같은 폭열을 매 턴 내리꽂는 극단적인 섬멸 진언이야.'" }] },
+  { "id": "inv_sp_imp_magnus_inf", "action": [{ "cmd": "set_var", "var": "inv_item_line", "val": "'무한 파성추, 임페투스 마그누스 인피니툼. 작은 방어막 하나만 걸어도 벼락 같은 마력 포격이 적에게 날아박히는 공방 일체의 완성형이야.'" }] },
+  { "id": "inv_sp_lumen_inf", "action": [{ "cmd": "set_var", "var": "inv_item_line", "val": "'무한 봉인의 눈, 루미너스 오쿨라 인피니툼. 빈 공간을 빈틈없이 메운 황금빛 봉인석들이 턴 끝에 일제히 공명하며 적 전체를 산산조각 내지.'" }] },
+  { "id": "inv_sp_castellum_magnum_inf", "action": [{ "cmd": "set_var", "var": "inv_item_line", "val": "'신화 성채, 카스텔룸 마그눔 인피니툼. 아예 하나의 작은 요새를 내 몸 둘레에 소환하는 수준이야. 그 어떤 대마법사라도 이 성벽을 뚫긴 불가능할걸.'" }] },
+  { "id": "inv_sp_lumen_magnum_inf", "action": [{ "cmd": "set_var", "var": "inv_item_line", "val": "'만물의 봉인안, 루미너스 오쿨라 마그눔 인피니툼. 철벽의 수호 아래 전장의 모든 좌표를 파멸의 빛으로 치환하는 초월 정신 마법이야.'" }] },
+  { "id": "inv_sp_protego_immortalis_inf", "action": [{ "cmd": "set_var", "var": "inv_item_line", "val": "'영생의 성역, 프로테고 이모르탈리스 인피니툼. 죽음조차 발을 들이지 못하는 거대한 은빛 성역을 펼쳐, 상처를 단숨에 되돌리고 완벽한 수호를 완성해.'" }] },
+  { "id": "inv_sp_animo_fulgur_inf", "action": [{ "cmd": "set_var", "var": "inv_item_line", "val": "'무한 뇌신 각성, 아니모 풀구르 인피니툼. 시간의 흐름이 느려 보일 만큼 사고를 가속해 매 턴마다 마법 패를 폭풍처럼 쓸어 담는 초인적인 경지야.'" }] },
+  { "id": "inv_sp_limitus_inf", "action": [{ "cmd": "set_var", "var": "inv_item_line", "val": "'차원 한계 파쇄, 리미투스 프랑고 인피니툼. 두터운 변환 장갑을 두름과 동시에 내 마력 근력을 두 배로 폭증시키는 절대자의 비전이야.'" }] },
+  { "id": "inv_sp_debore_magnum_inf", "action": [{ "cmd": "set_var", "var": "inv_item_line", "val": "'종언의 대포식, 데보레 마그눔 인피니툼. 심연 그 자체가 되어 대상을 흔적도 없이 삼키고 막대한 생명력을 탈취하는 칠흑의 종결기야.'" }] },
+  { "id": "inv_sp_avada_adnic_inf", "action": [{ "cmd": "set_var", "var": "inv_item_line", "val": "'무(無)의 저주, 아베다 아드니킬룸 인피니툼. 초록빛 섬광이 지나간 자리에 먼지조차 남기지 않는, 흑마법 역사상 가장 아찔하고 치명적인 소멸 주문이야.'" }] },
+  { "id": "inv_sp_ventus_magnus_inf", "action": [{ "cmd": "set_var", "var": "inv_item_line", "val": "'창공 붕괴, 벤투스 마그눔 인피니툼. 마법진의 모든 원소를 천지를 가르는 태풍으로 격발시켜 전장을 통째로 지워 버리는 신화급 대기 마법이야.'" }] },
+  { "id": "inv_sp_anima_demonium_inf", "action": [{ "cmd": "set_var", "var": "inv_item_line", "val": "'진·마신 강림, 아니마 데모니움 인피니툼. 매 턴마다 감당할 수 없을 만큼의 파괴력과 재생력이 솟아오르는 심연의 군주 형태야. 이 힘 앞에서는 누구도 버티지 못해.'" }] },
+  { "id": "inv_sp_friendfire_magnus_inf", "action": [{ "cmd": "set_var", "var": "inv_item_line", "val": "'종말의 업화, 프리엔드파이어 마그눔 인피니툼. 세계를 태울 듯한 악마의 불길로 모든 적을 잿더미로 만들고 살아남은 자의 기력마저 꺾어 놓는 최후의 화염이야.'" }] },
+
+  { "id": "inv_sp_corruption_curse_card", "action": [{ "cmd": "set_var", "var": "inv_item_line", "val": "'암상인에게서 건져낸 금지된 비전, 타락의 저주. 달콤한 힘의 이면에 영혼의 얼룩이 묻어나는 기분 나쁜 주문이야. 쓸 때마다 내가 조금씩 차가워지는 기분이 들어.'" }] },
+  { "id": "inv_sp_champions_strike_card", "action": [{ "cmd": "set_var", "var": "inv_item_line", "val": "'호그와트 최강의 결투사가 다듬어 낸 비전 오의, 챔피언의 일격. 군더더기 없는 정정당당한 마력 궤적이 정말 눈부셔. 이제는 내 지팡이 끝에서 빛날 기술이지.'" }] },
+  { "id": "inv_sp_sectumsempra_card", "action": [{ "cmd": "set_var", "var": "inv_item_line", "val": "'스네이프 교수님이 비밀리에 전수해 주신 비전 노트, 섹툼셈프라. 적을 위한 주문이라 적혀 있던 서늘한 필체 그대로, 보이지 않는 예리한 칼날이 상대를 베어 가른다지.'" }] },
+  { "id": "inv_sp_insight_of_wisdom_card", "action": [{ "cmd": "set_var", "var": "inv_item_line", "val": "'래번클로의 예지가 깃든 비전, 지혜의 통찰. 머릿속 안개가 걷히듯 전장의 마력 흐름이 투명하게 읽히면서, 꼭 필요한 한 수를 더 끌어올 수 있게 해 줘.'" }] },
+  { "id": "inv_sp_serpent_whisper_card", "action": [{ "cmd": "set_var", "var": "inv_item_line", "val": "'살라자르의 계보에 전해지는 은밀한 정신 주문, 뱀의 속삭임. 싸움이 시작되기도 전에 낮게 깔리는 파셀텅의 잔향만으로 상대의 오금을 저리게 만들지.'" }] },
+  { "id": "inv_sp_expelliarmus_card", "action": [{ "cmd": "set_var", "var": "inv_item_line", "val": "'무장해제 주문, 엑스펠리아르무스. 네 특기잖아, 포터? 진홍빛 섬광 한 줄기로 상대 손에서 지팡이를 튕겨 내어 단숨에 무력화하는 세련된 결투 기술이야.'" }] },
+  { "id": "inv_sp_expecto_patronum_card", "action": [{ "cmd": "set_var", "var": "inv_item_line", "val": "'수호령 마법, 익스펙토 패트로눔. 가장 눈부시고 따뜻했던 기억만을 응축해 은빛 수호신을 불러내는 고결한 고대 마법이야… 내 가장 행복한 기억에 네가 왜 자꾸 끼어드는진 모르겠지만.'" }] },
+  { "id": "inv_sp_stupefy_card", "action": [{ "cmd": "set_var", "var": "inv_item_line", "val": "'정밀 기절 주문, 스투페파이 숙련본. 교과서적인 기초 타격을 실전 결투용으로 가다듬어, 간결한 손목 스냅만으로도 상대를 잠재울 수 있도록 기록된 카드야.'" }] },
+  { "id": "inv_sp_accio_arcane_card", "action": [{ "cmd": "set_var", "var": "inv_item_line", "val": "'소환 마법의 극의, 아씨오 아르카넘. 단순한 물건이 아니라 흩어진 마법 공식 자체를 내 손안으로 정확히 끌어당기는 고차원 변환 비전이야.'" }] },
+  { "id": "inv_sp_object_transfig_card", "action": [{ "cmd": "set_var", "var": "inv_item_line", "val": "'맥고나걸 교수님도 감탄하실 중급 응용기, 물체 변환. 날아오는 공격을 방패로 바꾸고 방패를 다시 창으로 뒤바꾸는 유연한 전술 카드지.'" }] },
+  { "id": "inv_sp_animagus_sense_card", "action": [{ "cmd": "set_var", "var": "inv_item_line", "val": "'야생의 직관을 일깨우는 비전, 애니마구스 감각. 바람의 결만 읽어도 적의 살기가 어디로 날아올지 몸이 먼저 반응해 우아하게 흘려넘기게 해 줘.'" }] },
+  { "id": "inv_sp_devils_snare_card", "action": [{ "cmd": "set_var", "var": "inv_item_line", "val": "'어둠과 습기를 좋아하는 마법 덩굴 소환술, 악마의 덫. 발버둥 칠수록 더 집요하게 휘감겨 상대의 손발을 옴짝달싹 못 하게 조여 매는 까다로운 자연 마법이야.'" }] },
+  { "id": "inv_sp_hippogriff_strike_card", "action": [{ "cmd": "set_var", "var": "inv_item_line", "val": "'긍지 높은 날개 짐승과의 교감으로 얻은 비전, 히포그리프 강습. 예의를 갖춘 자에게만 허락되는 창공의 일격이 위기의 순간 적의 머리 위로 내리꽂히지.'" }] },
+  { "id": "inv_sp_ancient_rune_ward_card", "action": [{ "cmd": "set_var", "var": "inv_item_line", "val": "'고대 룬 문자로 직조한 영구 방벽, 고대 룬 수호. 고대 마법사들이 성소를 봉인할 때 쓰던 철자법이라 한 번 펼쳐 둔 방어력이 쉽게 흩어지지 않아.'" }] },
+  { "id": "inv_sp_starlight_arrow_card", "action": [{ "cmd": "set_var", "var": "inv_item_line", "val": "'금지된 숲의 켄타우로스들이 별자리를 읽으며 쏘아 올리던 비전, 별빛 화살. 투박한 타격 마법이 밤하늘을 가르는 은하수 빛살처럼 영롱하게 다시 태어나.'" }] },
+  { "id": "inv_sp_reapers_gaze_card", "action": [{ "cmd": "set_var", "var": "inv_item_line", "val": "'죽음을 목격한 자만이 마주할 수 있는 세스트랄의 숨결, 사신의 시선. 고요하고도 서늘한 눈빛과 마주친 적은 싸워 보기도 전에 영혼이 얼어붙고 말 거야.'" }] },
+  { "id": "inv_sp_greed_curse_card", "action": [{ "cmd": "set_var", "var": "inv_item_line", "val": "'수상한 제단에 대가를 바치고 손에 넣은 금기, 탐욕의 저주. 더 많은 것을 움켜쥐려 할수록 강해지지만, 과욕은 언제나 주인을 먼저 갉아먹는 법이니 조심해야 해.'" }] },
+  { "id": "inv_sp_basilisk_gaze_card", "action": [{ "cmd": "set_var", "var": "inv_item_line", "val": "'살라자르 슬리데린의 비밀 보물고에 잠들어 있던 유산, 바실리스크의 시선. 뱀의 왕이 노란 눈동자를 뜨는 순간, 감히 마주 본 모든 것은 돌처럼 굳어 무너져 내리지.'" }] },
+  { "id": "inv_sp_chant_of_abyss_card", "action": [{ "cmd": "set_var", "var": "inv_item_line", "val": "'도서관 금지 구역의 고서에서 흘러나온 불길한 선율, 심연의 성가. 귀를 기울이면 압도적인 마력이 솟구치지만, 귓가에 어른거리는 잔상까지 감당해야 하는 위험한 비전이야.'" }] },
+  { "id": "inv_sp_hallucination_curse_card", "action": [{ "cmd": "set_var", "var": "inv_item_line", "val": "'금서의 행간에 숨어 있던 정신 착란 술식, 환각의 저주. 적의 눈앞에 헛것을 피워 올려 스스로 그림자와 싸우다 무너지게 만드는 교묘한 환영 마법이야.'" }] },
+
+  {
+    "id": "inv_chk_uniform_1",
+    "action": [
+      {
+        "cmd": "run_if",
+        "condition": "_inv_selected_item == 0 || _inv_selected_item == 'uniform' || _inv_selected_item == 'slytherin_uniform'",
+        "trigger_id_true": "inv_info_uniform",
+        "trigger_id_false": "inv_chk_potion_1"
+      }
+    ]
+  },
+  {
+    "id": "inv_chk_potion_1",
+    "action": [
+      {
+        "cmd": "run_if",
+        "condition": "_inv_selected_item == 'potion_aging'",
+        "trigger_id_true": "inv_info_potion_aging",
+        "trigger_id_false": "inv_chk_potion_2"
+      }
+    ]
+  },
+  {
+    "id": "inv_info_potion_aging",
+    "action": [
+      { "cmd": "set_var", "var": "inv_item_mode", "val": "'use_potion'" },
+      { "cmd": "set_var", "var": "inv_item_line", "val": "'어른이 되는 약. 마시면 이번 달 내내 내 모습이 성숙하게 바뀐다지. 다음 달이 되면 원래대로 돌아와.'" }
+    ]
+  },
+  {
+    "id": "inv_chk_potion_2",
+    "action": [
+      {
+        "cmd": "run_if",
+        "condition": "_inv_selected_item == 'potion_shrinking'",
+        "trigger_id_true": "inv_info_potion_shrinking",
+        "trigger_id_false": "inv_chk_potion_3"
+      }
+    ]
+  },
+  {
+    "id": "inv_info_potion_shrinking",
+    "action": [
+      { "cmd": "set_var", "var": "inv_item_mode", "val": "'use_potion'" },
+      { "cmd": "set_var", "var": "inv_item_line", "val": "'아이가 되는 약. 마시면 이번 달 내내 어린아이 모습으로 줄어든대. 다음 달이 되면 원래대로 돌아와.'" }
+    ]
+  },
+  {
+    "id": "inv_chk_potion_3",
+    "action": [
+      {
+        "cmd": "run_if",
+        "condition": "_inv_selected_item == 'potion_laughing'",
+        "trigger_id_true": "inv_info_potion_laughing",
+        "trigger_id_false": "inv_chk_potion_4"
+      }
+    ]
+  },
+  {
+    "id": "inv_info_potion_laughing",
+    "action": [
+      { "cmd": "set_var", "var": "inv_item_mode", "val": "'use_potion'" },
+      { "cmd": "set_var", "var": "inv_item_line", "val": "'웃음의 약. 한 모금 마시면 이번 달 내내 웃음이 떠나질 않는다네. 다음 달이 되면 원래대로 돌아와.'" }
+    ]
+  },
+  {
+    "id": "inv_chk_potion_4",
+    "action": [
+      {
+        "cmd": "run_if",
+        "condition": "_inv_selected_item == 'potion_sickly'",
+        "trigger_id_true": "inv_info_potion_sickly",
+        "trigger_id_false": "inv_chk_potion_5"
+      }
+    ]
+  },
+  {
+    "id": "inv_info_potion_sickly",
+    "action": [
+      { "cmd": "set_var", "var": "inv_item_mode", "val": "'use_potion'" },
+      { "cmd": "set_var", "var": "inv_item_line", "val": "'병약의 약. 마시면 이번 달 내내 창백하고 가녀린 기색이 감돈대. 다음 달이 되면 원래대로 돌아와.'" }
+    ]
+  },
+  {
+    "id": "inv_chk_potion_5",
+    "action": [
+      {
+        "cmd": "run_if",
+        "condition": "_inv_selected_item == 'potion_rage'",
+        "trigger_id_true": "inv_info_potion_rage",
+        "trigger_id_false": "inv_chk_potion_6"
+      }
+    ]
+  },
+  {
+    "id": "inv_info_potion_rage",
+    "action": [
+      { "cmd": "set_var", "var": "inv_item_mode", "val": "'use_potion'" },
+      { "cmd": "set_var", "var": "inv_item_line", "val": "'분노의 약. 마시면 이번 달 내내 눈빛이 매섭게 날이 선다지. 다음 달이 되면 원래대로 돌아와.'" }
+    ]
+  },
+  {
+    "id": "inv_chk_potion_6",
+    "action": [
+      {
+        "cmd": "run_if",
+        "condition": "_inv_selected_item == 'potion_calm'",
+        "trigger_id_true": "inv_info_potion_calm",
+        "trigger_id_false": "inv_chk_item_01"
+      }
+    ]
+  },
+  {
+    "id": "inv_info_potion_calm",
+    "action": [
+      { "cmd": "set_var", "var": "inv_item_mode", "val": "'use_potion'" },
+      { "cmd": "set_var", "var": "inv_item_line", "val": "'냉정의 약. 마시면 이번 달 내내 감정이 가라앉아 무표정이 유지된대. 다음 달이 되면 원래대로 돌아와.'" }
+    ]
+  },
+  {
+    "id": "inv_chk_item_01",
+    "action": [
+      {
+        "cmd": "run_if",
+        "condition": "_inv_selected_item == 1 || _inv_selected_item == 'dress'",
+        "trigger_id_true": "inv_info_dress",
+        "trigger_id_false": "inv_chk_item_02"
+      }
+    ]
+  },
+  {
+    "id": "inv_chk_item_02",
+    "action": [
+      {
+        "cmd": "run_if",
+        "condition": "_inv_selected_item == 'velvet_cloak'",
+        "trigger_id_true": "inv_info_velvet_cloak",
+        "trigger_id_false": "inv_chk_item_03"
+      }
+    ]
+  },
+  {
+    "id": "inv_chk_item_03",
+    "action": [
+      {
+        "cmd": "run_if",
+        "condition": "_inv_selected_item == 2",
+        "trigger_id_true": "inv_info_spellbook",
+        "trigger_id_false": "inv_chk_item_04"
+      }
+    ]
+  },
+  {
+    "id": "inv_chk_item_04",
+    "action": [
+      {
+        "cmd": "run_if",
+        "condition": "_inv_selected_item == 'ancient_runes_tome'",
+        "trigger_id_true": "inv_info_runes_tome",
+        "trigger_id_false": "inv_chk_item_05"
+      }
+    ]
+  },
+  {
+    "id": "inv_chk_item_05",
+    "action": [
+      {
+        "cmd": "run_if",
+        "condition": "_inv_selected_item == 'noble_etiquette_book'",
+        "trigger_id_true": "inv_info_etiquette_book",
+        "trigger_id_false": "inv_chk_item_06"
+      }
+    ]
+  },
+  {
+    "id": "inv_chk_item_06",
+    "action": [
+      {
+        "cmd": "run_if",
+        "condition": "_inv_selected_item == 3",
+        "trigger_id_true": "inv_info_old_relic",
+        "trigger_id_false": "inv_chk_item_07"
+      }
+    ]
+  },
+  {
+    "id": "inv_chk_item_07",
+    "action": [
+      {
+        "cmd": "run_if",
+        "condition": "_inv_selected_item == 'silver_focus_ring'",
+        "trigger_id_true": "inv_info_silver_ring",
+        "trigger_id_false": "inv_chk_item_08"
+      }
+    ]
+  },
+  {
+    "id": "inv_chk_item_08",
+    "action": [
+      {
+        "cmd": "run_if",
+        "condition": "_inv_selected_item == 'wand_polish_kit'",
+        "trigger_id_true": "inv_info_wand_kit",
+        "trigger_id_false": "inv_chk_item_09"
+      }
+    ]
+  },
+  {
+    "id": "inv_chk_item_09",
+    "action": [
+      {
+        "cmd": "run_if",
+        "condition": "_inv_selected_item == 'clerk_fountain_pen'",
+        "trigger_id_true": "inv_info_fountain_pen",
+        "trigger_id_false": "inv_chk_item_10"
+      }
+    ]
+  },
+  {
+    "id": "inv_chk_item_10",
+    "action": [
+      {
+        "cmd": "run_if",
+        "condition": "_inv_selected_item == 'calming_draught'",
+        "trigger_id_true": "inv_info_calming_draught",
+        "trigger_id_false": "inv_chk_item_11"
+      }
+    ]
+  },
+  {
+    "id": "inv_chk_item_11",
+    "action": [
+      {
+        "cmd": "run_if",
+        "condition": "_inv_selected_item == 'pepperup_potion'",
+        "trigger_id_true": "inv_info_pepperup_potion",
+        "trigger_id_false": "inv_chk_item_12"
+      }
+    ]
+  },
+  {
+    "id": "inv_chk_item_12",
+    "action": [
+      {
+        "cmd": "run_if",
+        "condition": "_inv_selected_item == 4",
+        "trigger_id_true": "inv_info_jewel",
+        "trigger_id_false": "inv_chk_item_13"
+      }
+    ]
+  },
+  {
+    "id": "inv_chk_item_13",
+    "action": [
+      {
+        "cmd": "run_if",
+        "condition": "_inv_selected_item == 5",
+        "trigger_id_true": "inv_info_gold_pouch",
+        "trigger_id_false": "inv_chk_cloth_silk_dress"
+      }
+    ]
+  },
+  {
+    "id": "inv_info_uniform",
+    "action": [
+      { "cmd": "set_var", "var": "inv_item_mode", "val": "'equip'" },
+      { "cmd": "set_var", "var": "inv_item_line", "val": "'단정하게 다려진 슬리데린 정식 교복이야. 기숙사의 위엄을 세우는 데는 기본 중의 기본이지.'" }
+    ]
+  },
+  {
+    "id": "inv_info_dress",
+    "action": [
+      { "cmd": "set_var", "var": "inv_item_mode", "val": "'equip'" },
+      { "cmd": "set_var", "var": "inv_item_line", "val": "'고급 실크로 재단된 우아한 드레스네! 통기성도 좋고 매력이 한껏 살아나서 사교 모임이나 여름철에 딱이야.'" }
+    ]
+  },
+  {
+    "id": "inv_info_velvet_cloak",
+    "action": [
+      { "cmd": "set_var", "var": "inv_item_mode", "val": "'equip'" },
+      { "cmd": "set_var", "var": "inv_item_line", "val": "'도톰하고 기품 있는 벨벳 겨울 망토야. 스코틀랜드의 매서운 한파도 거뜬히 막아주겠어.'" }
+    ]
+  },
+  {
+    "id": "inv_info_spellbook",
+    "action": [
+      { "cmd": "set_var", "var": "inv_item_mode", "val": "'equip'" },
+      { "cmd": "set_var", "var": "inv_item_line", "val": "'핵심 주문 공식이 빼곡히 정리된 마법서야. 옆에 끼고 다니면 마력 운용 효율이 확 올라가지.'" }
+    ]
+  },
+  {
+    "id": "inv_info_runes_tome",
+    "action": [
+      { "cmd": "set_var", "var": "inv_item_mode", "val": "'equip'" },
+      { "cmd": "set_var", "var": "inv_item_line", "val": "'플러리시 앤 블로츠에서 구한 고대 룬 문자 원서네. 읽을 때마다 머리가 맑아지는 기분이야.'" }
+    ]
+  },
+  {
+    "id": "inv_info_etiquette_book",
+    "action": [
+      { "cmd": "set_var", "var": "inv_item_mode", "val": "'equip'" },
+      { "cmd": "set_var", "var": "inv_item_line", "val": "'순수혈통 사교계의 법도를 담은 귀족 예절 교본이야. 품위 관리에 참고하기 좋겠어.'" }
+    ]
+  },
+  {
+    "id": "inv_info_old_relic",
+    "action": [
+      { "cmd": "set_var", "var": "inv_item_mode", "val": "'equip'" },
+      { "cmd": "set_var", "var": "inv_item_line", "val": "'겉보기엔 낡았지만 은은한 고대 마력이 깃든 유물이야. 사고력을 깊게 다듬어 주는 힘이 느껴져.'" }
+    ]
+  },
+  {
+    "id": "inv_info_silver_ring",
+    "action": [
+      { "cmd": "set_var", "var": "inv_item_mode", "val": "'equip'" },
+      { "cmd": "set_var", "var": "inv_item_line", "val": "'마력 파장을 한 점으로 모아주는 은빛 집중 반지네. 지팡이 쥐는 손에 끼면 주문 정밀도가 올라가겠어.'" }
+    ]
+  },
+  {
+    "id": "inv_info_wand_kit",
+    "action": [
+      { "cmd": "set_var", "var": "inv_item_mode", "val": "'equip'" },
+      { "cmd": "set_var", "var": "inv_item_line", "val": "'최고급 지팡이 광택·손질 키트야. 네가 수시로 내 지팡이를 관리해 주면 마력 전도율이 완벽해지겠지.'" }
+    ]
+  },
+  {
+    "id": "inv_info_fountain_pen",
+    "action": [
+      { "cmd": "set_var", "var": "inv_item_mode", "val": "'equip'" },
+      { "cmd": "set_var", "var": "inv_item_line", "val": "'내가 네 생일에 특별히 하사한 은빛 뱀 세공 만년필이잖아…! 흥, 약속대로 내 이름만 적고 있지, 포터?'" }
+    ]
+  },
+  {
+    "id": "inv_info_calming_draught",
+    "action": [
+      { "cmd": "set_var", "var": "inv_item_mode", "val": "'use_calming'" },
+      { "cmd": "set_var", "var": "inv_item_line", "val": "'신경을 차분하게 가라앉혀 주는 진정제 물약이야. 마시면 쌓인 스트레스가 싹 내려갈 거야.'" }
+    ]
+  },
+  {
+    "id": "inv_info_pepperup_potion",
+    "action": [
+      { "cmd": "set_var", "var": "inv_item_mode", "val": "'use_pepperup'" },
+      { "cmd": "set_var", "var": "inv_item_line", "val": "'귀에서 살짝 김이 나긴 해도 피로 회복엔 직빵인 활력 마법약이네!'" }
+    ]
+  },
+  {
+    "id": "inv_info_jewel",
+    "action": [
+      { "cmd": "set_var", "var": "inv_item_mode", "val": "'view'" },
+      { "cmd": "set_var", "var": "inv_item_line", "val": "'투명하게 세공된 최고급 보석이야. 몸에 달고 다닐 물건은 아니지만 상점에 처분하면 꽤 큰돈이 되겠어.'" }
+    ]
+  },
+  {
+    "id": "inv_info_gold_pouch",
+    "action": [
+      { "cmd": "set_var", "var": "inv_item_mode", "val": "'view'" },
+      { "cmd": "set_var", "var": "inv_item_line", "val": "'묵직한 옛 주화가 가득 든 주머니네. 환전하거나 상점에 팔면 예산 보태기에 딱이겠어.'" }
+    ]
+  },
+  {
+    "id": "inv_chk_cloth_silk_dress",
+    "action": [
+      {
+        "cmd": "run_if",
+        "condition": "_inv_selected_item == 'silk_dress'",
+        "trigger_id_true": "inv_info_silk_dress",
+        "trigger_id_false": "inv_chk_cloth_velvet_dress"
+      }
+    ]
+  },
+  {
+    "id": "inv_info_silk_dress",
+    "action": [
+      { "cmd": "set_var", "var": "inv_item_mode", "val": "'equip'" },
+      { "cmd": "set_var", "var": "inv_item_line", "val": "'매끈한 실크가 흐르는 듯한 여름 드레스야. 가볍고 시원해서 젊은 아가씨들에게 인기라지.'" }
+    ]
+  },
+  {
+    "id": "inv_chk_cloth_velvet_dress",
+    "action": [
+      {
+        "cmd": "run_if",
+        "condition": "_inv_selected_item == 'velvet_dress'",
+        "trigger_id_true": "inv_info_velvet_dress",
+        "trigger_id_false": "inv_chk_cloth_sports_swimsuit"
+      }
+    ]
+  },
+  {
+    "id": "inv_info_velvet_dress",
+    "action": [
+      { "cmd": "set_var", "var": "inv_item_mode", "val": "'equip'" },
+      { "cmd": "set_var", "var": "inv_item_line", "val": "'짙은 벨벳으로 지은 정식 예복이야. 어깨선이 우아해서 사교 모임에서는 이만한 게 없지.'" }
+    ]
+  },
+  {
+    "id": "inv_chk_cloth_sports_swimsuit",
+    "action": [
+      {
+        "cmd": "run_if",
+        "condition": "_inv_selected_item == 'sports_swimsuit'",
+        "trigger_id_true": "inv_info_sports_swimsuit",
+        "trigger_id_false": "inv_chk_cloth_bikini"
+      }
+    ]
+  },
+  {
+    "id": "inv_info_sports_swimsuit",
+    "action": [
+      { "cmd": "set_var", "var": "inv_item_mode", "val": "'equip'" },
+      { "cmd": "set_var", "var": "inv_item_line", "val": "'활동하기 편하게 짜인 스포츠 수영복이네. 물속에서도 망신당할 일은 없겠어.'" }
+    ]
+  },
+  {
+    "id": "inv_chk_cloth_bikini",
+    "action": [
+      {
+        "cmd": "run_if",
+        "condition": "_inv_selected_item == 'bikini'",
+        "trigger_id_true": "inv_info_bikini",
+        "trigger_id_false": "inv_chk_cloth_silk_pajama"
+      }
+    ]
+  },
+  {
+    "id": "inv_info_bikini",
+    "action": [
+      { "cmd": "set_var", "var": "inv_item_mode", "val": "'equip'" },
+      { "cmd": "set_var", "var": "inv_item_line", "val": "'…이건 좀 대담하네. 몸선이 확실히 살아나니까, 자신 있을 때만 입자.'" }
+    ]
+  },
+  {
+    "id": "inv_chk_cloth_silk_pajama",
+    "action": [
+      {
+        "cmd": "run_if",
+        "condition": "_inv_selected_item == 'silk_pajama'",
+        "trigger_id_true": "inv_info_silk_pajama",
+        "trigger_id_false": "inv_chk_cloth_black_slip"
+      }
+    ]
+  },
+  {
+    "id": "inv_info_silk_pajama",
+    "action": [
+      { "cmd": "set_var", "var": "inv_item_mode", "val": "'equip'" },
+      { "cmd": "set_var", "var": "inv_item_line", "val": "'부드러운 실크 잠옷이야. 기숙사에서 이걸 입고 있으면 잠이 솔솔 와.'" }
+    ]
+  },
+  {
+    "id": "inv_chk_cloth_black_slip",
+    "action": [
+      {
+        "cmd": "run_if",
+        "condition": "_inv_selected_item == 'black_slip'",
+        "trigger_id_true": "inv_info_black_slip",
+        "trigger_id_false": "inv_chk_cloth_stage_costume"
+      }
+    ]
+  },
+  {
+    "id": "inv_info_black_slip",
+    "action": [
+      { "cmd": "set_var", "var": "inv_item_mode", "val": "'equip'" },
+      { "cmd": "set_var", "var": "inv_item_line", "val": "'검은 슬립 원피스네. 밤에만 어울리는 분위기인데… 한번 입어 볼래?'" }
+    ]
+  },
+  {
+    "id": "inv_chk_cloth_stage_costume",
+    "action": [
+      {
+        "cmd": "run_if",
+        "condition": "_inv_selected_item == 'stage_costume'",
+        "trigger_id_true": "inv_info_stage_costume",
+        "trigger_id_false": "inv_info_fallback_by_tab"
+      }
+    ]
+  },
+  {
+    "id": "inv_info_stage_costume",
+    "action": [
+      { "cmd": "set_var", "var": "inv_item_mode", "val": "'equip'" },
+      { "cmd": "set_var", "var": "inv_item_line", "val": "'조명 아래서 반짝이는 무대의상이야. 시선을 한 몸에 모으는 주인공 자리는 원래 내 몫이지.'" }
+    ]
+  },
+  {
+    "id": "inv_info_fallback_by_tab",
+    "action": [
+      {
+        "cmd": "run_if",
+        "condition": "_inv_tab == 'cloth'",
+        "trigger_id_true": "inv_fallback_cloth",
+        "trigger_id_false": "inv_fallback_chk_magic"
+      }
+    ]
+  },
+  {
+    "id": "inv_fallback_chk_magic",
+    "action": [
+      {
+        "cmd": "run_if",
+        "condition": "_inv_tab == 'magic'",
+        "trigger_id_true": "inv_fallback_magic",
+        "trigger_id_false": "inv_fallback_chk_relic"
+      }
+    ]
+  },
+  {
+    "id": "inv_fallback_chk_relic",
+    "action": [
+      {
+        "cmd": "run_if",
+        "condition": "_inv_tab == 'relic'",
+        "trigger_id_true": "inv_fallback_relic",
+        "trigger_id_false": "inv_fallback_valuable"
+      }
+    ]
+  },
+  {
+    "id": "inv_fallback_cloth",
+    "action": [
+      { "cmd": "set_var", "var": "inv_item_mode", "val": "'equip'" },
+      { "cmd": "set_var", "var": "inv_item_line", "val": "'꽤 만듦새가 훌륭한 의상이야. 내 이미지 변신에 잘 어울릴 것 같은데.'" }
+    ]
+  },
+  {
+    "id": "inv_fallback_magic",
+    "action": [
+      { "cmd": "set_var", "var": "inv_item_mode", "val": "'view'" },
+      { "cmd": "set_var", "var": "inv_item_line", "val": "'내 마력 회로에 새겨 둔 실전 주문이야. 모험에 나설 때 코덱스 보상으로 만나 볼 수 있겠어.'" }
+    ]
+  },
+  {
+    "id": "inv_fallback_relic",
+    "action": [
+      { "cmd": "set_var", "var": "inv_item_mode", "val": "'equip'" },
+      { "cmd": "set_var", "var": "inv_item_line", "val": "'특별한 마법적 가호가 깃든 유물이네. 지니고 다니면 여러모로 보탬이 될 거야.'" }
+    ]
+  },
+  {
+    "id": "inv_fallback_valuable",
+    "action": [
+      { "cmd": "set_var", "var": "inv_item_mode", "val": "'view'" },
+      { "cmd": "set_var", "var": "inv_item_line", "val": "'가방에 잘 챙겨둔 전리품이네. 착용할 물건은 아니니까 필요할 때 상점에서 처분하자, 포터.'" }
+    ]
+  },
+  {
+    "id": "inv_present_choice",
+    "action": [
+      {
+        "cmd": "run_if",
+        "condition": "inv_item_mode == 'equip'",
+        "trigger_id_true": "inv_present_equip_or_unequip",
+        "trigger_id_false": "inv_present_chk_consume"
+      }
+    ]
+  },
+  {
+    "id": "inv_present_chk_consume",
+    "action": [
+      {
+        "cmd": "run_if",
+        "condition": "inv_item_mode == 'use_calming' || inv_item_mode == 'use_pepperup' || inv_item_mode == 'use_potion'",
+        "trigger_id_true": "inv_present_consume",
+        "trigger_id_false": "inv_present_view_only"
+      }
+    ]
+  },
+  {
+    "id": "inv_present_equip_or_unequip",
+    "action": [
+      {
+        "cmd": "run_if",
+        "condition": "_inv_selected_equipped == 1",
+        "trigger_id_true": "inv_equip_chk_unequip",
+        "trigger_id_false": "inv_equip_age_gate"
+      }
+    ]
+  },
+  {
+    "id": "inv_equip_chk_unequip",
+    "action": [
+      {
+        "cmd": "run_if",
+        "condition": "_inv_tab == 'cloth'",
+        "trigger_id_true": "inv_cloth_already_equipped",
+        "trigger_id_false": "inv_ask_unequip"
+      }
+    ]
+  },
+  {
+    "id": "inv_cloth_already_equipped",
+    "action": [
+      {
+        "cmd": "set_dialog",
+        "name": "카리나 말포이",
+        "mug": "karina_neutral",
+        "text": "이미 착용 중인 의상이야. 의상은 한번 입으면 벗을 수 없으니, 다른 의상을 골라 봐, 포터."
+      },
+      { "cmd": "run", "trigger_id": "inv_idle_buttons" }
+    ]
+  },
+  {
+    "id": "inv_ask_equip",
+    "action": [
+      { "cmd": "set_var", "var": "inv_full_prompt", "val": "inv_item_line + ' 이걸 착용할까?'" },
+      { "cmd": "set_dialog", "name": "카리나 말포이", "mug": "karina_neutral", "text": "inv_full_prompt" },
+      { "cmd": "set_var", "var": "btn_idx", "val": 0 },
+      { "cmd": "set_var", "var": "btn_text", "val": "'응'" },
+      { "cmd": "set_var", "var": "btn_trig", "val": "'inv_confirm_equip_yes'" },
+      { "cmd": "run", "trigger_id": "add_sys_button" },
+      { "cmd": "set_var", "var": "btn_idx", "val": 1 },
+      { "cmd": "set_var", "var": "btn_text", "val": "'아니'" },
+      { "cmd": "set_var", "var": "btn_trig", "val": "'inv_confirm_no'" },
+      { "cmd": "run", "trigger_id": "add_sys_button" },
+      { "cmd": "run", "trigger_id": "inv_idle_buttons" }
+    ]
+  },
+  {
+    "id": "inv_ask_unequip",
+    "action": [
+      { "cmd": "set_var", "var": "inv_full_prompt", "val": "inv_item_line + ' 지금 이미 착용 중인데, 해제할까?'" },
+      { "cmd": "set_dialog", "name": "카리나 말포이", "mug": "karina_neutral", "text": "inv_full_prompt" },
+      { "cmd": "set_var", "var": "btn_idx", "val": 0 },
+      { "cmd": "set_var", "var": "btn_text", "val": "'응'" },
+      { "cmd": "set_var", "var": "btn_trig", "val": "'inv_confirm_unequip_yes'" },
+      { "cmd": "run", "trigger_id": "add_sys_button" },
+      { "cmd": "set_var", "var": "btn_idx", "val": 1 },
+      { "cmd": "set_var", "var": "btn_text", "val": "'아니'" },
+      { "cmd": "set_var", "var": "btn_trig", "val": "'inv_confirm_no'" },
+      { "cmd": "run", "trigger_id": "add_sys_button" },
+      { "cmd": "run", "trigger_id": "inv_idle_buttons" }
+    ]
+  },
+  {
+    "id": "inv_present_consume",
+    "action": [
+      { "cmd": "set_var", "var": "inv_full_prompt", "val": "inv_item_line + ' 지금 바로 사용할까?'" },
+      { "cmd": "set_dialog", "name": "카리나 말포이", "mug": "karina_neutral", "text": "inv_full_prompt" },
+      { "cmd": "set_var", "var": "btn_idx", "val": 0 },
+      { "cmd": "set_var", "var": "btn_text", "val": "'응'" },
+      { "cmd": "set_var", "var": "btn_trig", "val": "'inv_confirm_consume_yes'" },
+      { "cmd": "run", "trigger_id": "add_sys_button" },
+      { "cmd": "set_var", "var": "btn_idx", "val": 1 },
+      { "cmd": "set_var", "var": "btn_text", "val": "'아니'" },
+      { "cmd": "set_var", "var": "btn_trig", "val": "'inv_confirm_no'" },
+      { "cmd": "run", "trigger_id": "add_sys_button" },
+      { "cmd": "run", "trigger_id": "inv_idle_buttons" }
+    ]
+  },
+  {
+    "id": "inv_present_view_only",
+    "action": [
+      { "cmd": "set_dialog", "name": "카리나 말포이", "mug": "karina_neutral", "text": "inv_item_line" },
+      { "cmd": "run", "trigger_id": "inv_idle_buttons" }
+    ]
+  },
+  {
+    "id": "inv_confirm_equip_yes",
+    "action": [
+      { "cmd": "set_var", "var": "inv_equip_blocked", "val": 0 },
+      {
+        "cmd": "run_if",
+        "condition": "_inv_tab == 'cloth'",
+        "trigger_id_true": "inv_do_equip_cloth",
+        "trigger_id_false": "inv_do_equip_chk_magic"
+      },
+      {
+        "cmd": "run_if",
+        "condition": "inv_equip_blocked == 0",
+        "trigger_id_true": "inv_equip_success"
+      }
+    ]
+  },
+  {
+    "id": "inv_do_equip_chk_magic",
+    "action": [
+      {
+        "cmd": "run_if",
+        "condition": "_inv_tab == 'magic'",
+        "trigger_id_true": "inv_do_equip_magic",
+        "trigger_id_false": "inv_do_equip_relic"
+      }
+    ]
+  },
+  {
+    "id": "inv_do_equip_cloth",
+    "action": [
+      {
+        "cmd": "run_if",
+        "condition": "_inv_selected_item == 'velvet_dress' || _inv_selected_item == 'bikini' || _inv_selected_item == 'black_slip' || _inv_selected_item == 'stage_costume'",
+        "trigger_id_true": "inv_do_equip_cloth_adult",
+        "trigger_id_false": "inv_do_equip_cloth_chk_teen"
+      }
+    ]
+  },
+  {
+    "id": "inv_do_equip_cloth_chk_teen",
+    "action": [
+      {
+        "cmd": "run_if",
+        "condition": "_inv_selected_item == 'silk_dress' || _inv_selected_item == 'sports_swimsuit' || _inv_selected_item == 'silk_pajama'",
+        "trigger_id_true": "inv_do_equip_cloth_teen",
+        "trigger_id_false": "inv_do_equip_cloth_apply"
+      }
+    ]
+  },
+  {
+    "id": "inv_do_equip_magic",
+    "action": [
+      { "cmd": "set_system_var", "var": "_equip_magic", "val": "_inv_selected_item" }
+    ]
+  },
+  {
+    "id": "inv_do_equip_relic",
+    "action": [
+      { "cmd": "set_system_var", "var": "_equip_relic", "val": "_inv_selected_item" }
+    ]
+  },
+  {
+    "id": "inv_confirm_unequip_yes",
+    "action": [
+      {
+        "cmd": "run_if",
+        "condition": "_inv_tab == 'cloth'",
+        "trigger_id_true": "inv_cloth_already_equipped",
+        "trigger_id_false": "inv_do_unequip_other"
+      }
+    ]
+  },
+  {
+    "id": "inv_do_unequip_other",
+    "action": [
+      {
+        "cmd": "run_if",
+        "condition": "_inv_tab == 'magic'",
+        "trigger_id_true": "inv_do_unequip_magic",
+        "trigger_id_false": "inv_do_unequip_relic"
+      },
+      { "cmd": "set_system_var", "var": "_inv_selected_equipped", "val": 0 },
+      { "cmd": "toast", "text": "장착 해제", "duration": 1.8 },
+      {
+        "cmd": "set_dialog",
+        "name": "카리나 말포이",
+        "mug": "karina_neutral",
+        "text": "좋아, 이건 일단 빼서 트렁크에 깔끔하게 넣어 두자."
+      },
+      { "cmd": "run", "trigger_id": "inv_idle_buttons" }
+    ]
+  },
+  {
+    "id": "inv_do_unequip_magic",
+    "action": [
+      { "cmd": "set_system_var", "var": "_equip_magic", "val": "null" }
+    ]
+  },
+  {
+    "id": "inv_do_unequip_relic",
+    "action": [
+      { "cmd": "set_system_var", "var": "_equip_relic", "val": "null" }
+    ]
+  },
+  {
+    "id": "inv_confirm_consume_yes",
+    "action": [
+      { "cmd": "run", "trigger_id": "sys_inv_use_item" }
+    ]
+  },
+  {
+    "id": "inv_confirm_no",
+    "action": [
+      {
+        "cmd": "set_dialog",
+        "name": "카리나 말포이",
+        "mug": "karina_neutral",
+        "text": "그래, 지금 상태 그대로 두자. 다른 물건도 확인해 볼래?"
+      },
+      { "cmd": "run", "trigger_id": "inv_idle_buttons" }
+    ]
+  },
+  {
+    "id": "inv_equip_age_gate",
+    "action": [
+      {
+        "cmd": "run_if",
+        "condition": "_inv_tab == 'cloth'",
+        "trigger_id_true": "inv_equip_age_gate_cloth",
+        "trigger_id_false": "inv_ask_equip"
+      }
+    ]
+  },
+  {
+    "id": "inv_equip_age_gate_cloth",
+    "action": [
+      {
+        "cmd": "run_if",
+        "condition": "_inv_selected_item == 'velvet_dress' || _inv_selected_item == 'bikini' || _inv_selected_item == 'black_slip' || _inv_selected_item == 'stage_costume'",
+        "trigger_id_true": "inv_age_chk_adult",
+        "trigger_id_false": "inv_age_gate_chk_teen"
+      }
+    ]
+  },
+  {
+    "id": "inv_age_gate_chk_teen",
+    "action": [
+      {
+        "cmd": "run_if",
+        "condition": "_inv_selected_item == 'silk_dress' || _inv_selected_item == 'sports_swimsuit' || _inv_selected_item == 'silk_pajama'",
+        "trigger_id_true": "inv_age_chk_teen",
+        "trigger_id_false": "inv_ask_equip"
+      }
+    ]
+  },
+  {
+    "id": "inv_age_chk_adult",
+    "action": [
+      {
+        "cmd": "run_if",
+        "condition": "_age >= 14",
+        "trigger_id_true": "inv_ask_equip",
+        "trigger_id_false": "inv_age_deny_adult"
+      }
+    ]
+  },
+  {
+    "id": "inv_age_chk_teen",
+    "action": [
+      {
+        "cmd": "run_if",
+        "condition": "_age <= 13",
+        "trigger_id_true": "inv_ask_equip",
+        "trigger_id_false": "inv_age_deny_teen"
+      }
+    ]
+  },
+  {
+    "id": "inv_age_deny_adult",
+    "action": [
+      { "cmd": "set_var", "var": "inv_equip_blocked", "val": 1 },
+      { "cmd": "show_dialog" },
+      {
+        "cmd": "set_dialog",
+        "name": "카리나 말포이",
+        "mug": "karina_angry",
+        "text": "이건 만 14세 이상만 입을 수 있어. 지금 내 몸에는 아직 이르다고, 포터."
+      },
+      { "cmd": "run", "trigger_id": "inv_idle_buttons" }
+    ]
+  },
+  {
+    "id": "inv_age_deny_teen",
+    "action": [
+      { "cmd": "set_var", "var": "inv_equip_blocked", "val": 1 },
+      { "cmd": "show_dialog" },
+      {
+        "cmd": "set_dialog",
+        "name": "카리나 말포이",
+        "mug": "karina_neutral",
+        "text": "이건 11~13세용이라 지금 내 나이엔 안 맞아. 다른 걸 골라 보자, 포터."
+      },
+      { "cmd": "run", "trigger_id": "inv_idle_buttons" }
+    ]
+  },
+  {
+    "id": "inv_equip_success",
+    "action": [
+      { "cmd": "set_system_var", "var": "_inv_selected_equipped", "val": 1 },
+      {
+        "cmd": "run_if",
+        "condition": "_inv_tab == 'cloth'",
+        "trigger_id_true": "inv_cloth_equip_show",
+        "trigger_id_false": "inv_equip_other_done"
+      }
+    ]
+  },
+  {
+    "id": "inv_cloth_equip_show",
+    "action": [
+      { "cmd": "hide_control" },
+      { "cmd": "close_modal_inventory" },
+      { "cmd": "show_stand" },
+      { "cmd": "toast", "text": "장착 완료!", "duration": 1.8 },
+      { "cmd": "show_dialog" },
+      {
+        "cmd": "set_dialog",
+        "name": "카리나 말포이",
+        "mug": "karina_smile",
+        "text": "후훗, 어때 포터? 내 격에 딱 들어맞는 완벽한 세팅이지?"
+      },
+      { "cmd": "wait_for_dialog_touch" },
+      { "cmd": "run", "trigger_id": "set_idle" }
+    ]
+  },
+  {
+    "id": "inv_equip_other_done",
+    "action": [
+      { "cmd": "toast", "text": "장착 완료!", "duration": 1.8 },
+      {
+        "cmd": "set_dialog",
+        "name": "카리나 말포이",
+        "mug": "karina_smile",
+        "text": "후훗, 어때 포터? 내 격에 딱 들어맞는 완벽한 세팅이지?"
+      },
+      { "cmd": "run", "trigger_id": "inv_idle_buttons" }
+    ]
+  },
+  {
+    "id": "inv_do_equip_cloth_adult",
+    "action": [
+      {
+        "cmd": "run_if",
+        "condition": "_age >= 14",
+        "trigger_id_true": "inv_do_equip_cloth_apply",
+        "trigger_id_false": "inv_age_deny_adult"
+      }
+    ]
+  },
+  {
+    "id": "inv_do_equip_cloth_teen",
+    "action": [
+      {
+        "cmd": "run_if",
+        "condition": "_age <= 13",
+        "trigger_id_true": "inv_do_equip_cloth_apply",
+        "trigger_id_false": "inv_age_deny_teen"
+      }
+    ]
+  },
+  {
+    "id": "inv_do_equip_cloth_apply",
+    "action": [
+      { "cmd": "all_fade_out", "color": "white" },
+      { "cmd": "set_system_var", "var": "_cloth", "val": "_inv_selected_item" },
+      { "cmd": "wait", "time": 1 },
+      { "cmd": "all_fade_in", "color": "white" }
+    ]
+  }
+]

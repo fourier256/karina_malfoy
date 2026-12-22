@@ -1,0 +1,1829 @@
+{
+  "items": [
+    {
+      "id": 0,
+      "name": "교복",
+      "tab": "cloth",
+      "slot": "cloth",
+      "sheetIndex": 0,
+      "price": 200,
+      "modifiers": {
+        "charisma": 2
+      }
+    },
+    {
+      "id": 1,
+      "name": "드레스",
+      "tab": "cloth",
+      "slot": "cloth",
+      "sheetIndex": 1,
+      "price": 1200,
+      "modifiers": {
+        "charm": 5
+      }
+    },
+    {
+      "id": 2,
+      "name": "마법서",
+      "tab": "magic",
+      "slot": "magic",
+      "sheetIndex": 2,
+      "price": 800,
+      "modifiers": {
+        "magic": 4
+      },
+      "tier": 1,
+      "desc": "핵심 주문 공식이 빽빽이 정리된 마법서. 옆에 끼고 다니면 마력 운용 효율이 확 올라간다.",
+      "icon": "ui/spell_hex/spell_magicbook.png"
+    },
+    {
+      "id": 3,
+      "name": "낡은 유물",
+      "tab": "relic",
+      "slot": "relic",
+      "sheetIndex": 3,
+      "price": 500,
+      "modifiers": {
+        "intellect": 3
+      }
+    },
+    {
+      "id": 4,
+      "name": "보석",
+      "tab": "valuable",
+      "sheetIndex": 4,
+      "price": 3000
+    },
+    {
+      "id": 5,
+      "name": "금화 주머니",
+      "tab": "valuable",
+      "sheetIndex": 5,
+      "price": 1000
+    },
+    {
+      "id": "silk_dress",
+      "name": "실크드레스",
+      "tab": "cloth",
+      "slot": "cloth",
+      "sheetIndex": 6,
+      "icon": "item/silk_dress.png",
+      "price": 900,
+      "sellPrice": 450,
+      "modifiers": {
+        "charm": 4
+      },
+      "ageGate": {
+        "min": 11,
+        "max": 13
+      },
+      "desc": "여름용 실크 드레스"
+    },
+    {
+      "id": "velvet_dress",
+      "name": "벨벳드레스",
+      "tab": "cloth",
+      "slot": "cloth",
+      "sheetIndex": 7,
+      "icon": "item/velvet_dress.png",
+      "price": 1600,
+      "sellPrice": 800,
+      "modifiers": {
+        "charm": 7
+      },
+      "ageGate": {
+        "min": 14
+      },
+      "desc": "정식 예복 벨벳 드레스"
+    },
+    {
+      "id": "sports_swimsuit",
+      "name": "스포츠수영복",
+      "tab": "cloth",
+      "slot": "cloth",
+      "sheetIndex": 8,
+      "icon": "item/sports_swimsuit.png",
+      "price": 600,
+      "sellPrice": 300,
+      "modifiers": {
+        "stamina": 3
+      },
+      "ageGate": {
+        "min": 11,
+        "max": 13
+      },
+      "desc": "활동용 스포츠 수영복"
+    },
+    {
+      "id": "bikini",
+      "name": "비키니",
+      "tab": "cloth",
+      "slot": "cloth",
+      "sheetIndex": 9,
+      "icon": "item/bikini.png",
+      "price": 500,
+      "sellPrice": 250,
+      "modifiers": {
+        "charm": 6
+      },
+      "ageGate": {
+        "min": 14
+      },
+      "desc": "대담한 투피스 비키니"
+    },
+    {
+      "id": "silk_pajama",
+      "name": "실크파자마",
+      "tab": "cloth",
+      "slot": "cloth",
+      "sheetIndex": 10,
+      "icon": "item/silk_pajama.png",
+      "price": 700,
+      "sellPrice": 350,
+      "modifiers": {
+        "stamina": 2,
+        "stress": -2
+      },
+      "ageGate": {
+        "min": 11,
+        "max": 13
+      },
+      "desc": "부드러운 실크 잠옷"
+    },
+    {
+      "id": "black_slip",
+      "name": "블랙슬립",
+      "tab": "cloth",
+      "slot": "cloth",
+      "sheetIndex": 11,
+      "icon": "item/black_slip.png",
+      "price": 1200,
+      "sellPrice": 600,
+      "modifiers": {
+        "charm": 8
+      },
+      "ageGate": {
+        "min": 14
+      },
+      "desc": "밤을 위한 검은 슬립 원피스"
+    },
+    {
+      "id": "fianto",
+      "name": "피안토 두리",
+      "tab": "magic",
+      "slot": "magic",
+      "sheetIndex": 2,
+      "price": 400,
+      "modifiers": {
+        "magic": 1
+      },
+      "tier": 2,
+      "symbol": "RR",
+      "school": "charm",
+      "desc": "현재 방어도를 2배로.",
+      "sellPrice": 0,
+      "icon": "ui/spell_hex/spell_fianto.png"
+    },
+    {
+      "id": "kabe",
+      "name": "카베 이니미쿰",
+      "tab": "magic",
+      "slot": "magic",
+      "sheetIndex": 2,
+      "price": 400,
+      "modifiers": {
+        "magic": 1
+      },
+      "tier": 2,
+      "symbol": "RR",
+      "school": "charm",
+      "desc": "방어도 12 · 이번 턴 공격받을 때마다 4 반격.",
+      "sellPrice": 0,
+      "icon": "ui/spell_hex/spell_kabe.png"
+    },
+    {
+      "id": "impetus",
+      "name": "임페투스",
+      "tab": "magic",
+      "slot": "magic",
+      "sheetIndex": 2,
+      "price": 400,
+      "modifiers": {
+        "magic": 1
+      },
+      "tier": 2,
+      "symbol": "RR",
+      "school": "trans",
+      "desc": "현재 방어도만큼 피해.",
+      "sellPrice": 0,
+      "icon": "ui/spell_hex/spell_impetus.png"
+    },
+    {
+      "id": "repello",
+      "name": "레펠로 이니미쿰",
+      "tab": "magic",
+      "slot": "magic",
+      "sheetIndex": 2,
+      "price": 400,
+      "modifiers": {
+        "magic": 1
+      },
+      "tier": 2,
+      "symbol": "RR",
+      "school": "charm",
+      "desc": "방어도 14 · 적 전체 취약 1.",
+      "sellPrice": 0,
+      "icon": "ui/spell_hex/spell_repello.png"
+    },
+    {
+      "id": "desarmo",
+      "name": "데스아르모",
+      "tab": "magic",
+      "slot": "magic",
+      "sheetIndex": 2,
+      "price": 400,
+      "modifiers": {
+        "magic": 1
+      },
+      "tier": 2,
+      "symbol": "RC",
+      "school": "charm",
+      "desc": "적의 힘 −3 · 방어도 5.",
+      "sellPrice": 0,
+      "icon": "ui/spell_hex/spell_desarmo.png"
+    },
+    {
+      "id": "regimen",
+      "name": "레지멘툼",
+      "tab": "magic",
+      "slot": "magic",
+      "sheetIndex": 2,
+      "price": 400,
+      "modifiers": {
+        "magic": 1
+      },
+      "tier": 2,
+      "symbol": "RC",
+      "school": "mind",
+      "desc": "공격 의도 적이 있으면 힘 +3 · 방어도 6.",
+      "sellPrice": 0,
+      "icon": "ui/spell_hex/spell_regimen.png"
+    },
+    {
+      "id": "ignis",
+      "name": "이그니스",
+      "tab": "magic",
+      "slot": "magic",
+      "sheetIndex": 2,
+      "price": 400,
+      "modifiers": {
+        "magic": 1
+      },
+      "tier": 2,
+      "symbol": "RC",
+      "school": "fire",
+      "desc": "방어도 6 · 카드 2장 뽑기.",
+      "sellPrice": 0,
+      "icon": "ui/spell_hex/spell_ignis.png"
+    },
+    {
+      "id": "incendio",
+      "name": "인센디오",
+      "tab": "magic",
+      "slot": "magic",
+      "sheetIndex": 2,
+      "price": 400,
+      "modifiers": {
+        "magic": 1
+      },
+      "tier": 2,
+      "symbol": "RC",
+      "school": "fire",
+      "desc": "파워: 힘 +2.",
+      "sellPrice": 0,
+      "icon": "ui/spell_hex/spell_incendio.png"
+    },
+    {
+      "id": "occulum",
+      "name": "카베 오쿨룸",
+      "tab": "magic",
+      "slot": "magic",
+      "sheetIndex": 2,
+      "price": 400,
+      "modifiers": {
+        "magic": 1
+      },
+      "tier": 2,
+      "symbol": "RC",
+      "school": "mind",
+      "desc": "방어도 8 · 손패를 섞고 카드 1장 뽑기.",
+      "sellPrice": 0,
+      "icon": "ui/spell_hex/spell_occulum.png"
+    },
+    {
+      "id": "reductor",
+      "name": "레덕토",
+      "tab": "magic",
+      "slot": "magic",
+      "sheetIndex": 2,
+      "price": 400,
+      "modifiers": {
+        "magic": 1
+      },
+      "tier": 2,
+      "symbol": "TT",
+      "school": "fire",
+      "desc": "적 전체 피해 8.",
+      "sellPrice": 0,
+      "icon": "ui/spell_hex/spell_reductor.png"
+    },
+    {
+      "id": "gladius",
+      "name": "글라디우스",
+      "tab": "magic",
+      "slot": "magic",
+      "sheetIndex": 2,
+      "price": 400,
+      "modifiers": {
+        "magic": 1
+      },
+      "tier": 2,
+      "symbol": "TT",
+      "school": "trans",
+      "desc": "피해 12 · 힘 1당 추가 피해 2.",
+      "sellPrice": 0,
+      "icon": "ui/spell_hex/spell_gladius.png"
+    },
+    {
+      "id": "everte",
+      "name": "에베르테 스타툼",
+      "tab": "magic",
+      "slot": "magic",
+      "sheetIndex": 2,
+      "price": 400,
+      "modifiers": {
+        "magic": 1
+      },
+      "tier": 2,
+      "symbol": "TT",
+      "school": "charm",
+      "desc": "피해 11 · 약화 1 · 취약 1.",
+      "sellPrice": 0,
+      "icon": "ui/spell_hex/spell_everte.png"
+    },
+    {
+      "id": "sectum",
+      "name": "섹툼셈프라",
+      "tab": "magic",
+      "slot": "magic",
+      "sheetIndex": 2,
+      "price": 400,
+      "modifiers": {
+        "magic": 1
+      },
+      "tier": 2,
+      "symbol": "TT",
+      "school": "dark",
+      "desc": "피해 4를 3번.",
+      "sellPrice": 0,
+      "icon": "ui/spell_hex/spell_sectum.png"
+    },
+    {
+      "id": "descendo",
+      "name": "디센도",
+      "tab": "magic",
+      "slot": "magic",
+      "sheetIndex": 2,
+      "price": 400,
+      "modifiers": {
+        "magic": 1
+      },
+      "tier": 2,
+      "symbol": "TC",
+      "school": "charm",
+      "desc": "피해 10 · 카드 1장 뽑기.",
+      "sellPrice": 0,
+      "icon": "ui/spell_hex/spell_descendo.png"
+    },
+    {
+      "id": "frulgur",
+      "name": "프룰구르",
+      "tab": "magic",
+      "slot": "magic",
+      "sheetIndex": 2,
+      "price": 400,
+      "modifiers": {
+        "magic": 1
+      },
+      "tier": 2,
+      "symbol": "TC",
+      "school": "charm",
+      "desc": "적 전체 피해 6 · 취약 1.",
+      "sellPrice": 0,
+      "icon": "ui/spell_hex/spell_frulgur.png"
+    },
+    {
+      "id": "sang_gladius",
+      "name": "상귀니오 글라디우스",
+      "tab": "magic",
+      "slot": "magic",
+      "sheetIndex": 2,
+      "price": 400,
+      "modifiers": {
+        "magic": 1
+      },
+      "tier": 2,
+      "symbol": "TC",
+      "school": "dark",
+      "desc": "체력 2를 잃고 피해 16.",
+      "sellPrice": 0,
+      "icon": "ui/spell_hex/spell_sang_gladius.png"
+    },
+    {
+      "id": "quadru",
+      "name": "쿠아드루플렉스",
+      "tab": "magic",
+      "slot": "magic",
+      "sheetIndex": 2,
+      "price": 400,
+      "modifiers": {
+        "magic": 1
+      },
+      "tier": 2,
+      "symbol": "TC",
+      "school": "trans",
+      "desc": "피해 3을 4번.",
+      "sellPrice": 0,
+      "icon": "ui/spell_hex/spell_quadru.png"
+    },
+    {
+      "id": "ascendio",
+      "name": "아스센디오",
+      "tab": "magic",
+      "slot": "magic",
+      "sheetIndex": 2,
+      "price": 400,
+      "modifiers": {
+        "magic": 1
+      },
+      "tier": 2,
+      "symbol": "TC",
+      "school": "charm",
+      "desc": "피해 7 · 취약 대상이면 카드 2장 뽑기.",
+      "sellPrice": 0,
+      "icon": "ui/spell_hex/spell_ascendio.png"
+    },
+    {
+      "id": "aeternum",
+      "name": "프로테고 아에테르눔",
+      "tab": "magic",
+      "slot": "magic",
+      "sheetIndex": 2,
+      "price": 800,
+      "modifiers": {
+        "magic": 1
+      },
+      "tier": 3,
+      "symbol": "RRR",
+      "school": "charm",
+      "desc": "방어도 26.",
+      "sellPrice": 0,
+      "icon": "ui/spell_hex/spell_aeternum.png",
+      "infIcon": "ui/spell_hex/spell_aeternum_infinitum.png"
+    },
+    {
+      "id": "sonorus",
+      "name": "소노루스 막시마",
+      "tab": "magic",
+      "slot": "magic",
+      "sheetIndex": 2,
+      "price": 800,
+      "modifiers": {
+        "magic": 1
+      },
+      "tier": 3,
+      "symbol": "RRR",
+      "school": "charm",
+      "desc": "적 전체 약화 3 · 취약 3.",
+      "sellPrice": 0,
+      "icon": "ui/spell_hex/spell_sonorus.png",
+      "infIcon": "ui/spell_hex/spell_sonorus_infinitum.png"
+    },
+    {
+      "id": "inc_protego",
+      "name": "인센디오 프로테고",
+      "tab": "magic",
+      "slot": "magic",
+      "sheetIndex": 2,
+      "price": 800,
+      "modifiers": {
+        "magic": 1
+      },
+      "tier": 3,
+      "symbol": "RRR",
+      "school": "fire",
+      "desc": "방어도 14 · 반격 8 · 체력 3 회복.",
+      "sellPrice": 0,
+      "icon": "ui/spell_hex/spell_inc_protego.png",
+      "infIcon": "ui/spell_hex/spell_inc_protego_infinitum.png"
+    },
+    {
+      "id": "feramentum",
+      "name": "페라멘툼",
+      "tab": "magic",
+      "slot": "magic",
+      "sheetIndex": 2,
+      "price": 800,
+      "modifiers": {
+        "magic": 1
+      },
+      "tier": 3,
+      "symbol": "RRR",
+      "school": "trans",
+      "desc": "파워: 턴 종료 시 방어도 6, 턴 시작 시 체력 2 회복.",
+      "sellPrice": 0,
+      "icon": "ui/spell_hex/spell_feramentum.png",
+      "infIcon": "ui/spell_hex/spell_feramentum_infinitum.png"
+    },
+    {
+      "id": "castellum",
+      "name": "카스텔룸",
+      "tab": "magic",
+      "slot": "magic",
+      "sheetIndex": 2,
+      "price": 800,
+      "modifiers": {
+        "magic": 1
+      },
+      "tier": 3,
+      "symbol": "RRR",
+      "school": "charm",
+      "desc": "방어도 20 · 파워: 방어도가 사라지지 않는다.",
+      "sellPrice": 0,
+      "icon": "ui/spell_hex/spell_castellum.png",
+      "infIcon": "ui/spell_hex/spell_castellum_infinitum.png"
+    },
+    {
+      "id": "veritas",
+      "name": "베리타스",
+      "tab": "magic",
+      "slot": "magic",
+      "sheetIndex": 2,
+      "price": 800,
+      "modifiers": {
+        "magic": 1
+      },
+      "tier": 3,
+      "symbol": "RRC",
+      "school": "trans",
+      "desc": "방어도 14 · 카드 2장 뽑기 · 체력 4 회복.",
+      "sellPrice": 0,
+      "icon": "ui/spell_hex/spell_veritas.png",
+      "infIcon": "ui/spell_hex/spell_veritas_infinitum.png"
+    },
+    {
+      "id": "sang_ruptus",
+      "name": "상귀니오 루프투스",
+      "tab": "magic",
+      "slot": "magic",
+      "sheetIndex": 2,
+      "price": 800,
+      "modifiers": {
+        "magic": 1
+      },
+      "tier": 3,
+      "symbol": "RRC",
+      "school": "dark",
+      "desc": "파워: 체력을 잃을 때마다 힘 +2.",
+      "sellPrice": 0,
+      "icon": "ui/spell_hex/spell_sang_ruptus.png",
+      "infIcon": "ui/spell_hex/spell_sang_ruptus_infinitum.png"
+    },
+    {
+      "id": "salvio_magnum",
+      "name": "살비오 마그눔",
+      "tab": "magic",
+      "slot": "magic",
+      "sheetIndex": 2,
+      "price": 800,
+      "modifiers": {
+        "magic": 1
+      },
+      "tier": 3,
+      "symbol": "RRC",
+      "school": "charm",
+      "desc": "방어도 18 · 체력 5 회복.",
+      "sellPrice": 0,
+      "icon": "ui/spell_hex/spell_salvio_magnum.png",
+      "infIcon": "ui/spell_hex/spell_salvio_magnum_infinitum.png"
+    },
+    {
+      "id": "fianto_ruptus",
+      "name": "피안토 루프투스",
+      "tab": "magic",
+      "slot": "magic",
+      "sheetIndex": 2,
+      "price": 800,
+      "modifiers": {
+        "magic": 1
+      },
+      "tier": 3,
+      "symbol": "RRC",
+      "school": "charm",
+      "desc": "현재 방어도를 3배로 · 체력 3 회복.",
+      "sellPrice": 0,
+      "icon": "ui/spell_hex/spell_fianto_ruptus.png",
+      "infIcon": "ui/spell_hex/spell_fianto_ruptus_infinitum.png"
+    },
+    {
+      "id": "ignis_magnum",
+      "name": "이그니스 마그눔",
+      "tab": "magic",
+      "slot": "magic",
+      "sheetIndex": 2,
+      "price": 800,
+      "modifiers": {
+        "magic": 1
+      },
+      "tier": 3,
+      "symbol": "RRC",
+      "school": "fire",
+      "desc": "방어도 10 · 카드 3장 뽑기 · 이번 턴 다음 공격 2회 발동.",
+      "sellPrice": 0,
+      "icon": "ui/spell_hex/spell_ignis_magnum.png",
+      "infIcon": "ui/spell_hex/spell_ignis_magnum_infinitum.png"
+    },
+    {
+      "id": "avada",
+      "name": "아베다 카다브라",
+      "tab": "magic",
+      "slot": "magic",
+      "sheetIndex": 2,
+      "price": 800,
+      "modifiers": {
+        "magic": 1
+      },
+      "tier": 3,
+      "symbol": "TTT",
+      "school": "dark",
+      "desc": "피해 34.",
+      "icon": "ui/spell_hex/spell_avada.png",
+      "infIcon": "ui/spell_hex/spell_avada_infinitum.png",
+      "sellPrice": 0
+    },
+    {
+      "id": "friendfire",
+      "name": "프리엔드파이어",
+      "tab": "magic",
+      "slot": "magic",
+      "sheetIndex": 2,
+      "price": 800,
+      "modifiers": {
+        "magic": 1
+      },
+      "tier": 3,
+      "symbol": "TTT",
+      "school": "fire",
+      "desc": "적 전체 피해 22.",
+      "sellPrice": 0,
+      "icon": "ui/spell_hex/spell_friendfire.png",
+      "infIcon": "ui/spell_hex/spell_friendfire_infinitum.png"
+    },
+    {
+      "id": "morsmod",
+      "name": "모르스모르드",
+      "tab": "magic",
+      "slot": "magic",
+      "sheetIndex": 2,
+      "price": 800,
+      "modifiers": {
+        "magic": 1
+      },
+      "tier": 3,
+      "symbol": "TTT",
+      "school": "dark",
+      "desc": "적 전체 피해 8 · 준 피해만큼 체력 회복.",
+      "sellPrice": 0,
+      "icon": "ui/spell_hex/spell_morsmod.png",
+      "infIcon": "ui/spell_hex/spell_morsmod_infinitum.png"
+    },
+    {
+      "id": "debore",
+      "name": "데보레",
+      "tab": "magic",
+      "slot": "magic",
+      "sheetIndex": 2,
+      "price": 800,
+      "modifiers": {
+        "magic": 1
+      },
+      "tier": 3,
+      "symbol": "TTT",
+      "school": "dark",
+      "desc": "피해 28 · 처치 시 최대 체력 +3.",
+      "sellPrice": 0,
+      "icon": "ui/spell_hex/spell_debore.png",
+      "infIcon": "ui/spell_hex/spell_debore_infinitum.png"
+    },
+    {
+      "id": "gladius_magnus",
+      "name": "글라디우스 마그누스",
+      "tab": "magic",
+      "slot": "magic",
+      "sheetIndex": 2,
+      "price": 800,
+      "modifiers": {
+        "magic": 1
+      },
+      "tier": 3,
+      "symbol": "TTT",
+      "school": "trans",
+      "desc": "피해 26 · 힘 1당 추가 피해 3.",
+      "sellPrice": 0,
+      "icon": "ui/spell_hex/spell_gladius_magnus.png",
+      "infIcon": "ui/spell_hex/spell_gladius_magnus_infinitum.png"
+    },
+    {
+      "id": "ventus",
+      "name": "벤투스",
+      "tab": "magic",
+      "slot": "magic",
+      "sheetIndex": 2,
+      "price": 800,
+      "modifiers": {
+        "magic": 1
+      },
+      "tier": 3,
+      "symbol": "TTC",
+      "school": "charm",
+      "desc": "보드를 모두 비우고, 비운 칸마다 적 전체에 9 피해.",
+      "sellPrice": 0,
+      "icon": "ui/spell_hex/spell_ventus.png",
+      "infIcon": "ui/spell_hex/spell_ventus_infinitum.png"
+    },
+    {
+      "id": "draconis",
+      "name": "드라코니스",
+      "tab": "magic",
+      "slot": "magic",
+      "sheetIndex": 2,
+      "price": 800,
+      "modifiers": {
+        "magic": 1
+      },
+      "tier": 3,
+      "symbol": "TTC",
+      "school": "fire",
+      "desc": "파워: 턴 시작 시 적 전체 피해 8.",
+      "sellPrice": 0,
+      "icon": "ui/spell_hex/spell_draconis.png",
+      "infIcon": "ui/spell_hex/spell_draconis_infinitum.png"
+    },
+    {
+      "id": "inc_ardens",
+      "name": "인센디오 아르덴스",
+      "tab": "magic",
+      "slot": "magic",
+      "sheetIndex": 2,
+      "price": 800,
+      "modifiers": {
+        "magic": 1
+      },
+      "tier": 3,
+      "symbol": "TTC",
+      "school": "fire",
+      "desc": "파워: 턴 종료 시 체력 1을 잃고 적 전체 피해 10.",
+      "sellPrice": 0,
+      "icon": "ui/spell_hex/spell_inc_ardens.png",
+      "infIcon": "ui/spell_hex/spell_inc_ardens_infinitum.png"
+    },
+    {
+      "id": "imp_magnus",
+      "name": "임페투스 마그누스",
+      "tab": "magic",
+      "slot": "magic",
+      "sheetIndex": 2,
+      "price": 800,
+      "modifiers": {
+        "magic": 1
+      },
+      "tier": 3,
+      "symbol": "TTC",
+      "school": "trans",
+      "desc": "파워: 방어도를 얻을 때마다 무작위 적에게 피해 8.",
+      "sellPrice": 0,
+      "icon": "ui/spell_hex/spell_imp_magnus.png",
+      "infIcon": "ui/spell_hex/spell_imp_magnus_infinitum.png"
+    },
+    {
+      "id": "lumen",
+      "name": "루미너스 오쿨라",
+      "tab": "magic",
+      "slot": "magic",
+      "sheetIndex": 2,
+      "price": 800,
+      "modifiers": {
+        "magic": 1
+      },
+      "tier": 3,
+      "symbol": "TTC",
+      "school": "mind",
+      "desc": "빈 칸을 모두 봉인석(O)으로 채운다. 봉인석은 턴 종료 시 적 전체에 6 피해를 주고 사라진다.",
+      "sellPrice": 0,
+      "icon": "ui/spell_hex/spell_lumen.png",
+      "infIcon": "ui/spell_hex/spell_lumen_infinitum.png"
+    },
+    {
+      "id": "castellum_magnum",
+      "name": "카스텔룸 마그눔",
+      "tab": "magic",
+      "slot": "magic",
+      "sheetIndex": 2,
+      "price": 1400,
+      "modifiers": {
+        "magic": 1
+      },
+      "tier": 4,
+      "symbol": "RRRC",
+      "school": "charm",
+      "desc": "방어도 45 · 파워: 방어도 유지, 턴 종료 시 방어도 10.",
+      "sellPrice": 0,
+      "icon": "ui/spell_hex/spell_castellum_magnum.png",
+      "infIcon": "ui/spell_hex/spell_castellum_magnum_infinitum.png"
+    },
+    {
+      "id": "lumen_magnum",
+      "name": "루미너스 오쿨라 마그눔",
+      "tab": "magic",
+      "slot": "magic",
+      "sheetIndex": 2,
+      "price": 1400,
+      "modifiers": {
+        "magic": 1
+      },
+      "tier": 4,
+      "symbol": "RRRC",
+      "school": "mind",
+      "desc": "방어도 20 · 빈 칸을 모두 봉인석(O)으로 채운다 (턴 종료 시 칸당 12 피해).",
+      "sellPrice": 0,
+      "icon": "ui/spell_hex/spell_lumen_magnum.png",
+      "infIcon": "ui/spell_hex/spell_lumen_magnum_infinitum.png"
+    },
+    {
+      "id": "protego_immortalis",
+      "name": "프로테고 이모르탈리스",
+      "tab": "magic",
+      "slot": "magic",
+      "sheetIndex": 2,
+      "price": 1400,
+      "modifiers": {
+        "magic": 1
+      },
+      "tier": 4,
+      "symbol": "RRRC",
+      "school": "charm",
+      "desc": "방어도 40 · 체력 8 회복.",
+      "sellPrice": 0,
+      "icon": "ui/spell_hex/spell_protego_immortalis.png",
+      "infIcon": "ui/spell_hex/spell_protego_immortalis_infinitum.png"
+    },
+    {
+      "id": "animo_fulgur",
+      "name": "아니모 풀구르",
+      "tab": "magic",
+      "slot": "magic",
+      "sheetIndex": 2,
+      "price": 1400,
+      "modifiers": {
+        "magic": 1
+      },
+      "tier": 4,
+      "symbol": "RRRC",
+      "school": "charm",
+      "desc": "파워: 턴 시작 시 취약 1을 받고 카드 2장 추가 드로우.",
+      "sellPrice": 0,
+      "icon": "ui/spell_hex/spell_animo_fulgur.png",
+      "infIcon": "ui/spell_hex/spell_animo_fulgur_infinitum.png"
+    },
+    {
+      "id": "limitus",
+      "name": "리미투스 프랑고",
+      "tab": "magic",
+      "slot": "magic",
+      "sheetIndex": 2,
+      "price": 1400,
+      "modifiers": {
+        "magic": 1
+      },
+      "tier": 4,
+      "symbol": "RRRC",
+      "school": "trans",
+      "desc": "현재 힘을 2배로 · 방어도 20.",
+      "sellPrice": 0,
+      "icon": "ui/spell_hex/spell_limitus.png",
+      "infIcon": "ui/spell_hex/spell_limitus_infinitum.png"
+    },
+    {
+      "id": "debore_magnum",
+      "name": "데보레 마그눔",
+      "tab": "magic",
+      "slot": "magic",
+      "sheetIndex": 2,
+      "price": 1400,
+      "modifiers": {
+        "magic": 1
+      },
+      "tier": 4,
+      "symbol": "TTTC",
+      "school": "dark",
+      "desc": "피해 60 · 처치 시 최대 체력 +4 · 체력 8 회복.",
+      "sellPrice": 0,
+      "icon": "ui/spell_hex/spell_debore_magnum.png",
+      "infIcon": "ui/spell_hex/spell_debore_magnum_infinitum.png"
+    },
+    {
+      "id": "avada_adnic",
+      "name": "아베다 아드니킬룸",
+      "tab": "magic",
+      "slot": "magic",
+      "sheetIndex": 2,
+      "price": 1400,
+      "modifiers": {
+        "magic": 1
+      },
+      "tier": 4,
+      "symbol": "TTTC",
+      "school": "dark",
+      "desc": "피해 45 · 취약 3.",
+      "sellPrice": 0,
+      "icon": "ui/spell_hex/spell_avada_adnic.png",
+      "infIcon": "ui/spell_hex/spell_avada_adnic_infinitum.png"
+    },
+    {
+      "id": "ventus_magnus",
+      "name": "벤투스 마그눔",
+      "tab": "magic",
+      "slot": "magic",
+      "sheetIndex": 2,
+      "price": 1400,
+      "modifiers": {
+        "magic": 1
+      },
+      "tier": 4,
+      "symbol": "TTTC",
+      "school": "charm",
+      "desc": "보드를 모두 비우고, 비운 칸마다 적 전체에 18 피해.",
+      "sellPrice": 0,
+      "icon": "ui/spell_hex/spell_ventus_magnus.png",
+      "infIcon": "ui/spell_hex/spell_ventus_magnus_infinitum.png"
+    },
+    {
+      "id": "anima_demonium",
+      "name": "아니마 데모니움",
+      "tab": "magic",
+      "slot": "magic",
+      "sheetIndex": 2,
+      "price": 1400,
+      "modifiers": {
+        "magic": 1
+      },
+      "tier": 4,
+      "symbol": "TTTC",
+      "school": "dark",
+      "desc": "파워: 턴 시작 시 힘 +3, 체력 3 회복.",
+      "sellPrice": 0,
+      "icon": "ui/spell_hex/spell_anima_demonium.png",
+      "infIcon": "ui/spell_hex/spell_anima_demonium_infinitum.png"
+    },
+    {
+      "id": "friendfire_magnus",
+      "name": "프리엔드파이어 마그눔",
+      "tab": "magic",
+      "slot": "magic",
+      "sheetIndex": 2,
+      "price": 1400,
+      "modifiers": {
+        "magic": 1
+      },
+      "tier": 4,
+      "symbol": "TTTC",
+      "school": "fire",
+      "desc": "적 전체 피해 40 · 약화 2.",
+      "sellPrice": 0,
+      "icon": "ui/spell_hex/spell_friendfire_magnus.png",
+      "infIcon": "ui/spell_hex/spell_friendfire_magnus_infinitum.png"
+    },
+    {
+      "id": "corruption_curse_card",
+      "name": "타락의 저주",
+      "tab": "magic",
+      "slot": "magic",
+      "sheetIndex": 2,
+      "price": 300,
+      "modifiers": {},
+      "tier": 3,
+      "school": "dark",
+      "desc": "암상인에게서 건져낸 금지된 주문. 무언가를 팔아먹은 대가로 힘을 준다.",
+      "symbol": "TTC",
+      "icon": "ui/spell_hex/spell_corruption_curse_card.png"
+    },
+    {
+      "id": "rivals_flying_gloves",
+      "name": "rivals flying gloves",
+      "tab": "relic",
+      "slot": "relic",
+      "sheetIndex": 3,
+      "price": 300,
+      "modifiers": {}
+    },
+    {
+      "id": "champions_strike_card",
+      "name": "챔피언의 일격",
+      "tab": "magic",
+      "slot": "magic",
+      "sheetIndex": 2,
+      "price": 300,
+      "modifiers": {},
+      "tier": 4,
+      "school": "trans",
+      "desc": "세드릭이 연구하던 비전 오의. 호그와트 최강의 결투사가 인정한 일격이다.",
+      "symbol": "TTTC",
+      "icon": "ui/spell_hex/spell_champions_strike_card.png"
+    },
+    {
+      "id": "yule_queen_crown",
+      "name": "yule queen crown",
+      "tab": "relic",
+      "slot": "relic",
+      "sheetIndex": 3,
+      "price": 300,
+      "modifiers": {}
+    },
+    {
+      "id": "felix_felicis_drop",
+      "name": "felix felicis drop",
+      "tab": "relic",
+      "slot": "relic",
+      "sheetIndex": 3,
+      "price": 300,
+      "modifiers": {}
+    },
+    {
+      "id": "sectumsempra_card",
+      "name": "섹툼셈프라",
+      "tab": "magic",
+      "slot": "magic",
+      "sheetIndex": 2,
+      "price": 300,
+      "modifiers": {},
+      "tier": 3,
+      "school": "dark",
+      "desc": "스네이프 교수가 전수한 비전 주문. 날카로운 보이지 않는 칼날로 적을 베어 출혈을 입힌다.",
+      "icon": "ui/spell_hex/spell_sectumsempra_card.png",
+      "symbol": "TTT"
+    },
+    {
+      "id": "fawkes_golden_feather",
+      "name": "fawkes golden feather",
+      "tab": "relic",
+      "slot": "relic",
+      "sheetIndex": 3,
+      "price": 300,
+      "modifiers": {}
+    },
+    {
+      "id": "prankster_hat_brooch",
+      "name": "prankster hat brooch",
+      "tab": "relic",
+      "slot": "relic",
+      "sheetIndex": 3,
+      "price": 300,
+      "modifiers": {}
+    },
+    {
+      "id": "gryffindor_training_dagger",
+      "name": "gryffindor training dagger",
+      "tab": "relic",
+      "slot": "relic",
+      "sheetIndex": 3,
+      "price": 300,
+      "modifiers": {}
+    },
+    {
+      "id": "insight_of_wisdom_card",
+      "name": "지혜의 통찰",
+      "tab": "magic",
+      "slot": "magic",
+      "sheetIndex": 2,
+      "price": 300,
+      "modifiers": {},
+      "tier": 3,
+      "school": "mind",
+      "desc": "빛의 존재가 내린 작은 통찰. 막힌 사고를 뚫고 주문을 한 장 더 불러들인다.",
+      "symbol": "RRC",
+      "icon": "ui/spell_hex/spell_insight_of_wisdom_card.png"
+    },
+    {
+      "id": "ravenclaw_wisdom_circlet",
+      "name": "ravenclaw wisdom circlet",
+      "tab": "relic",
+      "slot": "relic",
+      "sheetIndex": 3,
+      "price": 300,
+      "modifiers": {}
+    },
+    {
+      "id": "serpent_whisper_card",
+      "name": "뱀의 속삭임",
+      "tab": "magic",
+      "slot": "magic",
+      "sheetIndex": 2,
+      "price": 300,
+      "modifiers": {},
+      "tier": 3,
+      "school": "mind",
+      "desc": "싸우기 전부터 적의 전의를 꺾어 공격력을 반토막 낸다.",
+      "symbol": "RRC",
+      "icon": "ui/spell_hex/spell_serpent_whisper_card.png"
+    },
+    {
+      "id": "salazar_alluring_perfume",
+      "name": "salazar alluring perfume",
+      "tab": "relic",
+      "slot": "relic",
+      "sheetIndex": 3,
+      "price": 300,
+      "modifiers": {}
+    },
+    {
+      "id": "helga_golden_teapot",
+      "name": "helga golden teapot",
+      "tab": "relic",
+      "slot": "relic",
+      "sheetIndex": 3,
+      "price": 300,
+      "modifiers": {}
+    },
+    {
+      "id": "expelliarmus_card",
+      "name": "엑스펠리아르무스",
+      "tab": "magic",
+      "slot": "magic",
+      "sheetIndex": 2,
+      "price": 300,
+      "modifiers": {},
+      "tier": 2,
+      "school": "charm",
+      "desc": "상대의 지팡이를 날려 버리는 무장해제 주문. 적의 힘을 빼앗는다.",
+      "symbol": "RC",
+      "icon": "ui/spell_hex/spell_expelliarmus_card.png"
+    },
+    {
+      "id": "expecto_patronum_card",
+      "name": "익스펙토 패트로눔",
+      "tab": "magic",
+      "slot": "magic",
+      "sheetIndex": 2,
+      "price": 300,
+      "modifiers": {},
+      "tier": 4,
+      "school": "charm",
+      "desc": "가장 행복했던 기억으로 은빛 수호령을 불러내 어둠과 광기를 쫓는다.",
+      "symbol": "RRRC",
+      "icon": "ui/spell_hex/spell_expecto_patronum_card.png"
+    },
+    {
+      "id": "stupefy_card",
+      "name": "스투페파이",
+      "tab": "magic",
+      "slot": "magic",
+      "sheetIndex": 2,
+      "price": 300,
+      "modifiers": {},
+      "tier": 2,
+      "school": "trans",
+      "desc": "중급 타격 주문. 정교한 손목 스냅으로 적을 기절시킨다.",
+      "symbol": "T",
+      "icon": "ui/spell_hex/spell_stupefy_card.png"
+    },
+    {
+      "id": "accio_arcane_card",
+      "name": "아씨오 아르카넘",
+      "tab": "magic",
+      "slot": "magic",
+      "sheetIndex": 2,
+      "price": 300,
+      "modifiers": {},
+      "tier": 4,
+      "school": "trans",
+      "desc": "소환 마법의 극의. 원하는 주문을 손안으로 확정적으로 불러들인다.",
+      "symbol": "TTTC",
+      "icon": "ui/spell_hex/spell_accio_arcane_card.png"
+    },
+    {
+      "id": "object_transfig_card",
+      "name": "물체 변환",
+      "tab": "magic",
+      "slot": "magic",
+      "sheetIndex": 2,
+      "price": 300,
+      "modifiers": {},
+      "tier": 2,
+      "school": "trans",
+      "desc": "공방을 자유자재로 뒤바꾸는 중급 변환술. 방어와 공격을 맞바꾼다.",
+      "symbol": "TT",
+      "icon": "ui/spell_hex/spell_object_transfig_card.png"
+    },
+    {
+      "id": "animagus_sense_card",
+      "name": "애니마구스 감각",
+      "tab": "magic",
+      "slot": "magic",
+      "sheetIndex": 2,
+      "price": 300,
+      "modifiers": {},
+      "tier": 4,
+      "school": "trans",
+      "desc": "야수처럼 가벼워진 몸놀림으로 적의 공격을 우아하게 흘려넘긴다.",
+      "symbol": "TTTC",
+      "icon": "ui/spell_hex/spell_animagus_sense_card.png"
+    },
+    {
+      "id": "devils_snare_card",
+      "name": "악마의 덫",
+      "tab": "magic",
+      "slot": "magic",
+      "sheetIndex": 2,
+      "price": 300,
+      "modifiers": {},
+      "tier": 4,
+      "school": "nature",
+      "desc": "덩굴을 불러 적의 발을 꽁꽁 묶어 움직임을 봉쇄한다.",
+      "symbol": "RRRC",
+      "icon": "ui/spell_hex/spell_devils_snare_card.png"
+    },
+    {
+      "id": "hippogriff_strike_card",
+      "name": "히포그리프 강습",
+      "tab": "magic",
+      "slot": "magic",
+      "sheetIndex": 2,
+      "price": 300,
+      "modifiers": {},
+      "tier": 4,
+      "school": "nature",
+      "desc": "위급할 때 하늘에서 날아온 히포그리프가 내리꽂는다.",
+      "symbol": "TTTC",
+      "icon": "ui/spell_hex/spell_hippogriff_strike_card.png"
+    },
+    {
+      "id": "ancient_rune_ward_card",
+      "name": "고대 룬 수호",
+      "tab": "magic",
+      "slot": "magic",
+      "sheetIndex": 2,
+      "price": 300,
+      "modifiers": {},
+      "tier": 4,
+      "school": "charm",
+      "desc": "고대 수호 결계의 진언. 쌓아 둔 방어도가 다음 턴에도 사라지지 않는다.",
+      "symbol": "RRRC",
+      "icon": "ui/spell_hex/spell_ancient_rune_ward_card.png"
+    },
+    {
+      "id": "transfig_golden_goblet",
+      "name": "transfig golden goblet",
+      "tab": "relic",
+      "slot": "relic",
+      "sheetIndex": 3,
+      "price": 300,
+      "modifiers": {}
+    },
+    {
+      "id": "unicorn_silver_hair",
+      "name": "유니콘 은빛 갈기",
+      "tab": "relic",
+      "slot": "relic",
+      "sheetIndex": 3,
+      "price": 300,
+      "modifiers": {}
+    },
+    {
+      "id": "starlight_arrow_card",
+      "name": "별빛 화살",
+      "tab": "magic",
+      "slot": "magic",
+      "sheetIndex": 2,
+      "price": 300,
+      "modifiers": {},
+      "tier": 3,
+      "school": "trans",
+      "desc": "켄타우로스가 전한 별자리 궤도. 기초 타격 주문이 영롱한 별빛 주문으로 다시 태어난다.",
+      "symbol": "TTC",
+      "icon": "ui/spell_hex/spell_starlight_arrow_card.png"
+    },
+    {
+      "id": "reapers_gaze_card",
+      "name": "사신의 시선",
+      "tab": "magic",
+      "slot": "magic",
+      "sheetIndex": 2,
+      "price": 300,
+      "modifiers": {},
+      "tier": 4,
+      "school": "dark",
+      "desc": "죽음을 본 자만이 닿을 수 있는 세스트랄의 숨결이 깃든 주문.",
+      "symbol": "TTTC",
+      "icon": "ui/spell_hex/spell_reapers_gaze_card.png"
+    },
+    {
+      "id": "bowtruckle_twig",
+      "name": "보우트러클 가지",
+      "tab": "relic",
+      "slot": "relic",
+      "sheetIndex": 3,
+      "price": 300,
+      "modifiers": {}
+    },
+    {
+      "id": "acromantula_venom_gland",
+      "name": "아크로만툴라 독샘",
+      "tab": "relic",
+      "slot": "relic",
+      "sheetIndex": 3,
+      "price": 300,
+      "modifiers": {}
+    },
+    {
+      "id": "redcap_iron_stud",
+      "name": "레드캡 철못",
+      "tab": "relic",
+      "slot": "relic",
+      "sheetIndex": 3,
+      "price": 300,
+      "modifiers": {}
+    },
+    {
+      "id": "troll_lord_totem",
+      "name": "트롤 군주 토템",
+      "tab": "relic",
+      "slot": "relic",
+      "sheetIndex": 3,
+      "price": 300,
+      "modifiers": {}
+    },
+    {
+      "id": "greed_curse_card",
+      "name": "탐욕의 저주",
+      "tab": "magic",
+      "slot": "magic",
+      "sheetIndex": 2,
+      "price": 300,
+      "modifiers": {},
+      "tier": 3,
+      "school": "dark",
+      "desc": "제단에 바친 대가로 얻은 저주. 가진 것을 대가로 더 큰 힘을 부른다.",
+      "symbol": "TTC",
+      "icon": "ui/spell_hex/spell_greed_curse_card.png"
+    },
+    {
+      "id": "dragon_scale_dress",
+      "name": "용비늘 드레스",
+      "tab": "cloth",
+      "slot": "cloth",
+      "sheetIndex": 0,
+      "price": 300,
+      "modifiers": {}
+    },
+    {
+      "id": "basilisk_gaze_card",
+      "name": "바실리스크의 시선",
+      "tab": "magic",
+      "slot": "magic",
+      "sheetIndex": 2,
+      "price": 300,
+      "modifiers": {},
+      "tier": 4,
+      "school": "dark",
+      "desc": "살라자르 슬리데린의 보물고에 잠들어 있던 비전 카드. 뱀의 언어로 깨어난다.",
+      "symbol": "TTTC",
+      "icon": "ui/spell_hex/spell_basilisk_gaze_card.png"
+    },
+    {
+      "id": "enchanted_plate_shard",
+      "name": "마법 갑주 파편",
+      "tab": "relic",
+      "slot": "relic",
+      "sheetIndex": 3,
+      "price": 300,
+      "modifiers": {}
+    },
+    {
+      "id": "basilisk_fang",
+      "name": "바실리스크 송곳니",
+      "tab": "relic",
+      "slot": "relic",
+      "sheetIndex": 3,
+      "price": 300,
+      "modifiers": {}
+    },
+    {
+      "id": "silver_patronus_crystal",
+      "name": "은빛 수호신 수정",
+      "tab": "relic",
+      "slot": "relic",
+      "sheetIndex": 3,
+      "price": 300,
+      "modifiers": {}
+    },
+    {
+      "id": "chant_of_abyss_card",
+      "name": "심연의 성가",
+      "tab": "magic",
+      "slot": "magic",
+      "sheetIndex": 2,
+      "price": 300,
+      "modifiers": {},
+      "tier": 3,
+      "school": "dark",
+      "desc": "금서에서 흘러나온 강렬한 마력. 위력은 크지만 손패에 불길한 잔상이 남는다.",
+      "symbol": "TTT",
+      "icon": "ui/spell_hex/spell_chant_of_abyss_card.png"
+    },
+    {
+      "id": "hallucination_curse_card",
+      "name": "환각의 저주",
+      "tab": "magic",
+      "slot": "magic",
+      "sheetIndex": 2,
+      "price": 300,
+      "modifiers": {},
+      "tier": 3,
+      "school": "mind",
+      "desc": "금서의 저주. 적의 눈앞에 현실이 아닌 것을 보여 준다.",
+      "symbol": "RRC",
+      "icon": "ui/spell_hex/spell_hallucination_curse_card.png"
+    },
+    {
+      "id": "venom_flask",
+      "name": "venom flask",
+      "tab": "valuable",
+      "slot": "valuable",
+      "sheetIndex": 3,
+      "price": 300,
+      "modifiers": {}
+    },
+    {
+      "id": "weasley_swamp_firework",
+      "name": "weasley swamp firework",
+      "tab": "valuable",
+      "slot": "valuable",
+      "sheetIndex": 3,
+      "price": 300,
+      "modifiers": {}
+    },
+    {
+      "id": "wraith_knight_lantern",
+      "name": "wraith knight lantern",
+      "tab": "relic",
+      "slot": "relic",
+      "sheetIndex": 3,
+      "price": 300,
+      "modifiers": {}
+    },
+    {
+      "id": "clerk_fountain_pen",
+      "name": "clerk fountain pen",
+      "tab": "relic",
+      "slot": "relic",
+      "sheetIndex": 3,
+      "price": 300,
+      "modifiers": {}
+    },
+    {
+      "id": "quidditch_cup_trophy",
+      "name": "quidditch cup trophy",
+      "tab": "relic",
+      "slot": "relic",
+      "sheetIndex": 3,
+      "price": 300,
+      "modifiers": {}
+    },
+    {
+      "id": "golden_snitch_badge",
+      "name": "golden snitch badge",
+      "tab": "relic",
+      "slot": "relic",
+      "sheetIndex": 3,
+      "price": 300,
+      "modifiers": {}
+    },
+    {
+      "id": "slytherin_uniform",
+      "name": "슬리데린 교복",
+      "tab": "cloth",
+      "slot": "cloth",
+      "sheetIndex": 0,
+      "icon": "item/slytherin_uniform.png",
+      "price": 0,
+      "sellPrice": 0,
+      "modifiers": {
+        "charisma": 1
+      },
+      "desc": "은빛 실로 수놓은 슬리데린 휘장이 달린 정식 교복. 목선을 세우고 다니면 그 자체로 기품이 된다."
+    },
+    {
+      "id": "stage_costume",
+      "name": "무대의상",
+      "tab": "cloth",
+      "slot": "cloth",
+      "sheetIndex": 0,
+      "icon": "item/stage_costume.png",
+      "price": 1800,
+      "sellPrice": 900,
+      "modifiers": {
+        "charm": 8,
+        "charisma": 3
+      },
+      "ageGate": {
+        "min": 14
+      },
+      "desc": "무대 위에서 시선을 한 몸에 끌어모으는 광택 소재의 스테이지 의상. 블랙 재킷과 나비넥타이, 반짝이는 장식이 어우러져 주인공다운 위엄을 완성한다."
+    },
+    {
+      "id": "hawthorn_wand",
+      "name": "산사나무 지팡이",
+      "tab": "relic",
+      "slot": "relic",
+      "sheetIndex": 3,
+      "price": 0,
+      "sellPrice": 0,
+      "modifiers": {
+        "magic": 2
+      },
+      "desc": "산사나무에 유니콘 털 심. 말포이 가문이 아들에게 물려준 첫 지팡이다. 마법이 조금 더 곧게 뻗는다."
+    },
+    {
+      "id": "potion_aging",
+      "name": "어른이 되는 약",
+      "tab": "valuable",
+      "slot": "valuable",
+      "sheetIndex": 3,
+      "price": 900,
+      "sellPrice": 450,
+      "desc": "한 모금 마시면 몸이 성인으로 자란 것처럼 보인다. 손끝의 감각까지 어른이 된다. 다음 달이 되면 원래대로 돌아온다.",
+      "potion": {
+        "age": "adult",
+        "mood": "adult"
+      },
+      "modifiers": {},
+      "icon": "item/potion_aging.png"
+    },
+    {
+      "id": "potion_shrinking",
+      "name": "아이가 되는 약",
+      "tab": "valuable",
+      "slot": "valuable",
+      "sheetIndex": 4,
+      "price": 700,
+      "sellPrice": 350,
+      "desc": "마시면 몸이 어린아이로 줄어든다. 복도 순찰을 피하기에는 더없이 좋은 변장. 다음 달이 되면 원래대로 돌아온다.",
+      "potion": {
+        "age": "child",
+        "mood": "child"
+      },
+      "modifiers": {},
+      "icon": "item/potion_shrinking.png"
+    },
+    {
+      "id": "potion_laughing",
+      "name": "웃음의 약",
+      "tab": "valuable",
+      "slot": "valuable",
+      "sheetIndex": 5,
+      "price": 500,
+      "sellPrice": 250,
+      "desc": "이유 없이 웃음이 터져 나온다. 표정이 온화해져 첫인상이 부드러워진다. 다음 달이 되면 원래대로 돌아온다.",
+      "potion": {
+        "age": "",
+        "mood": "laugh"
+      },
+      "modifiers": {},
+      "icon": "item/potion_laughing.png"
+    },
+    {
+      "id": "potion_sickly",
+      "name": "병약의 약",
+      "tab": "valuable",
+      "slot": "valuable",
+      "sheetIndex": 6,
+      "price": 500,
+      "sellPrice": 250,
+      "desc": "얼굴이 창백해지고 기운이 없어 보인다. 운동 수업을 빠지기 좋지만, 보는 이의 걱정을 산다. 다음 달이 되면 원래대로 돌아온다.",
+      "potion": {
+        "age": "",
+        "mood": "sick"
+      },
+      "modifiers": {},
+      "icon": "item/potion_sickly.png"
+    },
+    {
+      "id": "potion_rage",
+      "name": "분노의 약",
+      "tab": "valuable",
+      "slot": "valuable",
+      "sheetIndex": 7,
+      "price": 500,
+      "sellPrice": 250,
+      "desc": "핏대가 서고 눈빛이 사나워진다. 협상보다 위협이 통하는 자리에서 쓸 만하다. 다음 달이 되면 원래대로 돌아온다.",
+      "potion": {
+        "age": "",
+        "mood": "angry"
+      },
+      "modifiers": {},
+      "icon": "item/potion_rage.png"
+    },
+    {
+      "id": "potion_calm",
+      "name": "냉정의 약",
+      "tab": "valuable",
+      "slot": "valuable",
+      "sheetIndex": 8,
+      "price": 500,
+      "sellPrice": 250,
+      "desc": "감정이 평정을 되찾는다. 얼굴에서 표정이 사라져 무엇을 생각하는지 읽히지 않는다. 다음 달이 되면 원래대로 돌아온다.",
+      "potion": {
+        "age": "",
+        "mood": "neutral"
+      },
+      "modifiers": {},
+      "icon": "item/potion_calm.png"
+    },
+    {
+      "id": "defend",
+      "name": "프로테고",
+      "tab": "magic",
+      "slot": "magic",
+      "sheetIndex": 2,
+      "price": 0,
+      "sellPrice": 0,
+      "tier": 1,
+      "symbol": "R",
+      "school": "charm",
+      "starter": true,
+      "desc": "나와 적이 방어도 5를 얻는다.",
+      "modifiers": {
+        "magic": 1
+      },
+      "icon": "ui/spell_hex/spell_defend.png"
+    },
+    {
+      "id": "strike",
+      "name": "스투페파이",
+      "tab": "magic",
+      "slot": "magic",
+      "sheetIndex": 2,
+      "price": 0,
+      "sellPrice": 0,
+      "tier": 1,
+      "symbol": "T",
+      "school": "trans",
+      "starter": true,
+      "desc": "방어도를 모두 잃고 3 피해.",
+      "modifiers": {
+        "magic": 1
+      },
+      "icon": "ui/spell_hex/spell_strike.png"
+    },
+    {
+      "id": "confusion",
+      "name": "콘푼도",
+      "tab": "magic",
+      "slot": "magic",
+      "sheetIndex": 2,
+      "price": 0,
+      "sellPrice": 0,
+      "tier": 1,
+      "symbol": "C",
+      "school": "mind",
+      "starter": true,
+      "desc": "손패의 순서를 무작위로 섞는다.",
+      "modifiers": {
+        "magic": 1
+      },
+      "icon": "ui/spell_hex/spell_confusion.png"
+    },
+    {
+      "id": "salvio",
+      "name": "살비오 헥시아",
+      "tab": "magic",
+      "slot": "magic",
+      "sheetIndex": 2,
+      "price": 0,
+      "sellPrice": 0,
+      "tier": 2,
+      "symbol": "RR",
+      "school": "charm",
+      "starter": true,
+      "desc": "방어도 9 · 카드 1장 뽑기.",
+      "modifiers": {
+        "magic": 1
+      },
+      "icon": "ui/spell_hex/spell_salvio.png"
+    },
+    {
+      "id": "depulso",
+      "name": "디펄소",
+      "tab": "magic",
+      "slot": "magic",
+      "sheetIndex": 2,
+      "price": 0,
+      "sellPrice": 0,
+      "tier": 2,
+      "symbol": "TT",
+      "school": "charm",
+      "starter": true,
+      "desc": "피해 9 · 취약 2.",
+      "modifiers": {
+        "magic": 1
+      },
+      "icon": "ui/spell_hex/spell_depulso.png"
+    },
+    {
+      "id": "ancient_runes_tome",
+      "name": "고대 룬 문자 원서",
+      "tab": "relic",
+      "slot": "relic",
+      "sheetIndex": 2,
+      "price": 780,
+      "sellPrice": 390,
+      "modifiers": {
+        "intellect": 3
+      },
+      "desc": "읽을 때마다 머리가 맑아지는 고대 룬 원서"
+    },
+    {
+      "id": "noble_etiquette_book",
+      "name": "귀족 예절 교본",
+      "tab": "relic",
+      "slot": "relic",
+      "sheetIndex": 2,
+      "price": 700,
+      "sellPrice": 350,
+      "modifiers": {
+        "charisma": 3
+      },
+      "desc": "순수혈통 사교계의 법도를 담은 예절 교본"
+    },
+    {
+      "id": "silver_focus_ring",
+      "name": "은빛 집중 반지",
+      "tab": "relic",
+      "slot": "relic",
+      "sheetIndex": 3,
+      "price": 950,
+      "sellPrice": 475,
+      "modifiers": {
+        "magic": 4
+      },
+      "desc": "마력 파장을 한 점으로 모아 주는 은빛 반지"
+    },
+    {
+      "id": "wand_polish_kit",
+      "name": "지팡이 손질 키트",
+      "tab": "relic",
+      "slot": "relic",
+      "sheetIndex": 3,
+      "price": 600,
+      "sellPrice": 300,
+      "modifiers": {
+        "magic": 2
+      },
+      "desc": "지팡이 광택·손질 키트"
+    },
+    {
+      "id": "calming_draught",
+      "name": "진정제 물약",
+      "tab": "valuable",
+      "slot": "valuable",
+      "sheetIndex": 4,
+      "price": 220,
+      "sellPrice": 110,
+      "desc": "마시면 스트레스 -25 (소모품)",
+      "modifiers": {},
+      "icon": "item/calming_draught.png"
+    },
+    {
+      "id": "pepperup_potion",
+      "name": "활력 마법약",
+      "tab": "valuable",
+      "slot": "valuable",
+      "sheetIndex": 4,
+      "price": 220,
+      "sellPrice": 110,
+      "desc": "마시면 피로도 -25 (소모품)",
+      "modifiers": {},
+      "icon": "item/pepperup_potion.png"
+    }
+  ]
+}

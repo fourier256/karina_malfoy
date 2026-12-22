@@ -1,0 +1,726 @@
+{
+ "root": "assets/image/slide/",
+ "map": {
+  "class_magic_success": {
+   "file": "class_magic_success.png",
+   "kb": true
+  },
+  "class_magic_fail": {
+   "file": "class_magic_fail.png",
+   "kb": true
+  },
+  "class_trans_success": {
+   "file": "class_trans_success.png",
+   "kb": true
+  },
+  "class_trans_fail": {
+   "file": "class_trans_fail.png",
+   "kb": true
+  },
+  "class_potion_success": {
+   "file": "class_potion_success.png",
+   "kb": true
+  },
+  "class_potion_fail": {
+   "file": "class_potion_fail.png",
+   "kb": true
+  },
+  "class_flying_success": {
+   "file": "class_flying_success.png",
+   "kb": true
+  },
+  "class_flying_fail": {
+   "file": "class_flying_fail.png",
+   "kb": true
+  },
+  "class_manner_success": {
+   "file": "class_manner_success.png",
+   "kb": true
+  },
+  "class_manner_fail": {
+   "file": "class_manner_fail.png",
+   "kb": true
+  },
+  "ev_yule_dress_shop": {
+   "file": "ev_yule_dress_shop.png"
+  },
+  "ev_yule_dress_emerald": {
+   "file": "ev_yule_dress_emerald.png"
+  },
+  "ev_yule_dress_robe_angry": {
+   "file": "ev_yule_dress_robe_angry.png"
+  },
+  "ev_yule_entrance_hall": {
+   "file": "ev_yule_entrance_hall.png"
+  },
+  "ev_yule_partner_harry": {
+   "file": "ev_yule_partner_harry.png"
+  },
+  "ev_yule_partner_noble": {
+   "file": "ev_visit_mcgonagall_question.png"
+  },
+  "ev_yule_partner_solo": {
+   "file": "ev_yule_partner_solo.png"
+  },
+  "ev_yule_ball_dance": {
+   "file": "ev_yule_ball_dance.png"
+  },
+  "ev_yule_queen_crown": {
+   "file": "ev_yule_queen_crown.png"
+  },
+  "ev_yule_queen_lose": {
+   "file": "ev_yule_queen_lose.png"
+  },
+  "ev_yule_clocktower_snow": {
+   "file": "ev_yule_clocktower_snow.png"
+  },
+  "ev_yule_clocktower_kiss": {
+   "file": "ev_visit_mcgonagall_passcode.png"
+  },
+  "ev_visit_locked_door": {
+   "file": "ev_visit_ministry_official.png"
+  },
+  "ev_visit_prefect_1": {
+   "file": "ev_visit_prefect_1.png"
+  },
+  "ev_visit_prefect_patrol": {
+   "file": "ev_visit_prefect_patrol.png"
+  },
+  "ev_visit_prefect_recommend": {
+   "file": "ev_visit_prefect_recommend.png"
+  },
+  "ev_visit_captain_tactics": {
+   "file": "ev_visit_captain_tactics.png"
+  },
+  "ev_visit_captain_scout": {
+   "file": "ev_visit_captain_scout.png"
+  },
+  "ev_visit_captain_badge": {
+   "file": "ev_visit_captain_badge.png"
+  },
+  "ev_visit_slughorn_salon": {
+   "file": "ev_visit_slughorn_salon.png"
+  },
+  "ev_visit_slughorn_felix": {
+   "file": "ev_visit_slughorn_felix.png"
+  },
+  "ev_visit_slughorn_letter": {
+   "file": "ev_visit_slughorn_letter.png"
+  },
+  "ev_visit_snape_office": {
+   "file": "ev_visit_snape_office.png"
+  },
+  "ev_visit_snape_spellcard": {
+   "file": "ev_visit_snape_spellcard.png"
+  },
+  "ev_visit_snape_acknowledge": {
+   "file": "ev_visit_snape_acknowledge.png"
+  },
+  "ev_visit_mcgonagall_tea": {
+   "file": "ev_visit_mcgonagall_tea.png"
+  },
+  "ev_visit_mcgonagall_question": {
+   "file": "ev_visit_mcgonagall_question.png"
+  },
+  "ev_visit_mcgonagall_passcode": {
+   "file": "ev_visit_mcgonagall_passcode.png"
+  },
+  "ev_visit_ministry_official": {
+   "file": "ev_visit_ministry_official.png"
+  },
+  "ev_visit_official_consulting": {
+   "file": "ev_visit_mcgonagall_tea.png"
+  },
+  "ev_visit_official_minister_pass": {
+   "file": "ev_visit_minister_envoy.png"
+  },
+  "ev_visit_dumbledore_sherbet": {
+   "file": "ev_visit_dumbledore_destiny.png"
+  },
+  "ev_visit_dumbledore_fawkes": {
+   "file": "ev_visit_peeves_salute.png"
+  },
+  "ev_visit_dumbledore_destiny": {
+   "file": "ev_bless_ravenclaw_diadem.png"
+  },
+  "ev_visit_minister_office": {
+   "file": "ev_visit_minister_office.png"
+  },
+  "ev_visit_minister_banquet": {
+   "file": "ev_visit_minister_banquet.png"
+  },
+  "ev_visit_minister_envoy": {
+   "file": "ev_visit_lucius_meeting.png"
+  },
+  "ev_visit_peeves_inkbomb": {
+   "file": "ev_visit_official_minister_pass.png"
+  },
+  "ev_visit_peeves_brooch": {
+   "file": "ev_visit_peeves_brooch.png"
+  },
+  "ev_visit_peeves_salute": {
+   "file": "ev_visit_dumbledore_sherbet.png"
+  },
+  "ev_visit_lucius_meeting": {
+   "file": "ev_visit_dumbledore_fawkes.png"
+  },
+  "ev_visit_lucius_corridor_hand": {
+   "file": "ev_visit_lucius_corridor_hand.png"
+  },
+  "ev_visit_draco_confront": {
+   "file": "ev_visit_draco_confront.png"
+  },
+  "ev_visit_draco_defeated": {
+   "file": "ev_visit_draco_defeated.png"
+  },
+  "ev_visit_fail_slammed": {
+   "file": "ev_visit_fail_slammed.png"
+  },
+  "ev_visit_fail_madness": {
+   "file": "ev_visit_fail_madness.png"
+  },
+  "ev_bless_gryffindor": {
+   "file": "ev_bless_gryffindor.png"
+  },
+  "ev_bless_gryffindor_dagger": {
+   "file": "ev_bless_gryffindor_dagger.png"
+  },
+  "ev_bless_ravenclaw": {
+   "file": "prop_ravenclaw_diadem.png"
+  },
+  "ev_bless_ravenclaw_diadem": {
+   "file": "ev_visit_peeves_inkbomb.png"
+  },
+  "ev_bless_slytherin": {
+   "file": "ev_bless_slytherin.png"
+  },
+  "ev_bless_slytherin_perfume": {
+   "file": "ev_bless_slytherin_perfume.png"
+  },
+  "ev_bless_hufflepuff": {
+   "file": "ev_bless_hufflepuff.png"
+  },
+  "ev_bless_hufflepuff_teapot": {
+   "file": "ev_bless_hufflepuff_teapot.png"
+  },
+  "ev_promo_dada_mid": {
+   "file": "ev_promo_dada_mid.png"
+  },
+  "ev_promo_dada_patronus": {
+   "file": "ev_promo_dada_patronus.png"
+  },
+  "ev_promo_charms_mid": {
+   "file": "ev_promo_charms_mid.png"
+  },
+  "ev_promo_charms_master": {
+   "file": "ev_promo_charms_master.png"
+  },
+  "ev_promo_transfig_mid": {
+   "file": "ev_promo_transfig_mid.png"
+  },
+  "ev_promo_transfig_animagus": {
+   "file": "ev_promo_transfig_animagus.png"
+  },
+  "ev_promo_potions_mid": {
+   "file": "ev_promo_potions_mid.png"
+  },
+  "ev_promo_potions_master": {
+   "file": "ev_promo_potions_master.png"
+  },
+  "ev_promo_flying_mid": {
+   "file": "ev_promo_flying_mid.png"
+  },
+  "ev_promo_flying_wronski": {
+   "file": "ev_promo_flying_wronski.png"
+  },
+  "ev_promo_herbology_mid": {
+   "file": "ev_promo_herbology_mid.png"
+  },
+  "ev_promo_herbology_master": {
+   "file": "ev_promo_herbology_master.png"
+  },
+  "ev_promo_creatures_mid": {
+   "file": "ev_promo_creatures_mid.png"
+  },
+  "ev_promo_creatures_hippogriff": {
+   "file": "ev_promo_creatures_hippogriff.png"
+  },
+  "ev_promo_runes_mid": {
+   "file": "ev_promo_runes_mid.png"
+  },
+  "ev_promo_runes_master": {
+   "file": "ev_promo_runes_master.png"
+  },
+  "ev_promo_astronomy_mid": {
+   "file": "ev_visit_locked_door.png"
+  },
+  "ev_promo_astronomy_master": {
+   "file": "ev_promo_astronomy_master.png"
+  },
+  "ev_promo_etiquette_mid": {
+   "file": "ev_adv_holy_font.png"
+  },
+  "ev_promo_etiquette_master": {
+   "file": "ev_promo_etiquette_master.png"
+  },
+  "ev_acc_cauldron_unstable": {
+   "file": "ev_acc_cauldron_unstable.png"
+  },
+  "ev_acc_cauldron_harry_hug": {
+   "file": "ev_acc_cauldron_harry_hug.png"
+  },
+  "ev_acc_cauldron_protego_ok": {
+   "file": "ev_acc_cauldron_protego_ok.png"
+  },
+  "ev_acc_cauldron_boom_soot": {
+   "file": "ev_acc_cauldron_boom_soot.png"
+  },
+  "ev_acc_snape_night_lesson": {
+   "file": "ev_acc_snape_night_lesson.png"
+  },
+  "ev_acc_boggart_lucius": {
+   "file": "ev_acc_boggart_lucius.png"
+  },
+  "ev_acc_boggart_riddikulus": {
+   "file": "ev_acc_boggart_riddikulus.png"
+  },
+  "ev_acc_dojo_challenger": {
+   "file": "ev_acc_dojo_challenger.png"
+  },
+  "ev_acc_dojo_win": {
+   "file": "ev_acc_dojo_win.png"
+  },
+  "ev_acc_mandrake_scream": {
+   "file": "ev_acc_mandrake_scream.png"
+  },
+  "ev_acc_golden_goblet": {
+   "file": "ev_acc_golden_goblet.png"
+  },
+  "ev_acc_wild_broom": {
+   "file": "ev_acc_wild_broom.png"
+  },
+  "ev_acc_niffler_chase": {
+   "file": "ev_promo_astronomy_mid.png"
+  },
+  "ev_acc_niffler_loot": {
+   "file": "ev_promo_astronomy_master.png"
+  },
+  "ev_acc_meteor_cloak": {
+   "file": "ev_promo_etiquette_mid.png"
+  },
+  "ev_acc_truancy_tree": {
+   "file": "ev_promo_etiquette_master.png"
+  },
+  "ev_acc_truancy_candy": {
+   "file": "ev_acc_cauldron_unstable.png"
+  },
+  "ev_job_whisper_book": {
+   "file": "ev_job_whisper_book.png"
+  },
+  "ev_job_infirmary_ward": {
+   "file": "ev_acc_cauldron_protego_ok.png"
+  },
+  "ev_job_rare_herb": {
+   "file": "ev_acc_cauldron_boom_soot.png"
+  },
+  "ev_job_kitchen_elves": {
+   "file": "ev_job_kitchen_elves.png"
+  },
+  "ev_job_dorm_stash": {
+   "file": "ev_job_dorm_stash.png"
+  },
+  "ev_job_tentacula_attack": {
+   "file": "ev_job_tentacula_attack.png"
+  },
+  "ev_job_owlery_tame": {
+   "file": "ev_job_owlery_tame.png"
+  },
+  "ev_job_owlery_peck": {
+   "file": "ev_job_owlery_peck.png"
+  },
+  "ev_job_pub_drunkard": {
+   "file": "ev_job_pub_drunkard.png"
+  },
+  "ev_job_pub_harry_guard": {
+   "file": "ev_job_pub_harry_guard.png"
+  },
+  "ev_job_honeydukes_candy": {
+   "file": "ev_job_honeydukes_candy.png"
+  },
+  "ev_job_zonko_fireworks": {
+   "file": "ev_job_zonko_fireworks.png"
+  },
+  "ev_job_wraith_knight": {
+   "file": "ev_job_wraith_knight.png"
+  },
+  "ev_job_wraith_lantern": {
+   "file": "end_career_life_general.png"
+  },
+  "ev_job_borgin_necklace": {
+   "file": "ev_job_borgin_necklace.png"
+  },
+  "ev_job_knockturn_auror": {
+   "file": "ev_acc_niffler_chase.png"
+  },
+  "ev_job_harry_wink": {
+   "file": "ev_acc_niffler_loot.png"
+  },
+  "ev_job_pro_scout": {
+   "file": "ev_acc_meteor_cloak.png"
+  },
+  "ev_adv_unicorn_dawn": {
+   "file": "ev_acc_truancy_tree.png"
+  },
+  "ev_adv_firenze_stars": {
+   "file": "ev_rival_hermione_thesis.png"
+  },
+  "ev_adv_pixie_chest": {
+   "file": "ev_adv_pixie_chest.png"
+  },
+  "ev_adv_thestral_touch": {
+   "file": "ev_adv_thestral_touch.png"
+  },
+  "ev_adv_bowtruckle": {
+   "file": "ev_adv_bowtruckle.png"
+  },
+  "ev_adv_lost_firstyear": {
+   "file": "ev_acc_truancy_candy.png"
+  },
+  "ev_adv_wild_hippogriff": {
+   "file": "ev_job_whisper_book.png"
+  },
+  "ev_adv_bounty_banazard": {
+   "file": "ev_job_infirmary_ward.png"
+  },
+  "ev_adv_harry_princess_carry": {
+   "file": "ev_job_rare_herb.png"
+  },
+  "ev_adv_boss_acromantula": {
+   "file": "ev_adv_boss_acromantula.png"
+  },
+  "ev_adv_fairy_dance": {
+   "file": "end_career_28_social_queen.png"
+  },
+  "ev_adv_witch_cauldron": {
+   "file": "ev_adv_witch_cauldron.png"
+  },
+  "ev_adv_kelpie_swamp": {
+   "file": "ev_adv_kelpie_swamp.png"
+  },
+  "ev_adv_moonherb_hill": {
+   "file": "ev_adv_moonherb_hill.png"
+  },
+  "ev_adv_fairy_portal": {
+   "file": "ev_adv_fairy_dance.png"
+  },
+  "ev_adv_redcap_stud": {
+   "file": "ev_adv_redcap_stud.png"
+  },
+  "ev_adv_bounty_banista": {
+   "file": "ev_adv_bounty_banista.png"
+  },
+  "ev_adv_boss_troll_lord": {
+   "file": "ev_adv_moonherb_hill.png"
+  },
+  "ev_adv_water_spirit": {
+   "file": "ev_adv_fairy_portal.png"
+  },
+  "ev_adv_water_spirit_repay": {
+   "file": "ev_adv_redcap_stud.png"
+  },
+  "ev_adv_abyss_altar": {
+   "file": "ev_adv_bounty_banista.png"
+  },
+  "ev_adv_sealed_wraith": {
+   "file": "ev_adv_boss_troll_lord.png"
+  },
+  "ev_adv_dragon_youth": {
+   "file": "ev_adv_water_spirit.png"
+  },
+  "ev_adv_dragon_grandpa_dress": {
+   "file": "ev_adv_water_spirit_repay.png"
+  },
+  "ev_adv_parseltongue_door": {
+   "file": "ev_adv_abyss_altar.png"
+  },
+  "ev_adv_cat_sith": {
+   "file": "ev_adv_sealed_wraith.png"
+  },
+  "ev_adv_smuggler": {
+   "file": "ev_adv_dragon_youth.png"
+  },
+  "ev_adv_cursed_armor": {
+   "file": "ev_adv_dragon_grandpa_dress.png"
+  },
+  "ev_adv_boss_basilisk": {
+   "file": "ev_adv_parseltongue_door.png"
+  },
+  "ev_adv_ancient_library": {
+   "file": "ev_adv_cat_sith.png"
+  },
+  "ev_adv_mirror_erised": {
+   "file": "ev_adv_smuggler.png"
+  },
+  "ev_adv_erised_blush": {
+   "file": "ev_adv_erised_blush.png"
+  },
+  "ev_adv_holy_font": {
+   "file": "ev_adv_boss_basilisk.png"
+  },
+  "ev_adv_bounty_castille": {
+   "file": "ev_adv_bounty_castille.png"
+  },
+  "ev_adv_boss_academia": {
+   "file": "ev_adv_boss_academia.png"
+  },
+  "ev_adv_founders_sanctuary": {
+   "file": "ev_adv_founders_sanctuary.png"
+  },
+  "ev_adv_hagrid_gift": {
+   "file": "ev_adv_hagrid_gift.png"
+  },
+  "adv_forest_slide": {
+   "file": "adv_forest_slide.png",
+   "kb": true
+  },
+  "adv_duel_slide": {
+   "file": "adv_duel_slide.png",
+   "kb": true
+  },
+  "ev_season_blizzard": {
+   "file": "ev_adv_ancient_library.png"
+  },
+  "ev_season_fur_robe_share": {
+   "file": "ev_adv_mirror_erised.png"
+  },
+  "ev_season_frozen_gag": {
+   "file": "ev_adv_erised_blush.png"
+  },
+  "ev_season_heatwave": {
+   "file": "ev_season_heatwave.png"
+  },
+  "ev_visit_trelawney": {
+   "file": "ev_visit_trelawney.png"
+  },
+  "ev_dobby_warning": {
+   "file": "ev_dobby_warning.png"
+  },
+  "ev_harry_nursing_care": {
+   "file": "ev_harry_nursing_care.png"
+  },
+  "ev_dark_broker": {
+   "file": "ev_dark_broker.png"
+  },
+  "ev_delinquent_street": {
+   "file": "ev_delinquent_street.png"
+  },
+  "ev_corrupt_sponsor": {
+   "file": "ev_corrupt_sponsor.png"
+  },
+  "ev_proposal_suitor": {
+   "file": "ev_proposal_suitor.png"
+  },
+  "ev_proposal_dragon_youth": {
+   "file": "ev_proposal_dragon_youth.png"
+  },
+  "ev_karina_runaway_rain": {
+   "file": "ev_karina_runaway_rain.png"
+  },
+  "ev_filch_detention": {
+   "file": "ev_filch_detention.png"
+  },
+  "ev_phoenix_egg": {
+   "file": "ev_phoenix_egg.png"
+  },
+  "ev_phoenix_hatch": {
+   "file": "ev_phoenix_hatch.png"
+  },
+  "ev_year4_puberty": {
+   "file": "end_career_05_dark_lady.png"
+  },
+  "ev_harry_nightmare_comfort": {
+   "file": "ev_harry_nightmare_comfort.png"
+  },
+  "ev_hospital_bed": {
+   "file": "ev_hospital_bed.png"
+  },
+  "ev_family_crisis_letter": {
+   "file": "ev_season_heatwave.png"
+  },
+  "ev_rival_ginny_sky": {
+   "file": "ev_rival_ginny_sky.png"
+  },
+  "ev_rival_ginny_gloves": {
+   "file": "ev_rival_ginny_gloves.png"
+  },
+  "ev_rival_cedric_duel": {
+   "file": "ev_rival_cedric_duel.png"
+  },
+  "ev_rival_cedric_card": {
+   "file": "ev_rival_cedric_card.png"
+  },
+  "ev_rival_hermione_board": {
+   "file": "ev_rival_hermione_board.png"
+  },
+  "ev_rival_hermione_thesis": {
+   "file": "end_career_10_azkaban.png"
+  },
+  "ev_rival_pansy_tea": {
+   "file": "ev_rival_pansy_tea.png"
+  },
+  "ev_rival_pansy_queen": {
+   "file": "ev_rival_pansy_queen.png"
+  },
+  "end_career_01_minister": {
+   "file": "ev_job_kitchen_elves.png"
+  },
+  "end_career_02_headmistress": {
+   "file": "ev_job_dorm_stash.png"
+  },
+  "end_career_03_icw_supreme": {
+   "file": "ev_job_tentacula_attack.png"
+  },
+  "end_career_04_matriarch": {
+   "file": "ev_job_owlery_tame.png"
+  },
+  "end_career_05_dark_lady": {
+   "file": "end_career_14_quidditch_star.png"
+  },
+  "end_career_dark_general": {
+   "file": "end_career_20_archwitch.png"
+  },
+  "end_career_10_azkaban": {
+   "file": "ev_job_pub_drunkard.png"
+  },
+  "end_career_12_auror_chief": {
+   "file": "end_career_magic_general.png"
+  },
+  "end_career_duel_general": {
+   "file": "ev_job_wraith_knight.png"
+  },
+  "end_career_14_quidditch_star": {
+   "file": "ev_job_zonko_fireworks.png"
+  },
+  "end_career_20_archwitch": {
+   "file": "ev_job_wraith_lantern.png"
+  },
+  "end_career_magic_general": {
+   "file": "ev_job_borgin_necklace.png"
+  },
+  "end_career_28_social_queen": {
+   "file": "ev_job_knockturn_auror.png"
+  },
+  "end_career_social_general": {
+   "file": "ev_job_harry_wink.png"
+  },
+  "end_career_life_general": {
+   "file": "ev_job_pro_scout.png"
+  },
+  "end_career_normal_general": {
+   "file": "ev_adv_unicorn_dawn.png"
+  },
+  "end_career_45_joke_ceo": {
+   "file": "end_career_45_joke_ceo.png"
+  },
+  "end_partner_01_wedding_harry": {
+   "file": "ev_adv_firenze_stars.png"
+  },
+  "end_partner_02_lifelong_partner": {
+   "file": "ev_adv_pixie_chest.png"
+  },
+  "end_partner_03_noble_marriage": {
+   "file": "ev_adv_bowtruckle.png"
+  },
+  "end_partner_04_ministry_elite": {
+   "file": "end_partner_04_ministry_elite.png"
+  },
+  "end_partner_05_rivals_bond": {
+   "file": "end_partner_05_rivals_bond.png"
+  },
+  "end_partner_06_dragon_bride": {
+   "file": "ev_adv_wild_hippogriff.png"
+  },
+  "end_partner_07_abyss_accomplice": {
+   "file": "ev_adv_bounty_banazard.png"
+  },
+  "end_partner_08_proud_solo": {
+   "file": "end_partner_08_proud_solo.png"
+  },
+  "vac_rest_slide": {
+   "file": "vac_rest_slide.png",
+   "kb": true
+  },
+  "vac_outing_slide": {
+   "file": "vac_outing_slide.png",
+   "kb": true
+  },
+  "work_clerk_success": {
+   "file": "work_clerk_success.png",
+   "kb": true
+  },
+  "work_clerk_fail": {
+   "file": "work_clerk_fail.png",
+   "kb": true
+  },
+  "work_library_success": {
+   "file": "work_library_success.png",
+   "kb": true
+  },
+  "work_library_fail": {
+   "file": "work_library_fail.png",
+   "kb": true
+  },
+  "work_herb_success": {
+   "file": "work_herb_success.png",
+   "kb": true
+  },
+  "work_herb_fail": {
+   "file": "work_herb_fail.png",
+   "kb": true
+  },
+  "work_potion_success": {
+   "file": "work_potion_success.png",
+   "kb": true
+  },
+  "work_potion_fail": {
+   "file": "work_potion_fail.png",
+   "kb": true
+  },
+  "class_magic_progress": {
+   "file": "class_magic_progress.png",
+   "kb": true
+  },
+  "class_trans_progress": {
+   "file": "class_trans_progress.png",
+   "kb": true
+  },
+  "class_potion_progress": {
+   "file": "class_potion_progress.png",
+   "kb": true
+  },
+  "class_flying_progress": {
+   "file": "class_flying_progress.png",
+   "kb": true
+  },
+  "class_manner_progress": {
+   "file": "class_manner_progress.png",
+   "kb": true
+  },
+  "work_clerk_progress": {
+   "file": "work_clerk_progress.png",
+   "kb": true
+  },
+  "work_library_progress": {
+   "file": "work_library_progress.png",
+   "kb": true
+  },
+  "work_herb_progress": {
+   "file": "work_herb_progress.png",
+   "kb": true
+  },
+  "work_potion_progress": {
+   "file": "work_potion_progress.png",
+   "kb": true
+  }
+ }
+}

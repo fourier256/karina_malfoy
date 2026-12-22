@@ -1,0 +1,22 @@
+{
+  "hogsmeade_general": {
+    "npc": "상점 주인",
+    "buy": [
+      {
+        "itemId": 1,
+        "price": 1200,
+        "qty": 1
+      },
+      {
+        "itemId": 2,
+        "price": 800,
+        "qty": 3
+      },
+      {
+        "itemId": 3,
+        "price": 500,
+        "qty": 2
+      }
+    ]
+  }
+}

@@ -1,0 +1,312 @@
+'use strict';
+/* input.js — 포인터 입력 → 우선순위 히트테스트 → 트리거/모달 액션 발화. */
+(function (global) {
+  const C = global.GAME_CORE;
+  const { SCENE_W, SCENE_H } = C;
+  const L = global.GAME_LAYERS;
+  const I = global.GAME_INTERP;
+
+  let canvas = null;
+  let pointerId = null;
+  let downHit = null;
+  let startY = 0, lastY = 0, dragged = false;
+
+  function toScene(e){
+    const r = canvas.getBoundingClientRect();
+    return {
+      x: (e.clientX - r.left) * SCENE_W / r.width,
+      y: (e.clientY - r.top)  * SCENE_H / r.height,
+    };
+  }
+
+  function blockedByFade(){ return L.filters.all.alpha > 0.5; }
+
+  function activeModalModule(){
+    if(!L.visible.modal) return null;
+    const k = L.modalKind;
+    if(k === 'inventory') return global.ModalInventory;
+    if(k === 'shop') return global.ModalShop;
+    if(k === 'slideshow') return global.ModalSlideshow;
+    if(k === 'schedule') return global.ModalSchedule;
+    if(k === 'status') return global.ModalStatus;
+    return null;
+  }
+
+  function onDown(p){
+    // 1. 최상위 Tooltip
+    if(global.DrawTooltip.active){
+      if(global.DrawTooltip.hitClose(p.x, p.y)) return { kind:'tooltip-close' };
+      if(global.DrawTooltip.hitBox(p.x, p.y)) return { kind:'tooltip-consume' };
+    }
+
+    // 2. 전체 암전 차단
+    if(blockedByFade()) return null;
+
+
+    // 3. full_modal
+    if(L.visible.full_modal){
+      // 어드벤처 전투 앱이 숨겨져 있으면(지역 이벤트 연출 재생 중) 아래 대화/선택지 입력으로 통과한다
+      const advEventPlaying = global.GAME_LAYERS.fullModalKind==='adventure' && global.CombatGame && !global.CombatGame.isOpen();
+      if(!advEventPlaying){
+        const kind = L.fullModalKind;
+        const mod = (kind==='quididch' || kind==='quidditch') ? global.FullModalQuidditch
+                  : kind==='adventure' ? global.FullModalAdventure : null;
+        if(mod){
+          const k = mod.hit(p.x, p.y);
+          if(k){ mod.setPressed(k); return { kind:'fullmodal', key:k, mod }; }
+        }
+        return { kind:'fullmodal-empty' };
+      }
+    }
+
+    // 4. 동적 커스텀 버튼 (대화상자 하단 3×2 버튼 등)
+    if(global.DrawCustomButtons.list.length){
+      const ci = global.DrawCustomButtons.hit(p.x, p.y);
+      if(ci >= 0){
+        global.DrawCustomButtons.setPressed(ci);
+        return { kind:'custom-btn', idx:ci };
+      }
+    }
+
+    // 5. dialog 선택지 버튼
+    if(global.DrawDialog.buttons.length){
+      const bi = global.DrawDialog.hitButton(p.x, p.y);
+      if(bi >= 0){
+        global.DrawDialog.setPressedBtn(bi);
+        return { kind:'choice', idx:bi };
+      }
+      return { kind:'dialog-consume' };
+    }
+
+    // 6. 타이핑/크롤 진행 중 스킵 또는 터치 대기 해제
+    if(I.isWaitingTyping() || I.isWaitingCrawlAnim() || I.isWaitingTouch()){
+      return { kind:'advance' };
+    }
+
+    // 7. 일반 modal (인벤토리 / 상점 / 스케쥴 / 슬라이드쇼)
+    const mod = activeModalModule();
+    if(mod){
+      if(mod.hitClose && mod.hitClose(p.x, p.y)) return { kind:'modal-close', mod };
+      if(mod.hitHex){
+        const hx = mod.hitHex(p.x, p.y);
+        if(hx >= 0) return { kind:'modal-hex', mod, index:hx };
+      }
+      if(mod.hitSchedBtn){
+        const sk = mod.hitSchedBtn(p.x, p.y);
+        if(sk){ mod.setPressedBtn(sk); return { kind:'sched-btn', key:sk, mod }; }
+      }
+      if(mod.hitTerm){
+        const ti = mod.hitTerm(p.x, p.y);
+        if(ti >= 0) return { kind:'sched-term', idx:ti, mod };
+      }
+      if(mod.hitAction && mod.hitAction(p.x, p.y)){
+        if(mod.setPressedAction) mod.setPressedAction(true);
+        return { kind:'modal-action', mod };
+      }
+      if(mod.hitTab){
+        const t = mod.hitTab(p.x, p.y);
+        if(t >= 0) return { kind:'modal-tab', idx:t, mod };
+      }
+      // 스크롤바(썸/트랙) 누름 — 내용 셀보다 먼저 잡는다
+      if(mod.hitScrollbar){
+        const sb = mod.hitScrollbar(p.x, p.y);
+        if(sb) return { kind:'modal-scrollbar', mod, grab:sb.grab };
+      }
+      if(mod.hitCell){
+        const c = mod.hitCell(p.x, p.y);
+        if(c >= 0) return { kind:'modal-cell', idx:c, mod };
+      }
+      const o = global.ChipModalFrame.origin();
+      if(p.x>=o.x && p.x<=o.x+global.ChipModalFrame.W && p.y>=o.y && p.y<=o.y+global.ChipModalFrame.H){
+        return { kind:'modal-scroll', mod };
+      }
+    }
+
+    // 7-1. HUD 카드(우상단 상태 / 좌상단 날짜) → 능력치 상세 모달
+    if(L.visible.hub && global.DrawHub){
+      const s = global.DrawHub.statusRect();
+      if(p.x>=s.x-10 && p.x<=s.x+s.w+10 && p.y>=s.y-10 && p.y<=s.y+s.h+18) return { kind:'hub-status' };
+      const i = global.DrawHub.infoRect();
+      if(p.x>=i.x-10 && p.x<=i.x+i.w+10 && p.y>=i.y-10 && p.y<=i.y+i.h+10) return { kind:'hub-date' };
+    }
+
+    // 8. 하단 control 원형 버튼
+    if(L.visible.control){
+      const i = global.DrawConsol.hit(p.x, p.y);
+      if(i >= 0){
+        global.DrawConsol.setPressed(i);
+        return { kind:'control', idx:i };
+      }
+    }
+    return null;
+  }
+
+  function onUp(p){
+    if(!downHit){ clearPressed(); return; }
+    const h = downHit;
+    clearPressed();
+
+    if(h.kind === 'tooltip-close'){
+      if(global.DrawTooltip.hitClose(p.x, p.y)) global.DrawTooltip.hide();
+      return;
+    }
+    if(blockedByFade()) return;
+
+    switch(h.kind){
+      case 'hub-status':
+      case 'hub-date': {
+        L.showModal('status');
+        break;
+      }
+      case 'fullmodal': {
+        const k = h.mod.hit(p.x, p.y);
+        if(k === h.key) h.mod.resolve(k);
+        break;
+      }
+      case 'custom-btn': {
+        const ci = global.DrawCustomButtons.hit(p.x, p.y);
+        if(ci === h.idx){
+          const trig = global.DrawCustomButtons.triggerAt(ci);
+          if(I.clickTrigger) I.clickTrigger(trig); else I.chooseButton(trig);
+        }
+        break;
+      }
+      case 'choice': {
+        const bi = global.DrawDialog.hitButton(p.x, p.y);
+        if(bi === h.idx){
+          const trig = global.DrawDialog.triggerAt(bi);
+          I.chooseButton(trig);
+        }
+        break;
+      }
+      case 'advance': {
+        if(I.isWaitingTyping()) global.DrawDialog.finish();
+        else if(I.isWaitingCrawlAnim()) global.DrawTextCrawl.finish();
+        else I.touch();
+        break;
+      }
+      case 'modal-close': {
+        if(h.mod && h.mod.hitClose && h.mod.hitClose(p.x, p.y)){
+          if(h.mod.onClose) h.mod.onClose();
+          else L.showModal(null);
+        }
+        break;
+      }
+      case 'sched-btn': {
+        const sk = h.mod.hitSchedBtn(p.x, p.y);
+        if(sk === h.key) h.mod.triggerSchedBtn(sk);
+        break;
+      }
+      case 'sched-term': {
+        const ti = h.mod.hitTerm(p.x, p.y);
+        if(ti === h.idx) h.mod.selectTerm(ti);
+        break;
+      }
+      case 'modal-action': {
+        if(h.mod.hitAction && h.mod.hitAction(p.x, p.y) && h.mod.doAction) h.mod.doAction();
+        break;
+      }
+      case 'modal-hex': {
+        if(h.mod.selectHexIndex) h.mod.selectHexIndex(h.index);
+        break;
+      }
+      case 'modal-tab': {
+        const t = h.mod.hitTab(p.x, p.y);
+        if(t === h.idx) h.mod.selectTabIndex(t);
+        break;
+      }
+      case 'modal-cell': {
+        if(!dragged){
+          const c = h.mod.hitCell(p.x, p.y);
+          if(c === h.idx && h.mod.selectCell) h.mod.selectCell(c);
+        }
+        break;
+      }
+      case 'modal-scrollbar': {
+        // 스크롤바는 누르는 즉시 처리한다(썸 잡기·트랙 이동은 onDown 에서 끝남)
+        break;
+      }
+      case 'control': {
+        const i = global.DrawConsol.hit(p.x, p.y);
+        if(i === h.idx){
+          const trig = global.DrawConsol.triggerAt(i);
+          if(trig) I.run(trig);
+        }
+        break;
+      }
+    }
+  }
+
+  function clearPressed(){
+    global.DrawConsol.clearPressed();
+    global.DrawDialog.clearPressedBtn();
+    global.DrawCustomButtons.clearPressed();
+    if(global.ModalSchedule && global.ModalSchedule.setPressedBtn) global.ModalSchedule.setPressedBtn(null);
+    if(global.ModalInventory && global.ModalInventory.setPressedAction) global.ModalInventory.setPressedAction(false);
+    if(global.ModalShop && global.ModalShop.setPressedAction) global.ModalShop.setPressedAction(false);
+    if(global.FullModalQuidditch) global.FullModalQuidditch.setPressed(null);
+    if(global.FullModalAdventure) global.FullModalAdventure.setPressed(null);
+  }
+
+  function attach(cv){
+    canvas = cv;
+    cv.addEventListener('pointerdown', e=>{
+      if(pointerId!==null || (e.pointerType==='mouse' && e.button!==0)) return;
+      const p = toScene(e);
+      const hit = onDown(p);
+      if(!hit) return;
+      downHit = hit;
+      pointerId = e.pointerId;
+      startY = lastY = p.y;
+      dragged = false;
+      cv.setPointerCapture(e.pointerId);
+      e.preventDefault();
+    });
+    cv.addEventListener('pointermove', e=>{
+      if(pointerId !== e.pointerId || !downHit) return;
+      const p = toScene(e);
+      if(downHit.kind === 'modal-cell' || downHit.kind === 'modal-scroll'){
+        const dy = lastY - p.y;
+        if(Math.abs(p.y - startY) > 12) dragged = true;
+        if(dragged && downHit.mod && downHit.mod.scrollBy) downHit.mod.scrollBy(dy);
+      }
+      if(downHit.kind === 'modal-scrollbar' && downHit.mod && downHit.mod.scrollbarDrag){
+        dragged = true;
+        downHit.mod.scrollbarDrag(downHit.grab, p.y);
+      }
+      lastY = p.y;
+    });
+    cv.addEventListener('pointerup', e=>{
+      if(pointerId !== e.pointerId) return;
+      pointerId = null;
+      const p = toScene(e);
+      onUp(p);
+      downHit = null;
+      dragged = false;
+      e.preventDefault();
+    });
+    // 마우스 휠 스크롤: 모달 위에서 세로 휠 → 모달 내부 스크롤 (스크롤 가능한 모달만)
+    cv.addEventListener('wheel', e=>{
+      if(blockedByFade()) return;
+      const mod = activeModalModule();
+      if(!mod || !mod.scrollBy) return;
+      const o = global.ChipModalFrame && global.ChipModalFrame.origin();
+      if(o){
+        const p = toScene(e);
+        const fr = global.ChipModalFrame;
+        if(p.x < o.x || p.x > o.x + fr.W || p.y < o.y || p.y > o.y + fr.H) return;
+      }
+      const r = canvas.getBoundingClientRect();
+      const k = r.height > 0 ? SCENE_H / r.height : 1;
+      mod.scrollBy(e.deltaY * k);
+      e.preventDefault();
+    }, { passive:false });
+    const cancel = ()=>{ pointerId=null; downHit=null; dragged=false; clearPressed(); };
+    cv.addEventListener('pointercancel', cancel);
+    cv.addEventListener('lostpointercapture', cancel);
+    global.addEventListener('blur', cancel);
+    document.addEventListener('visibilitychange', ()=>{ if(document.hidden) cancel(); });
+  }
+
+  global.GAME_INPUT = { attach };
+})(window);

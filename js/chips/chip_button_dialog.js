@@ -1,0 +1,25 @@
+'use strict';
+/* chip_button_dialog.js — 1048×96 선택지 버튼.
+ *  검은 반투명 사각형, 좌우 끝으로 갈수록 흐려지는 블렌딩 이미지(btn_dialog.png).
+ *  눌린 상태 = 빛나는 피드백. dialog 렌더러가 선택지 개수만큼 세로 균등 배치.
+ */
+(function (global) {
+  const C = global.GAME_CORE;
+  const { IMG, goldText, TITLE_FONT, strokeBox } = C;
+
+  const W = 1048, H = 96;
+
+  global.ChipButtonDialog = {
+    W, H,
+    draw(ctx, x, y, text, pushed){
+      const base = pushed ? (IMG.btn_dialog_push || IMG.btn_dialog) : IMG.btn_dialog;
+      ctx.drawImage(base, x, y, W, H);
+      goldText(ctx, text||'', x+W/2, y+H/2, 40, TITLE_FONT,
+        {align:'center', baseline:'middle', weight:700});
+      strokeBox(ctx, x, y, W, H, 'rgba(255,220,120,0.9)');
+    },
+    hit(px, py, x, y){
+      return px>=x && px<=x+W && py>=y && py<=y+H;
+    },
+  };
+})(window);

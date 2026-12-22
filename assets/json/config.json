@@ -1,0 +1,687 @@
+{
+  "mugSheets": {
+    "root": "assets/image/ui/",
+    "cell": 256,
+    "map": {
+      "abyss_shadow_01": {
+        "file": "abyss_shadow_01.png",
+        "col": 0,
+        "row": 0
+      },
+      "academia_statue_01": {
+        "file": "academia_statue_01.png",
+        "col": 0,
+        "row": 0
+      },
+      "auror_01": {
+        "file": "auror_01.png",
+        "col": 0,
+        "row": 0
+      },
+      "banazard_01": {
+        "file": "banazard_01.png",
+        "col": 0,
+        "row": 0
+      },
+      "banista_01": {
+        "file": "banista_01.png",
+        "col": 0,
+        "row": 0
+      },
+      "borgin_01": {
+        "file": "borgin_01.png",
+        "col": 0,
+        "row": 0
+      },
+      "captain_01": {
+        "file": "captain_01.png",
+        "col": 0,
+        "row": 0
+      },
+      "castille_01": {
+        "file": "castille_01.png",
+        "col": 0,
+        "row": 0
+      },
+      "catsith_01": {
+        "file": "catsith_01.png",
+        "col": 0,
+        "row": 0
+      },
+      "cedric_01": {
+        "file": "cedric_01.png",
+        "col": 0,
+        "row": 0
+      },
+      "dobby_01": {
+        "file": "dobby_01.png",
+        "col": 0,
+        "row": 0
+      },
+      "draco_01": {
+        "file": "draco_01.png",
+        "col": 0,
+        "row": 0
+      },
+      "dragon_grandpa_01": {
+        "file": "dragon_grandpa_01.png",
+        "col": 0,
+        "row": 0
+      },
+      "dragon_youth_01": {
+        "file": "dragon_youth_01.png",
+        "col": 0,
+        "row": 0
+      },
+      "drunkard_01": {
+        "file": "drunkard_01.png",
+        "col": 0,
+        "row": 0
+      },
+      "dumbledore_01": {
+        "file": "dumbledore_01.png",
+        "col": 0,
+        "row": 0
+      },
+      "fairy_01": {
+        "file": "fairy_01.png",
+        "col": 0,
+        "row": 0
+      },
+      "filch_01": {
+        "file": "filch_01.png",
+        "col": 0,
+        "row": 0
+      },
+      "firenze_01": {
+        "file": "firenze_01.png",
+        "col": 0,
+        "row": 0
+      },
+      "flitwick_01": {
+        "file": "flitwick_01.png",
+        "col": 0,
+        "row": 0
+      },
+      "ginny_01": {
+        "file": "ginny_01.png",
+        "col": 0,
+        "row": 0
+      },
+      "gryffindor_01": {
+        "file": "gryffindor_01.png",
+        "col": 0,
+        "row": 0
+      },
+      "hagrid_01": {
+        "file": "hagrid_01.png",
+        "col": 0,
+        "row": 0
+      },
+      "harry_01": {
+        "file": "harry_01.png",
+        "col": 0,
+        "row": 0
+      },
+      "hermione_01": {
+        "file": "hermione_01.png",
+        "col": 0,
+        "row": 0
+      },
+      "hooch_01": {
+        "file": "hooch_01.png",
+        "col": 0,
+        "row": 0
+      },
+      "hufflepuff_01": {
+        "file": "hufflepuff_01.png",
+        "col": 0,
+        "row": 0
+      },
+      "karina_angry": {
+        "file": "karina_angry.png",
+        "col": 0,
+        "row": 0
+      },
+      "karina_blush": {
+        "file": "karina_blush.png",
+        "col": 0,
+        "row": 0
+      },
+      "karina_default": {
+        "file": "karina_default.png",
+        "col": 0,
+        "row": 0
+      },
+      "karina_neutral": {
+        "file": "karina_neutral.png",
+        "col": 0,
+        "row": 0
+      },
+      "karina_sad": {
+        "file": "karina_sad.png",
+        "col": 0,
+        "row": 0
+      },
+      "karina_smile": {
+        "file": "karina_smile.png",
+        "col": 0,
+        "row": 0
+      },
+      "keeper_book": {
+        "file": "keeper_book.png",
+        "col": 0,
+        "row": 0
+      },
+      "keeper_cloth": {
+        "file": "keeper_cloth.png",
+        "col": 0,
+        "row": 0
+      },
+      "keeper_potion": {
+        "file": "keeper_potion.png",
+        "col": 0,
+        "row": 0
+      },
+      "keeper_wand": {
+        "file": "keeper_wand.png",
+        "col": 0,
+        "row": 0
+      },
+      "lucius_01": {
+        "file": "lucius_01.png",
+        "col": 0,
+        "row": 0
+      },
+      "lupin_01": {
+        "file": "lupin_01.png",
+        "col": 0,
+        "row": 0
+      },
+      "mcgonagall_01": {
+        "file": "mcgonagall_01.png",
+        "col": 0,
+        "row": 0
+      },
+      "minister_01": {
+        "file": "minister_01.png",
+        "col": 0,
+        "row": 0
+      },
+      "official_01": {
+        "file": "official_01.png",
+        "col": 0,
+        "row": 0
+      },
+      "ollivander_01": {
+        "file": "ollivander_01.png",
+        "col": 0,
+        "row": 0
+      },
+      "pansy_01": {
+        "file": "pansy_01.png",
+        "col": 0,
+        "row": 0
+      },
+      "peeves_01": {
+        "file": "peeves_01.png",
+        "col": 0,
+        "row": 0
+      },
+      "pince_01": {
+        "file": "pince_01.png",
+        "col": 0,
+        "row": 0
+      },
+      "pomfrey_01": {
+        "file": "pomfrey_01.png",
+        "col": 0,
+        "row": 0
+      },
+      "prefect_01": {
+        "file": "prefect_01.png",
+        "col": 0,
+        "row": 0
+      },
+      "ravenclaw_01": {
+        "file": "ravenclaw_01.png",
+        "col": 0,
+        "row": 0
+      },
+      "rosmerta_01": {
+        "file": "rosmerta_01.png",
+        "col": 0,
+        "row": 0
+      },
+      "scout_01": {
+        "file": "scout_01.png",
+        "col": 0,
+        "row": 0
+      },
+      "slughorn_01": {
+        "file": "slughorn_01.png",
+        "col": 0,
+        "row": 0
+      },
+      "slytherin_01": {
+        "file": "slytherin_01.png",
+        "col": 0,
+        "row": 0
+      },
+      "smuggler_01": {
+        "file": "smuggler_01.png",
+        "col": 0,
+        "row": 0
+      },
+      "snape_01": {
+        "file": "snape_01.png",
+        "col": 0,
+        "row": 0
+      },
+      "sprout_01": {
+        "file": "sprout_01.png",
+        "col": 0,
+        "row": 0
+      },
+      "student_rival_01": {
+        "file": "student_rival_01.png",
+        "col": 0,
+        "row": 0
+      },
+      "unicorn_01": {
+        "file": "unicorn_01.png",
+        "col": 0,
+        "row": 0
+      },
+      "water_spirit_01": {
+        "file": "water_spirit_01.png",
+        "col": 0,
+        "row": 0
+      },
+      "wraith_knight_01": {
+        "file": "wraith_knight_01.png",
+        "col": 0,
+        "row": 0
+      },
+      "prof_magic": {
+        "file": "flitwick_01.png",
+        "col": 0,
+        "row": 0
+      },
+      "prof_flying": {
+        "file": "hooch_01.png",
+        "col": 0,
+        "row": 0
+      },
+      "prof_herb": {
+        "file": "sprout_01.png",
+        "col": 0,
+        "row": 0
+      },
+      "prof_manner": {
+        "file": "official_01.png",
+        "col": 0,
+        "row": 0
+      },
+      "dada_prof_01": {
+        "file": "lupin_01.png",
+        "col": 0,
+        "row": 0
+      },
+      "babbling_01": {
+        "file": "pince_01.png",
+        "col": 0,
+        "row": 0
+      },
+      "sinistra_01": {
+        "file": "pince_01.png",
+        "col": 0,
+        "row": 0
+      },
+      "tutor_01": {
+        "file": "official_01.png",
+        "col": 0,
+        "row": 0
+      },
+      "trelawney_01": {
+        "file": "pomfrey_01.png",
+        "col": 0,
+        "row": 0
+      },
+      "student_bully_01": {
+        "file": "student_rival_01.png",
+        "col": 0,
+        "row": 0
+      },
+      "delinquent_01": {
+        "file": "student_rival_01.png",
+        "col": 0,
+        "row": 0
+      },
+      "challenger_01": {
+        "file": "student_rival_01.png",
+        "col": 0,
+        "row": 0
+      },
+      "dark_broker_01": {
+        "file": "smuggler_01.png",
+        "col": 0,
+        "row": 0
+      },
+      "sponsor_01": {
+        "file": "borgin_01.png",
+        "col": 0,
+        "row": 0
+      },
+      "noble_suitor_01": {
+        "file": "draco_01.png",
+        "col": 0,
+        "row": 0
+      },
+      "dragon_youth_human_01": {
+        "file": "dragon_youth_01.png",
+        "col": 0,
+        "row": 0
+      },
+      "npc_clerk": {
+        "file": "official_01.png",
+        "col": 0,
+        "row": 0
+      },
+      "npc_librarian": {
+        "file": "pince_01.png",
+        "col": 0,
+        "row": 0
+      }
+    }
+  },
+  "stand": {
+    "root": "assets/image/ui/",
+    "map": {}
+  },
+  "consol": {
+    "buttons": [
+      {
+        "key": "dialog",
+        "icon": "icon_dialog",
+        "trigger": "ui_dialog"
+      },
+      {
+        "key": "inventory",
+        "icon": "icon_inventory",
+        "trigger": "ui_inventory"
+      },
+      {
+        "key": "outing",
+        "icon": "icon_outing",
+        "trigger": "ui_outing"
+      },
+      {
+        "key": "social",
+        "icon": "icon_social",
+        "trigger": "ui_social"
+      },
+      {
+        "key": "schedule",
+        "icon": "icon_schedule",
+        "trigger": "ui_schedule"
+      },
+      {
+        "key": "menu",
+        "icon": "icon_menu",
+        "trigger": "ui_menu"
+      }
+    ]
+  },
+  "fullmodal": {
+    "quidditch": {
+      "on_result": null
+    },
+    "adventure": {
+      "on_result": "duel_result",
+      "app": "combat/index.html",
+      "hpBase": 40,
+      "enc": {
+        "enemies": [
+          {
+            "id": "CULTIST"
+          },
+          {
+            "id": "JAWWORM"
+          }
+        ]
+      },
+      "relics": [],
+      "codex": [
+        "protego",
+        "expelliarmus"
+      ]
+    }
+  },
+  "thresholds": {
+    "hex": [
+      30,
+      50,
+      80
+    ],
+    "affection": [
+      40,
+      65,
+      85
+    ],
+    "stress": [
+      40,
+      60
+    ],
+    "fatigue": [
+      40,
+      60
+    ],
+    "madness": [
+      30,
+      60
+    ]
+  },
+  "events": [
+    {
+      "label": "퀴디치컵 결승",
+      "month": 11,
+      "day": 20
+    },
+    {
+      "label": "결투 클럽 토너먼트",
+      "month": 10,
+      "day": 15
+    },
+    {
+      "label": "크리스마스 무도회",
+      "month": 12,
+      "day": 24
+    }
+  ],
+  "statsMeta": {
+    "hex": [
+      {
+        "key": "_int",
+        "label": "지능",
+        "hole": 1
+      },
+      {
+        "key": "_sta",
+        "label": "체력",
+        "hole": 2
+      },
+      {
+        "key": "_mor",
+        "label": "도덕성",
+        "hole": 3
+      },
+      {
+        "key": "_mag",
+        "label": "마법",
+        "hole": 4
+      },
+      {
+        "key": "_chm",
+        "label": "매력",
+        "hole": 5
+      },
+      {
+        "key": "_cha",
+        "label": "카리스마",
+        "hole": 6
+      }
+    ],
+    "aux": [
+      {
+        "key": "_affection",
+        "label": "호감도",
+        "low": false,
+        "hole": 8,
+        "alert": true
+      },
+      {
+        "key": "_stress",
+        "label": "스트레스",
+        "low": true,
+        "hole": 7,
+        "alert": true
+      },
+      {
+        "key": "_fatigue",
+        "label": "피로도",
+        "low": true,
+        "hole": 10,
+        "alert": true
+      },
+      {
+        "key": "_madness",
+        "label": "광기",
+        "low": true,
+        "hole": 9,
+        "alert": true
+      }
+    ]
+  },
+  "hubIconStats": {
+    "8": "_affection",
+    "10": "_fatigue",
+    "7": "_stress",
+    "9": "_madness"
+  },
+  "adv": {
+    "roots": [
+      "adv_east_boss_acromantula",
+      "adv_east_bounty_banazard",
+      "adv_east_bowtruckle",
+      "adv_east_elite_hippogriff",
+      "adv_east_firenze_shrine",
+      "adv_east_lost_firstyear",
+      "adv_east_pixie_box",
+      "adv_east_thestral",
+      "adv_east_unicorn",
+      "adv_north_ancient_library",
+      "adv_north_boss_academia",
+      "adv_north_bounty_castille",
+      "adv_north_elite_dementor",
+      "adv_north_holy_font",
+      "adv_north_mirror_erised",
+      "adv_south_boss_troll_lord",
+      "adv_south_bounty_banista",
+      "adv_south_elite_redcap",
+      "adv_south_fairy_party",
+      "adv_south_fairy_portal",
+      "adv_south_kelpie",
+      "adv_south_moonherb_hill",
+      "adv_south_witch_cauldron",
+      "adv_west_abyss_altar",
+      "adv_west_boss_basilisk",
+      "adv_west_cat_sith",
+      "adv_west_dragon_lair",
+      "adv_west_elite_cursed_armor",
+      "adv_west_parseltongue",
+      "adv_west_sealed_wraith",
+      "adv_west_smuggler",
+      "adv_west_water_spirit"
+    ],
+    "regions": {
+      "east": {
+        "label": "동부 · 금지된 숲",
+        "desc": "유니콘과 켄타우로스, 거미 떼가 사는 어둡고 깊은 숲. 사냥꾼들의 옛 길이 남아 있다.",
+        "danger": 2
+      },
+      "south": {
+        "label": "남부 · 달빛 초원",
+        "desc": "요정들의 연회와 켈피가 도사리는 안개 낮은 습지. 달이 뜨면 마법 약초가 피어난다.",
+        "danger": 1
+      },
+      "west": {
+        "label": "서부 · 심연의 폐허",
+        "desc": "봉인된 망령과 바실리스크의 둥지가 잠든 폐허. 어둠의 마법 흔적이 짙게 배어 있다.",
+        "danger": 4
+      },
+      "north": {
+        "label": "북부 · 고대 성소",
+        "desc": "고대 도서관과 성수 분천, 에리즈의 거울이 있는 봉헌 구역. 지식과 광기가 함께 깃든다.",
+        "danger": 3
+      }
+    }
+  },
+  "tourney": {
+    "name": "결투 클럽 토너먼트",
+    "rounds": [
+      {
+        "label": "16강",
+        "kind": "normal",
+        "enemies": [
+          {
+            "id": "CULTIST",
+            "hp": 48
+          }
+        ]
+      },
+      {
+        "label": "8강",
+        "kind": "elite",
+        "enemies": [
+          {
+            "id": "JAWWORM",
+            "hp": 42
+          },
+          {
+            "id": "FUZZYLOUSENORMAL",
+            "dmg": 9
+          }
+        ]
+      },
+      {
+        "label": "4강",
+        "kind": "elite",
+        "enemies": [
+          {
+            "id": "SLAVERBLUE",
+            "hp": 40
+          },
+          {
+            "id": "GREMLINWARRIOR",
+            "hp": 20
+          }
+        ]
+      },
+      {
+        "label": "결승",
+        "kind": "boss",
+        "enemies": [
+          {
+            "id": "SLAVERRED",
+            "hp": 42
+          },
+          {
+            "id": "JAWWORM",
+            "hp": 36
+          }
+        ]
+      }
+    ]
+  }
+}

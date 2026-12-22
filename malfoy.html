@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#000000">
+<title>Malfoy</title>
+<link rel="icon" href="data:,">
+
+<!-- core.js가 loadFonts()로 기다리는 폰트들 -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Noto+Sans+KR:wght@400;700&family=UnifrakturMaguntia&display=swap" rel="stylesheet">
+
+<style>
+  * { box-sizing: border-box; }
+
+  html, body {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    height: 100%;
+    background: #000;
+    color: #ddd;
+    overflow: hidden;
+    overscroll-behavior: none;
+    -webkit-user-select: none;
+    user-select: none;
+    -webkit-touch-callout: none;
+    -webkit-tap-highlight-color: transparent;
+    font-family: "Noto Sans KR", system-ui, sans-serif;
+  }
+
+  /* 화면 전체를 세로 flex로 나눈다: 위 = 디버그 툴바, 아래 = 스테이지 */
+  #app {
+    display: flex;
+    flex-direction: column;
+    width: 100vw;
+    height: 100vh;   /* dvh 미지원 브라우저용 */
+    height: 100dvh;
+  }
+
+  /* main.js buildToolbar()가 이 안에 내용을 채운다 */
+  #toolbar {
+    flex: 0 0 auto;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+    padding: 4px 8px;
+    background: #111;
+    border-bottom: 1px solid #333;
+    font-size: 12px;
+    min-height: 28px;
+  }
+  #toolbar .field { display: inline-flex; align-items: center; gap: 4px; }
+  #toolbar select, #toolbar button {
+    font-size: 12px;
+    background: #222;
+    color: #ddd;
+    border: 1px solid #444;
+    border-radius: 3px;
+    padding: 2px 6px;
+  }
+  #toolbar button:active { background: #444; }
+
+  /* main.js fitCanvas()가 stage.clientWidth/Height를 읽어 캔버스 크기를 맞춘다.
+     그래서 stage는 반드시 남은 공간을 확정적으로 차지해야 한다. */
+  #stage {
+    position: relative;
+    flex: 1 1 auto;
+    min-height: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #000;
+    overflow: hidden;
+  }
+
+  /* 실제 표시 크기는 JS가 style.width/height로 지정한다 (1080:1920 비율 유지) */
+  #cvScene {
+    display: block;
+    background: #000;
+    touch-action: none;          /* 포인터 이벤트가 스크롤/줌에 가로채이지 않게 */
+    image-rendering: auto;
+  }
+
+  /* 디버그 로그: 캔버스 위에 겹쳐 보이되 터치는 통과시킨다 */
+  #log {
+    position: absolute;
+    left: 6px;
+    bottom: 6px;
+    max-width: 96%;
+    margin: 0;
+    padding: 4px 6px;
+    font: 11px/1.35 ui-monospace, Menlo, Consolas, monospace;
+    color: #9f9;
+    background: rgba(0, 0, 0, 0.55);
+    white-space: pre-wrap;
+    pointer-events: none;
+    z-index: 5;
+  }
+
+  /* ?debug=0 이면 툴바와 로그를 숨긴다 */
+  body.nodebug #toolbar,
+  body.nodebug #log { display: none; }
+</style>
+</head>
+
+<body>
+  <div id="app">
+    <div id="toolbar"></div>
+    <div id="stage">
+      <canvas id="cvScene"></canvas>
+      <pre id="log">loading...</pre>
+    </div>
+  </div>
+
+<script>window.BUILD_TAG='20261222-2342';</script>
+<script>
+(function () {
+  // 주소 뒤에 ?debug=0 을 붙이면 디버그 UI를 숨긴다. (예: malfoy.html?debug=0)
+  if (/[?&]debug=0\b/.test(location.search)) document.body.classList.add('nodebug');
+
+  // 캐시 무력화 키.
+  //  - 개발 중: 매번 새 값 (Date.now())
+  //  - 배포 시: '1.0.3' 같은 고정 문자열로 바꾸고, 파일을 고칠 때만 올린다.
+  var BUILD = String(Date.now());
+  window.__BUILD = BUILD;
+
+  // ── 에셋 캐시 무력화 (이미지 / JSON / webm) ──────────────────────────
+  // js/ 소스를 고치지 않고, 이후 로드되는 모든 스크립트의 Image.src 와 fetch 에
+  // 자동으로 ?v=... 를 붙인다. (스크립트 로더보다 먼저 실행되어야 하므로 여기에 둔다)
+  //
+  // webm 은 용량이 커서 매번 받으면 느리다. 영상을 교체했을 때만 이 값을 올린다.
+  // 개발 중에도 매번 받고 싶으면  var WEBM_VER = BUILD;  로 바꾼다.
+  var WEBM_VER = '1';
+
+  function bust(u) {
+    if (typeof u !== 'string' || /^(data:|blob:)/i.test(u)) return u;
+    try {
+      var a = new URL(u, location.href);
+      if (a.origin !== location.origin || a.searchParams.has('v')) return u;
+      a.searchParams.set('v', /\.webm$/i.test(a.pathname) ? WEBM_VER : BUILD);
+      return a.toString();
+    } catch (e) { return u; }
+  }
+
+  // new Image().src = ... 경로 (배경 / 슬라이드 / 머그샷 / 스탠딩 PNG 등)
+  var srcDesc = Object.getOwnPropertyDescriptor(HTMLImageElement.prototype, 'src');
+  Object.defineProperty(HTMLImageElement.prototype, 'src', {
+    configurable: true,
+    enumerable: srcDesc.enumerable,
+    get: srcDesc.get,
+    set: function (v) { srcDesc.set.call(this, bust(v)); }
+  });
+
+  // fetch('assets/json/...') / fetch(webm) 경로
+  var origFetch = window.fetch;
+  window.fetch = function (input, init) {
+    if (typeof input === 'string') input = bust(input);
+    return origFetch.call(this, input, init);
+  };
+  // ─────────────────────────────────────────────────────────────────────
+
+  // 순서가 곧 의존 관계다. 바꾸지 말 것.
+  var FILES = [
+    'js/core.js',
+    'js/expr.js',                    // data.js가 로드 시점에 GAME_EXPR를 읽는다
+    'js/data.js',
+    'js/layers.js',                  // 토스트/툴팁/커스텀버튼 + 합성
+
+    'js/chips/chip_button_circle.js',
+    'js/chips/chip_button_dialog.js',
+    'js/chips/chip_button_long.js',
+    'js/chips/chip_button_text.js',
+    'js/chips/chip_dialog_box.js',   // GAME_DATA 필요
+    'js/chips/chip_modal_frame.js',
+
+    'js/draw/draw_background.js',
+    'js/draw/draw_stand.js',
+    'js/draw/draw_hub.js',
+    'js/draw/draw_consol.js',
+    'js/draw/draw_dialog.js',
+    'js/draw/draw_text_crawl.js',
+    'js/draw/draw_title_card.js',
+    'js/draw/draw_slideshow.js',
+    'js/draw/modal_inventory.js',    // GAME_DATA.INV_TABS를 로드 시점에 읽는다
+    'js/draw/modal_shop.js',
+    'js/draw/modal_schedule.js',
+    'js/draw/modal_status.js',
+    'js/draw/modal_slideshow.js',
+    'js/minigame/quidditch_core.js',
+    'js/minigame/quidditch_mount.js',
+    'js/minigame/combat_mount.js',   // 결투 오버레이(combat/index.html 임베드)
+    'js/draw/fullmodal_quidditch.js',
+    'js/draw/fullmodal_adventure.js',
+
+    'js/interpreter.js',             // GAME_LAYERS 필요
+    'js/fsm.js',                     // GAME_INTERP 필요
+    'js/input.js',
+    'js/main.js'                     // 반드시 마지막
+  ];
+
+  var logEl = document.getElementById('log');
+  function say(msg) { if (logEl) logEl.textContent = msg; }
+
+  var i = 0;
+  function next() {
+    if (i >= FILES.length) return;
+    var src = FILES[i++] + '?v=' + BUILD;
+    var s = document.createElement('script');
+    s.src = src;
+    s.onload = next;                 // 한 파일씩 순차 실행해 순서를 보장
+    s.onerror = function () {
+      console.error('스크립트 로드 실패:', src);
+      say('스크립트 로드 실패:\n' + src);
+      // 이후 파일은 의존성 오류만 쏟아내므로 여기서 멈춘다.
+    };
+    document.body.appendChild(s);
+  }
+  next();
+})();
+</script>
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"08b344934bdd416db94053d34eb889d8","spa":2}' crossorigin="anonymous"></script>
+</body>
+</html>

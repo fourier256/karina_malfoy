@@ -1,0 +1,425 @@
+# 인벤토리 장착 로직 반영 패치 (script_item.json 분리)
+
+원본 설계: Genspark 프로젝트 `9da3b3c4-cf2e-4d1c-8ad8-c5ae22b0fde2`
+("인벤토리 로직 script_item.json 분리 요청") — 지시대로 그대로 반영.
+
+## 변경 파일 5개
+
+| 파일 | 구분 | 내용 |
+|---|---|---|
+| `assets/json/script_item.json` | 신규 | 트리거 70개. 인벤토리 열기/탭 전환/셀 클릭/품평 대사/응·아니 확인/장착·해제·소모 처리 |
+| `js/data.js` | 수정 | `defaultSys()`에 `_inv_tab`, `_inv_selected_slot`, `_inv_selected_item`, `_inv_selected_equipped` 추가. `SCRIPT_PARTS`에 `script_item.json`을 `script_system.json` **뒤**에 등록(ui_inventory 오버라이드) |
+| `js/draw/modal_inventory.js` | 교체 | `selectCell()`이 시스템 변수 4종을 세팅하고 `inv_on_item_click` 호출. `open()`, `clearSelection()`, `onClose()`→`inv_close` 추가. 빈 칸 클릭은 `inv_on_empty_click` |
+| `js/draw/draw_stand.js` | 수정 | `CLOTH_CODE`에 아이템 ID 매핑 추가: `'0'/uniform/velvet_cloak→u`, `'1'/dress/silk_dress→d` |
+| `js/interpreter.js` | 수정 | `open_modal_inventory`가 `setTab(..., true)` / `open()` 호출 — 탭 전환 트리거가 실행 중 스택을 덮어쓰는 문제 방지 |
+
+## 동작 흐름
+
+```
+[소지품 버튼] → ui_inventory
+  hide_control → open_modal_inventory(cloth) → show_dialog
+  → 도비(35%) / 카리나 인사 → inv_idle_buttons([닫기])
+[셀 클릭] → selectCell
+  _inv_tab/_inv_selected_slot/_inv_selected_item/_inv_selected_equipped 세팅
+  → inv_on_item_click → inv_resolve_item_info(70개 트리거 중 매칭) → inv_present_choice
+     · 미장착: "…이걸 착용할까?" [응]→inv_confirm_equip_yes [아니]→inv_confirm_no
+     · 장착중: "…해제할까?"      [응]→inv_confirm_unequip_yes
+     · 물약  : "…바로 사용할까?" [응]→inv_confirm_consume_yes(효과+remove_item)
+     · 귀중품: 품평만, [닫기] 유지
+[응(장착)] → 탭별 _cloth / _equip_magic / _equip_relic ← _inv_selected_item
+           → draw_stand CLOTH_CODE가 '1'→d 로 매핑 → 스탠딩 즉시 전환
+[닫기/X]  → inv_close → close_modal_inventory → set_idle(콘솔 복귀)
+```
+
+## 검증 결과
+
+- `script_item.json` 파싱 OK, 트리거 70개, 신규 id 충돌 0
+- 전체 트리거 978개(고유 977). `ui_inventory`만 중복 — 의도된 오버라이드
+- `script_item` 내부 참조 누락 0
+- `node --check` 4개 파일 전부 통과
+
+## 남은 제약 (이번 범위 아님)
+
+1. **아이템 아이콘** — `items.json`에 문자열 id가 없어 인벤토리/상점에서 `si=0`으로 폴백, 전부 교복 아이콘. `items.json` 확장 필요.
+2. **보정치** — `_cloth`가 문자열 id(`silk_dress`)면 `itemById()`가 null이라 스탯 보정 0. 스탠딩 전환은 정상.
+3. **상점 복장 진열** — `silk_dress`/`velvet_cloak`은 구매 시 인벤토리에 들어가지만(`sys_shop_buy_exec`), 상점 가격은 `items.json`에 없어 기본 100G.
+
+## 퀴디치 미니게임 본편 배선 (2026-12-13)
+- `js/minigame/quidditch_core.js` (엔진) + `js/minigame/quidditch_mount.js` (Shadow DOM 오버레이 호스트) 추가, `malfoy.html` FILES 에 등록.
+- `js/draw/fullmodal_quidditch.js` 를 캔버스 플레이스홀더 → 브리지로 교체: `launch()` 가 오버레이를 띄우고, 결과 시 `_quididch_result`(승1/패0) 기록 후 `on_result` 트리거 또는 `resumeFromFullModal()`.
+- `js/interpreter.js`: `open_full_modal_quididch` / `open_full_modal_quidditch` 가 모달 오픈과 동시에 `FullModalQuidditch.launch()` 호출 (draw 타이밍 의존 제거). close 액션은 오버레이도 닫음.
+- 데이터: `assets/json/quidditch.json` (fetch, css/마크업은 마운트 모듈에 내장).
+- 검증: qtest 32/32, 실제 브라우저 캡처로 선택화면/경기화면 렌더 확인 (480x586 필드, 카드 7장, 스코어보드).
+
+## 정산 브리핑 · 능력치 상세 모달 · 스킵 · 활동 브리핑 (2026-12-21)
+- `js/draw/modal_status.js` 신규: 능력치 상세 모달(kind='status'). 육각 레이더 꼭짓점 수치 + 호감도/스트레스/피로도/광기 바 + 임계선 눈금. 우상단 스탯 카드/좌상단 날짜 카드 클릭으로 열림(input.js hub 히트테스트).
+- `js/draw/ui_skip.js` 신규: 텀 진행 중 [건너뛰기] 버튼. `GAME_INTERP.skipTerm()` → instant 모드로 남은 10일 즉시 계산 후 페이드로 정산.
+- `js/chips/chip_modal_frame.js`: `drawClose()` 분리. `js/layers.js`: 모든 모달의 X를 최상단에 마지막으로 다시 그려 내용/글로우에 가려지지 않게 함.
+- `js/interpreter.js`: instant 모드(대기/타이핑 통과), cmd `show_skip`/`hide_skip`/`end_skip`/`term_snapshot`/`settle_brief`.
+- `assets/json/script_system.json`: 텀 시작 시 스냅샷+스킵버튼, 정산 시 도비가 실제 델타(성공/실패·소지금·능력치·스트레스·피로도) 브리핑. 활동 선택 13종에 도비 브리핑 + [이 활동으로]/[취소].
+- `assets/json/config.json`: `thresholds` 추가(육각 30/50/80, 스트레스·피로도 40/60 등) — 모달 임계선 표시용.
+
+## 피로 강제 휴식 · 아이콘 경고색 · 도비 잔소리 (2026-12-21)
+- `script_class.json` / `script_work.json`: 9개 활동 `*_day` 트리거 앞에 게이트 삽입. `_fatigue >= 60` 이면 `sys_forced_rest_day`(원본 로직은 `*_day_normal`로 분리 보존).
+- `script_system.json`: `sys_forced_rest_day`(피로 -6, 스트레스 -4, `_resting=1` 플래그), `sys_force_rest_terms`/`sys_force_rest_t2`,`t3`(현재 텀 이후를 `vac_rest`로 고정).
+- `sys_inc_day_raw`: 수업비/알바수입 조건에 `&& _resting != 1` 추가 → 강제 휴식일에는 금전 변동 없음.
+- `sys_sched_on_start` 경고 조건에 `_term1~3_act != 'vac_rest'` 추가 → 휴식이 낀 계획에는 잔소리 안 함.
+- `js/draw/draw_hub.js`: 하단 아이콘 배경을 보조 수치에 따라 붉게(배경 픽셀 마스크 방식). 임계 초과 시 테두리 점멸. `config.hubIconStats`로 아이콘↔수치 매핑 교체 가능.
+- `js/draw/modal_status.js`: 보조 수치 바에 임계 근접도 기반 붉은 오버레이.
+
+### 보정 (같은 날)
+- 강제 휴식 구현을 `*_day` 게이트 분리 방식 → `rest_mode` 플래그 방식으로 교체. `sys_inc_day_raw` 첫 액션에서 `_fatigue >= 60` 이면 `sys_enter_rest_mode`(rest_mode=1 + 이후 텀 vac_rest), 하루 경과 후 `sys_rest_day_tick`(피로 -6, 스트레스 -4). 수업비/알바수입 9개 조건은 `rest_mode != 1` 가드만 사용(미정의 변수는 조건이 true로 평가됨을 실측 확인).
+- 아이콘 경고색: 마스크 틴트 폐기 → 시트에 이미 있는 붉은 변형 셀 사용(9~11 → 경미 시 +3 자주색, 심하면 +6 주홍). 대응 확정: h8=호감도(idx6 얼굴), h10=피로도(idx9 번개), h7=스트레스(idx10 시든꽃), h9=광기(idx11 소용돌이눈).
+- `modal_status.js`: 육각 그래프 cy 452→470, R 142→134 (상단 프레임 장식선과 지능 라벨 겹침 완화).
+
+## 정산 브리핑 타이핑 효과 · 트리거 이관 (2026-12-21)
+- 원인: `wait_for_dialog_touch` 가 대기 진입 즉시 `DrawDialog.finish()` 를 호출해 타자 효과를 건너뛰고 있었다. → 타이핑 중이면 `{kind:'typing', thenTouch:true}` 로 먼저 대기하고, 타자 완료 시 터치 대기로 전환. 오프닝 크롤도 동일하게 타자 완료 후 넛지.
+- 정산 브리핑 JS 하드코딩(`settle_brief_gold` / `settle_brief_stats`) 제거 → 트리거로 이관. `sys_term_settlement` 은 `run sys_settle_brief_gold` / `run sys_settle_brief_stats` + `wait_for_dialog_touch` 만 남는다.
+- 새 트리거: `sys_settle_brief_gold`, `sys_sb_g2_income`, `sys_sb_g2_cost`, `sys_sb_coin_pos`, `sys_sb_coin_neg`, `sys_settle_brief_stats`, `sys_sb_stats_head`, `sys_sb_f_{int,sta,mag,cha,chm,mor}_{p,n}`, `sys_sb_a_{stress,fatigue,aff,th}` 등 31개. 문자열은 `set_var` 표현식(`'...' + 값 + '...'`)으로 조립하고 `set_var sb_text` → `set_dialog{text:'sb_text'}` 로 출력.
+- 수업비 분기: term_cost>0 → 수업비 문구, else term_income>0 → 알바 문구, else 기본 문구(우선순위는 run_if 순서).
+
+## 튜토리얼 브리핑 · 상태 모달 개편 · 매달 시작 대사 · 도비 말투 (2026-12-21)
+- 오프닝 마지막 `set_idle` → `tutorial_start`. 도비 인사 후 "서기님의 업무를 브리핑 해 드릴까요?" + [예]/[아니오].
+  - 예 → `sys_menu_brief`: 게임 스크린샷 6장(`tutorial_1..6.png`, `assets/image/background/`)을 배경 슬라이드로 띄우며 6단계 설명.
+  - 아니오 → "메뉴에서 요청하시면 언제든지 다시 설명 해 드릴게요!" 후 idle.
+  - 메뉴의 [서기 지침서] 제거 → [업무 브리핑] (`sys_menu_brief`).
+- `modal_status.js`: 전체 UI +64px 시프트, 육각 수치/라벨 동일 30px, 하단 '다음 주요 일정'(퀴디치컵 11.20 / 결투 클럽 10.15 / 크리스마스 무도회 12.24) D-day + 개월 수. 일정은 `config.events`로 교체 가능.
+- 매달 시작 대사: `sys_inc_day_raw`가 월 변경을 감지(`mq_last_month`)하면 `sys_month_quip` → `sys_month_quip_1..12` 중 해당 월 카리나 대사 출력. 12월은 "이제 12월이군. 이번 달은 크리스마스 무도회가 있어. 잘 부탁해, 포터."
+- 도비 대사 138건을 영화식 말투(~요/예요, 3인칭 '도비는')로 전면 교체. 정산 브리핑 문자열 8건 포함.
+
+## 사교 이벤트 슬라이드 · 스탠딩 제거 · 상태 모달 일정 위치 (2026-12-21)
+- `visit_*` / `sys_visit_*` 트리거 32곳의 `show_stand` → `hide_stand`로 교체. 슬라이드(`set_slide` + `open_modal_slide`)가 있는 만남에서 카리나 스탠딩이 일러스트를 가리던 문제 해결.
+- `tutorial_start` / `sys_menu_brief` / `tutorial_yes` / `tutorial_no` 7곳도 `hide_stand`로 교체(브리핑 스크린샷 위에 스탠딩이 겹치던 문제).
+- `modal_status.js` 세로 배치 재계산: 하단 일정 블록을 `H - 52`에 고정하고, 바 4개·육각 그래프를 그 위로 역산 배치. 일정 3줄과 창 바닥 사이 마진 52px 확보, 바/일정 겹침 제거.
+
+### 브리핑 화면 상단 UI 숨김
+- `tutorial_start` / `sys_menu_brief`의 `show_hub` 7곳 → `hide_hub`. 브리핑 중 날짜·소지금 카드와 우상단 상태 카드가 보이지 않는다.
+- 종료 시 `sys_menu_brief_end` → `set_idle`이 `show_hub`로 복원하므로 별도 처리 없음.
+
+### 상태 모달 레이아웃 재조정 (R=126 복원 · 일정 하단 고정)
+- 육각 레이더 반지름을 원래 값 126으로 복원(축소했던 104 폐기). 중심 cy는 남는 공간에 맞춰 자동 계산(min 556).
+- 일정 블록은 프레임 PNG 하단 장식 두께를 실측해 그 위 8px에 붙이도록 `EV_MARGIN` 자동 산출. 바 4개는 일정 블록 위로 역산 배치.
+- 바 높이 24 / 간격 16, 눈금 숫자는 간격이 26px 이상일 때만 표시.
+- 프레임 PNG(1044x1044)는 모서리까지 불투명이라 자동 장식 두께 측정이 불가 → `EV_MARGIN`은 40px 고정(일정 마지막 줄 바닥이 프레임 하단 장식 안쪽에 안착).
+- 일정 블록 위치 확정: `evTop = 976`(기준 878 대비 +98). 3줄 세로 배치를 2열 그리드(2행)로 바꿔 행 높이 26px를 확보 — 96px 하향을 지키면서 글자 겹침 없음.
+  - 바 4개는 `barsTop = 776`(기준 712 대비 +64, 요청값 그대로).
+  - 각 칸: 좌측 라벨 + 우측 `MM.DD · D-xx` 정렬.
+### 상태 모달 96px 하향 (전체 이동)
+- 프레임 내부 여백이 이미 0(내용 하한 1043 / 마지막 줄 1046)이라 내부에서 더 내릴 공간이 없어, `MODAL_DROP = 96`으로 모달 전체를 화면 아래로 96px 이동. 실측 프레임 상단 276→372px (Δ96).
+- X 버튼도 `ModalStatus.dropY` 만큼 함께 내려 그림(layers.js). `hitClose`는 py-96으로 보정.
+
+## 개발 철학 정합성 정리 5건 (2026-12-21)
+
+1. **`BUILD` 캐시 버스트 복원** — `var BUILD = 'm2'`(고정 문자열) → `String(Date.now())`.
+   고정값이면 다음 수정이 브라우저 캐시에 걸려 "서버는 최신·화면은 옛날"이 재발한다.
+2. **빌드 위생** — `assets/mp4/`(779MB, 코드 참조 0건)와 루트 잔여물 7종을 `_attic/`(빌드 밖)으로 이동.
+   `work_dev` 1.4GB → 584MB. 삭제가 아니라 보관 이동이므로 필요 시 되돌릴 수 있다.
+3. **능력치 메타를 config 로 승격** — `config.statsMeta`(hex 6 / aux 4, 각 `key·label·hole·low·alert`) 신설.
+   `modal_status.js`의 `HEX`/`AUX` 하드코딩 배열은 `DEFAULT_META` 폴백으로 강등하고 `refreshMeta()`가 config 를 읽는다.
+   이제 능력치 추가·라벨 변경·표시 순서 변경은 `config.json` 한 곳만 고치면 된다. (`AUX_STATS`의 키 순서와 화면 순서가
+   다른 문제도 여기서 해결 — 표시 순서는 `statsMeta.aux` 배열 순서가 결정한다.)
+4. **`ui_inventory` 중복 제거** — `script_system.json`에 2개(원본+오버라이드), `script_item.json`에 1개로 3중 정의였다.
+   `script_system` 쪽을 전부 제거해 정의처를 1곳으로. 전체 트리거 **1075개 / 고유 1075개 / 중복 0**.
+   "로드 순서가 이긴다"는 암묵 규칙 의존을 없앴다. (`js/data.js`의 SCRIPT_PARTS 주석도 갱신)
+5. **`hubIconStats` 실체화 + 지연 평가** — 주석에만 있던 확장점을 `config.hubIconStats`로 실제 추가.
+   `draw_hub.js`의 `HEX_IDX`/`BOTTOM_HOLES`/`ALERT_MAP`도 `statsMeta`의 `hole`에서 파생하도록 바꾸고,
+   모듈 로드 시점 1회 평가 → `refreshMeta()` 지연 평가로 교체(config 비동기 로드 대응, 캐시로 비용 0).
+
+**검증**: `node --check` 3파일 통과 / JSON 파싱 3파일 통과 / 트리거 중복 0 / 실제 렌더 캡처로
+육각 라벨(지능·체력·마법·카리스마·매력·도덕성)과 바 4개(호감도·스트레스·피로도·광기) 정상 출력 확인
+(중간에 `UNDEFINED` 회귀 1회 발생 — AUX 라벨이 `a.name`만 참조해 config `label`을 못 읽던 문제, `(a.label || a.name)`으로 수정 후 재검증).
+
+## 모험 모드 이벤트 · 능력치 연동 · 손패 수정 (2026-12-21)
+
+**이벤트 노드(?) → adv_ 트리거**
+- `combat/js/scenes_main.js`: 플레이스홀더 `EventScene` 대신 부모에 `adv_request` 전송. 노드 재진입은 `__advDone` 으로 차단.
+- `js/draw/fullmodal_adventure.js`: `config.adv.roots`(32개)에서 아직 안 본 루트를 골라 재생, 유휴 2틱 후 맵 복귀(`notifyAdvResolved`).
+- 정적 검증: 루트 32/32 존재, 도달 트리거 122, `set_idle` 종결 50.
+
+**보상 → 본편 인벤토리**
+- `items.json`: adv_ 이벤트가 주는 미등록 아이템 45종 등록(마법 20 / 유물 22 / 의상 1). 전투 카드 48종도 마법 탭으로 등록(총 105).
+- `data.js`: 시작 마법 인벤토리에 `defend/strike/confusion/salvio/depulso` 5종 시드 — 없으면 보상 풀이 비어버림.
+- 승리 시 `_report` payload 의 `reward` → `D.addItem(id,'magic')` + 토스트.
+
+**능력치 연동**
+- 지능 → 손패 `4 + floor((int-20)/20)` (4~8장)
+- 체력 → 시작 HP `hpBase(40) + _sta`
+- 보유 주문 → 보상 풀 제한, 계열별 대표 능력치로 카드 수치 스케일(도덕성만 역방향=흑마법 강화)
+
+**결과 반영**
+- `duel_result` 트리거 신설: 승리 → 스트레스 -2 / 패배 → 스트레스 +4 · 피로도 +3 후 토스트 → `set_idle`.
+
+**손패 4~8장 미적용 원인 (수정 완료)**
+- 코드는 정상이었고 `combat/js/*.js` 가 렌더러 캐시에 물려 있었다. `combat/index.html` 하위 스크립트에 `?v=<빌드시각>` 부여로 해결.
+- 실측 디버그: `HAND=8 TARGET=8 PILE=15 DECK=24 PARAM=8` 확인 → 지능 90 → 8장 정상.
+- 디버그 라인은 `#dbg`(기본 display:none), `?dbg=1` 일 때만 표시.
+
+**에셋**: 첨부 `assets.zip`(94MB / 1,159개) → `combat/assets/image/` 로 배치. 원본 경로(`assets/image/...`)와 일치해 아트가 그대로 표시된다.
+
+## 모험 4지역 · 결투 클럽 토너먼트 (2026-12-21)
+
+**모험 지역 선택 (동/서/남/북)**
+- `combat/js/region.js` 신규: `RegionScene`. 지역 카드 4장(위험도·남은 이벤트) + 하단 금색 '결투 클럽 토너먼트' 입구.
+- `COMBAT_PARAMS.mode='adventure'` → TitleScene 이 `Region` 씬으로 진입. `mode` 기본값은 `duel`.
+- `combat_mount.js`: `mode`/`regions` 파라미터 전달, 자식의 `{type:'adv_region'}` 수신 → `advCb(null, d)`.
+- `fullmodal_adventure.js`: `regionParam()` 이 지역별 `adv_<region>_*` 루트의 미발동 수를 계산해 전달. `pickRoot(region)` 이 해당 지역 루트만 후보로 삼는다. 이벤트 종료 시 `adv_resolved` → RegionScene 이 남은 수를 갱신.
+- 나가기 = `{type:'combat_result', abort:true}` → 본편 `done()` 이 결과 트리거 없이 복귀.
+
+**결투 클럽 토너먼트 (16강 → 8강 → 4강 → 결승)**
+- `config.tourney.rounds` 4라운드(적 구성·kind). 라운드별 enc 를 부모가 조립한다.
+- 트리거 17개: `duel_club_tourney`(입장) → `duel_club_start_round`(라운드 분기) → `duel_club_r16/r8/r4/rf`(상대 소개) → `duel_club_fight`(전투) → `duel_club_result` → `duel_club_victory`(3택 보상) → `duel_club_next`(라운드 +1, 4면 우승) / `duel_club_defeat`.
+- 보상 3종: 지능+3·마법+3 / 유물 `felix_felicis_drop` / 금화+800·스트레스-5. 고른 즉시 다음 라운드 전투로 직행.
+- HP 이월: `_hp_left` 를 다음 라운드 시작 HP 로 사용. `_tourney_active`/`_tourney_round` 로 상태 유지.
+- 기존 `duel_result` 는 `duel_result_normal` 로 본문을 옮기고, 토너먼트 중이면 `duel_club_result` 로 분기하는 래퍼가 되었다.
+
+**검증**
+- 지역 화면 캡처: 동부(위험도 3·남은 7) / 남부(1·5) / 서부(4·8) / 북부(3·4) + 결투 클럽 카드, 오류 없음.
+- 트리거 참조 정적 검사: `duel_club_*` 17개 전부 존재, 새 참조 끊김 0.
+- 주의: `combat/index.html` 하위 스크립트의 `?v=` 는 수정할 때마다 갱신해야 한다(렌더러 캐시에 물리면 이전 코드가 돈다).
+
+**미완 (이전 지시 잔여)**
+- 아이템 아이콘 생성: 지팡이 7종까지 생성 후 중단 → 미참조 상태라 `_attic/icons_wip/` 로 격리.
+- 지팡이 슬롯 및 복장별 능력치 보정 확장: 미착수. 현재는 `_cloth/_equip_magic/_equip_relic` 3슬롯만 존재.
+- 미연결 이벤트 분석: 도달 불가 트리거 837개, 참조는 있으나 정의가 없는 트리거 27개 확인.
+
+## 외부 검토·셀프플레이 보고서 반영 (2026-12-22)
+
+**적용 (기능)**
+- `js/fsm.js`: `GAME_INTERP.skipTerm`/`instant`/`setSkip` 자기재귀 브리지 제거(interpreter 구현을 그대로 사용).
+- `js/draw/fullmodal_adventure.js`: 보상 토스트 `GAME_LAYERS.toast` → `DrawToast.show`. `done()` 이 `resumeFromFullModal()` 로 호출부 연속 액션(`run_if _adventure_result`)을 먼저 실행하고, 인터프리터가 유휴일 때만 `on_result`(존재 확인 후) 실행. `_adv_region_mode` 소비형 지역 모드(휴가 활동 전용), `startTournament()` 에 `_hp_left=0` 리셋.
+- `js/draw/fullmodal_quidditch.js` + `config.fullmodal.quidditch.on_result=null`: 미정의 `quidditch_season_over` 호출 제거, 결과는 호출 트리거의 `run_if` 가 처리.
+- `js/interpreter.js`: `term_snapshot` 이 `D.setVar('term_t0_*')` 로 기록 → 정산 브리핑 변동치 표시 복구.
+- `js/draw/draw_stand.js`: `anchors()` 안에 잘못 들어간 5줄 제거, `draw()` 에 `drawFinding()` 배선.
+- `js/input.js`: adventure 풀모달이 닫혀 있으면(이벤트 재생 중) 캔버스 입력 통과.
+- `combat/js/combatui.js`: 보상 전송 후 `window.__reward=null`.
+- `js/minigame/combat_mount.js`: `window.__COMBAT_FAST__` → `?fast=1` 전달.
+- `script_system.json`: 미정의 참조 27종 alias 신설(끊긴 참조 0). `ending_router → ending_judge`, `quididch_match_entry → quididch_r1_play`, `dual_prepare_entry → duel_club_tourney`, `yule_ball_main → yule_*`, `birthday_main`/`national_exam_start`/`visit_draco_1`/`visit_lucius_*` 는 대응 트리거로 연결. `class_acc_*`·`class_*_mid/high`·`job_*` 4종은 대응 구현이 없어 `set_idle` no-op.
+- `script_system.json`: `sys_sb_rest_head` / `sys_sb_outing_head` 신설(휴식·유람 정산 문구).
+- `script_class.json` 10건 · `script_work.json` 8건: 반복 첫 대사를 3종 순환으로 교체.
+- `duel_club_champion`/`duel_club_defeat` 및 전 스크립트의 `{"cmd":"set_idle"}` → `{"cmd":"run","trigger_id":"set_idle"}`.
+- `config.tourney.rounds` 상향: 16강 CULTIST hp48 / 8강 JAWWORM hp42+FUZZYLOUSENORMAL dmg9 / 4강 SLAVERBLUE hp40+GREMLINWARRIOR hp20 / 결승 SLAVERRED hp42+JAWWORM hp36.
+- 정리: `assets/json/*.bak` 4개 → `_attic/json_cleanup/`, 0바이트 `item.json` 삭제.
+
+**미적용 (사유)**
+- `stand_params.json` 신규 + 스탠딩 enabled:false — 로더 등록 경로 미확인 상태에서 넣으면 데드 파일이 되므로 보류.
+- 오프닝 크롤 4번째 줄 자동 축소(`draw_text_crawl.js`) — 표시 전용, 다음 배치에서 처리.
+- 플레이스홀더 `btn_text*` 재생성 — 실제 아트가 이미 존재해 라벨 겹침 여부를 육안 확인 후 결정.
+- `EventScene` 의 `adv_request` 경로 — 지역 모드가 RegionScene 을 쓰므로 단독 모드 EVENT 노드에서만 영향, 후순위.
+
+## 퀴디치 확장 · 능력치 탭 · 물약 · 기본 장비 (2026-12-22)
+
+**퀴디치컵 승점 누적**
+- `quididch_r1` 시작 시 `_qdcup_pts`/`_qdcup_diff` 0 리셋.
+- 매 경기 직후 `quididch_pts_add` 가 승리 3점·무승부 0점(현 규칙상 무승부 없음)을 누적하고 골득실을 합산.
+- 최종전은 `quididch_cup_judge` 가 판정: `pts >= 6` 또는 (`pts >= 5` && 골득실 우위) → 우승, 아니면 준우승.
+- 경기 스코어는 `FullModalQuidditch.finish()` 가 `_qd_last_my`/`_qd_last_opp` 로 기록.
+
+**휴식 → 퀴디치 연습 경기 (3판 2선승)**
+- `vac_rest` 가 선택지 제공: [퀴디치 연습 경기] / [그냥 푹 쉬기].
+- 상대 기숙사 3종 선택(`vac_rest_prac_G/R/H`) → `_qd_series_opp` 설정 → `open_full_modal_quididch`.
+- `fullmodal_quidditch.launch()` 가 `_qd_series_opp` 를 읽어 3판 2선승 시리즈를 스스로 진행(경기 사이 1.1초).
+- 효과: 스트레스 -12, 피로도 +18, 지능 +1, 체력 +1, `qd_trained + 1`(전 선수 성장), 해당 기숙사 `qd_house_X + 1`(상대 강화).
+- 상대 강화는 `boost = 1 + 0.02 * qd_house_X` 로 `genOpp` 스탯에 곱해진다 → 세 기숙사를 돌려 쓰면 각 기숙사의 성장이 분산된다.
+
+**선수 배치·능력치**
+- 배치 완전 자유(적성 외 배치 시 안내 토스트만, 수치 감점 없음).
+- 자동 배치는 포지션별 요구 능력치 가중합(추격꾼 속도·기술 / 몰이꾼 안정·체급 / 파수꾼 기술·안정 / 수색꾼 속도·기술)으로 최고점 선수를 채운다.
+- 카리나 능력치 매핑: 체력→전원 지구력(`staMax`), 지능→전원 속도(`move`), 카리스마→전원 기술·사기(`skill`). 슬라이더 대신 본편 스탯 표시 전용.
+- `QD.init` 이 `qd_trained` 만큼 선수 스탯을 올려 반영.
+
+**능력치 모달**
+- 상단에 [카리나] / [퀴디치] 탭 추가. 퀴디치 탭은 7명 로스터의 속도·안정·기술·체급을 표시(quidditch.json 을 지연 로드).
+- 육각 꼭지점 라벨 클릭 → `_hex_pick` 설정 후 `status_hex_info` 실행. 각 능력치 설명은 `status_hex_0..5` 트리거(JS 하드코딩 없음).
+
+**상점·아이템**
+- 상점 구매 탭에서 이미 소지한 아이템은 진열하지 않는다(`isOwned`).
+- 변신 물약 6종 추가: 어른이 되는 약 / 아이가 되는 약 / 웃음의 약 / 병약의 약 / 분노의 약 / 냉정의 약.
+  소비 시 `_potion_age` 또는 `_potion_mood` + `_potion_month=_month`. `draw_stand` 가 같은 달에만 나이·표정을 오버라이드. `sys_month_execute` 첫 액션이 다른 달이면 `sys_potion_expire`.
+- 설명은 items.json `desc` + `inv_info_*` 트리거 양쪽에 기재.
+
+**기본 장비**
+- `slytherin_uniform`(슬리데린 교복) 신규 + `defaultSys._cloth='slytherin_uniform'`, 인벤토리 cloth[0] 지급.
+- `hawthorn_wand`(산사나무 지팡이, 유니콘 털 심) 신규 + `_equip_relic='hawthorn_wand'`, relic[0] 지급.
+
+**정산 브리핑**
+- `sys_settle_brief_gold` 마지막이 `sys_sb_prac_chk` 로 교체. 연습 경기를 했으면 승/패 요약 → 카리나 지능·체력 변화 → "선수 성장은 능력치 창의 [퀴디치] 탭에서 확인" 3줄을 덧붙인다.
+
+## yus.webm 확보 (2026-12-22)
+
+- 사용자 제공 원본: `37117.mp4` (h264 640×1280 24fps 18.33s, 검은 배경·알파 없음)
+- 기존 31개 클립은 `ALPHA_MODE=1` VP9 알파 webm. 원본은 검은 배경이라 알파가 없다.
+- 키잉: 테두리에서 연결된 검은 영역만 배경으로 판정(flood fill) + 밝기 기반 페더(lo 28 / hi 54) → `yuva420p` VP9(CRF 28, auto-alt-ref off, alpha_mode=1)로 인코딩.
+  - 캐릭터 내부의 검은 옷·머리카락은 테두리와 이어지지 않으므로 보존된다.
+- 결과: `assets/webm/yus.webm` (6.7MB, 640×1280 24fps 18.33s, 알파 0~255 확인).
+- 이로써 32개 조합(y/o × u/d/l/s × n/a/s/k) 전부 존재. 만 11~13세 교복 + 웃음 조합 누락 해소.
+- 하네스: 39/40 통과. 남은 1건은 게임 버그가 아니라 테스트 기대값이 "의상 6개"로 낡은 것(슬리데린 교복 추가로 7개).
+
+## 슬더스1 4막 인카운터 체계 (2026-12-22)
+
+**문제**: adv 모드 18개 전투 이벤트가 전부 `config.fullmodal.adventure.enc` 고정값(광신도+턱 벌레)을 썼다. 아크로만툴라 보스전도, 드래곤전도, 디멘터전도 같은 두 마리.
+
+**구조**: 지역을 슬더스1 막에 대응시켰다.
+| 지역 | 막 | weak | strong | elite | boss |
+|---|---|---|---|---|---|
+| 동부 금지된 숲 | 1 엑소디움 | 4 | 10 | 3 | 3 |
+| 남부 달빛 초원 | 2 더 시티 | 5 | 8 | 3 | 3 |
+| 서부 심연의 폐허 | 3 더 비욘드 | 3 | 7 | 3 | 3 |
+| 북부 고대 성소 | 4 디 엔딩 | 0 | 1 | 0 | 1 |
+
+- `combat/data/encounters.json` 신규: 55개 인카운터, 적 구성·HP 지정.
+- `js/draw/fullmodal_adventure.js`: `encFor()` 가 `curRegion`/`curRoot` 로 막과 성격을 판정.
+  - 이벤트 id 에 `boss` → boss 풀에서 **랜덤**(슬더스1처럼 3종 중 무작위)
+  - `elite` → elite 풀
+  - 일반 → 해당 지역 루트를 3회 미만 겪었으면 weak, 이후 strong
+- 전투 이벤트 트리거는 한 줄도 고치지 않았다(전부 자동 판정). JSON 만으로 해결.
+
+**몬스터**: `combat/js/data.js`(순수 JSON)에 35종 추가 → 총 63종. 이름·HP 는 원작 값.
+Act2: 선택받은 자 95-99 / 버드 25-31 / 껍질 기생충 68-72 / 구체 수호자 20 / 뱀덩굴 75-79 / 스네코 114-120 / 백부장 76-80 / 신비주의자 48-56 / 강도 48-52 / 감독관 54-60 / 찌르기의 서 160-164 / 그렘린 두목 140-148
+Act3: 어둠의 정령 48-56 / 구체 방랑자 90-96 / 가시 42-56 / 반발 29-35 / 폭발 30-35 / 첨탑 덩굴 170-190 / 찰나 999 / 아가리 300 / 꿈틀덩어리 160 / 네메시스 185 / 거인 머리 500 / 파충술사 180-190 / 단검 20-25
+Act4: 첨탑 방패 110 / 첨탑 창 160 / 타락한 심장 750
+Boss: 청동 자동인형 300 / 수집가 282 / 챔피언 420 / 깨어난 자 300 / 시간 포식자 456 / 도누·데카 250
+
+**이동 패턴**: `combat/js/combat.js` 에 `ROT` 표 35종 추가(순환 방식). 수치는 원작 기준값이며, 특수 기믹(가시 반사·소환·부활·색채 변환 등)은 단순 공격/방어/약화로 축약했다.
+
+**검증**: 인카운터 표 파싱 OK, JS 2개 `node --check` 통과, combat 캐시 스탬프 갱신. 실제 인게임 전투 진입은 미검증.
+
+## 2026-12-22 아이템 아이콘 목업 → 실제 아트 교체 (gpt-image-2)
+- 원인: `assets/image/item/` 5종(비키니/블랙슬립/실크드레스/실크파자마/스포츠수영복)과
+  아틀라스 `items_00.png`의 4×4 타일 중 6칸(SILK/VELVET/SPORT/BIKINI/PAJAMA/SLIP)이
+  글자가 박힌 플랫 벡터 목업이었음. 아틀라스가 실제 인게임 소스.
+- 조치: 6종을 gpt-image-2(Free Quota, 1024×1024, low)로 재생성 →
+  마젠타(#FF00FF) 배경 실루엣 키잉(최대 연결요소 + 구멍 메우기 + 스필 제거) →
+  256×256 RGBA → 개별 png 6장 + 아틀라스 타일 6칸 동시 패치.
+- 교체: silk_dress(2,1) velvet_dress(3,1) sports_swimsuit(0,2) bikini(1,2)
+  silk_pajama(2,2) black_slip(3,2)
+- 미교체: `ui/btn_dialog.png`는 목업이 아니라 반투명 블렌딩 UI 바(기능성 에셋)라 유지.
+- 남은 것: 아틀라스의 단색 사각 타일 10칸(아이콘 0~5, 12~15)은 아트 미배정 상태.
+
+## 2026-12-22 모험 진입 검은화면 수정
+- 원인 1: `combat/js/scenes_main.js` TitleScene.preload 가 지역 선택 화면에서도 에셋 1,159장(94MB)을
+  전부 GPU 텍스처로 올렸다. 로딩 100% 직후 컨텍스트 손실 → 캔버스만 검게 남고 JS 오류는 없음.
+  → mode 'adventure'/'region' 에서는 이미지 프리로드를 생략(지역 화면은 Graphics 로만 그린다).
+- 원인 2: `combat/js/region.js` 의 `class RegionRunScene` 이 최상위 class 라 window 에 붙지 않아
+  `typeof window.RegionRunScene === 'function'` 이 항상 false → 지역 런이 조용히 단일 전투로 강등.
+  → `window.RegionRunScene = RegionRunScene;` 명시 노출 + 텍스처 없을 때 사각형 폴백.
+- 방어: `combat/index.html` 에 webglcontextlost 훅 추가 → 컨텍스트 손실 시 localStorage 플래그를
+  세우고 캔버스 렌더러(Phaser.CANVAS)로 자동 재시작. `?renderer=canvas` 로 수동 강제도 가능.
+- 모험 진입: `open_full_modal_adventure` 가 `{"regions":true}` 를 받으면 `_adv_region_mode=1` 설정
+  → 지역 선택 화면(mode 'adventure') 진입 경로가 열림. (기존엔 이 변수를 세우는 곳이 없었다)
+- 진단용 잔여물: `?trace=1`(씬 전환 트레이서), `?noload=1`·`?maxassets=N`(에셋 로드 제한) — 기본 동작엔 영향 없음.
+
+## 2026-12-22 모험 모드 밸런스 재조정 반영 (`adventure_balance_report.md`)
+보고서 §5 조정 전/후 표(68행)를 그대로 적용. 표의 hp 배열·dmgMul 을 encounters.json 에 주입.
+- `combat/data/encounters.json`: 68/68 인카운터 hp·dmgMul 갱신(미매칭 0, 길이불일치 0).
+  표 행 수 68 = JSON 총 인카운터 수 68 로 1:1 확인.
+- `combat/js/combat.js`: mkEnemy 가 `dmgMul`/`blkMul` 저장(기본 1),
+  execMove 피해 `round((dmg+str)×dmgMul)`, 방어 `round(block×blkMul)`.
+  REBIRTH 는 전투당 1회만(2페이즈는 CHOMP/SOUL 순환) — 기존 구현 확인.
+- `combat/js/combatui.js`: 적 의도 숫자에 dmgMul 반영(취약·취약보정 후 배율 적용, 반올림).
+- `js/draw/fullmodal_adventure.js`: `resolveEnemies()` 가 dmgMul/blkMul 을 전투까지 전달
+  (이전에는 id·hp 만 넘겨 배율이 조용히 유실됐다).
+- `combat/index.html`: 스크립트 캐시 스탬프 갱신.
+- 미적용(보고서 §4 범위 밖): 방패 그렘린(GREMLINTSUNDERE) ROT 미구현 → 매 턴 IDLE 유지.
+
+## 2026-12-22 마법약 아이콘 교체
+- 원본: 사용자 제공 3×4 포션 시트(293×280, 남색 배경) → 12칸 자동 분할.
+- 배경 제거: 최빈 배경색 기준 마스크 + 테두리 flood fill(내부 어두운 면 보존) +
+  큰 구멍(도넛형)·내부 배경 유지 + 경계 페더 + 남색 스필 보정 → 256×256 RGBA.
+- 배정: potion_rage←NO.0(붉은 액체) potion_calm←NO.1(푸른 teardrop)
+  potion_laughing←NO.2(주황 버블) potion_shrinking←NO.4(하트형)
+  potion_aging←NO.5(앰버 항아리) potion_sickly←NO.8(녹색 비커)
+  calming_draught←NO.9(자주색 구형)
+- `items.json`: 7종에 `icon` 필드 부여(규약 `item/<id>.png`, IMG_ROOT='assets/image/' 기준).
+  기존 `sheetIndex` 는 폴백으로 남겨 둔다.
+- 미사용 원본 칸 5개(NO.3·6·7·10·11)는 보류 — 아이템이 추가되면 재사용 가능.
+
+## 2026-12-22 인벤토리 주문 브리핑 JSON화 + 지능 드래프트 (타 대화 마지막 답변 반영)
+7개 파일 · 10개 패치 블록 적용.
+- `js/draw/modal_inventory.js`: `syncSpellVars` 에서 `inv_spell_line`(spellLineOf 조합) 제거,
+  `selectCell` 마법 분기를 JSON 트리거 위임으로 교체 — 습득 주문은 `inv_on_item_click`,
+  미습득(`?`)은 `inv_locked_spell_click` 호출. `e.inf` 분기 삭제.
+- `assets/json/script_item.json`: 전체 교체 (131 → 216 트리거). 주문 102종 고유 브리핑 포함.
+  `inv_chk_cloth_stage_costume`/`inv_info_stage_costume` 도 이 판에 포함되어 유지.
+- `js/draw/fullmodal_adventure.js`: `draftCount()`(지능 30=0, 45=1, 60=2, 75=3, 90+=4) ·
+  `starterIds()` 추가, `buildParams()` 교체 — `codex: []`(고정 스타터), `pool`=스타터∪습득,
+  `rewardPool`=미습득, `draft` 전달.
+- `js/minigame/combat_mount.js`: iframe URL 에 `draft` 파라미터 추가.
+- `combat/js/bridge.js`: 전체 교체 — `draft` 파싱, POOL 로 `ENG.SKILLS` 필터, 보상 풀 연동.
+- `combat/js/scenes_main.js`: COMBAT_PARAMS 진입 블록 교체(Draft 선행 판정),
+  RewardScene 복귀 2곳을 `window.__REGION_RUN ? 'RegionRun' : 'Map'` 로,
+  파일 끝에 `DraftScene`(3지선다 · 1~4회) 추가 + `window.DraftScene` 노출.
+- `combat/js/combatui.js`: `onVictory` 의 `if (direct)` 를 `Reward` 씬 경유로 교체 —
+  지역 런 일반/엘리트 승리 시에도 카드 보상이 뜬다.
+
+## 2026-12-22 주문 영구 해금 경로 제거 (rewardPool / __reward / grantReward)
+주문 영구 습득은 본편 서점 구매·이벤트/수업 add_item 경로로만 남긴다.
+- `js/draw/fullmodal_adventure.js`: `unlearnedPool` 계산 · `buildParams.rewardPool` · `grantReward()`
+  및 `done()` 내 호출 제거. 승리 시 인벤토리에 주문이 공짜로 들어오던 경로 소멸.
+- `js/minigame/combat_mount.js`: iframe URL 의 `reward` 파라미터 전달 제거.
+- `combat/js/bridge.js`: `REWARD` 상수와 `CombatScene.onVictory` 후크(`window.__reward` 예약) 제거.
+- `combat/js/combatui.js`: `combat_result` / `_report` 페이로드의 `reward` 키와 `__reward` 초기화 제거.
+- `combat/index.html`: `COMBAT_PARAMS.rewardPool` 파싱 제거.
+- 보존: `pool`(기본 세트 ∪ 습득 주문) → 모험 중 전투·상점 보상 및 지능 드래프트 풀로 계속 사용.
+
+## 2026-12-22 전투 씬 슬더스 아트 복원 (도형 목업 회귀 수정)
+- 원인: 12-22 모험 검은화면 대응으로 넣은 프리로드 게이트가 `mode === 'region'` 까지 건너뛰었다.
+  지역 런 → Combat 진입 시 적/플레이어 텍스처(ASSETS 1,159장 중 enemies 170장 포함)가 없어
+  `combatui.js` 의 `textures.exists()` 폴백(회색 사각형)으로 떨어졌다.
+- 수정: `combat/js/scenes_main.js` — 스킵 조건을 `mode === 'adventure'`(지역 선택 화면, Graphics 전용)로 한정.
+  `region`·`duel` 은 전 아트를 다시 로드한다.
+
+## 2026-12-22 adv 슬라이드 리맵핑 (전수 감사표 232장 = 정본)
+- [정정] 앞선 턴의 "재배치 14건 복사 + 21건 신규 생성"은 오진이었다. 에셋 부족이 아니라 map의 file 지목 오류였고,
+  생성분 3장(불필요한 중복)은 폐기, 원본 232장을 `_bak/20261222_1947_slidemap/slide/`에서 전량 복원했다.
+- 근거: `slide_remapping_table.md`(232장 전수 육안 감사). 정상 127 / 재배치 77 / 에셋없음 26 / 여분 27(+prop 2).
+- 적용 방식: 이미지 무복사. `slideshows.json` `map[key].file`만 지목 변경(순수 치환, 출처 1:1 비중복).
+  77행 전부 적용 — 확실 69 / 유력 3(sherbet→peeves_salute 등) / 불확실 5.
+  포함: `ev_bless_ravenclaw` ← 맵 밖 `prop_ravenclaw_diadem.png` 구제(로웨나 래번클로의 지혜 서클릿).
+- 결과: 230키 / 파일없음 0 / 동일 그림 중복지목 25건 — 전부 "에셋 없는 26키"가 남은 잔여(그림이 다른 키로
+  옮겨간 빈 슬롯). 이 26키는 별도 확보 전까지 이웃 키와 같은 그림을 보여준다(목록은 감사표 §4).
+- 백업: `_bak/20261222_1947_slidemap/`(PNG 232), `_bak/slideshows_before_remap.json`.
+- 캐시: `combat/index.html` ?v= 스탬프 / `malfoy.html` BUILD_TAG 갱신.
+## 2026-12-22 첫 플레이어 QA 지적 2건 수정
+1) [치명] 퀴디치 "본편으로" → 게임 정지
+   - 원인: `lastResult`가 `bootUI()` 지역변수인데 `global.QuidditchGame.lastResult` getter는 IIFE 스코프에서 참조 → ReferenceError로 finish() 중단.
+   - 수정: `lastResult`를 IIFE 스코프로 승격. `finish(null)` = 중도 포기 경로 추가.
+   - 탈출 경로: 라인업(선택) 화면에 `나가기` 버튼 신설, 결과창 "본편으로"는 시리즈 도중에도 즉시 종료.
+     포기 시 결과는 그때까지의 전적으로 확정(0-0이면 패) 후 on_result 트리거 실행 → 이야기 정지 없음.
+2) [표시] 퀴디치 카리나 능력치 3줄 겹침
+   - 3줄 라벨 패널 삭제. 선수 카드와 동일한 4행(속도/체급/안정/기술)으로 환산 표기.
+     환산식: 속도=58×move, 체급=45+sta×0.55, 안정=55×staMax, 기술=62×skill (move/staMax/skill = 실제 팀 보정 계수).
+3) [치명] 모험 `?` 노드에서 이벤트가 안 뜨고 다음 노드로 넘어감
+   - 원인: `combat/index.html`의 `COMBAT_PARAMS`가 `nodes`·`region` 쿼리를 파싱하지 않았다.
+     → `region.js newRun()`의 evPool이 빈 배열 → 모든 EVENT 노드의 `eventId`가 null
+     → `enter()`가 `if(!n.eventId){ busy=false; build(); }`로 즉시 복귀(=이벤트 없이 통과).
+   - 수정: COMBAT_PARAMS에 `region`·`nodes` 파싱 추가. 파라미터는 이미 combat_mount가 보내고 있었다(수신 측 누락).
+## 2026-12-22 23:35 QA 재테스트 반영 (9건)
+1) [회귀 수정] 퀴디치 승리가 패로 기록되던 문제
+   - 원인: 결과창 "본편으로"가 `finish(null)`(포기)을 넘겨 방금 끝난 경기 결과가 전적에서 빠졌다.
+   - 수정: 결과창 1차 버튼은 `finish(lastResult.win>0)`로 실제 결과 전달. 시리즈 진행 중이면 라벨이
+     "다음 경기 ▶"로 바뀌고, 별도 "시리즈 그만두기" 버튼을 노출(그때까지 전적만 반영하고 종료).
+   - `countMatch()`/`counted` 플래그로 이중 집계 방지. `startMatch()`·`api.reset()`에서 `lastResult=null`
+     (이전 경기/이전 시리즈 결과가 다음 포기 판정에 새는 것 차단). 3판 2선승 자동 진행 복구.
+2) 전투 iframe 오른쪽 치우침 — `#game`의 flex 중앙 정렬 제거(Phaser autoCenter만 사용),
+   `combat_mount` wrap을 `position:fixed`→`absolute`(host 박스 기준)로 변경.
+3) 오프닝/이벤트 크롤 좌우 잘림 — `MAX_TEXT_W = SCENE_W-80`, 줄별 measureText 후 폰트 자동 축소.
+4) 칩 버튼 텍스트 넘침 — dialog/text/long 3종 모두 폭 초과 시 폰트 축소.
+5) 상점 판매 탭 빈 상태 안내문 추가("판매할 수 있는 귀중품이 없습니다." / "진열된 상품이 없습니다.").
+6) 주문 아이콘 404 103건 — `iconImg`에 onerror 추적 + `iconFailed()`로 로드 실패 시 문자 기호 폴백
+   (에셋 자체는 여전히 없음 → 표시만 정상화).
+7) 무대의상 webm 8개 404 — CLOTHS에서 'b' 제외, `stage_costume`은 드레스 클립('d') 공유.
+   ※ 전용 클립 확보 시 되돌릴 것.
+8) favicon.ico 404 — `<link rel="icon" href="data:,">` 추가.
+9) 오타 `광택값이` → `광택감이` (script_system.json).
+## 2026-12-22 23:55 전투 승리 보상이 비어 있던 문제
+- 증상: 승리 시 골드만 들어오고 코덱스/유물 보상 칸이 없다.
+- 원인(복합):
+  1) `RUN.codex`가 starterCodex 5종으로 초기화되고 `E.skillPool()`이 보유 카드를 제외한다.
+  2) bridge 가 SKILLS 를 "starter ∪ 본편 습득 주문"으로 필터 → 신규 플레이어는 풀이 0장.
+  3) RewardScene 폴백이 `ENG.SKILLS[5]` 하드코딩 → 필터 후 카드가 5장 이하라 undefined → opts 0개.
+  4) 골드는 create() 첫 줄에서 자동 지급되므로 "골드만 획득"으로 보였다.
+- 수정:
+  · bridge: 필터 전 목록을 `ENG._ALL_SKILLS` 에 보존.
+  · engine.skillPool: 1순위 습득 주문 → 고갈 시 전체 카드로 보충(런 내 한정, 본편 인벤토리 무변경).
+  · RewardScene: `ENG.SKILLS[5]` 제거, 스킬→유물 순 안전망으로 옵션 최소 1개 보장.
+  · 지역 '이벤트 노드' 전투도 보상 화면 경유 — `leaveReward()`가 선택 후 `region_fight_result` 통지.

@@ -1,0 +1,2394 @@
+[
+  {
+    "id": "job_library_whisper_book",
+    "action": [
+      {
+        "cmd": "set_var",
+        "var": "fired_job_lib_forbidden_whisper",
+        "val": 1
+      },
+      {
+        "cmd": "hide_control"
+      },
+      {
+        "cmd": "set_background",
+        "background": "classroom"
+      },
+      {
+        "cmd": "set_system_var",
+        "var": "_mood",
+        "val": "'neutral'"
+      },
+      {
+        "cmd": "show_stand"
+      },
+      {
+        "cmd": "show_hub"
+      },
+      {
+        "cmd": "set_slide",
+        "slide": "ev_job_whisper_book",
+        "comment": "도서관 금지된 서가 구석 바닥에 떨어진 검은 가죽 장정 금서에서 검보라색 마력 아지랑이와 고대 문자가 새어 나오며 카리나를 유혹하는 미스터리한 장면."
+      },
+      {
+        "cmd": "open_modal_slide"
+      },
+      {
+        "cmd": "show_dialog"
+      },
+      {
+        "cmd": "set_dialog",
+        "name": "도비",
+        "mug": "dobby_01",
+        "text": "히익…! 서, 서기님! 서가 구석에 떨어진 저 검은 책에서 누가 아가씨를 부르는 목소리가 새어 나와요!"
+      },
+      {
+        "cmd": "wait_for_dialog_touch"
+      },
+      {
+        "cmd": "set_dialog",
+        "name": "카리나 말포이",
+        "mug": "karina_default",
+        "text": "조용히 해 봐, 도비… 책장 틈새로 엄청난 고대 마력의 공식이 비치고 있어. 핀스 부인이 오기 전에 딱 한 페이지만 넘겨보면 내 덱에 비장의 패를 넣을 수 있을 것 같은데…"
+      },
+      {
+        "cmd": "wait_for_dialog_touch"
+      },
+      {
+        "cmd": "add_dialog_button",
+        "text": "망을 봐주며 주문을 베껴 적게 한다",
+        "trigger_id": "job_library_whisper_copy"
+      },
+      {
+        "cmd": "add_dialog_button",
+        "text": "단호히 책을 덮고 핀스 부인에게 보고",
+        "trigger_id": "job_library_whisper_report"
+      }
+    ]
+  },
+  {
+    "id": "job_library_whisper_copy",
+    "action": [
+      {
+        "cmd": "set_system_var",
+        "var": "_mood",
+        "val": "'smile'"
+      },
+      {
+        "cmd": "show_dialog"
+      },
+      {
+        "cmd": "set_dialog",
+        "name": "카리나 말포이",
+        "mug": "karina_smile",
+        "text": "(책장을 넘기는 순간 서늘한 냉기가 손끝을 타고 스며들며 눈동자에 잠시 기묘한 빛이 어린다.) 하아… 머릿속이 핑 돌 정도로 강렬한 마력이야! 손패에 불길한 잔상이 조금 남긴 했지만, 이 위력이라면 감수할 가치가 있어!"
+      },
+      {
+        "cmd": "wait_for_dialog_touch"
+      },
+      {
+        "cmd": "set_system_var",
+        "var": "_mag",
+        "val": "_mag + 10"
+      },
+      {
+        "cmd": "set_system_var",
+        "var": "_madness",
+        "val": "_madness + 10"
+      },
+      {
+        "cmd": "add_item",
+        "item": "chant_of_abyss_card",
+        "tab": "magic"
+      },
+      {
+        "cmd": "add_item",
+        "item": "hallucination_curse_card",
+        "tab": "magic"
+      },
+      {
+        "cmd": "run_if",
+        "condition": "claimed_sang_ruptus != 1",
+        "trigger_id_true": "sys_grant_sang_ruptus"
+      },
+      {
+        "cmd": "run_if",
+        "condition": "claimed_morsmod != 1",
+        "trigger_id_true": "sys_grant_morsmod"
+      },
+      {
+        "cmd": "run",
+        "trigger_id": "job_library_whisper_end"
+      }
+    ]
+  },
+  {
+    "id": "job_library_whisper_report",
+    "action": [
+      {
+        "cmd": "set_system_var",
+        "var": "_mood",
+        "val": "'angry'"
+      },
+      {
+        "cmd": "show_dialog"
+      },
+      {
+        "cmd": "set_dialog",
+        "name": "카리나 말포이",
+        "mug": "karina_angry",
+        "text": "칫… 호기심 좀 가졌기로서니 그렇게 정색하며 손을 막을 것까진 없잖아! …뭐, 핀스 부인이 정직하다고 특별 추천 점수를 주셨으니 이번엔 네 판단을 인정해 줄게."
+      },
+      {
+        "cmd": "wait_for_dialog_touch"
+      },
+      {
+        "cmd": "set_system_var",
+        "var": "_mor",
+        "val": "_mor + 10"
+      },
+      {
+        "cmd": "set_var",
+        "var": "net_school",
+        "val": "net_school + 5"
+      },
+      {
+        "cmd": "set_system_var",
+        "var": "_madness",
+        "val": "_madness - 5"
+      },
+      {
+        "cmd": "run",
+        "trigger_id": "job_library_whisper_end"
+      }
+    ]
+  },
+  {
+    "id": "job_library_whisper_end",
+    "action": [
+      {
+        "cmd": "close_modal_slide"
+      },
+      {
+        "cmd": "hide_dialog"
+      },
+      {
+        "cmd": "run",
+        "trigger_id": "set_idle"
+      }
+    ]
+  },
+  {
+    "id": "job_infirmary_emergency",
+    "action": [
+      {
+        "cmd": "hide_control"
+      },
+      {
+        "cmd": "set_background",
+        "background": "classroom"
+      },
+      {
+        "cmd": "set_system_var",
+        "var": "_mood",
+        "val": "'neutral'"
+      },
+      {
+        "cmd": "show_stand"
+      },
+      {
+        "cmd": "show_hub"
+      },
+      {
+        "cmd": "set_slide",
+        "slide": "ev_job_infirmary_ward",
+        "comment": "호그와트 병동 침대에 다친 학생이 실려 오고, 흰 간호 앞치마를 두른 카리나 말포이가 약품 선반 앞에서 긴박하게 물약병을 고르는 장면."
+      },
+      {
+        "cmd": "open_modal_slide"
+      },
+      {
+        "cmd": "show_dialog"
+      },
+      {
+        "cmd": "set_dialog",
+        "name": "도비",
+        "mug": "dobby_01",
+        "text": "비상이에요! 폼프리 부인이 잠깐 자리를 비운 사이에 응급 환자가 실려 왔어요! 골절이랑 타박상이 심해요!"
+      },
+      {
+        "cmd": "wait_for_dialog_touch"
+      },
+      {
+        "cmd": "add_dialog_button",
+        "text": "직접 배합 비율을 계산해 뼈 재생약 투여 (지력)",
+        "trigger_id": "job_infirmary_potion"
+      },
+      {
+        "cmd": "add_dialog_button",
+        "text": "기본 지혈만 맡고 폼프리 부인을 부른다",
+        "trigger_id": "job_infirmary_call"
+      }
+    ]
+  },
+  {
+    "id": "job_infirmary_potion",
+    "action": [
+      {
+        "cmd": "run_if",
+        "condition": "_int >= 65",
+        "trigger_id_true": "job_infirmary_potion_ok",
+        "trigger_id_false": "job_infirmary_potion_fail"
+      }
+    ]
+  },
+  {
+    "id": "job_infirmary_potion_ok",
+    "action": [
+      {
+        "cmd": "set_system_var",
+        "var": "_mood",
+        "val": "'smile'"
+      },
+      {
+        "cmd": "show_dialog"
+      },
+      {
+        "cmd": "set_dialog",
+        "name": "카리나 말포이",
+        "mug": "karina_smile",
+        "text": "자, 코 막고 한 번에 삼켜! …후우, 맥박이랑 붓기가 바로 가라앉았네. 돌아오신 폼프리 부인도 내 응급 처치가 완벽했다고 감탄하셨어. 우리 팀 애들 다쳤을 때도 써먹을 비법을 알아냈네!"
+      },
+      {
+        "cmd": "wait_for_dialog_touch"
+      },
+      {
+        "cmd": "set_system_var",
+        "var": "_mor",
+        "val": "_mor + 8"
+      },
+      {
+        "cmd": "set_system_var",
+        "var": "_int",
+        "val": "_int + 5"
+      },
+      {
+        "cmd": "set_var",
+        "var": "eval_life",
+        "val": "eval_life + 10"
+      },
+      {
+        "cmd": "set_var",
+        "var": "quid_fast_recovery_buff",
+        "val": 1
+      },
+      {
+        "cmd": "run",
+        "trigger_id": "job_infirmary_end"
+      }
+    ]
+  },
+  {
+    "id": "job_infirmary_potion_fail",
+    "action": [
+      {
+        "cmd": "set_system_var",
+        "var": "_mood",
+        "val": "'angry'"
+      },
+      {
+        "cmd": "show_dialog"
+      },
+      {
+        "cmd": "set_dialog",
+        "name": "카리나 말포이",
+        "mug": "karina_angry",
+        "text": "으아악! 약병 라벨을 헷갈려서 귀에서 김이 나는 약을 먹였잖아! 폼프리 부인한테 귀에 딱지가 앉도록 혼났어…!"
+      },
+      {
+        "cmd": "wait_for_dialog_touch"
+      },
+      {
+        "cmd": "set_system_var",
+        "var": "_stress",
+        "val": "_stress + 10"
+      },
+      {
+        "cmd": "run",
+        "trigger_id": "job_infirmary_end"
+      }
+    ]
+  },
+  {
+    "id": "job_infirmary_call",
+    "action": [
+      {
+        "cmd": "show_dialog"
+      },
+      {
+        "cmd": "set_dialog",
+        "name": "카리나 말포이",
+        "mug": "karina_default",
+        "text": "흥, 내 실력을 못 믿는 건 아니겠지? 뭐… 환자 목숨이 달린 일이니 안전하게 가는 게 맞긴 하네."
+      },
+      {
+        "cmd": "wait_for_dialog_touch"
+      },
+      {
+        "cmd": "set_system_var",
+        "var": "_mor",
+        "val": "_mor + 3"
+      },
+      {
+        "cmd": "set_system_var",
+        "var": "_affection",
+        "val": "_affection + 3"
+      },
+      {
+        "cmd": "run",
+        "trigger_id": "job_infirmary_end"
+      }
+    ]
+  },
+  {
+    "id": "job_infirmary_end",
+    "action": [
+      {
+        "cmd": "close_modal_slide"
+      },
+      {
+        "cmd": "hide_dialog"
+      },
+      {
+        "cmd": "run",
+        "trigger_id": "set_idle"
+      }
+    ]
+  },
+  {
+    "id": "job_potions_rare_herb",
+    "action": [
+      {
+        "cmd": "hide_control"
+      },
+      {
+        "cmd": "set_background",
+        "background": "shop_potion"
+      },
+      {
+        "cmd": "set_system_var",
+        "var": "_mood",
+        "val": "'smile'"
+      },
+      {
+        "cmd": "show_stand"
+      },
+      {
+        "cmd": "show_hub"
+      },
+      {
+        "cmd": "set_slide",
+        "slide": "ev_job_rare_herb",
+        "comment": "나무 납품 상자 바닥 짚더미 사이에서 형광 보랏빛 인광을 내뿜는 희귀 야생 변종 독초를 발견하고 장난기 어린 미소를 짓는 카리나."
+      },
+      {
+        "cmd": "open_modal_slide"
+      },
+      {
+        "cmd": "show_dialog"
+      },
+      {
+        "cmd": "set_dialog",
+        "name": "카리나 말포이",
+        "mug": "karina_smile",
+        "text": "잠깐 손 멈춰 봐, 포터! 납품 상자 밑에 최상급 야생 변종 독초가 섞여 들어왔어! 스네이프 교수님 장부에도 안 적힌 눈먼 재료인데, 이걸로 전투용 투척병을 만들면 엄청나겠는걸?"
+      },
+      {
+        "cmd": "wait_for_dialog_touch"
+      },
+      {
+        "cmd": "add_dialog_button",
+        "text": "몰래 챙겨서 맹독 플라스크로 정제한다",
+        "trigger_id": "job_potions_rare_herb_keep"
+      },
+      {
+        "cmd": "add_dialog_button",
+        "text": "정직하게 스네이프 교수에게 보고한다",
+        "trigger_id": "job_potions_rare_herb_report"
+      }
+    ]
+  },
+  {
+    "id": "job_potions_rare_herb_keep",
+    "action": [
+      {
+        "cmd": "show_dialog"
+      },
+      {
+        "cmd": "set_dialog",
+        "name": "카리나 말포이",
+        "mug": "karina_smile",
+        "text": "후훗, 먼저 알아본 사람이 임자지! 공범이 된 이상 입 무겁게 닫고 있어, 서기!"
+      },
+      {
+        "cmd": "wait_for_dialog_touch"
+      },
+      {
+        "cmd": "set_system_var",
+        "var": "_madness",
+        "val": "_madness + 5"
+      },
+      {
+        "cmd": "set_system_var",
+        "var": "_int",
+        "val": "_int + 3"
+      },
+      {
+        "cmd": "add_item",
+        "item": "venom_flask",
+        "tab": "valuable"
+      },
+      {
+        "cmd": "run",
+        "trigger_id": "job_potions_rare_herb_end"
+      }
+    ]
+  },
+  {
+    "id": "job_potions_rare_herb_report",
+    "action": [
+      {
+        "cmd": "show_dialog"
+      },
+      {
+        "cmd": "set_dialog",
+        "name": "카리나 말포이",
+        "mug": "karina_smile",
+        "text": "스네이프 교수님이 제법 눈썰미가 있다며 특별 수당을 얹어주셨어! 역시 정직한 게 제일 깔끔한 장사라니까?"
+      },
+      {
+        "cmd": "wait_for_dialog_touch"
+      },
+      {
+        "cmd": "set_system_var",
+        "var": "_mor",
+        "val": "_mor + 5"
+      },
+      {
+        "cmd": "set_var",
+        "var": "fav_snape",
+        "val": "fav_snape + 8"
+      },
+      {
+        "cmd": "set_system_var",
+        "var": "_coin",
+        "val": "_coin + 100"
+      },
+      {
+        "cmd": "run",
+        "trigger_id": "job_potions_rare_herb_end"
+      }
+    ]
+  },
+  {
+    "id": "job_potions_rare_herb_end",
+    "action": [
+      {
+        "cmd": "close_modal_slide"
+      },
+      {
+        "cmd": "hide_dialog"
+      },
+      {
+        "cmd": "run",
+        "trigger_id": "set_idle"
+      }
+    ]
+  },
+  {
+    "id": "job_kitchen_elves_quarrel",
+    "action": [
+      {
+        "cmd": "hide_control"
+      },
+      {
+        "cmd": "set_background",
+        "background": "dining"
+      },
+      {
+        "cmd": "set_system_var",
+        "var": "_mood",
+        "val": "'neutral'"
+      },
+      {
+        "cmd": "show_stand"
+      },
+      {
+        "cmd": "show_hub"
+      },
+      {
+        "cmd": "set_slide",
+        "slide": "ev_job_kitchen_elves",
+        "comment": "거대한 황동 냄비들이 걸린 호그와트 지하 부엌에서 은제 티포트와 다즐링 찻잎 통을 두고 도비와 학교 집요정들이 아웅다웅 다투는 소란스러운 풍경."
+      },
+      {
+        "cmd": "open_modal_slide"
+      },
+      {
+        "cmd": "show_dialog"
+      },
+      {
+        "cmd": "set_dialog",
+        "name": "도비",
+        "mug": "dobby_01",
+        "text": "안 돼요!! 우리 카리나 아가씨는 다즐링 첫물 찻잎이 아니면 입도 안 대신단 말이에요! 비켜 주세요!!"
+      },
+      {
+        "cmd": "wait_for_dialog_touch"
+      },
+      {
+        "cmd": "set_dialog",
+        "name": "카리나 말포이",
+        "mug": "karina_default",
+        "text": "하아… 부엌 재고 점검하러 내려왔더니 저 녀석들이 내 찻잔 문제로 주방을 전쟁터로 만들어놨네. 포터, 어떻게 정리할까?"
+      },
+      {
+        "cmd": "wait_for_dialog_touch"
+      },
+      {
+        "cmd": "add_dialog_button",
+        "text": "서늘한 위엄으로 양쪽 모두 단숨에 제압",
+        "trigger_id": "job_kitchen_elves_strict"
+      },
+      {
+        "cmd": "add_dialog_button",
+        "text": "따뜻한 말로 양쪽을 부드럽게 중재",
+        "trigger_id": "job_kitchen_elves_warm"
+      }
+    ]
+  },
+  {
+    "id": "job_kitchen_elves_strict",
+    "action": [
+      {
+        "cmd": "set_system_var",
+        "var": "_mood",
+        "val": "'angry'"
+      },
+      {
+        "cmd": "show_dialog"
+      },
+      {
+        "cmd": "set_dialog",
+        "name": "카리나 말포이",
+        "mug": "karina_angry",
+        "text": "전부 손 멈추고 내 앞에 정렬해! 감히 말포이가 서 있는 주방에서 소란을 피워? 당장 각자 위치로 돌아가서 만찬 준비나 마쳐!"
+      },
+      {
+        "cmd": "wait_for_dialog_touch"
+      },
+      {
+        "cmd": "set_system_var",
+        "var": "_cha",
+        "val": "_cha + 8"
+      },
+      {
+        "cmd": "set_system_var",
+        "var": "_madness",
+        "val": "_madness + 5"
+      },
+      {
+        "cmd": "set_system_var",
+        "var": "_coin",
+        "val": "_coin + 80"
+      },
+      {
+        "cmd": "run",
+        "trigger_id": "job_kitchen_elves_end"
+      }
+    ]
+  },
+  {
+    "id": "job_kitchen_elves_warm",
+    "action": [
+      {
+        "cmd": "set_system_var",
+        "var": "_mood",
+        "val": "'smile'"
+      },
+      {
+        "cmd": "show_dialog"
+      },
+      {
+        "cmd": "set_dialog",
+        "name": "카리나 말포이",
+        "mug": "karina_smile",
+        "text": "…크흠! 도비, 날 생각하는 마음은 고맙지만 학교 집요정들의 전통 레시피도 존중해 주도록 해. 둘 다 고생했으니 싸우지 말고 맛있게 우려 봐."
+      },
+      {
+        "cmd": "wait_for_dialog_touch"
+      },
+      {
+        "cmd": "set_dialog",
+        "name": "도비",
+        "mug": "dobby_01",
+        "text": "(감동한 집요정들이 눈물을 글썽이며 갓 구운 파이를 한 바구니 보내온다.) 흐어엉! 우리 아가씨처럼 자비로운 분은 온 세상에 없어요!"
+      },
+      {
+        "cmd": "wait_for_dialog_touch"
+      },
+      {
+        "cmd": "set_system_var",
+        "var": "_mor",
+        "val": "_mor + 10"
+      },
+      {
+        "cmd": "set_system_var",
+        "var": "_affection",
+        "val": "_affection + 6"
+      },
+      {
+        "cmd": "set_system_var",
+        "var": "_stress",
+        "val": "_stress - 15"
+      },
+      {
+        "cmd": "set_system_var",
+        "var": "_fatigue",
+        "val": "_fatigue - 10"
+      },
+      {
+        "cmd": "run",
+        "trigger_id": "job_kitchen_elves_end"
+      }
+    ]
+  },
+  {
+    "id": "job_kitchen_elves_end",
+    "action": [
+      {
+        "cmd": "close_modal_slide"
+      },
+      {
+        "cmd": "hide_dialog"
+      },
+      {
+        "cmd": "run",
+        "trigger_id": "set_idle"
+      }
+    ]
+  },
+  {
+    "id": "job_dorm_secret_stash",
+    "action": [
+      {
+        "cmd": "hide_control"
+      },
+      {
+        "cmd": "set_background",
+        "background": "dorm"
+      },
+      {
+        "cmd": "set_system_var",
+        "var": "_mood",
+        "val": "'smile'"
+      },
+      {
+        "cmd": "show_stand"
+      },
+      {
+        "cmd": "show_hub"
+      },
+      {
+        "cmd": "set_slide",
+        "slide": "ev_job_dorm_stash",
+        "comment": "창고 호실의 삐걱이는 마룻바닥 나무판자를 들어 올리자 먼지 쌓인 비밀 공간 안에 옛날 갈레온 금화 주머니와 빛나는 주문 양피지가 나타난 장면."
+      },
+      {
+        "cmd": "open_modal_slide"
+      },
+      {
+        "cmd": "show_dialog"
+      },
+      {
+        "cmd": "set_dialog",
+        "name": "카리나 말포이",
+        "mug": "karina_smile",
+        "text": "어머, 포터! 여기 흔들리는 나무판자 밑에 빈 공간이 있었어! 수십 년 전에 이 창고를 아지트로 쓰던 학생이 숨겨두고 졸업했나 봐!"
+      },
+      {
+        "cmd": "wait_for_dialog_touch"
+      },
+      {
+        "cmd": "set_dialog",
+        "name": "도비",
+        "mug": "dobby_01",
+        "text": "만세예요!! 묵직한 옛날 갈레온 주머니랑 주문 강화 양피지가 고스란히 들어 있어요! 살림이 확 펐어요!"
+      },
+      {
+        "cmd": "wait_for_dialog_touch"
+      },
+      {
+        "cmd": "set_system_var",
+        "var": "_coin",
+        "val": "_coin + 150"
+      },
+      {
+        "cmd": "set_var",
+        "var": "random_card_upgrade_gain",
+        "val": 1
+      },
+      {
+        "cmd": "close_modal_slide"
+      },
+      {
+        "cmd": "hide_dialog"
+      },
+      {
+        "cmd": "run",
+        "trigger_id": "set_idle"
+      }
+    ]
+  },
+  {
+    "id": "job_greenhouse_tentacula",
+    "action": [
+      {
+        "cmd": "hide_control"
+      },
+      {
+        "cmd": "set_background",
+        "background": "classroom"
+      },
+      {
+        "cmd": "set_system_var",
+        "var": "_mood",
+        "val": "'angry'"
+      },
+      {
+        "cmd": "show_stand"
+      },
+      {
+        "cmd": "show_hub"
+      },
+      {
+        "cmd": "set_slide",
+        "slide": "ev_job_tentacula_attack",
+        "comment": "습기 찬 온실 안에서 날카로운 이빨을 드러낸 거대한 베노무스 텐타큘라 덩굴이 카리나의 교복 치맛자락을 향해 덮쳐 오는 일촉즉발의 순간."
+      },
+      {
+        "cmd": "open_modal_slide"
+      },
+      {
+        "cmd": "show_dialog"
+      },
+      {
+        "cmd": "set_dialog",
+        "name": "카리나 말포이",
+        "mug": "karina_angry",
+        "text": "꺄악! 이 징그러운 이빨 덩굴이 감히 내 교복 치맛자락을 물려고 해?! 포터, 뒤로 물러서!"
+      },
+      {
+        "cmd": "wait_for_dialog_touch"
+      },
+      {
+        "cmd": "add_dialog_button",
+        "text": "미니 카드 결투로 덩굴을 베어낸다",
+        "trigger_id": "job_greenhouse_fight"
+      },
+      {
+        "cmd": "add_dialog_button",
+        "text": "도구를 버리고 온실 밖으로 도망친다",
+        "trigger_id": "job_greenhouse_flee"
+      }
+    ]
+  },
+  {
+    "id": "job_greenhouse_fight",
+    "action": [
+      {
+        "cmd": "close_modal_slide"
+      },
+      {
+        "cmd": "hide_dialog"
+      },
+      {
+        "cmd": "open_full_modal_adventure"
+      },
+      {
+        "cmd": "run_if",
+        "condition": "_adventure_result == 1",
+        "trigger_id_true": "job_greenhouse_win",
+        "trigger_id_false": "job_greenhouse_flee"
+      }
+    ]
+  },
+  {
+    "id": "job_greenhouse_win",
+    "action": [
+      {
+        "cmd": "set_system_var",
+        "var": "_mood",
+        "val": "'smile'"
+      },
+      {
+        "cmd": "show_stand"
+      },
+      {
+        "cmd": "set_slide",
+        "slide": "work_herb_success",
+        "comment": "절단 주문으로 깔끔하게 다듬어진 맹독 덩굴 순을 유리병에 담으며 미소 짓는 카리나 말포이."
+      },
+      {
+        "cmd": "open_modal_slide"
+      },
+      {
+        "cmd": "show_dialog"
+      },
+      {
+        "cmd": "set_dialog",
+        "name": "카리나 말포이",
+        "mug": "karina_smile",
+        "text": "후우… 절단 주문 한 방에 얌전해졌네! 잘라낸 이 맹독 덩굴 순은 비싼 값에 팔리니까 보너스까지 두둑히 챙겼어!"
+      },
+      {
+        "cmd": "wait_for_dialog_touch"
+      },
+      {
+        "cmd": "set_var",
+        "var": "eval_duel",
+        "val": "eval_duel + 8"
+      },
+      {
+        "cmd": "set_system_var",
+        "var": "_sta",
+        "val": "_sta + 5"
+      },
+      {
+        "cmd": "set_system_var",
+        "var": "_coin",
+        "val": "_coin + 120"
+      },
+      {
+        "cmd": "run_if",
+        "condition": "claimed_devils_snare != 1",
+        "trigger_id_true": "sys_grant_devils_snare"
+      },
+      {
+        "cmd": "run",
+        "trigger_id": "job_greenhouse_end"
+      }
+    ]
+  },
+  {
+    "id": "job_greenhouse_flee",
+    "action": [
+      {
+        "cmd": "set_system_var",
+        "var": "_mood",
+        "val": "'angry'"
+      },
+      {
+        "cmd": "show_stand"
+      },
+      {
+        "cmd": "set_slide",
+        "slide": "work_herb_fail",
+        "comment": "온실 밖 잔디밭으로 도망쳐 나와 진흙 묻은 구두를 보며 씩씩거리는 카리나 말포이."
+      },
+      {
+        "cmd": "open_modal_slide"
+      },
+      {
+        "cmd": "show_dialog"
+      },
+      {
+        "cmd": "set_dialog",
+        "name": "카리나 말포이",
+        "mug": "karina_angry",
+        "text": "하아, 하아… 풀떼기 하나한테 쫓겨서 진흙탕을 뛰다니, 누가 봤으면 평생 수치야…!"
+      },
+      {
+        "cmd": "wait_for_dialog_touch"
+      },
+      {
+        "cmd": "set_system_var",
+        "var": "_cha",
+        "val": "_cha - 5"
+      },
+      {
+        "cmd": "set_system_var",
+        "var": "_stress",
+        "val": "_stress + 10"
+      },
+      {
+        "cmd": "run",
+        "trigger_id": "job_greenhouse_end"
+      }
+    ]
+  },
+  {
+    "id": "job_greenhouse_end",
+    "action": [
+      {
+        "cmd": "set_var",
+        "var": "fired_job_greenhouse_tentacula",
+        "val": 1
+      },
+      {
+        "cmd": "close_modal_slide"
+      },
+      {
+        "cmd": "hide_dialog"
+      },
+      {
+        "cmd": "run",
+        "trigger_id": "set_idle"
+      }
+    ]
+  },
+  {
+    "id": "job_owlery_angry_owl",
+    "action": [
+      {
+        "cmd": "hide_control"
+      },
+      {
+        "cmd": "set_background",
+        "background": "school_front"
+      },
+      {
+        "cmd": "set_system_var",
+        "var": "_mood",
+        "val": "'neutral'"
+      },
+      {
+        "cmd": "show_stand"
+      },
+      {
+        "cmd": "show_hub"
+      },
+      {
+        "cmd": "run_if",
+        "condition": "_chm + _mor >= 115",
+        "trigger_id_true": "job_owlery_calm_ok",
+        "trigger_id_false": "job_owlery_calm_fail"
+      }
+    ]
+  },
+  {
+    "id": "job_owlery_calm_ok",
+    "action": [
+      {
+        "cmd": "set_system_var",
+        "var": "_mood",
+        "val": "'smile'"
+      },
+      {
+        "cmd": "set_slide",
+        "slide": "ev_job_owlery_tame",
+        "comment": "바람 부는 부엉이 탑 창가에서 커다란 수리부엉이가 카리나의 손등에 다정하게 머리와 부리를 비비며 견과류를 받아먹는 따스한 풍경."
+      },
+      {
+        "cmd": "open_modal_slide"
+      },
+      {
+        "cmd": "show_dialog"
+      },
+      {
+        "cmd": "set_dialog",
+        "name": "카리나 말포이",
+        "mug": "karina_smile",
+        "text": "쉬이… 착하지, 먼 길 날아오느라 고생 많았구나. 여기 특제 부엉이 견과류 먹으렴. …어머, 포터 봐봐! 얘가 내 손등에 부리를 비비며 애교 부려!"
+      },
+      {
+        "cmd": "wait_for_dialog_touch"
+      },
+      {
+        "cmd": "set_system_var",
+        "var": "_mor",
+        "val": "_mor + 8"
+      },
+      {
+        "cmd": "set_system_var",
+        "var": "_chm",
+        "val": "_chm + 5"
+      },
+      {
+        "cmd": "set_system_var",
+        "var": "_coin",
+        "val": "_coin + 100"
+      },
+      {
+        "cmd": "close_modal_slide"
+      },
+      {
+        "cmd": "hide_dialog"
+      },
+      {
+        "cmd": "run",
+        "trigger_id": "set_idle"
+      }
+    ]
+  },
+  {
+    "id": "job_owlery_calm_fail",
+    "action": [
+      {
+        "cmd": "set_system_var",
+        "var": "_mood",
+        "val": "'angry'"
+      },
+      {
+        "cmd": "set_slide",
+        "slide": "ev_job_owlery_peck",
+        "comment": "사납게 날개를 퍼덕이는 부엉이에게 검지손가락을 쪼여 눈물이 핑 돈 채 도비에게 반창고를 찾는 카리나."
+      },
+      {
+        "cmd": "open_modal_slide"
+      },
+      {
+        "cmd": "show_dialog"
+      },
+      {
+        "cmd": "set_dialog",
+        "name": "카리나 말포이",
+        "mug": "karina_angry",
+        "text": "아야!! 이 버릇없는 새가 감히 말포이의 손가락을 쪼아?! 도비, 당장 반창고 가져와!!"
+      },
+      {
+        "cmd": "wait_for_dialog_touch"
+      },
+      {
+        "cmd": "set_system_var",
+        "var": "_sta",
+        "val": "_sta - 10"
+      },
+      {
+        "cmd": "set_system_var",
+        "var": "_fatigue",
+        "val": "_fatigue + 5"
+      },
+      {
+        "cmd": "set_system_var",
+        "var": "_stress",
+        "val": "_stress + 10"
+      },
+      {
+        "cmd": "close_modal_slide"
+      },
+      {
+        "cmd": "hide_dialog"
+      },
+      {
+        "cmd": "run",
+        "trigger_id": "set_idle"
+      }
+    ]
+  },
+  {
+    "id": "job_pub_drunkard",
+    "action": [
+      {
+        "cmd": "hide_control"
+      },
+      {
+        "cmd": "set_background",
+        "background": "diagon_alley"
+      },
+      {
+        "cmd": "set_system_var",
+        "var": "_mood",
+        "val": "'angry'"
+      },
+      {
+        "cmd": "show_stand"
+      },
+      {
+        "cmd": "show_hub"
+      },
+      {
+        "cmd": "set_slide",
+        "slide": "ev_job_pub_drunkard",
+        "comment": "스리 브룸스틱스 주점 안에서 버터맥주 쟁반을 든 카리나에게 불콰하게 취한 마법사가 치근덕거리며 손을 뻗고, 해리가 차가운 눈빛으로 가로막기 직전의 장면."
+      },
+      {
+        "cmd": "open_modal_slide"
+      },
+      {
+        "cmd": "show_dialog"
+      },
+      {
+        "cmd": "set_dialog",
+        "name": "취객 마법사",
+        "mug": "drunkard_01",
+        "text": "딸꾹! 어이구, 이렇게 인형처럼 예쁜 슬리데린 아가씨가 서빙을 다 하네? 이리 와서 아저씨 잔이나 한 잔 채워봐!"
+      },
+      {
+        "cmd": "wait_for_dialog_touch"
+      },
+      {
+        "cmd": "set_dialog",
+        "name": "카리나 말포이",
+        "mug": "karina_angry",
+        "text": "…이 더러운 손을 당장 치우시지 못해요?"
+      },
+      {
+        "cmd": "wait_for_dialog_touch"
+      },
+      {
+        "cmd": "add_dialog_button",
+        "text": "우아하고 서늘한 화술로 압도 (카리스마·매력)",
+        "trigger_id": "job_pub_drunkard_talk"
+      },
+      {
+        "cmd": "add_dialog_button",
+        "text": "해리가 멱살을 잡아 눈밭으로 내던진다",
+        "trigger_id": "job_pub_drunkard_harry"
+      }
+    ]
+  },
+  {
+    "id": "job_pub_drunkard_talk",
+    "action": [
+      {
+        "cmd": "run_if",
+        "condition": "_cha + _chm >= 115",
+        "trigger_id_true": "job_pub_drunkard_talk_ok",
+        "trigger_id_false": "job_pub_drunkard_harry"
+      }
+    ]
+  },
+  {
+    "id": "job_pub_drunkard_talk_ok",
+    "action": [
+      {
+        "cmd": "set_system_var",
+        "var": "_mood",
+        "val": "'smile'"
+      },
+      {
+        "cmd": "show_dialog"
+      },
+      {
+        "cmd": "set_dialog",
+        "name": "카리나 말포이",
+        "mug": "karina_smile",
+        "text": "선생님, 지금 제 옷소매에 손끝이라도 닿는 순간 마법부 위젠가모트 법정에서 저희 아버지 루시우스 말포이의 변호인단과 독대하게 되실 텐데, 버터맥주 한 잔 값으로 인생을 거시겠어요? …어머, 계산서에 팁까지 넉넉히 놓고 도망가시네!"
+      },
+      {
+        "cmd": "wait_for_dialog_touch"
+      },
+      {
+        "cmd": "set_system_var",
+        "var": "_cha",
+        "val": "_cha + 10"
+      },
+      {
+        "cmd": "set_var",
+        "var": "eval_social",
+        "val": "eval_social + 10"
+      },
+      {
+        "cmd": "set_system_var",
+        "var": "_coin",
+        "val": "_coin + 150"
+      },
+      {
+        "cmd": "run",
+        "trigger_id": "job_pub_drunkard_end"
+      }
+    ]
+  },
+  {
+    "id": "job_pub_drunkard_harry",
+    "action": [
+      {
+        "cmd": "set_system_var",
+        "var": "_mood",
+        "val": "'neutral'"
+      },
+      {
+        "cmd": "set_slide",
+        "slide": "ev_job_pub_harry_guard",
+        "comment": "취객을 주점 문밖 눈밭으로 단숨에 내던진 해리 포터의 넓은 등 뒤에 바짝 붙어 서서 뺨을 살짝 붉힌 채 해리의 소매 끝을 쥐고 있는 카리나 말포이."
+      },
+      {
+        "cmd": "show_dialog"
+      },
+      {
+        "cmd": "set_dialog",
+        "name": "카리나 말포이",
+        "mug": "karina_default",
+        "text": "(해리가 취객을 문밖 눈밭으로 내던지자 주점 안이 조용해지고, 카리나가 해리의 등 뒤에 바짝 붙어 소매를 살짝 쥔다.) …흥, 전속 서기이자 경호원 노릇 한 번 살벌하게 잘하네. 방금 좀 멋있었다고는 안 할 테니까 우쭐대지 마, 포터."
+      },
+      {
+        "cmd": "wait_for_dialog_touch"
+      },
+      {
+        "cmd": "set_system_var",
+        "var": "_affection",
+        "val": "_affection + 6"
+      },
+      {
+        "cmd": "set_system_var",
+        "var": "_cha",
+        "val": "_cha + 5"
+      },
+      {
+        "cmd": "set_system_var",
+        "var": "_stress",
+        "val": "_stress - 10"
+      },
+      {
+        "cmd": "run",
+        "trigger_id": "job_pub_drunkard_end"
+      }
+    ]
+  },
+  {
+    "id": "job_pub_drunkard_end",
+    "action": [
+      {
+        "cmd": "close_modal_slide"
+      },
+      {
+        "cmd": "hide_dialog"
+      },
+      {
+        "cmd": "run",
+        "trigger_id": "set_idle"
+      }
+    ]
+  },
+  {
+    "id": "job_honeydukes_tasting",
+    "action": [
+      {
+        "cmd": "hide_control"
+      },
+      {
+        "cmd": "set_background",
+        "background": "diagon_alley"
+      },
+      {
+        "cmd": "set_system_var",
+        "var": "_mood",
+        "val": "'smile'"
+      },
+      {
+        "cmd": "show_stand"
+      },
+      {
+        "cmd": "show_hub"
+      },
+      {
+        "cmd": "set_slide",
+        "slide": "ev_job_honeydukes_candy",
+        "comment": "파스텔톤 사탕 병들이 가득한 허니듀크 과자가게 안에서 반짝이는 신제품 사탕 반쪽을 해리의 입가로 내밀며 '아~' 하고 먹여주는 달콤한 장면."
+      },
+      {
+        "cmd": "open_modal_slide"
+      },
+      {
+        "cmd": "show_dialog"
+      },
+      {
+        "cmd": "set_dialog",
+        "name": "카리나 말포이",
+        "mug": "karina_smile",
+        "text": "진열 도와준 대가로 사장님이 출시 전인 신제품 사탕을 주셨어! 반쪽은 내 서기 몫이니까 아, 해 봐 포터! …음~ 입안에서 사르르 녹는 게 피로가 싹 날아가네!"
+      },
+      {
+        "cmd": "wait_for_dialog_touch"
+      },
+      {
+        "cmd": "set_system_var",
+        "var": "_stress",
+        "val": "_stress - 20"
+      },
+      {
+        "cmd": "set_system_var",
+        "var": "_fatigue",
+        "val": "_fatigue - 10"
+      },
+      {
+        "cmd": "set_system_var",
+        "var": "_sta",
+        "val": "_sta + 5"
+      },
+      {
+        "cmd": "run_if",
+        "condition": "candy_side_effect == 1",
+        "trigger_id_true": "job_honeydukes_steam"
+      },
+      {
+        "cmd": "close_modal_slide"
+      },
+      {
+        "cmd": "hide_dialog"
+      },
+      {
+        "cmd": "run",
+        "trigger_id": "set_idle"
+      }
+    ]
+  },
+  {
+    "id": "job_honeydukes_steam",
+    "action": [
+      {
+        "cmd": "set_system_var",
+        "var": "_mood",
+        "val": "'angry'"
+      },
+      {
+        "cmd": "set_dialog",
+        "name": "카리나 말포이",
+        "mug": "karina_angry",
+        "text": "…잠깐만, 포터! 너 왜 웃음을 참는데?! 설마 지금 내 귀에서 분홍색 수증기 나오는 거 아니지?! 거울 가져와, 당장 가려줘!!"
+      },
+      {
+        "cmd": "wait_for_dialog_touch"
+      },
+      {
+        "cmd": "set_system_var",
+        "var": "_cha",
+        "val": "_cha - 5"
+      }
+    ]
+  },
+  {
+    "id": "job_zonko_fireworks",
+    "action": [
+      {
+        "cmd": "hide_control"
+      },
+      {
+        "cmd": "set_background",
+        "background": "diagon_alley"
+      },
+      {
+        "cmd": "set_system_var",
+        "var": "_mood",
+        "val": "'neutral'"
+      },
+      {
+        "cmd": "show_stand"
+      },
+      {
+        "cmd": "show_hub"
+      },
+      {
+        "cmd": "set_slide",
+        "slide": "ev_job_zonko_fireworks",
+        "comment": "종코의 장난감 가게 진열대에서 형형색색의 용 모양 마법 폭죽들이 연쇄적으로 터져 오르고 손님들이 술렁이는 화려하고 혼란스러운 장면."
+      },
+      {
+        "cmd": "open_modal_slide"
+      },
+      {
+        "cmd": "show_dialog"
+      },
+      {
+        "cmd": "set_dialog",
+        "name": "도비",
+        "mug": "dobby_01",
+        "text": "으아악!! 진열대 구석 장난감 폭죽이 연쇄 폭발을 일으키고 있어요! 손님들이 다 도망가겠어요!"
+      },
+      {
+        "cmd": "wait_for_dialog_touch"
+      },
+      {
+        "cmd": "add_dialog_button",
+        "text": "폭발 불꽃을 환상 마법 쇼로 역이용 (매력·마력)",
+        "trigger_id": "job_zonko_show"
+      },
+      {
+        "cmd": "add_dialog_button",
+        "text": "물벼락 마법으로 불 끄고 변상 (100G)",
+        "trigger_id": "job_zonko_water"
+      }
+    ]
+  },
+  {
+    "id": "job_zonko_show",
+    "action": [
+      {
+        "cmd": "run_if",
+        "condition": "_chm + _mag >= 115",
+        "trigger_id_true": "job_zonko_show_ok",
+        "trigger_id_false": "job_zonko_water"
+      }
+    ]
+  },
+  {
+    "id": "job_zonko_show_ok",
+    "action": [
+      {
+        "cmd": "set_system_var",
+        "var": "_mood",
+        "val": "'smile'"
+      },
+      {
+        "cmd": "show_dialog"
+      },
+      {
+        "cmd": "set_dialog",
+        "name": "카리나 말포이",
+        "mug": "karina_smile",
+        "text": "자자, 놀라지 마세요 여러분! 종코 가게의 특별 마법 불꽃 시연회랍니다! …후훗, 손님들이 박수치면서 상자째로 사 가네! 사장님이 매출 최고 기록이라고 보너스랑 폭죽 샘플까지 챙겨주셨어!"
+      },
+      {
+        "cmd": "wait_for_dialog_touch"
+      },
+      {
+        "cmd": "set_system_var",
+        "var": "_chm",
+        "val": "_chm + 12"
+      },
+      {
+        "cmd": "set_system_var",
+        "var": "_coin",
+        "val": "_coin + 200"
+      },
+      {
+        "cmd": "add_item",
+        "item": "weasley_swamp_firework",
+        "tab": "valuable"
+      },
+      {
+        "cmd": "run",
+        "trigger_id": "job_zonko_end"
+      }
+    ]
+  },
+  {
+    "id": "job_zonko_water",
+    "action": [
+      {
+        "cmd": "set_system_var",
+        "var": "_coin",
+        "val": "_coin - 100"
+      },
+      {
+        "cmd": "set_system_var",
+        "var": "_mood",
+        "val": "'angry'"
+      },
+      {
+        "cmd": "show_dialog"
+      },
+      {
+        "cmd": "set_dialog",
+        "name": "카리나 말포이",
+        "mug": "karina_angry",
+        "text": "하아… 위즐리 쌍둥이 녀석들, 다음에 복도에서 마주치기만 해 봐라…!"
+      },
+      {
+        "cmd": "wait_for_dialog_touch"
+      },
+      {
+        "cmd": "set_system_var",
+        "var": "_stress",
+        "val": "_stress + 10"
+      },
+      {
+        "cmd": "run",
+        "trigger_id": "job_zonko_end"
+      }
+    ]
+  },
+  {
+    "id": "job_zonko_end",
+    "action": [
+      {
+        "cmd": "close_modal_slide"
+      },
+      {
+        "cmd": "hide_dialog"
+      },
+      {
+        "cmd": "run",
+        "trigger_id": "set_idle"
+      }
+    ]
+  },
+  {
+    "id": "job_graveyard_wraith_knight",
+    "action": [
+      {
+        "cmd": "hide_control"
+      },
+      {
+        "cmd": "set_background",
+        "background": "school_front"
+      },
+      {
+        "cmd": "set_system_var",
+        "var": "_mood",
+        "val": "'neutral'"
+      },
+      {
+        "cmd": "show_stand"
+      },
+      {
+        "cmd": "show_hub"
+      },
+      {
+        "cmd": "set_slide",
+        "slide": "ev_job_wraith_knight",
+        "comment": "안개 낀 고성 외곽 묘지에서 창백한 푸른 영혼 불꽃을 두른 중세 갑옷 차림의 망령 기사가 반투명한 대검을 짚고 카리나와 해리 앞에 나타난 장면."
+      },
+      {
+        "cmd": "open_modal_slide"
+      },
+      {
+        "cmd": "show_dialog"
+      },
+      {
+        "cmd": "set_dialog",
+        "name": "망령의 기사",
+        "mug": "wraith_knight_01",
+        "text": "어리석은 산 자들이여… 수백 년 전 끝내지 못한 결투의 한이 이 밤을 떠돌고 있노라. 지팡이를 뽑아 내 무념을 풀어주든가, 아니면 내 이야기를 들어다오…"
+      },
+      {
+        "cmd": "wait_for_dialog_touch"
+      },
+      {
+        "cmd": "add_dialog_button",
+        "text": "1:1 슬더스 카드 결투로 성불시킨다",
+        "trigger_id": "job_graveyard_duel"
+      },
+      {
+        "cmd": "add_dialog_button",
+        "text": "지팡이를 거두고 사연을 끝까지 경청 (도덕·매력)",
+        "trigger_id": "job_graveyard_listen"
+      }
+    ]
+  },
+  {
+    "id": "job_graveyard_duel",
+    "action": [
+      {
+        "cmd": "close_modal_slide"
+      },
+      {
+        "cmd": "hide_dialog"
+      },
+      {
+        "cmd": "open_full_modal_adventure"
+      },
+      {
+        "cmd": "run_if",
+        "condition": "_adventure_result == 1",
+        "trigger_id_true": "job_graveyard_duel_win",
+        "trigger_id_false": "job_graveyard_end"
+      }
+    ]
+  },
+  {
+    "id": "job_graveyard_duel_win",
+    "action": [
+      {
+        "cmd": "set_system_var",
+        "var": "_mood",
+        "val": "'neutral'"
+      },
+      {
+        "cmd": "show_stand"
+      },
+      {
+        "cmd": "set_slide",
+        "slide": "ev_job_wraith_knight",
+        "comment": "은빛 빛가루로 흩어지며 평온하게 성불하는 망령 기사와 예의를 갖춰 목례하는 카리나."
+      },
+      {
+        "cmd": "open_modal_slide"
+      },
+      {
+        "cmd": "show_dialog"
+      },
+      {
+        "cmd": "set_dialog",
+        "name": "망령의 기사",
+        "mug": "wraith_knight_01",
+        "text": "훌륭한 마력이다, 어린 숙녀여… 덕분에 마침내 긴 잠에 들 수 있겠구나."
+      },
+      {
+        "cmd": "wait_for_dialog_touch"
+      },
+      {
+        "cmd": "set_dialog",
+        "name": "카리나 말포이",
+        "mug": "karina_default",
+        "text": "손끝이 저릿할 만큼 묵직한 검기였어… 편히 잠드세요, 기사님."
+      },
+      {
+        "cmd": "wait_for_dialog_touch"
+      },
+      {
+        "cmd": "set_var",
+        "var": "eval_duel",
+        "val": "eval_duel + 15"
+      },
+      {
+        "cmd": "set_system_var",
+        "var": "_mag",
+        "val": "_mag + 10"
+      },
+      {
+        "cmd": "set_system_var",
+        "var": "_coin",
+        "val": "_coin + 250"
+      },
+      {
+        "cmd": "run",
+        "trigger_id": "job_graveyard_end"
+      }
+    ]
+  },
+  {
+    "id": "job_graveyard_listen",
+    "action": [
+      {
+        "cmd": "run_if",
+        "condition": "_mor + _chm >= 115",
+        "trigger_id_true": "job_graveyard_listen_ok",
+        "trigger_id_false": "job_graveyard_duel"
+      }
+    ]
+  },
+  {
+    "id": "job_graveyard_listen_ok",
+    "action": [
+      {
+        "cmd": "set_system_var",
+        "var": "_mood",
+        "val": "'smile'"
+      },
+      {
+        "cmd": "set_slide",
+        "slide": "ev_job_wraith_lantern",
+        "comment": "성불하는 망령 기사가 남기고 간 은은한 푸른 영혼 등불을 두 손으로 소중히 받아 드는 카리나 말포이."
+      },
+      {
+        "cmd": "show_dialog"
+      },
+      {
+        "cmd": "set_dialog",
+        "name": "망령의 기사",
+        "mug": "wraith_knight_01",
+        "text": "고맙구나, 마음씨 고운 아가씨와 젊은이여. 어둠 속에서도 길을 잃지 않도록 내가 생전에 지니던 이 등불을 남겨두마…"
+      },
+      {
+        "cmd": "wait_for_dialog_touch"
+      },
+      {
+        "cmd": "set_dialog",
+        "name": "카리나 말포이",
+        "mug": "karina_smile",
+        "text": "…무서운 유령인 줄만 알았는데, 누군가를 지키다 스러진 분이었구나. 포터, 이 푸른 등불 잘 챙겨두자."
+      },
+      {
+        "cmd": "wait_for_dialog_touch"
+      },
+      {
+        "cmd": "set_system_var",
+        "var": "_mor",
+        "val": "_mor + 10"
+      },
+      {
+        "cmd": "set_system_var",
+        "var": "_chm",
+        "val": "_chm + 10"
+      },
+      {
+        "cmd": "add_item",
+        "item": "wraith_knight_lantern",
+        "tab": "relic"
+      },
+      {
+        "cmd": "run",
+        "trigger_id": "job_graveyard_end"
+      }
+    ]
+  },
+  {
+    "id": "job_graveyard_end",
+    "action": [
+      {
+        "cmd": "close_modal_slide"
+      },
+      {
+        "cmd": "hide_dialog"
+      },
+      {
+        "cmd": "run",
+        "trigger_id": "set_idle"
+      }
+    ]
+  },
+  {
+    "id": "job_borgin_cursed_necklace",
+    "action": [
+      {
+        "cmd": "hide_control"
+      },
+      {
+        "cmd": "set_background",
+        "background": "diagon_alley"
+      },
+      {
+        "cmd": "set_system_var",
+        "var": "_mood",
+        "val": "'neutral'"
+      },
+      {
+        "cmd": "show_stand"
+      },
+      {
+        "cmd": "show_hub"
+      },
+      {
+        "cmd": "set_slide",
+        "slide": "ev_job_borgin_necklace",
+        "comment": "어둑한 녹턴 앨리 보진 앤 버크 가게의 벨벳 상자 위에서 불길한 청록빛 저주 오라를 뿜어내는 오팔 목걸이와 비열하게 손바닥을 비비는 보진 씨."
+      },
+      {
+        "cmd": "open_modal_slide"
+      },
+      {
+        "cmd": "show_dialog"
+      },
+      {
+        "cmd": "set_dialog",
+        "name": "도비",
+        "mug": "dobby_01",
+        "text": "(덜덜덜… 서기님, 이런 어둠의 뒷골목 일은 돈은 많이 벌어도 아가씨의 도덕성이 깎이고 광기가 깊어져요… 정말 괜찮겠어요…?!)"
+      },
+      {
+        "cmd": "wait_for_dialog_touch"
+      },
+      {
+        "cmd": "set_dialog",
+        "name": "보진 씨",
+        "mug": "borgin_01",
+        "text": "크흐흐, 말포이 가문의 작은 아가씨께서 이 누추한 가게 일까지 봐주시니 영광입죠. 방금 들어온 이 고대 목걸이에 독한 저주가 엉켜 있는데, 아가씨 손으로 술식을 풀어서 팔면 떼돈을 벌 수 있을 겝니다만…"
+      },
+      {
+        "cmd": "wait_for_dialog_touch"
+      },
+      {
+        "cmd": "add_dialog_button",
+        "text": "직접 저주 술식을 역해석해 처분 (마력·지력)",
+        "trigger_id": "job_borgin_uncurse"
+      },
+      {
+        "cmd": "add_dialog_button",
+        "text": "손대지 않고 기본 장부 정리만 마친다",
+        "trigger_id": "job_borgin_safe"
+      }
+    ]
+  },
+  {
+    "id": "job_borgin_uncurse",
+    "action": [
+      {
+        "cmd": "run_if",
+        "condition": "_mag + _int >= 140",
+        "trigger_id_true": "job_borgin_uncurse_ok",
+        "trigger_id_false": "job_borgin_uncurse_fail"
+      }
+    ]
+  },
+  {
+    "id": "job_borgin_uncurse_ok",
+    "action": [
+      {
+        "cmd": "set_system_var",
+        "var": "_mood",
+        "val": "'smile'"
+      },
+      {
+        "cmd": "show_dialog"
+      },
+      {
+        "cmd": "set_dialog",
+        "name": "카리나 말포이",
+        "mug": "karina_smile",
+        "text": "후훗… 어둠의 마법 구조쯤은 손바닥 보듯 훤하지. 자, 술식 깔끔하게 벗겨냈으니 약속한 수수료 500갈레온 내놓으세요!"
+      },
+      {
+        "cmd": "wait_for_dialog_touch"
+      },
+      {
+        "cmd": "set_system_var",
+        "var": "_coin",
+        "val": "_coin + 500"
+      },
+      {
+        "cmd": "set_system_var",
+        "var": "_madness",
+        "val": "_madness + 15"
+      },
+      {
+        "cmd": "set_system_var",
+        "var": "_mor",
+        "val": "_mor - 10"
+      },
+      {
+        "cmd": "set_var",
+        "var": "eval_magic",
+        "val": "eval_magic + 10"
+      },
+      {
+        "cmd": "run",
+        "trigger_id": "job_borgin_end"
+      }
+    ]
+  },
+  {
+    "id": "job_borgin_uncurse_fail",
+    "action": [
+      {
+        "cmd": "set_system_var",
+        "var": "_mood",
+        "val": "'angry'"
+      },
+      {
+        "cmd": "show_dialog"
+      },
+      {
+        "cmd": "set_dialog",
+        "name": "카리나 말포이",
+        "mug": "karina_angry",
+        "text": "윽…!! 저주 역류에 손끝이 데었어…! 포터, 어지러워… 얼른 여기서 나가자…!"
+      },
+      {
+        "cmd": "wait_for_dialog_touch"
+      },
+      {
+        "cmd": "set_system_var",
+        "var": "_sta",
+        "val": "_sta - 25"
+      },
+      {
+        "cmd": "set_system_var",
+        "var": "_fatigue",
+        "val": "_fatigue + 15"
+      },
+      {
+        "cmd": "set_system_var",
+        "var": "_stress",
+        "val": "_stress + 20"
+      },
+      {
+        "cmd": "set_system_var",
+        "var": "_madness",
+        "val": "_madness + 10"
+      },
+      {
+        "cmd": "run",
+        "trigger_id": "job_borgin_end"
+      }
+    ]
+  },
+  {
+    "id": "job_borgin_safe",
+    "action": [
+      {
+        "cmd": "show_dialog"
+      },
+      {
+        "cmd": "set_dialog",
+        "name": "카리나 말포이",
+        "mug": "karina_default",
+        "text": "흥, 푼돈 벌자고 내 고귀한 손에 저주 때를 묻힐 순 없지."
+      },
+      {
+        "cmd": "wait_for_dialog_touch"
+      },
+      {
+        "cmd": "run",
+        "trigger_id": "job_borgin_end"
+      }
+    ]
+  },
+  {
+    "id": "job_borgin_end",
+    "action": [
+      {
+        "cmd": "close_modal_slide"
+      },
+      {
+        "cmd": "hide_dialog"
+      },
+      {
+        "cmd": "run",
+        "trigger_id": "set_idle"
+      }
+    ]
+  },
+  {
+    "id": "job_knockturn_auror_check",
+    "action": [
+      {
+        "cmd": "hide_control"
+      },
+      {
+        "cmd": "set_background",
+        "background": "diagon_alley"
+      },
+      {
+        "cmd": "set_system_var",
+        "var": "_mood",
+        "val": "'neutral'"
+      },
+      {
+        "cmd": "show_stand"
+      },
+      {
+        "cmd": "show_hub"
+      },
+      {
+        "cmd": "set_slide",
+        "slide": "ev_job_knockturn_auror",
+        "comment": "안개 낀 녹턴 앨리 골목 어귀에서 붉은 오러 코트를 입은 단속반 마법사가 지팡이 불빛(루모스)으로 후드를 쓴 카리나와 해리를 비추며 검문하는 긴박한 장면."
+      },
+      {
+        "cmd": "open_modal_slide"
+      },
+      {
+        "cmd": "show_dialog"
+      },
+      {
+        "cmd": "set_dialog",
+        "name": "단속반 오러",
+        "mug": "auror_01",
+        "text": "거기 후드 쓴 미성년 학생 둘, 멈춰라! 호그와트 재학생이 이 시각에 녹턴 앨리 금지 구역엔 무슨 일이지?!"
+      },
+      {
+        "cmd": "wait_for_dialog_touch"
+      },
+      {
+        "cmd": "add_dialog_button",
+        "text": "말포이 가문 이름을 대며 당당히 압박 (가문·카리스마)",
+        "trigger_id": "job_knockturn_press"
+      },
+      {
+        "cmd": "add_dialog_button",
+        "text": "해리가 나서 길을 잘못 들었다며 해명 (신뢰도·도덕)",
+        "trigger_id": "job_knockturn_harry"
+      }
+    ]
+  },
+  {
+    "id": "job_knockturn_press",
+    "action": [
+      {
+        "cmd": "run_if",
+        "condition": "net_house_family + _cha >= 120",
+        "trigger_id_true": "job_knockturn_press_ok",
+        "trigger_id_false": "job_knockturn_fail"
+      }
+    ]
+  },
+  {
+    "id": "job_knockturn_press_ok",
+    "action": [
+      {
+        "cmd": "show_dialog"
+      },
+      {
+        "cmd": "set_dialog",
+        "name": "카리나 말포이",
+        "mug": "karina_default",
+        "text": "아버지 심부름으로 고서적 목록을 확인하러 들렀을 뿐인데, 말포이 가문의 사생활까지 마법부에 보고해야 하나요?"
+      },
+      {
+        "cmd": "wait_for_dialog_touch"
+      },
+      {
+        "cmd": "set_system_var",
+        "var": "_cha",
+        "val": "_cha + 5"
+      },
+      {
+        "cmd": "run",
+        "trigger_id": "job_knockturn_end"
+      }
+    ]
+  },
+  {
+    "id": "job_knockturn_harry",
+    "action": [
+      {
+        "cmd": "run_if",
+        "condition": "_affection + _mor >= 115",
+        "trigger_id_true": "job_knockturn_harry_ok",
+        "trigger_id_false": "job_knockturn_fail"
+      }
+    ]
+  },
+  {
+    "id": "job_knockturn_harry_ok",
+    "action": [
+      {
+        "cmd": "show_dialog"
+      },
+      {
+        "cmd": "set_dialog",
+        "name": "단속반 오러",
+        "mug": "auror_01",
+        "text": "흠… 인상 선한 그리핀도르 학생이 보증을 서니 이번 한 번은 길 안내만 해주고 돌려보내 주마."
+      },
+      {
+        "cmd": "wait_for_dialog_touch"
+      },
+      {
+        "cmd": "set_system_var",
+        "var": "_affection",
+        "val": "_affection + 5"
+      },
+      {
+        "cmd": "run",
+        "trigger_id": "job_knockturn_end"
+      }
+    ]
+  },
+  {
+    "id": "job_knockturn_fail",
+    "action": [
+      {
+        "cmd": "set_system_var",
+        "var": "_mood",
+        "val": "'angry'"
+      },
+      {
+        "cmd": "show_dialog"
+      },
+      {
+        "cmd": "set_dialog",
+        "name": "도비",
+        "mug": "dobby_01",
+        "text": "으아앙!! 학교랑 마법부 기록에 구두 경고장이 날아갔어요! 아가씨 평판에 큰 흠집이 났어요!"
+      },
+      {
+        "cmd": "wait_for_dialog_touch"
+      },
+      {
+        "cmd": "set_system_var",
+        "var": "_mor",
+        "val": "_mor - 15"
+      },
+      {
+        "cmd": "set_var",
+        "var": "net_ministry",
+        "val": "net_ministry - 20"
+      },
+      {
+        "cmd": "set_system_var",
+        "var": "_madness",
+        "val": "_madness + 20"
+      },
+      {
+        "cmd": "run",
+        "trigger_id": "job_knockturn_end"
+      }
+    ]
+  },
+  {
+    "id": "job_knockturn_end",
+    "action": [
+      {
+        "cmd": "close_modal_slide"
+      },
+      {
+        "cmd": "hide_dialog"
+      },
+      {
+        "cmd": "run",
+        "trigger_id": "set_idle"
+      }
+    ]
+  },
+  {
+    "id": "job_common_great_success",
+    "action": [
+      {
+        "cmd": "hide_control"
+      },
+      {
+        "cmd": "set_system_var",
+        "var": "_mood",
+        "val": "'smile'"
+      },
+      {
+        "cmd": "show_stand"
+      },
+      {
+        "cmd": "show_hub"
+      },
+      {
+        "cmd": "set_slide",
+        "slide": "work_clerk_success",
+        "comment": "완벽하게 업무를 마치고 두둑한 특별 보너스 금화 봉투를 손에 든 채 당당하게 브이(혹은 도도한 미소)를 지어 보이는 카리나 말포이."
+      },
+      {
+        "cmd": "open_modal_slide"
+      },
+      {
+        "cmd": "show_dialog"
+      },
+      {
+        "cmd": "set_dialog",
+        "name": "카리나 말포이",
+        "mug": "karina_smile",
+        "text": "어때, 포터? 사소한 일 하나를 맡아도 최고 수준으로 해치우는 게 바로 말포이 스타일이야! 담당자분도 감동해서 수당을 한 배 반이나 얹어주셨다고!"
+      },
+      {
+        "cmd": "wait_for_dialog_touch"
+      },
+      {
+        "cmd": "set_var",
+        "var": "job_wage_150_percent",
+        "val": 1
+      },
+      {
+        "cmd": "set_system_var",
+        "var": "_stress",
+        "val": "_stress - 5"
+      },
+      {
+        "cmd": "close_modal_slide"
+      },
+      {
+        "cmd": "hide_dialog"
+      },
+      {
+        "cmd": "run",
+        "trigger_id": "set_idle"
+      }
+    ]
+  },
+  {
+    "id": "job_common_harry_cover",
+    "action": [
+      {
+        "cmd": "hide_control"
+      },
+      {
+        "cmd": "set_system_var",
+        "var": "_mood",
+        "val": "'neutral'"
+      },
+      {
+        "cmd": "show_stand"
+      },
+      {
+        "cmd": "show_hub"
+      },
+      {
+        "cmd": "set_slide",
+        "slide": "ev_job_harry_wink",
+        "comment": "깔끔하게 수정된 재고 장부를 확인하고 놀란 카리나에게 해리 포터가 검지를 입술에 대며 조용히 비밀 윙크를 보내고, 뺨이 붉어진 카리나가 해리의 팔꿈치를 톡 건드리는 풋풋한 장면."
+      },
+      {
+        "cmd": "open_modal_slide"
+      },
+      {
+        "cmd": "show_dialog"
+      },
+      {
+        "cmd": "set_dialog",
+        "name": "카리나 말포이",
+        "mug": "karina_default",
+        "text": "…어라? 아까 분명히 내가 수량 계산 틀렸던 것 같은데, 언제 네가 다 고쳐놓은 거야 포터?"
+      },
+      {
+        "cmd": "wait_for_dialog_touch"
+      },
+      {
+        "cmd": "set_system_var",
+        "var": "_mood",
+        "val": "'smile'"
+      },
+      {
+        "cmd": "set_dialog",
+        "name": "카리나 말포이",
+        "mug": "karina_smile",
+        "text": "(해리가 검지를 입술에 대며 '비밀'이라는 듯 윙크하자, 붉어진 뺨을 감추며 팔꿈치를 톡 건드린다.) …흥, 눈치 하나는 귀신같다니까. 오늘 내가 진 빚은 저녁에 홍차 직접 타 주는 걸로 갚을게. 고마워, 서기."
+      },
+      {
+        "cmd": "wait_for_dialog_touch"
+      },
+      {
+        "cmd": "set_var",
+        "var": "job_fail_nullified",
+        "val": 1
+      },
+      {
+        "cmd": "set_system_var",
+        "var": "_affection",
+        "val": "_affection + 5"
+      },
+      {
+        "cmd": "close_modal_slide"
+      },
+      {
+        "cmd": "hide_dialog"
+      },
+      {
+        "cmd": "run",
+        "trigger_id": "set_idle"
+      }
+    ]
+  },
+  {
+    "id": "job_common_pro_scout",
+    "action": [
+      {
+        "cmd": "run_if",
+        "condition": "_grade < 5",
+        "trigger_id_true": "job_common_pro_scout_skip",
+        "trigger_id_false": "job_common_pro_scout_main"
+      }
+    ]
+  },
+  {
+    "id": "job_common_pro_scout_skip",
+    "action": [
+      {
+        "cmd": "hide_dialog"
+      }
+    ]
+  },
+  {
+    "id": "job_common_pro_scout_main",
+    "action": [
+      {
+        "cmd": "hide_control"
+      },
+      {
+        "cmd": "set_background",
+        "background": "school_front"
+      },
+      {
+        "cmd": "set_system_var",
+        "var": "_mood",
+        "val": "'smile'"
+      },
+      {
+        "cmd": "show_stand"
+      },
+      {
+        "cmd": "show_hub"
+      },
+      {
+        "cmd": "set_slide",
+        "slide": "ev_job_pro_scout",
+        "comment": "초록색과 금색 발톱 문양이 박힌 '홀리헤드 하피스' 프로 퀴디치 구단 스카우터가 감탄 어린 표정으로 카리나에게 금박 명함을 건네는 장면."
+      },
+      {
+        "cmd": "open_modal_slide"
+      },
+      {
+        "cmd": "show_dialog"
+      },
+      {
+        "cmd": "set_dialog",
+        "name": "프로 구단 스카우터",
+        "mug": "scout_01",
+        "text": "실례합니다, 말포이 양! 방금 그 경이로운 순발력과 공중 밸런스를 우연히 보게 됐습니다! 저는 '홀리헤드 하피스' 구단 스카우터인데, 졸업 후 프로 입단 테스트에 꼭 응시해 주시죠!"
+      },
+      {
+        "cmd": "wait_for_dialog_touch"
+      },
+      {
+        "cmd": "set_dialog",
+        "name": "카리나 말포이",
+        "mug": "karina_smile",
+        "text": "어머, 명함 좀 봐 포터! 프로 리그 스카우터가 내 일상 몸놀림만 보고도 반했나 봐!"
+      },
+      {
+        "cmd": "wait_for_dialog_touch"
+      },
+      {
+        "cmd": "set_var",
+        "var": "eval_duel",
+        "val": "eval_duel + 10"
+      },
+      {
+        "cmd": "set_system_var",
+        "var": "_cha",
+        "val": "_cha + 5"
+      },
+      {
+        "cmd": "set_var",
+        "var": "pro_quidditch_scouted",
+        "val": 1
+      },
+      {
+        "cmd": "close_modal_slide"
+      },
+      {
+        "cmd": "hide_dialog"
+      },
+      {
+        "cmd": "set_var",
+        "var": "fired_job_common_pro_scout",
+        "val": 1
+      },
+      {
+        "cmd": "run",
+        "trigger_id": "set_idle"
+      }
+    ]
+  },
+  {
+    "id": "sys_grant_sang_ruptus",
+    "action": [
+      {
+        "cmd": "set_var",
+        "var": "claimed_sang_ruptus",
+        "val": 1
+      },
+      {
+        "cmd": "add_item",
+        "item": "sang_ruptus",
+        "tab": "magic"
+      }
+    ]
+  },
+  {
+    "id": "sys_grant_morsmod",
+    "action": [
+      {
+        "cmd": "set_var",
+        "var": "claimed_morsmod",
+        "val": 1
+      },
+      {
+        "cmd": "add_item",
+        "item": "morsmod",
+        "tab": "magic"
+      }
+    ]
+  },
+  {
+    "id": "sys_grant_devils_snare",
+    "action": [
+      {
+        "cmd": "set_var",
+        "var": "claimed_devils_snare",
+        "val": 1
+      },
+      {
+        "cmd": "add_item",
+        "item": "devils_snare_card",
+        "tab": "magic"
+      }
+    ]
+  }
+]

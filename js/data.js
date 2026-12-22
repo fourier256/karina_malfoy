@@ -1,0 +1,521 @@
+'use strict';
+/* data.js — 게임 상태(세이브) + localStorage + 마스터 JSON 로딩
+ *            + 시스템 변수(_ 접두사) & 전역 변수(vars) + 공용 상점 재고 관리.
+ */
+(function (global) {
+  const E = global.GAME_EXPR;
+
+  const HEX_STATS = ['_int','_sta','_mag','_cha','_chm','_mor'];
+  const AUX_STATS = ['_stress','_fatigue','_affection','_madness'];
+  const ALL_STATS = [...HEX_STATS, ...AUX_STATS];
+
+  const SYS_ALIAS = {
+    _intellect:'_int', intellect:'_int',
+    _stamina:'_sta',   stamina:'_sta',
+    _magic:'_mag',     magic:'_mag',
+    _charisma:'_cha',  charisma:'_cha',
+    _charm:'_chm',     charm:'_chm',
+    _morality:'_mor',  morality:'_mor',
+    stress:'_stress',  fatigue:'_fatigue', affection:'_affection', madness:'_madness',
+    coin:'_coin',      date:'_date',       yearNo:'_grade',        _year_no:'_grade', age:'_age',
+    _quidditch_result:'_quididch_result',  quidditch_result:'_quididch_result',
+    adventure_result:'_adventure_result',
+  };
+
+  function normSysKey(k){
+    if(!k) return k;
+    if(SYS_ALIAS[k]) return SYS_ALIAS[k];
+    return k.startsWith('_') ? k : ('_' + k);
+  }
+
+  const STAT_RANGE = {
+    _int:[0,100], _sta:[0,100], _mag:[0,100],
+    _cha:[0,100], _chm:[0,100], _mor:[0,100],
+    _stress:[0,100], _fatigue:[0,100], _affection:[0,100], _madness:[0,100],
+  };
+  function clampStat(key, v){
+    const r = STAT_RANGE[key]; if(!r) return v;
+    const n = Number(v)||0;
+    return n<r[0]?r[0]:(n>r[1]?r[1]:n);
+  }
+
+  const SAVE_KEY = 'karina.save.v2';
+  const SAVE_VERSION = 2;
+  const SCHOOL_START_YEAR = 1991;
+  const AGE_BASE = 10;
+
+  const INV_TABS = ['cloth','magic','relic','valuable'];
+  const INV_SIZE = 24;
+  // 마법 탭은 전체 주문 카탈로그(104종)를 보관해야 하므로 다른 탭(24칸)보다 넉넉히 잡는다.
+  const MAGIC_INV_SIZE = 160;
+  function invCap(tab){ return tab === 'magic' ? MAGIC_INV_SIZE : INV_SIZE; }
+
+  function emptyInv(){
+    const o = {};
+    for(const t of INV_TABS) o[t] = Array.from({length:invCap(t)}, ()=>null);
+    return o;
+  }
+
+  function defaultSys(){
+    return {
+      _int:30, _sta:30, _mag:30,
+      _cha:30, _chm:30, _mor:50,
+      _stress:0, _fatigue:0, _affection:0, _madness:0,
+      _coin:5000,
+      _year:1991, _month:9, _day:1,
+      _date:'1991.09.01',
+      _grade:1, _age:11, _term:1,
+      _cloth:'slytherin_uniform', _equip_magic:null, _equip_relic:'hawthorn_wand',
+      _potion_age:'', _potion_mood:'', _potion_month:0,
+      _mood:'auto',
+      _quididch_result:0, _adventure_result:0,
+      // 스케쥴 모달 연동용 시스템 변수
+      _sched_selected_term:0,
+      _term1_act:null, _term2_act:null, _term3_act:null,
+      _term1_title:'일정 선택', _term2_title:'일정 선택', _term3_title:'일정 선택',
+      _term1_desc:'', _term2_desc:'', _term3_desc:'',
+      // 상점 선택 연동용 시스템 변수
+      _shop_mode:'buy', _shop_selected_item:null, _shop_selected_price:0,
+      // 인벤토리 선택 연동용 시스템 변수
+      _inv_tab: 'cloth',
+      _inv_selected_slot: -1,
+      _inv_selected_item: '',
+      _inv_selected_equipped: 0,
+    };
+  }
+
+  const STARTER_SPELLS = ['defend','strike','confusion','salvio','depulso'];
+  function defaultState(){
+    const inv = emptyInv();
+    STARTER_SPELLS.forEach((id, i) => { inv.magic[i] = id; });   // 마법 탭 = 보유 주문
+    inv.cloth[0] = 'slytherin_uniform';                            // 기본 착용 교복
+    inv.relic[0] = 'hawthorn_wand';                                // 기본 지팡이
+    return {
+      version: SAVE_VERSION,
+      sys: defaultSys(),
+      vars: {},
+      inventory: inv,
+      shopItems: [],
+      firedTriggers: [],
+    };
+  }
+
+  let state = defaultState();
+
+  let localStack = [];
+  function pushScope(vars){ localStack.push(vars || {}); }
+  function popScope(){ return localStack.pop(); }
+  function clearScopes(){ localStack = []; }
+
+  const masters = {
+    config:{}, stats:{}, items:{}, shops:{}, slideshows:{}, backgrounds:{},
+    triggers:{},
+    cards:{}, cardTips:{},   // combat/data/cards.json · tooltips.json (마법 탭 전체 주문 카탈로그)
+  };
+
+  const JSON_ROOT = 'assets/json/';
+  const JSON_SINGLE = {
+    config:'config.json', stats:'stats.json', items:'items.json',
+    shops:'shops.json', slideshows:'slideshows.json', backgrounds:'backgrounds.json',
+  };
+  const SCRIPT_PARTS = [
+    'script_system.json',
+    'script_item.json',      // 인벤토리 트리거(ui_inventory 등)의 유일한 정의처
+    'script_class.json',
+    'script_work.json',
+    'script_vacation.json',
+    'script_part1.json','script_part2.json','script_part3.json',
+    'script_part4.json','script_part5.json','script_part6.json','script_part7.json',
+  ];
+
+  async function fetchJson(path){
+    try { const r = await fetch(JSON_ROOT+path, {cache:'no-store'}); return r.ok ? await r.json() : null; }
+    catch(_){ return null; }
+  }
+  async function fetchJsonRel(path){
+    try { const r = await fetch(path, {cache:'no-store'}); return r.ok ? await r.json() : null; }
+    catch(_){ return null; }
+  }
+
+  async function loadMasters(){
+    const single = await Promise.all(Object.entries(JSON_SINGLE).map(async ([k,f])=>[k, await fetchJson(f)]));
+    for(const [k,d] of single){
+      if(!d) continue;
+      if(k==='items') masters.items = d.items || d;
+      else masters[k] = d;
+    }
+    const parts = await Promise.all(SCRIPT_PARTS.map(fetchJson));
+    for(const part of parts){
+      if(!Array.isArray(part)) continue;
+      for(const trig of part){
+        if(!trig || !trig.id) continue;
+        masters.triggers[trig.id] = trig.action || [];
+      }
+    }
+    // 전투 카드 정의(전체 주문 목록·티어·계열·툴팁). 미니앱에서는 data_bundle 이 대신 응답한다.
+    const [cards, cardTips] = await Promise.all([
+      fetchJsonRel('combat/data/cards.json'),
+      fetchJsonRel('combat/data/tooltips.json'),
+    ]);
+    masters.cards = cards || {};
+    masters.cardTips = cardTips || {};
+    return masters;
+  }
+
+  function trigger(id){ return masters.triggers[id] || null; }
+  function background(key){
+    const map = masters.backgrounds || {};
+    return map[key] || (map.map && map.map[key]) || null;
+  }
+  function itemById(id){
+    if(id == null) return null;
+    const items = masters.items;
+    if(!items) return null;
+    if(!Array.isArray(items) && items[id]) return items[id];
+    if(Array.isArray(items)){
+      if(typeof id === 'number' && items[id]) return items[id];
+      const found = items.find(it => it && (it.id === id || String(it.id) === String(id)));
+      if(found) return found;
+      const asNum = Number(id);
+      if(Number.isInteger(asNum) && items[asNum]) return items[asNum];
+    }
+    return null;
+  }
+
+  // ── 날짜·나이 동기화 ──
+  function formatDateYMD(y, m, d){
+    return `${y}.${String(m).padStart(2,'0')}.${String(d||1).padStart(2,'0')}`;
+  }
+  function maxDayOfMonth(m){
+    return Number(m) === 2 ? 28 : 30;
+  }
+  function syncYearMonth(y, m){
+    const dt = new Date(Date.UTC(Number(y)||1991, (Number(m)||9)-1, 1));
+    const ny = dt.getUTCFullYear();
+    const nm = dt.getUTCMonth() + 1;
+    const nd = Math.max(1, Math.min(maxDayOfMonth(nm), Number(state.sys._day)||1));
+    state.sys._year = ny;
+    state.sys._month = nm;
+    state.sys._day = nd;
+    state.sys._date = formatDateYMD(ny, nm, nd);
+    const schoolYearStart = (nm >= 9) ? ny : (ny - 1);
+    const grade = Math.max(1, (schoolYearStart - SCHOOL_START_YEAR) + 1);
+    state.sys._grade = grade;
+    state.sys._age = AGE_BASE + grade;
+  }
+  function syncDayOnly(d){
+    const maxD = maxDayOfMonth(state.sys._month);
+    const nd = Math.max(1, Math.min(maxD, Math.round(Number(d)||1)));
+    state.sys._day = nd;
+    state.sys._date = formatDateYMD(state.sys._year, state.sys._month, nd);
+  }
+  function syncFromDateStr(str){
+    if(str === 'next_month'){
+      state.sys._day = 1;
+      syncYearMonth(state.sys._year, state.sys._month + 1);
+      return;
+    }
+    const parts = String(str).split('.').map(Number);
+    const y = parts[0] || state.sys._year;
+    const m = parts[1] || state.sys._month;
+    const d = parts[2] || 1;
+    state.sys._day = d;
+    syncYearMonth(y, m);
+  }
+  function nextDateStr(value){
+    const [y,m] = String(value || state.sys._date).split('.').map(Number);
+    const dt = new Date(Date.UTC(y||1991, ((m||9)-1)+1, 1));
+    return formatDateYMD(dt.getUTCFullYear(), dt.getUTCMonth()+1, 1);
+  }
+
+  // ── 세이브 / 로드 ──
+  function save(){ try { localStorage.setItem(SAVE_KEY, JSON.stringify(state)); } catch(_){} }
+  function validate(s){
+    return !!(s && typeof s==='object' && s.sys && typeof s.sys==='object' && s.inventory);
+  }
+  function load(){
+    try {
+      const raw = JSON.parse(localStorage.getItem(SAVE_KEY));
+      if(validate(raw)){
+        state = Object.assign(defaultState(), raw);
+        state.sys = Object.assign(defaultSys(), raw.sys || {});
+        for(const k of ALL_STATS) state.sys[k] = clampStat(k, state.sys[k]);
+        if(!state.vars || typeof state.vars!=='object') state.vars = {};
+        if(!Array.isArray(state.shopItems)) state.shopItems = [];
+        if(!Array.isArray(state.firedTriggers)) state.firedTriggers = [];
+        migrateState();
+        syncFromDateStr(state.sys._date);
+      }
+    } catch(_){}
+    return state;
+  }
+
+  // 옛 세이브 보정: 기본 장비(슬리데린 교복·산사나무 지팡이)와 초기 코덱스 주문을 맞춘다.
+  function migrateState(){
+    const inv = state.inventory;
+    for(const t of INV_TABS){
+      if(!Array.isArray(inv[t])) inv[t] = [];
+      while(inv[t].length < invCap(t)) inv[t].push(null);
+    }
+    // 1) 슬리데린 교복: 유물 등 다른 탭에 잘못 들어가 있으면 걷어내고 의상 탭에 없으면 채운다.
+    for(const t of INV_TABS){
+      if(t === 'cloth') continue;
+      const arr = inv[t];
+      for(let i=0;i<arr.length;i++){
+        if(arr[i] != null && String(arr[i]) === 'slytherin_uniform') arr[i] = null;
+      }
+    }
+    const hasUniform = inv.cloth.some(v => v != null && String(v) === 'slytherin_uniform');
+    if(!hasUniform){
+      const slot = inv.cloth.findIndex(v => v == null);
+      if(slot >= 0) inv.cloth[slot] = 'slytherin_uniform';
+    }
+    // 2) 기본 장착: _cloth 가 비었거나 옛 스탠딩 코드('uniform')면 슬리데린 교복으로 맞춘다.
+    const c = state.sys._cloth;
+    if(c == null || c === '' || c === 'uniform' || c === 0 || c === '0'){
+      if(inv.cloth.some(v => v != null && String(v) === 'slytherin_uniform')) state.sys._cloth = 'slytherin_uniform';
+    }
+    // 3) 기본 지팡이 백필 + 기본 장착.
+    const hasWand = INV_TABS.some(t => inv[t].some(v => v != null && String(v) === 'hawthorn_wand'));
+    if(!hasWand){
+      const slot = inv.relic.findIndex(v => v == null);
+      if(slot >= 0) inv.relic[slot] = 'hawthorn_wand';
+    }
+    if(state.sys._equip_relic == null || state.sys._equip_relic === '') state.sys._equip_relic = 'hawthorn_wand';
+    // 4) 초기 코덱스(기본 주문) 백필.
+    for(const id of STARTER_SPELLS){
+      if(!inv.magic.some(v => v != null && String(v) === id)){
+        const slot = inv.magic.findIndex(v => v == null);
+        if(slot >= 0) inv.magic[slot] = id;
+      }
+    }
+  }
+  function reset(){ state = defaultState(); clearScopes(); save(); return state; }
+
+  // ── 스탯 및 장착 보정 ──
+  // 스토리 스크립트가 쓰는 옛 교복 코드('uniform')는 슬리데린 교복 아이템 id 로 본다.
+  function normalizeEquipId(tab, id){
+    if(tab === 'cloth' && (id === 'uniform' || id === 0 || id === '0')) return 'slytherin_uniform';
+    return id;
+  }
+  function equipModifiers(){
+    const mods = {};
+    const slots = [normalizeEquipId('cloth', state.sys._cloth), state.sys._equip_magic, state.sys._equip_relic];
+    for(const id of slots){
+      const it = itemById(id);
+      if(it && it.modifiers){
+        for(const [rawK, v] of Object.entries(it.modifiers)){
+          const k = normSysKey(rawK);
+          mods[k] = (mods[k] || 0) + (Number(v) || 0);
+        }
+      }
+    }
+    return mods;
+  }
+  function finalStat(key){
+    const k = normSysKey(key);
+    if(!(k in STAT_RANGE)) return state.sys[k];
+    const mods = equipModifiers();
+    return clampStat(k, Number(state.sys[k]||0) + Number(mods[k]||0));
+  }
+  function finalHexArray(){ return HEX_STATS.map(finalStat); }
+
+  function hasSystemVar(key){
+    const k = normSysKey(key);
+    return Object.prototype.hasOwnProperty.call(state.sys, k);
+  }
+  function getSystemVar(key, useBase){
+    const k = normSysKey(key);
+    if(!useBase && (k in STAT_RANGE)) return finalStat(k);
+    return Object.prototype.hasOwnProperty.call(state.sys, k) ? state.sys[k] : null;
+  }
+
+  function setSystemVar(key, val){
+    const k = normSysKey(key);
+    if(k in STAT_RANGE){
+      state.sys[k] = clampStat(k, val);
+    } else if(k === '_coin'){
+      state.sys._coin = Math.round(Number(val) || 0);
+    } else if(k === '_year'){
+      syncYearMonth(Number(val), state.sys._month);
+    } else if(k === '_month'){
+      syncYearMonth(state.sys._year, Number(val));
+    } else if(k === '_day'){
+      syncDayOnly(val);
+    } else if(k === '_date'){
+      syncFromDateStr(val);
+    } else {
+      state.sys[k] = val;
+    }
+    save();
+    return state.sys[k];
+  }
+
+  // ── 전역 변수(set_var) 읽기 / 쓰기 ──
+  const INDEX_LHS_RE = /^([A-Za-z_]\w*)\[(.+)\]$/;
+
+  function hasVar(name){
+    for(let i = localStack.length - 1; i >= 0; i--){
+      if(Object.prototype.hasOwnProperty.call(localStack[i], name)) return true;
+    }
+    return Object.prototype.hasOwnProperty.call(state.vars, name);
+  }
+  function getVar(name){
+    for(let i = localStack.length - 1; i >= 0; i--){
+      if(Object.prototype.hasOwnProperty.call(localStack[i], name)) return localStack[i][name];
+    }
+    return Object.prototype.hasOwnProperty.call(state.vars, name) ? state.vars[name] : null;
+  }
+
+  function setVar(target, val){
+    const lhs = String(target).trim();
+    const m = INDEX_LHS_RE.exec(lhs);
+    if(m){
+      const arrName = m[1];
+      const idx = Number(evalExpr(m[2]));
+      if(!Array.isArray(state.vars[arrName])) state.vars[arrName] = [];
+      if(Number.isInteger(idx) && idx >= 0) state.vars[arrName][idx] = val;
+      save();
+      return val;
+    }
+    state.vars[lhs] = val;
+    save();
+    return val;
+  }
+
+  function resolveWith(useBaseStat){
+    return function(name){
+      for(let i=localStack.length-1;i>=0;i--){
+        if(Object.prototype.hasOwnProperty.call(localStack[i], name)) return localStack[i][name];
+      }
+      if(name.startsWith('_') || SYS_ALIAS[name]){
+        if(hasSystemVar(name)) return getSystemVar(name, useBaseStat);
+      }
+      if(Object.prototype.hasOwnProperty.call(state.vars, name)) return state.vars[name];
+      return null;
+    };
+  }
+  const resolve = resolveWith(false);
+  const resolveBase = resolveWith(true);
+
+  function testCond(src){ return E.test(src, resolve); }
+  function evalExpr(src){ return E.eval(src, resolve); }
+  function evalSysExpr(src){ return E.eval(src, resolveBase); }
+
+  // 문자열 인자에 변수명이 들어왔을 때 값으로 치환해주는 헬퍼
+  function resolveStringOrVar(raw){
+    if(raw == null) return undefined;
+    const s = String(raw);
+    if((s.startsWith("'") && s.endsWith("'")) || (s.startsWith('"') && s.endsWith('"'))){
+      return s.slice(1, -1);
+    }
+    if(/^[A-Za-z_]\w*$/.test(s)){
+      if(s.startsWith('_') && hasSystemVar(s)){
+        const sv = getSystemVar(s, false);
+        return sv == null ? '' : String(sv);
+      }
+      if(hasVar(s)){
+        const vv = getVar(s);
+        return vv == null ? '' : String(vv);
+      }
+    }
+    return s;
+  }
+
+  // ── 인벤토리 & 장착 ──
+  function invTab(tab){ return state.inventory[tab] || []; }
+  function firstEmptySlot(tab){ return invTab(tab).findIndex(v=>v===null); }
+
+  function addItem(itemId, explicitTab){
+    if(itemId == null || itemId === '') return -1;
+    const it = itemById(itemId);
+    const tab = explicitTab || (it && it.tab) || 'relic';
+    if(!state.inventory[tab]) return -1;
+    const slot = firstEmptySlot(tab);
+    if(slot < 0) return -1;
+    state.inventory[tab][slot] = itemId;
+    save();
+    return slot;
+  }
+
+  function removeItem(itemId){
+    if(itemId == null || itemId === '') return false;
+    if(state.sys._cloth === itemId) state.sys._cloth = null;
+    if(state.sys._equip_magic === itemId) state.sys._equip_magic = null;
+    if(state.sys._equip_relic === itemId) state.sys._equip_relic = null;
+    for(const tab of INV_TABS){
+      const arr = state.inventory[tab];
+      const idx = arr.findIndex(v => v === itemId || (v!=null && String(v)===String(itemId)));
+      if(idx >= 0){
+        arr[idx] = null;
+        save();
+        return true;
+      }
+    }
+    return false;
+  }
+
+  function equipSlotForTab(tab){
+    if(tab === 'cloth') return '_cloth';
+    if(tab === 'magic') return '_equip_magic';
+    if(tab === 'relic') return '_equip_relic';
+    return null;
+  }
+  function equippedInTab(tab){
+    const sk = equipSlotForTab(tab);
+    return sk ? normalizeEquipId(tab, state.sys[sk]) : null;
+  }
+  function toggleEquip(tab, itemId){
+    const sk = equipSlotForTab(tab);
+    if(!sk || itemId == null) return false;
+    state.sys[sk] = (state.sys[sk] === itemId) ? null : itemId;
+    save();
+    return true;
+  }
+
+  // ── 단일 공용 상점 ──
+  function resetShopItems(){
+    state.shopItems = [];
+    save();
+  }
+  function addShopItem(itemId, opts){
+    if(itemId == null || itemId === '') return;
+    opts = opts || {};
+    const it = itemById(itemId);
+    const price = opts.price != null ? Number(opts.price) : (it && it.price != null ? Number(it.price) : 100);
+    const qty = opts.qty != null ? Number(opts.qty) : null;
+    state.shopItems.push({ itemId, price, qty });
+    save();
+  }
+
+  function hasFired(id){ return state.firedTriggers.includes(id); }
+  function markFired(id){ if(id && !hasFired(id)){ state.firedTriggers.push(id); save(); } }
+
+  global.GAME_DATA = {
+    HEX_STATS, AUX_STATS, ALL_STATS, STAT_RANGE, INV_TABS, INV_SIZE, MAGIC_INV_SIZE,
+    masters, clampStat, normSysKey,
+    get state(){ return state; },
+    get sys(){ return state.sys; },
+    get coin(){ return state.sys._coin; },
+    get date(){ return state.sys._date; },
+    get yearNo(){ return state.sys._grade; },
+    get age(){ return state.sys._age; },
+    get shopItems(){ return state.shopItems; },
+
+    loadMasters, save, load, reset,
+    trigger, background, itemById,
+    equipModifiers, finalStat, finalHexArray,
+    hasSystemVar, getSystemVar, setSystemVar,
+    hasVar, getVar, setVar, resolveStringOrVar,
+    nextDateStr, hasFired, markFired,
+
+    pushScope, popScope, clearScopes,
+    resolve, testCond, evalExpr, evalSysExpr,
+
+    invTab, firstEmptySlot, addItem, removeItem,
+    equipSlotForTab, equippedInTab, toggleEquip,
+    resetShopItems, addShopItem,
+  };
+
+  load();
+})(window);

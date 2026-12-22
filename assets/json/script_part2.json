@@ -1,0 +1,5947 @@
+[
+  {
+    "id": "yule_dress",
+    "action": [
+      {
+        "cmd": "hide_control"
+      },
+      {
+        "cmd": "set_background",
+        "background": "shop_cloth"
+      },
+      {
+        "cmd": "set_system_var",
+        "var": "_mood",
+        "val": "'neutral'"
+      },
+      {
+        "cmd": "show_stand"
+      },
+      {
+        "cmd": "show_hub"
+      },
+      {
+        "cmd": "set_slide",
+        "slide": "ev_yule_dress_shop",
+        "comment": "호그스미드 마담 말킨의 의상실 내부. 화려한 마법 조명 아래 마네킹에 걸린 고급 무도회 드레스들을 설레면서도 도도한 눈빛으로 살펴보는 백금발의 카리나 말포이와, 옆에서 장부와 동전 주머니를 들고 서 있는 해리 포터, 발치에서 눈을 반짝이는 집요정 도비."
+      },
+      {
+        "cmd": "open_modal_slide"
+      },
+      {
+        "cmd": "show_dialog"
+      },
+      {
+        "cmd": "set_dialog",
+        "name": "도비",
+        "mug": "dobby_01",
+        "text": "서기님, 아가씨! 크리스마스 무도회가 코앞인데, 아직 무도회장에서 입으실 정식 드레스 로브가 없어요!"
+      },
+      {
+        "cmd": "wait_for_dialog_touch"
+      },
+      {
+        "cmd": "add_dialog_button",
+        "text": "말킨 부인 최고급 맞춤 드레스 (300G)",
+        "trigger_id": "yule_dress_buy"
+      },
+      {
+        "cmd": "add_dialog_button",
+        "text": "교복 로브를 손질해 참석",
+        "trigger_id": "yule_dress_cheap"
+      }
+    ]
+  },
+  {
+    "id": "yule_dress_buy",
+    "action": [
+      {
+        "cmd": "set_system_var",
+        "var": "_coin",
+        "val": "_coin - 300"
+      },
+      {
+        "cmd": "set_system_var",
+        "var": "_mood",
+        "val": "'smile'"
+      },
+      {
+        "cmd": "set_slide",
+        "slide": "ev_yule_dress_emerald",
+        "comment": "벨벳 탈의실 커튼이 열리고, 백금발과 눈부신 대비를 이루는 짙은 에메랄드빛 실크 드레스를 입은 카리나 말포이가 뺨을 살짝 붉힌 채 치맛자락을 우아하게 잡고 서서 해리의 반응을 살피는 장면."
+      },
+      {
+        "cmd": "show_dialog"
+      },
+      {
+        "cmd": "set_dialog",
+        "name": "카리나 말포이",
+        "mug": "karina_smile",
+        "text": "(탈의실 커튼이 열리고, 백금발과 완벽한 대비를 이루는 짙은 에메랄드빛 드레스 차림의 카리나가 살짝 뺨을 붉힌 채 걸어 나온다.) 당연한 결정이야! 말포이 가문의 영애가 사교계 데뷔 무대에 서는데 최고급 실크가 아니면 말이 되겠어?"
+      },
+      {
+        "cmd": "wait_for_dialog_touch"
+      },
+      {
+        "cmd": "set_dialog",
+        "name": "카리나 말포이",
+        "mug": "karina_smile",
+        "text": "…거기 입 벌리고 멍하니 서 있지 말고 핏이 어떤지 똑바로 평가해, 포터! 전속 서기의 안목 테스트니까 성의 없게 대답하기만 해 봐!"
+      },
+      {
+        "cmd": "wait_for_dialog_touch"
+      },
+      {
+        "cmd": "set_system_var",
+        "var": "_chm",
+        "val": "_chm + 5"
+      },
+      {
+        "cmd": "set_var",
+        "var": "yule_dress_bonus",
+        "val": 40
+      },
+      {
+        "cmd": "run",
+        "trigger_id": "yule_dress_end"
+      }
+    ]
+  },
+  {
+    "id": "yule_dress_cheap",
+    "action": [
+      {
+        "cmd": "set_system_var",
+        "var": "_mood",
+        "val": "'angry'"
+      },
+      {
+        "cmd": "set_slide",
+        "slide": "ev_yule_dress_robe_angry",
+        "comment": "평소 입던 검은 슬리데린 교복 로브를 들고 분통이 터져 발을 구르며 해리를 노려보는 카리나 말포이와, 진땀을 흘리며 가계부 양피지를 펼쳐 든 해리의 코믹한 구도."
+      },
+      {
+        "cmd": "show_dialog"
+      },
+      {
+        "cmd": "set_dialog",
+        "name": "카리나 말포이",
+        "mug": "karina_angry",
+        "text": "…뭐라고? 장부 적자라고?! 지금 나보고 크리스마스 무도회장에 평소 입던 검은 교복 로브를 걸치고 들어가라는 소리야?! 팬시 파킨슨 패거리가 부채 뒤에서 키득거리는 소리가 벌써 환청으로 들리는 것 같아…!"
+      },
+      {
+        "cmd": "wait_for_dialog_touch"
+      },
+      {
+        "cmd": "set_system_var",
+        "var": "_cha",
+        "val": "_cha - 15"
+      },
+      {
+        "cmd": "set_system_var",
+        "var": "_stress",
+        "val": "_stress + 20"
+      },
+      {
+        "cmd": "set_var",
+        "var": "yule_dress_bonus",
+        "val": 0
+      },
+      {
+        "cmd": "run",
+        "trigger_id": "yule_dress_end"
+      }
+    ]
+  },
+  {
+    "id": "yule_dress_end",
+    "action": [
+      {
+        "cmd": "close_modal_slide"
+      },
+      {
+        "cmd": "hide_dialog"
+      },
+      {
+        "cmd": "set_var",
+        "var": "fired_yule_dress",
+        "val": 1
+      },
+      {
+        "cmd": "run",
+        "trigger_id": "set_idle"
+      }
+    ]
+  },
+  {
+    "id": "yule_partner",
+    "action": [
+      {
+        "cmd": "hide_control"
+      },
+      {
+        "cmd": "set_background",
+        "background": "dining"
+      },
+      {
+        "cmd": "set_system_var",
+        "var": "_cloth",
+        "val": "'uniform'"
+      },
+      {
+        "cmd": "set_system_var",
+        "var": "_mood",
+        "val": "'neutral'"
+      },
+      {
+        "cmd": "show_stand"
+      },
+      {
+        "cmd": "show_hub"
+      },
+      {
+        "cmd": "set_slide",
+        "slide": "ev_yule_entrance_hall",
+        "comment": "얼음 조각상과 은빛 마법 눈송이로 화려하게 장식된 호그와트 연회장 황금 문 앞. 성대한 차림의 순수혈통 남학생들이 무도복을 입은 카리나에게 파트너 신청을 하려고 줄지어 서 있는 모습."
+      },
+      {
+        "cmd": "open_modal_slide"
+      },
+      {
+        "cmd": "show_dialog"
+      },
+      {
+        "cmd": "set_dialog",
+        "name": "도비",
+        "mug": "dobby_01",
+        "text": "연회장 황금 문이 열렸어요! 순수혈통 명문가 자제들이 저마다 아가씨의 첫 곡 파트너가 되겠다고 줄을 섰어요! 오늘 밤 누구의 에스코트를 받을까요?"
+      },
+      {
+        "cmd": "wait_for_dialog_touch"
+      },
+      {
+        "cmd": "run_if",
+        "condition": "_affection >= 60",
+        "trigger_id_true": "yule_partner_add_harry"
+      },
+      {
+        "cmd": "run_if",
+        "condition": "eval_social >= 150",
+        "trigger_id_true": "yule_partner_add_noble"
+      },
+      {
+        "cmd": "add_dialog_button",
+        "text": "홀로 여왕처럼 당당히 입장",
+        "trigger_id": "yule_partner_alone"
+      }
+    ]
+  },
+  {
+    "id": "yule_partner_add_harry",
+    "action": [
+      {
+        "cmd": "add_dialog_button",
+        "text": "해리가 예복 차림으로 손을 내민다",
+        "trigger_id": "yule_partner_harry"
+      }
+    ]
+  },
+  {
+    "id": "yule_partner_add_noble",
+    "action": [
+      {
+        "cmd": "add_dialog_button",
+        "text": "순수혈통 귀족 영식과 입장",
+        "trigger_id": "yule_partner_noble"
+      }
+    ]
+  },
+  {
+    "id": "yule_partner_harry",
+    "action": [
+      {
+        "cmd": "set_system_var",
+        "var": "_mood",
+        "val": "'smile'"
+      },
+      {
+        "cmd": "set_slide",
+        "slide": "ev_yule_partner_harry",
+        "comment": "단정하게 머리를 넘기고 검은 정장 예복을 입은 해리 포터가 손을 내밀자, 에메랄드 드레스 차림의 카리나 말포이가 새침하면서도 설레는 미소로 해리의 손 위에 자기 손을 얹으며 귓가에 속삭이는 로맨틱한 클로즈업."
+      },
+      {
+        "cmd": "show_dialog"
+      },
+      {
+        "cmd": "set_dialog",
+        "name": "카리나 말포이",
+        "mug": "karina_smile",
+        "text": "(기다렸다는 듯 해리의 손 위에 자기 손을 척 얹으며 턱을 치켜든다.) 뭘 그렇게 꾸물거렸어, 포터? 전속 서기라면 무도회장 안에서도 고용주 지근거리에서 보좌해야 하는 거 몰라?"
+      },
+      {
+        "cmd": "wait_for_dialog_touch"
+      },
+      {
+        "cmd": "set_dialog",
+        "name": "카리나 말포이",
+        "mug": "karina_smile",
+        "text": "어설픈 남자들이 내 드레스 자락이나 밟게 둘 순 없으니까… 오, 오늘 밤 내 파트너 직무는 특별히 네가 수행하도록 명하겠어!"
+      },
+      {
+        "cmd": "wait_for_dialog_touch"
+      },
+      {
+        "cmd": "set_dialog",
+        "name": "카리나 말포이",
+        "mug": "karina_smile",
+        "text": "(귓가에 닿을 듯 바짝 다가서며) …머리 단정하게 넘기니까 꽤 봐줄 만하네. 오늘 밤 끝날 때까지 다른 여자애 쪽으로 시선 1센티미터라도 돌리면 즉시 계약 위반으로 처벌할 줄 알아, 알았지?"
+      },
+      {
+        "cmd": "wait_for_dialog_touch"
+      },
+      {
+        "cmd": "set_system_var",
+        "var": "_affection",
+        "val": "_affection + 15"
+      },
+      {
+        "cmd": "set_system_var",
+        "var": "_stress",
+        "val": "_stress - 20"
+      },
+      {
+        "cmd": "set_var",
+        "var": "yule_harry_partner",
+        "val": 1
+      },
+      {
+        "cmd": "run",
+        "trigger_id": "yule_partner_end"
+      }
+    ]
+  },
+  {
+    "id": "yule_partner_noble",
+    "action": [
+      {
+        "cmd": "set_slide",
+        "slide": "ev_yule_partner_noble",
+        "comment": "순수혈통 명문가 남학생의 에스코트를 받으며 사교계 영애다운 완벽한 가면 미소로 연회장에 입장하는 카리나와, 기둥 옆에서 묵묵히 샴페인 잔을 챙기며 지켜보는 해리."
+      },
+      {
+        "cmd": "show_dialog"
+      },
+      {
+        "cmd": "set_dialog",
+        "name": "카리나 말포이",
+        "mug": "karina_default",
+        "text": "…흥, 지극히 사무적인 서기네. 그래, 가문의 정치적 입지를 다지기 위한 사교 업무일 뿐이니까. 포터, 넌 기둥 옆에서 내 샴페인 잔이나 비지 않게 챙겨두고 있어."
+      },
+      {
+        "cmd": "wait_for_dialog_touch"
+      },
+      {
+        "cmd": "set_var",
+        "var": "eval_social",
+        "val": "eval_social + 20"
+      },
+      {
+        "cmd": "set_var",
+        "var": "net_house_family",
+        "val": "net_house_family + 15"
+      },
+      {
+        "cmd": "run",
+        "trigger_id": "yule_partner_end"
+      }
+    ]
+  },
+  {
+    "id": "yule_partner_alone",
+    "action": [
+      {
+        "cmd": "set_system_var",
+        "var": "_mood",
+        "val": "'smile'"
+      },
+      {
+        "cmd": "set_slide",
+        "slide": "ev_yule_partner_solo",
+        "comment": "양옆으로 갈라선 학생들의 경탄 어린 시선 속에서 누구의 손도 잡지 않고 여왕처럼 턱을 치켜든 채 홀로 붉은 카펫 위를 당당히 걸어 들어가는 카리나 말포이."
+      },
+      {
+        "cmd": "show_dialog"
+      },
+      {
+        "cmd": "set_dialog",
+        "name": "카리나 말포이",
+        "mug": "karina_smile",
+        "text": "내 격에 걸맞은 파트너가 이 홀 안에 없다면, 말포이는 누구의 팔도 빌리지 않고 홀로 걸어 들어가는 법이지! 길 비켜!"
+      },
+      {
+        "cmd": "wait_for_dialog_touch"
+      },
+      {
+        "cmd": "set_system_var",
+        "var": "_cha",
+        "val": "_cha + 15"
+      },
+      {
+        "cmd": "run",
+        "trigger_id": "yule_partner_end"
+      }
+    ]
+  },
+  {
+    "id": "yule_partner_end",
+    "action": [
+      {
+        "cmd": "close_modal_slide"
+      },
+      {
+        "cmd": "hide_dialog"
+      },
+      {
+        "cmd": "set_var",
+        "var": "fired_yule_partner",
+        "val": 1
+      },
+      {
+        "cmd": "run",
+        "trigger_id": "set_idle"
+      }
+    ]
+  },
+  {
+    "id": "yule_queen",
+    "action": [
+      {
+        "cmd": "hide_control"
+      },
+      {
+        "cmd": "set_background",
+        "background": "dining"
+      },
+      {
+        "cmd": "set_system_var",
+        "var": "_mood",
+        "val": "'smile'"
+      },
+      {
+        "cmd": "show_stand"
+      },
+      {
+        "cmd": "show_hub"
+      },
+      {
+        "cmd": "set_slide",
+        "slide": "ev_yule_ball_dance",
+        "comment": "별빛 마법 천장과 은빛 샹들리에 아래 무도회장 중앙에서 우아하게 왈츠 턴을 선보이며 모든 심사위원과 학생들의 시선을 독차지하는 카리나 말포이."
+      },
+      {
+        "cmd": "open_modal_slide"
+      },
+      {
+        "cmd": "show_dialog"
+      },
+      {
+        "cmd": "set_var",
+        "var": "yule_score",
+        "val": "_chm + _cha + (_int / 2) + yule_dress_bonus"
+      },
+      {
+        "cmd": "run_if",
+        "condition": "net_slughorn >= 40 || net_ministry >= 20",
+        "trigger_id_true": "yule_queen_slughorn_whisper"
+      },
+      {
+        "cmd": "run_if",
+        "condition": "yule_score >= 160",
+        "trigger_id_true": "yule_champ",
+        "trigger_id_false": "yule_lose"
+      }
+    ]
+  },
+  {
+    "id": "yule_queen_slughorn_whisper",
+    "action": [
+      {
+        "cmd": "set_dialog",
+        "name": "슬러그혼 교수",
+        "mug": "slughorn_01",
+        "text": "허허, 저기 카리나 양의 기품 있는 턴 동작 좀 보시게나! 내 슬러그 클럽의 자랑이지. 저 아가씨라면 어떻게든 내 표를 몰아서라도 여왕으로 뽑아주고 싶구먼!"
+      },
+      {
+        "cmd": "wait_for_dialog_touch"
+      }
+    ]
+  },
+  {
+    "id": "yule_champ",
+    "action": [
+      {
+        "cmd": "set_slide",
+        "slide": "ev_yule_queen_crown",
+        "comment": "쏟아지는 스포트라이트와 박수갈채 속에서 은빛 티아라 왕관과 수정 오르골 트로피를 수여받고 눈부시게 미소 짓는 율 볼의 여왕 카리나 말포이."
+      },
+      {
+        "cmd": "set_dialog",
+        "name": "덤블도어",
+        "mug": "dumbledore_01",
+        "text": "올해 크리스마스 무도회를 가장 눈부시게 빛낸 주인공, '율 볼의 여왕'은 슬리데린의 카리나 말포이 양입니다!"
+      },
+      {
+        "cmd": "wait_for_dialog_touch"
+      },
+      {
+        "cmd": "set_dialog",
+        "name": "카리나 말포이",
+        "mug": "karina_smile",
+        "text": "후훗, 너무나 당연한 결과지만 찬사는 기쁘게 받아주도록 하지. 어머, 이 수정 오르골 트로피 꽤 예쁘네! 포터, 떨어뜨리지 않게 잘 챙겨. 우리 방 가장 잘 보이는 선반에 올려둘 거니까!"
+      },
+      {
+        "cmd": "wait_for_dialog_touch"
+      },
+      {
+        "cmd": "set_var",
+        "var": "eval_social",
+        "val": "eval_social + 30"
+      },
+      {
+        "cmd": "set_system_var",
+        "var": "_chm",
+        "val": "_chm + 10"
+      },
+      {
+        "cmd": "set_system_var",
+        "var": "_cha",
+        "val": "_cha + 10"
+      },
+      {
+        "cmd": "set_system_var",
+        "var": "_coin",
+        "val": "_coin + 300"
+      },
+      {
+        "cmd": "add_item",
+        "item": "yule_queen_crown",
+        "tab": "relic"
+      },
+      {
+        "cmd": "set_var",
+        "var": "yule_queen_won",
+        "val": 1
+      },
+      {
+        "cmd": "run",
+        "trigger_id": "yule_queen_end"
+      }
+    ]
+  },
+  {
+    "id": "yule_lose",
+    "action": [
+      {
+        "cmd": "set_system_var",
+        "var": "_mood",
+        "val": "'angry'"
+      },
+      {
+        "cmd": "set_slide",
+        "slide": "ev_yule_queen_lose",
+        "comment": "무대 위 다른 학생이 호명되어 박수를 받는 모습을 연회장 구석에서 팔짱을 낀 채 분하다는 듯 입술을 삐죽이며 노려보는 카리나 말포이."
+      },
+      {
+        "cmd": "set_dialog",
+        "name": "카리나 말포이",
+        "mug": "karina_angry",
+        "text": "말도 안 돼… 심사위원들 눈이 촛불 연기에 다 멀었나 봐! 흥, 내년 무도회에선 감히 내 이름 빼고는 입도 못 뻥긋하게 만들어주겠어!"
+      },
+      {
+        "cmd": "wait_for_dialog_touch"
+      },
+      {
+        "cmd": "set_system_var",
+        "var": "_stress",
+        "val": "_stress + 10"
+      },
+      {
+        "cmd": "run",
+        "trigger_id": "yule_queen_end"
+      }
+    ]
+  },
+  {
+    "id": "yule_queen_end",
+    "action": [
+      {
+        "cmd": "close_modal_slide"
+      },
+      {
+        "cmd": "hide_dialog"
+      },
+      {
+        "cmd": "set_var",
+        "var": "fired_yule_queen",
+        "val": 1
+      },
+      {
+        "cmd": "run",
+        "trigger_id": "set_idle"
+      }
+    ]
+  },
+  {
+    "id": "yule_kiss",
+    "action": [
+      {
+        "cmd": "run_if",
+        "condition": "_grade < 4 || yule_harry_partner != 1 || _affection < 80",
+        "trigger_id_true": "yule_kiss_skip",
+        "trigger_id_false": "yule_kiss_main"
+      }
+    ]
+  },
+  {
+    "id": "yule_kiss_skip",
+    "action": [
+      {
+        "cmd": "set_var",
+        "var": "fired_yule_kiss",
+        "val": 1
+      }
+    ]
+  },
+  {
+    "id": "yule_kiss_main",
+    "action": [
+      {
+        "cmd": "hide_control"
+      },
+      {
+        "cmd": "set_background",
+        "background": "school_front"
+      },
+      {
+        "cmd": "set_system_var",
+        "var": "_mood",
+        "val": "'neutral'"
+      },
+      {
+        "cmd": "show_stand"
+      },
+      {
+        "cmd": "show_hub"
+      },
+      {
+        "cmd": "set_slide",
+        "slide": "ev_yule_clocktower_snow",
+        "comment": "푸른 달빛과 함박눈이 고요히 내려앉는 호그와트 시계탑 중정. 먼 밤하늘을 바라보는 해리 포터와 그 옆모습을 애틋하고 진지한 눈빛으로 올려다보는 카리나 말포이."
+      },
+      {
+        "cmd": "open_modal_slide"
+      },
+      {
+        "cmd": "show_dialog"
+      },
+      {
+        "cmd": "set_dialog",
+        "name": "카리나 말포이",
+        "mug": "karina_default",
+        "text": "(달빛과 함박눈만이 고요히 내려앉는 시계탑 중정.) …너, 가끔 아무도 안 본다고 생각할 때마다 그런 눈을 하더라, 포터."
+      },
+      {
+        "cmd": "wait_for_dialog_touch"
+      },
+      {
+        "cmd": "set_dialog",
+        "name": "카리나 말포이",
+        "mug": "karina_default",
+        "text": "마치 이 성이 무너져 내린 걸 직접 본 사람처럼… 소중한 걸 전부 잃어본 사람처럼, 세상에서 제일 쓸쓸하고 먼 곳을 보는 눈을 해. 내 앞에서는 늘 여유롭고 다 아는 척 굴면서."
+      },
+      {
+        "cmd": "wait_for_dialog_touch"
+      },
+      {
+        "cmd": "add_dialog_button",
+        "text": "부드럽게 미소 짓는다",
+        "trigger_id": "yule_kiss_confess"
+      },
+      {
+        "cmd": "add_dialog_button",
+        "text": "외투를 벗어 어깨에 덮어준다",
+        "trigger_id": "yule_kiss_confess"
+      }
+    ]
+  },
+  {
+    "id": "yule_kiss_confess",
+    "action": [
+      {
+        "cmd": "show_dialog"
+      },
+      {
+        "cmd": "set_dialog",
+        "name": "카리나 말포이",
+        "mug": "karina_default",
+        "text": "…치사해. 네가 자꾸 그렇게 다정한 얼굴로 나를 감싸주면, 나만 심술궂은 어린애 같잖아. …사실 나도, 1학년 입학식 날부터 지금까지 너한테 한 번도 말 안 한 비밀이 하나 있어."
+      },
+      {
+        "cmd": "wait_for_dialog_touch"
+      },
+      {
+        "cmd": "set_dialog",
+        "name": "카리나 말포이",
+        "mug": "karina_default",
+        "text": "배정모자가 내 머리에 닿았을 때… 모자가 내 귓가에 뭐라고 속삭였는지 알아? '오호, 여리고 따뜻한 마음에 불같은 정의감과 용기까지 품었구나! 넌 의심할 여지 없이 그리핀도르가 제격이겠어!'라고 했어."
+      },
+      {
+        "cmd": "wait_for_dialog_touch"
+      },
+      {
+        "cmd": "set_dialog",
+        "name": "카리나 말포이",
+        "mug": "karina_default",
+        "text": "그 순간 심장이 멎는 줄 알았어. 가문에서 버림받지는 않을지 너무 무서워서, 모자 밑에서 '그리핀도르만은 안 돼'라고 빌고 또 빌었어. 그렇게 내 진짜 마음을 꺾고 도망치듯 슬리데린 교복을 입은 거야."
+      },
+      {
+        "cmd": "wait_for_dialog_touch"
+      },
+      {
+        "cmd": "set_dialog",
+        "name": "카리나 말포이",
+        "mug": "karina_default",
+        "text": "그런데 웃기지… 그렇게 숨어들어 간 낡은 창고 방 문을 열고 들어온 게, 하필 세상에서 제일 당당한 그리핀도르인 너였어. …이제는 네가 옆에 없으면 이 성이 너무 추워."
+      },
+      {
+        "cmd": "wait_for_dialog_touch"
+      },
+      {
+        "cmd": "set_system_var",
+        "var": "_mood",
+        "val": "'smile'"
+      },
+      {
+        "cmd": "set_slide",
+        "slide": "ev_yule_clocktower_kiss",
+        "comment": "함박눈이 흩날리는 시계탑 아치 아래에서 까치발을 든 카리나 말포이가 해리의 예복 깃을 끌어당겨 기습 입맞춤을 하는 하이라이트 컷신. 먼 돌기둥 뒤에서 손수건을 물고 감격의 눈물을 흘리는 도비의 작은 실루엣."
+      },
+      {
+        "cmd": "set_dialog",
+        "name": "카리나 말포이",
+        "mug": "karina_smile",
+        "text": "(까치발을 들어 해리의 예복 깃을 끌어당기며 짧고 뜨거운 기습 입맞춤을 날린다. 얼굴이 머리끝까지 새빨갛게 익은 채 덜덜 떨리는 두 손으로 해리의 손을 덥석 움켜잡는다.) 계, 계약이야, 포터! 방금 건 전속 서기 종신 갱신 계약의 공식 날인 같은 거라고!"
+      },
+      {
+        "cmd": "wait_for_dialog_touch"
+      },
+      {
+        "cmd": "set_dialog",
+        "name": "카리나 말포이",
+        "mug": "karina_smile",
+        "text": "잘 들어! 너는 이제부터 내가 힘들 때는 어깨도 빌려줘야 하고, 내 손이 차갑지 않게 꼭 손도 잡아줘야 해! 그리고… 가끔은 내가 오늘처럼 기습적으로 입맞춤을 해도, 절대 놀라서 밀어내서는 안 되는 거야! 도, 동의하지?!"
+      },
+      {
+        "cmd": "wait_for_dialog_touch"
+      },
+      {
+        "cmd": "add_dialog_button",
+        "text": "그녀의 시린 손을 감싸 쥐며 끄덕인다",
+        "trigger_id": "yule_kiss_accept"
+      }
+    ]
+  },
+  {
+    "id": "yule_kiss_accept",
+    "action": [
+      {
+        "cmd": "show_dialog"
+      },
+      {
+        "cmd": "set_dialog",
+        "name": "카리나 말포이",
+        "mug": "karina_smile",
+        "text": "…흥! 이제 와서 무르기 없기야. 증인도 저기 기둥 뒤에 있으니까 평생 발 빼지 못할 줄 알아… 추우니까 조금만 더 꼭 잡아, 바보야."
+      },
+      {
+        "cmd": "wait_for_dialog_touch"
+      },
+      {
+        "cmd": "set_dialog",
+        "name": "도비",
+        "mug": "dobby_01",
+        "text": "(기둥 뒤에서 소리 죽여 감격의 눈물을 쏟으며) 흐어엉…! 도비는 아무것도 못 봤어요! 다만 아가씨의 종신 근로계약서가 너무나 눈부시다는 것만 알겠어요…!"
+      },
+      {
+        "cmd": "wait_for_dialog_touch"
+      },
+      {
+        "cmd": "set_system_var",
+        "var": "_affection",
+        "val": "_affection + 15"
+      },
+      {
+        "cmd": "set_system_var",
+        "var": "_chm",
+        "val": "_chm + 15"
+      },
+      {
+        "cmd": "set_system_var",
+        "var": "_mor",
+        "val": "_mor + 10"
+      },
+      {
+        "cmd": "set_var",
+        "var": "flag_clocktower",
+        "val": 1
+      },
+      {
+        "cmd": "close_modal_slide"
+      },
+      {
+        "cmd": "hide_dialog"
+      },
+      {
+        "cmd": "set_var",
+        "var": "fired_yule_kiss",
+        "val": 1
+      },
+      {
+        "cmd": "run",
+        "trigger_id": "set_idle"
+      }
+    ]
+  },
+  {
+    "id": "visit_locked_generic",
+    "action": [
+      {
+        "cmd": "hide_control"
+      },
+      {
+        "cmd": "hide_stand"
+      },
+      {
+        "cmd": "show_hub"
+      },
+      {
+        "cmd": "set_slide",
+        "slide": "ev_visit_locked_door",
+        "comment": "굳게 닫힌 중후한 참나무 집무실 문 앞에서 곤란한 표정으로 고개를 젓는 집요정 도비와 아쉬운 듯 발길을 돌리는 카리나와 해리."
+      },
+      {
+        "cmd": "open_modal_slide"
+      },
+      {
+        "cmd": "show_dialog"
+      },
+      {
+        "cmd": "set_dialog",
+        "name": "도비",
+        "mug": "dobby_01",
+        "text": "서기님, 아직 이분을 찾아뵙기엔 아가씨의 평판이나 인맥이 조금 부족해요. 명성을 더 쌓은 뒤에 다시 방문하는 게 좋겠어요."
+      },
+      {
+        "cmd": "wait_for_dialog_touch"
+      },
+      {
+        "cmd": "close_modal_slide"
+      },
+      {
+        "cmd": "hide_dialog"
+      },
+      {
+        "cmd": "run",
+        "trigger_id": "set_idle"
+      }
+    ]
+  },
+  {
+    "id": "visit_prefect_1",
+    "action": [
+      {
+        "cmd": "hide_control"
+      },
+      {
+        "cmd": "set_background",
+        "background": "school_front"
+      },
+      {
+        "cmd": "set_system_var",
+        "var": "_mood",
+        "val": "'neutral'"
+      },
+      {
+        "cmd": "hide_stand"
+      },
+      {
+        "cmd": "show_hub"
+      },
+      {
+        "cmd": "set_slide",
+        "slide": "ev_visit_prefect_1",
+        "comment": "호그와트 석조 회랑에서 은빛 반장 배지를 단 상급생 반장이 클립보드를 든 채 신입생 카리나 말포이와 해리 포터를 마주하고 있는 장면."
+      },
+      {
+        "cmd": "open_modal_slide"
+      },
+      {
+        "cmd": "show_dialog"
+      },
+      {
+        "cmd": "set_dialog",
+        "name": "도비",
+        "mug": "dobby_01",
+        "text": "서기님, 학내 인맥의 첫걸음인 기숙사 반장님 면회 자리예요. 첫인상이 중요하니까, 아가씨가 어떤 태도를 취할지 조언해 주세요!"
+      },
+      {
+        "cmd": "wait_for_dialog_touch"
+      },
+      {
+        "cmd": "set_dialog",
+        "name": "기숙사 반장",
+        "mug": "prefect_01",
+        "text": "흠, 1학년 카리나 말포이 양과… 그쪽은 룸메이트인 포터 군이군요. 규율 관리 시간이라 바쁜데 무슨 용건이죠?"
+      },
+      {
+        "cmd": "wait_for_dialog_touch"
+      },
+      {
+        "cmd": "add_dialog_button",
+        "text": "가문의 위세로 당당하게 압박 (카리스마)",
+        "trigger_id": "visit_prefect_1_press"
+      },
+      {
+        "cmd": "add_dialog_button",
+        "text": "예의 바르고 논리적으로 부탁 (지력)",
+        "trigger_id": "visit_prefect_1_polite"
+      }
+    ]
+  },
+  {
+    "id": "visit_prefect_1_press",
+    "action": [
+      {
+        "cmd": "show_dialog"
+      },
+      {
+        "cmd": "set_dialog",
+        "name": "카리나 말포이",
+        "mug": "karina_default",
+        "text": "선배님, 말포이 가문의 영애를 중립구역 개조 창고에 머물게 하는 건 학교 행정상 중대한 결례 아닌가요? 최소한 특별 통행권이나 편의 정도는 봐주셔야 이치에 맞지 않겠어요?"
+      },
+      {
+        "cmd": "wait_for_dialog_touch"
+      },
+      {
+        "cmd": "set_dialog",
+        "name": "기숙사 반장",
+        "mug": "prefect_01",
+        "text": "크흠…! 마, 말포이 이사회장님 댁 영애의 말씀이니 일리가 전혀 없진 않군요. 상부에 건의 사항으로 기록해 두겠습니다."
+      },
+      {
+        "cmd": "wait_for_dialog_touch"
+      },
+      {
+        "cmd": "set_var",
+        "var": "net_dorm",
+        "val": "net_dorm + 5"
+      },
+      {
+        "cmd": "set_var",
+        "var": "fav_prefect",
+        "val": "fav_prefect + 10"
+      },
+      {
+        "cmd": "set_system_var",
+        "var": "_cha",
+        "val": "_cha + 3"
+      },
+      {
+        "cmd": "run",
+        "trigger_id": "visit_prefect_1_end"
+      }
+    ]
+  },
+  {
+    "id": "visit_prefect_1_polite",
+    "action": [
+      {
+        "cmd": "show_dialog"
+      },
+      {
+        "cmd": "set_dialog",
+        "name": "카리나 말포이",
+        "mug": "karina_default",
+        "text": "바쁘신 줄 알지만 반장 선배님만큼 학칙과 절차를 완벽히 꿰고 계신 분이 없다고 들어서 찾아왔어요. 중립구역 거주 학생을 위한 우편 및 출입 규정을 안내해 주실 수 있을까요?"
+      },
+      {
+        "cmd": "wait_for_dialog_touch"
+      },
+      {
+        "cmd": "set_dialog",
+        "name": "기숙사 반장",
+        "mug": "prefect_01",
+        "text": "오호, 신입생답지 않게 아주 예의 바르고 총명하군요! 기꺼이 도와주죠."
+      },
+      {
+        "cmd": "wait_for_dialog_touch"
+      },
+      {
+        "cmd": "set_var",
+        "var": "net_dorm",
+        "val": "net_dorm + 5"
+      },
+      {
+        "cmd": "set_var",
+        "var": "fav_prefect",
+        "val": "fav_prefect + 10"
+      },
+      {
+        "cmd": "set_system_var",
+        "var": "_int",
+        "val": "_int + 3"
+      },
+      {
+        "cmd": "run",
+        "trigger_id": "visit_prefect_1_end"
+      }
+    ]
+  },
+  {
+    "id": "visit_prefect_1_end",
+    "action": [
+      {
+        "cmd": "close_modal_slide"
+      },
+      {
+        "cmd": "hide_dialog"
+      },
+      {
+        "cmd": "set_var",
+        "var": "fired_visit_prefect_1",
+        "val": 1
+      },
+      {
+        "cmd": "run",
+        "trigger_id": "set_idle"
+      }
+    ]
+  },
+  {
+    "id": "visit_prefect_2",
+    "action": [
+      {
+        "cmd": "run_if",
+        "condition": "fav_prefect < 30",
+        "trigger_id_true": "visit_locked_generic",
+        "trigger_id_false": "visit_prefect_2_main"
+      }
+    ]
+  },
+  {
+    "id": "visit_prefect_2_main",
+    "action": [
+      {
+        "cmd": "hide_control"
+      },
+      {
+        "cmd": "set_background",
+        "background": "school_front"
+      },
+      {
+        "cmd": "set_system_var",
+        "var": "_mood",
+        "val": "'neutral'"
+      },
+      {
+        "cmd": "hide_stand"
+      },
+      {
+        "cmd": "show_hub"
+      },
+      {
+        "cmd": "set_slide",
+        "slide": "ev_visit_prefect_patrol",
+        "comment": "어두운 밤 호그와트 3층 복도. 마법 등불을 든 해리가 반보 옆에서 빛을 비추고, 카리나와 기숙사 반장이 나란히 야간 순찰을 도는 고요한 분위기."
+      },
+      {
+        "cmd": "open_modal_slide"
+      },
+      {
+        "cmd": "show_dialog"
+      },
+      {
+        "cmd": "set_dialog",
+        "name": "기숙사 반장",
+        "mug": "prefect_01",
+        "text": "마침 잘 왔어요, 말포이 양. 오늘 밤 3층 복도 야간 순찰 인원이 비었는데, 모범생으로서 나랑 같이 한 바퀴 돌지 않겠어요? 물론 포터 군도 서기로서 동행해도 좋습니다."
+      },
+      {
+        "cmd": "wait_for_dialog_touch"
+      },
+      {
+        "cmd": "add_dialog_button",
+        "text": "순찰 동행을 수락한다",
+        "trigger_id": "visit_prefect_2_accept"
+      },
+      {
+        "cmd": "add_dialog_button",
+        "text": "피곤하다며 정중히 거절한다",
+        "trigger_id": "visit_prefect_2_decline"
+      }
+    ]
+  },
+  {
+    "id": "visit_prefect_2_accept",
+    "action": [
+      {
+        "cmd": "set_system_var",
+        "var": "_fatigue",
+        "val": "_fatigue + 5"
+      },
+      {
+        "cmd": "show_dialog"
+      },
+      {
+        "cmd": "set_dialog",
+        "name": "카리나 말포이",
+        "mug": "karina_default",
+        "text": "밤공기가 차갑긴 하지만… 학내 질서를 바로잡는 것도 상위권 학생의 노블레스 오블리주지! 포터, 어두우니까 내 반보 옆에서 등불 똑바로 들고 따라와. 떨어지면 안 돼!"
+      },
+      {
+        "cmd": "wait_for_dialog_touch"
+      },
+      {
+        "cmd": "set_system_var",
+        "var": "_mor",
+        "val": "_mor + 5"
+      },
+      {
+        "cmd": "set_var",
+        "var": "net_school",
+        "val": "net_school + 8"
+      },
+      {
+        "cmd": "set_system_var",
+        "var": "_madness",
+        "val": "_madness - 5"
+      },
+      {
+        "cmd": "run",
+        "trigger_id": "visit_prefect_2_end"
+      }
+    ]
+  },
+  {
+    "id": "visit_prefect_2_decline",
+    "action": [
+      {
+        "cmd": "show_dialog"
+      },
+      {
+        "cmd": "set_dialog",
+        "name": "카리나 말포이",
+        "mug": "karina_default",
+        "text": "마음만 받을게요, 선배. 말포이의 피부 재생 시간은 밤 열 시부터라 야근은 사양이거든요."
+      },
+      {
+        "cmd": "wait_for_dialog_touch"
+      },
+      {
+        "cmd": "run",
+        "trigger_id": "visit_prefect_2_end"
+      }
+    ]
+  },
+  {
+    "id": "visit_prefect_2_end",
+    "action": [
+      {
+        "cmd": "close_modal_slide"
+      },
+      {
+        "cmd": "hide_dialog"
+      },
+      {
+        "cmd": "set_var",
+        "var": "fired_visit_prefect_2",
+        "val": 1
+      },
+      {
+        "cmd": "run",
+        "trigger_id": "set_idle"
+      }
+    ]
+  },
+  {
+    "id": "visit_prefect_3",
+    "action": [
+      {
+        "cmd": "run_if",
+        "condition": "fav_prefect < 60",
+        "trigger_id_true": "visit_locked_generic",
+        "trigger_id_false": "visit_prefect_3_main"
+      }
+    ]
+  },
+  {
+    "id": "visit_prefect_3_main",
+    "action": [
+      {
+        "cmd": "hide_control"
+      },
+      {
+        "cmd": "set_background",
+        "background": "school_front"
+      },
+      {
+        "cmd": "set_system_var",
+        "var": "_mood",
+        "val": "'smile'"
+      },
+      {
+        "cmd": "hide_stand"
+      },
+      {
+        "cmd": "show_hub"
+      },
+      {
+        "cmd": "set_slide",
+        "slide": "ev_visit_prefect_recommend",
+        "comment": "기숙사 반장이 인장이 찍힌 두 통의 추천 서신을 카리나에게 건네고, 카리나가 자신만만하게 미소 짓는 장면."
+      },
+      {
+        "cmd": "open_modal_slide"
+      },
+      {
+        "cmd": "show_dialog"
+      },
+      {
+        "cmd": "set_dialog",
+        "name": "기숙사 반장",
+        "mug": "prefect_01",
+        "text": "말포이 양처럼 성실하고 기품 있는 후배는 정말 오랜만이에요. 내가 퀴디치 주장과 슬러그혼 교수님께 말포이 양의 이름을 특별히 말씀드려 두었습니다. 이제 두 분을 직접 찾아가 뵈어도 좋을 거예요!"
+      },
+      {
+        "cmd": "wait_for_dialog_touch"
+      },
+      {
+        "cmd": "set_dialog",
+        "name": "카리나 말포이",
+        "mug": "karina_smile",
+        "text": "후훗, 당연한 평가지만 고맙게 받을게요. 봤지, 포터? 드디어 말단 반장을 넘어 실세들과 줄이 닿았어!"
+      },
+      {
+        "cmd": "wait_for_dialog_touch"
+      },
+      {
+        "cmd": "set_var",
+        "var": "eval_social",
+        "val": "eval_social + 5"
+      },
+      {
+        "cmd": "set_var",
+        "var": "visit_captain_unlocked",
+        "val": 1
+      },
+      {
+        "cmd": "set_var",
+        "var": "visit_slughorn_unlocked",
+        "val": 1
+      },
+      {
+        "cmd": "close_modal_slide"
+      },
+      {
+        "cmd": "hide_dialog"
+      },
+      {
+        "cmd": "set_var",
+        "var": "fired_visit_prefect_3",
+        "val": 1
+      },
+      {
+        "cmd": "run",
+        "trigger_id": "set_idle"
+      }
+    ]
+  },
+  {
+    "id": "visit_captain_1",
+    "action": [
+      {
+        "cmd": "run_if",
+        "condition": "visit_captain_unlocked != 1",
+        "trigger_id_true": "visit_locked_generic",
+        "trigger_id_false": "visit_captain_1_main"
+      }
+    ]
+  },
+  {
+    "id": "visit_captain_1_main",
+    "action": [
+      {
+        "cmd": "hide_control"
+      },
+      {
+        "cmd": "set_background",
+        "background": "classroom"
+      },
+      {
+        "cmd": "set_system_var",
+        "var": "_mood",
+        "val": "'neutral'"
+      },
+      {
+        "cmd": "hide_stand"
+      },
+      {
+        "cmd": "show_hub"
+      },
+      {
+        "cmd": "set_slide",
+        "slide": "ev_visit_captain_tactics",
+        "comment": "퀴디치 라커룸 작전 회의실. 움직이는 분필 말들이 그려진 전술 칠판 앞에서 팔짱을 낀 퀴디치 주장과 날카로운 눈빛으로 포메이션을 짚어내는 카리나와 해리."
+      },
+      {
+        "cmd": "open_modal_slide"
+      },
+      {
+        "cmd": "show_dialog"
+      },
+      {
+        "cmd": "set_dialog",
+        "name": "퀴디치 주장",
+        "mug": "captain_01",
+        "text": "반장 녀석이 침이 마르게 칭찬하던 후배가 너냐? 여긴 말만 번지르르한 귀족 아가씨가 올 곳이 못 돼. 자, 이 전술판 봐라. 상대 수비가 투 블록으로 잠갔을 때 너라면 어떻게 뚫을 거지?"
+      },
+      {
+        "cmd": "wait_for_dialog_touch"
+      },
+      {
+        "cmd": "add_dialog_button",
+        "text": "양 측면 추격꾼 총공세 진형",
+        "trigger_id": "visit_captain_1_attack"
+      },
+      {
+        "cmd": "add_dialog_button",
+        "text": "블러저 압박 후 역습 카운터",
+        "trigger_id": "visit_captain_1_counter"
+      }
+    ]
+  },
+  {
+    "id": "visit_captain_1_attack",
+    "action": [
+      {
+        "cmd": "show_dialog"
+      },
+      {
+        "cmd": "set_dialog",
+        "name": "카리나 말포이",
+        "mug": "karina_default",
+        "text": "수비를 왜 정면에서 뚫어요? 양 날개를 끝까지 벌려 파수꾼 시야를 찢어놓고, 그 틈에 시커인 제가 수직 강하로 스니치 싸움을 거는 게 정석이죠!"
+      },
+      {
+        "cmd": "wait_for_dialog_touch"
+      },
+      {
+        "cmd": "set_dialog",
+        "name": "퀴디치 주장",
+        "mug": "captain_01",
+        "text": "크하하! 배포 한 번 마음에 드는군! 말포이 핏줄에 저런 승부사 기질이 숨어 있었나!"
+      },
+      {
+        "cmd": "wait_for_dialog_touch"
+      },
+      {
+        "cmd": "set_var",
+        "var": "eval_duel",
+        "val": "eval_duel + 5"
+      },
+      {
+        "cmd": "set_var",
+        "var": "fav_captain",
+        "val": "fav_captain + 10"
+      },
+      {
+        "cmd": "set_system_var",
+        "var": "_cha",
+        "val": "_cha + 3"
+      },
+      {
+        "cmd": "run",
+        "trigger_id": "visit_captain_1_end"
+      }
+    ]
+  },
+  {
+    "id": "visit_captain_1_counter",
+    "action": [
+      {
+        "cmd": "show_dialog"
+      },
+      {
+        "cmd": "set_dialog",
+        "name": "카리나 말포이",
+        "mug": "karina_default",
+        "text": "상대가 잠그면 조급해할 필요 없어요. 점유율을 내주는 척 끌어낸 뒤 몰이꾼의 블러저 한 방으로 공수 전환 속도를 높이는 게 체력 소모도 적고 확실하죠."
+      },
+      {
+        "cmd": "wait_for_dialog_touch"
+      },
+      {
+        "cmd": "set_dialog",
+        "name": "퀴디치 주장",
+        "mug": "captain_01",
+        "text": "호오, 뒤에 서 있는 저 안경 쓴 서기 녀석이랑 같이 짠 거냐? 아주 영리한 매니지먼트군!"
+      },
+      {
+        "cmd": "wait_for_dialog_touch"
+      },
+      {
+        "cmd": "set_var",
+        "var": "eval_duel",
+        "val": "eval_duel + 5"
+      },
+      {
+        "cmd": "set_var",
+        "var": "fav_captain",
+        "val": "fav_captain + 10"
+      },
+      {
+        "cmd": "set_system_var",
+        "var": "_int",
+        "val": "_int + 3"
+      },
+      {
+        "cmd": "run",
+        "trigger_id": "visit_captain_1_end"
+      }
+    ]
+  },
+  {
+    "id": "visit_captain_1_end",
+    "action": [
+      {
+        "cmd": "close_modal_slide"
+      },
+      {
+        "cmd": "hide_dialog"
+      },
+      {
+        "cmd": "set_var",
+        "var": "fired_visit_captain_1",
+        "val": 1
+      },
+      {
+        "cmd": "run",
+        "trigger_id": "set_idle"
+      }
+    ]
+  },
+  {
+    "id": "visit_captain_2",
+    "action": [
+      {
+        "cmd": "run_if",
+        "condition": "fav_captain < 40",
+        "trigger_id_true": "visit_locked_generic",
+        "trigger_id_false": "visit_captain_2_main"
+      }
+    ]
+  },
+  {
+    "id": "visit_captain_2_main",
+    "action": [
+      {
+        "cmd": "hide_control"
+      },
+      {
+        "cmd": "set_background",
+        "background": "classroom"
+      },
+      {
+        "cmd": "set_system_var",
+        "var": "_mood",
+        "val": "'smile'"
+      },
+      {
+        "cmd": "hide_stand"
+      },
+      {
+        "cmd": "show_hub"
+      },
+      {
+        "cmd": "set_slide",
+        "slide": "ev_visit_captain_scout",
+        "comment": "퀴디치 주장이 은밀하게 작성한 상대 팀 전력 및 주전 피로도 분석 양피지를 테이블 위에 펼쳐 보이며 카리나와 해리에게 건네는 장면."
+      },
+      {
+        "cmd": "open_modal_slide"
+      },
+      {
+        "cmd": "show_dialog"
+      },
+      {
+        "cmd": "set_dialog",
+        "name": "퀴디치 주장",
+        "mug": "captain_01",
+        "text": "이봐 말포이, 포터. 다음 달 빅매치를 앞두고 내가 새벽마다 상대 팀 훈련장을 염탐해서 뽑아낸 주전 피로도 분석표다. 이걸 참고해서 로테이션을 돌리면 우리 선수들 부상 위험이 확 줄어들 거야!"
+      },
+      {
+        "cmd": "wait_for_dialog_touch"
+      },
+      {
+        "cmd": "set_dialog",
+        "name": "카리나 말포이",
+        "mug": "karina_smile",
+        "text": "어머, 주장 선배도 가끔은 머리를 쓸 줄 아시네요! 포터, 당장 우리 FM 전술 보드에 이 데이터 반영해!"
+      },
+      {
+        "cmd": "wait_for_dialog_touch"
+      },
+      {
+        "cmd": "set_var",
+        "var": "quid_scout_buff",
+        "val": 1
+      },
+      {
+        "cmd": "close_modal_slide"
+      },
+      {
+        "cmd": "hide_dialog"
+      },
+      {
+        "cmd": "set_var",
+        "var": "fired_visit_captain_2",
+        "val": 1
+      },
+      {
+        "cmd": "run",
+        "trigger_id": "set_idle"
+      }
+    ]
+  },
+  {
+    "id": "visit_captain_3",
+    "action": [
+      {
+        "cmd": "run_if",
+        "condition": "_grade < 5 || fav_captain < 80 || quididch_cup_wins < 1",
+        "trigger_id_true": "visit_locked_generic",
+        "trigger_id_false": "visit_captain_3_main"
+      }
+    ]
+  },
+  {
+    "id": "visit_captain_3_main",
+    "action": [
+      {
+        "cmd": "hide_control"
+      },
+      {
+        "cmd": "set_background",
+        "background": "classroom"
+      },
+      {
+        "cmd": "set_system_var",
+        "var": "_mood",
+        "val": "'smile'"
+      },
+      {
+        "cmd": "hide_stand"
+      },
+      {
+        "cmd": "show_hub"
+      },
+      {
+        "cmd": "set_slide",
+        "slide": "ev_visit_captain_badge",
+        "comment": "석양이 비치는 퀴디치 구장 관중석 앞. 졸업반 주장이 차기 주장의 상징인 은빛 휘장을 카리나에게 물려주며 든든하게 어깨를 두드리는 모습."
+      },
+      {
+        "cmd": "open_modal_slide"
+      },
+      {
+        "cmd": "show_dialog"
+      },
+      {
+        "cmd": "set_dialog",
+        "name": "퀴디치 주장",
+        "mug": "captain_01",
+        "text": "말포이, 솔직히 처음엔 네가 가문 배경만 믿고 거들먹거리는 줄 알았다. 하지만 피치 위에서 몸을 사리지 않는 네 비행을 보며 생각이 완전히 바뀌었어. 내 뒤를 이어 팀을 이끌 차기 주장감은 너뿐이다. 맥고나걸 부교장 선생님께도 널 정식으로 추천해 두었어."
+      },
+      {
+        "cmd": "wait_for_dialog_touch"
+      },
+      {
+        "cmd": "set_dialog",
+        "name": "카리나 말포이",
+        "mug": "karina_smile",
+        "text": "…흥, 빈말이라도 기분은 나쁘지 않네요. 선배가 닦아놓은 우승 깃발, 내 손으로 더 높이 걸어줄게요!"
+      },
+      {
+        "cmd": "wait_for_dialog_touch"
+      },
+      {
+        "cmd": "set_var",
+        "var": "eval_duel",
+        "val": "eval_duel + 15"
+      },
+      {
+        "cmd": "set_var",
+        "var": "net_dorm",
+        "val": "net_dorm + 15"
+      },
+      {
+        "cmd": "set_system_var",
+        "var": "_cha",
+        "val": "_cha + 5"
+      },
+      {
+        "cmd": "set_var",
+        "var": "visit_mcgonagall_unlocked",
+        "val": 1
+      },
+      {
+        "cmd": "close_modal_slide"
+      },
+      {
+        "cmd": "hide_dialog"
+      },
+      {
+        "cmd": "set_var",
+        "var": "fired_visit_captain_3",
+        "val": 1
+      },
+      {
+        "cmd": "run",
+        "trigger_id": "set_idle"
+      }
+    ]
+  },
+  {
+    "id": "visit_slughorn_1",
+    "action": [
+      {
+        "cmd": "run_if",
+        "condition": "visit_slughorn_unlocked != 1",
+        "trigger_id_true": "visit_locked_generic",
+        "trigger_id_false": "visit_slughorn_1_main"
+      }
+    ]
+  },
+  {
+    "id": "visit_slughorn_1_main",
+    "action": [
+      {
+        "cmd": "hide_control"
+      },
+      {
+        "cmd": "set_background",
+        "background": "office"
+      },
+      {
+        "cmd": "set_system_var",
+        "var": "_mood",
+        "val": "'neutral'"
+      },
+      {
+        "cmd": "hide_stand"
+      },
+      {
+        "cmd": "show_hub"
+      },
+      {
+        "cmd": "set_slide",
+        "slide": "ev_visit_slughorn_salon",
+        "comment": "벨벳 휘장과 크리스털 램프로 호화롭게 꾸며진 호레이스 슬러그혼 교수의 살롱 다과회. 설탕 절임 파인애플과 찻잔이 놓인 원탁에서 푸근하게 웃는 슬러그혼과 우아하게 마주 앉은 카리나, 그 뒤를 지키는 해리."
+      },
+      {
+        "cmd": "open_modal_slide"
+      },
+      {
+        "cmd": "show_dialog"
+      },
+      {
+        "cmd": "set_dialog",
+        "name": "슬러그혼 교수",
+        "mug": "slughorn_01",
+        "text": "오호호! 어서 오게나, 카리나 양! 자네 조부인 아브락사스 말포이와도 막역한 사이였지만, 손녀 역시 멀리서도 빛이 나는구먼! 그래, 옆에 있는 조용한 소년은 그 유명한 해리 포터 군 아닌가! 두 사람이 한 방을 쓰며 주종 계약을 맺었다지?"
+      },
+      {
+        "cmd": "wait_for_dialog_touch"
+      },
+      {
+        "cmd": "add_dialog_button",
+        "text": "가문의 사교계 영향력을 과시 (카리스마)",
+        "trigger_id": "visit_slughorn_1_charisma"
+      },
+      {
+        "cmd": "add_dialog_button",
+        "text": "마법약학 이론 지식을 어필 (지력)",
+        "trigger_id": "visit_slughorn_1_intellect"
+      }
+    ]
+  },
+  {
+    "id": "visit_slughorn_1_charisma",
+    "action": [
+      {
+        "cmd": "show_dialog"
+      },
+      {
+        "cmd": "set_dialog",
+        "name": "카리나 말포이",
+        "mug": "karina_default",
+        "text": "초대해 주셔서 감사해요, 교수님. 아버지께서도 늘 교수님의 탁월한 인재 감별안 이야기를 하셨답니다. 이 자리에 모인 미래의 거물들과 좋은 인연을 맺고 싶군요."
+      },
+      {
+        "cmd": "wait_for_dialog_touch"
+      },
+      {
+        "cmd": "set_dialog",
+        "name": "슬러그혼 교수",
+        "mug": "slughorn_01",
+        "text": "허허허! 역시 말포이 가문의 핏줄이야! 그 당당한 카리스마, 내 컬렉션의 보석이 될 자격이 충분하네!"
+      },
+      {
+        "cmd": "wait_for_dialog_touch"
+      },
+      {
+        "cmd": "set_var",
+        "var": "eval_social",
+        "val": "eval_social + 10"
+      },
+      {
+        "cmd": "set_var",
+        "var": "net_slughorn",
+        "val": "net_slughorn + 15"
+      },
+      {
+        "cmd": "set_system_var",
+        "var": "_cha",
+        "val": "_cha + 5"
+      },
+      {
+        "cmd": "run",
+        "trigger_id": "visit_slughorn_1_end"
+      }
+    ]
+  },
+  {
+    "id": "visit_slughorn_1_intellect",
+    "action": [
+      {
+        "cmd": "show_dialog"
+      },
+      {
+        "cmd": "set_dialog",
+        "name": "카리나 말포이",
+        "mug": "karina_default",
+        "text": "교수님께서 최근 집필하신 문스톤 분말의 정제 수율 논문을 감명 깊게 읽었어요. 교반 시계 방향을 일곱 번에서 다섯 번으로 줄였을 때의 마력 안정성이 정말 놀랍더군요."
+      },
+      {
+        "cmd": "wait_for_dialog_touch"
+      },
+      {
+        "cmd": "set_dialog",
+        "name": "슬러그혼 교수",
+        "mug": "slughorn_01",
+        "text": "세상에나! 학부생 수준에서 그 미세한 차이를 간파하다니! 자네 지력은 가히 천재적이야!"
+      },
+      {
+        "cmd": "wait_for_dialog_touch"
+      },
+      {
+        "cmd": "set_var",
+        "var": "eval_social",
+        "val": "eval_social + 10"
+      },
+      {
+        "cmd": "set_var",
+        "var": "net_slughorn",
+        "val": "net_slughorn + 15"
+      },
+      {
+        "cmd": "set_system_var",
+        "var": "_int",
+        "val": "_int + 5"
+      },
+      {
+        "cmd": "run",
+        "trigger_id": "visit_slughorn_1_end"
+      }
+    ]
+  },
+  {
+    "id": "visit_slughorn_1_end",
+    "action": [
+      {
+        "cmd": "close_modal_slide"
+      },
+      {
+        "cmd": "hide_dialog"
+      },
+      {
+        "cmd": "set_var",
+        "var": "fired_visit_slughorn_1",
+        "val": 1
+      },
+      {
+        "cmd": "run",
+        "trigger_id": "set_idle"
+      }
+    ]
+  },
+  {
+    "id": "visit_slughorn_2",
+    "action": [
+      {
+        "cmd": "run_if",
+        "condition": "net_slughorn < 40",
+        "trigger_id_true": "visit_locked_generic",
+        "trigger_id_false": "visit_slughorn_2_main"
+      }
+    ]
+  },
+  {
+    "id": "visit_slughorn_2_main",
+    "action": [
+      {
+        "cmd": "hide_control"
+      },
+      {
+        "cmd": "set_background",
+        "background": "office"
+      },
+      {
+        "cmd": "set_system_var",
+        "var": "_mood",
+        "val": "'smile'"
+      },
+      {
+        "cmd": "hide_stand"
+      },
+      {
+        "cmd": "show_hub"
+      },
+      {
+        "cmd": "set_slide",
+        "slide": "ev_visit_slughorn_felix",
+        "comment": "슬러그혼 교수가 녹아내린 순금처럼 영롱하게 빛나는 초소형 유리 약병(펠릭스 펠리시스)을 카리나의 손바닥 위에 건네주는 클로즈업 장면."
+      },
+      {
+        "cmd": "open_modal_slide"
+      },
+      {
+        "cmd": "show_dialog"
+      },
+      {
+        "cmd": "set_dialog",
+        "name": "슬러그혼 교수",
+        "mug": "slughorn_01",
+        "text": "자네가 요즘 결투 클럽과 탐험에서도 두각을 나타낸다고 들었네. 내가 특별히 아끼는 제자에게만 나눠주는 '행운의 물약' 시제품 한 방울일세. 결정적인 순간에 행운의 여신이 자네 덱을 도와줄 거야!"
+      },
+      {
+        "cmd": "wait_for_dialog_touch"
+      },
+      {
+        "cmd": "set_dialog",
+        "name": "카리나 말포이",
+        "mug": "karina_smile",
+        "text": "어머, 펠릭스 펠리시스 원액이잖아요! 고맙게 쓰겠어요, 교수님. 포터, 다음 토너먼트나 보스전 갈 때 잊지 말고 챙겨!"
+      },
+      {
+        "cmd": "wait_for_dialog_touch"
+      },
+      {
+        "cmd": "add_item",
+        "item": "felix_felicis_drop",
+        "tab": "relic"
+      },
+      {
+        "cmd": "close_modal_slide"
+      },
+      {
+        "cmd": "hide_dialog"
+      },
+      {
+        "cmd": "set_var",
+        "var": "fired_visit_slughorn_2",
+        "val": 1
+      },
+      {
+        "cmd": "run",
+        "trigger_id": "set_idle"
+      }
+    ]
+  },
+  {
+    "id": "visit_slughorn_3",
+    "action": [
+      {
+        "cmd": "run_if",
+        "condition": "net_slughorn < 70",
+        "trigger_id_true": "visit_locked_generic",
+        "trigger_id_false": "visit_slughorn_3_main"
+      }
+    ]
+  },
+  {
+    "id": "visit_slughorn_3_main",
+    "action": [
+      {
+        "cmd": "hide_control"
+      },
+      {
+        "cmd": "set_background",
+        "background": "office"
+      },
+      {
+        "cmd": "set_system_var",
+        "var": "_mood",
+        "val": "'smile'"
+      },
+      {
+        "cmd": "hide_stand"
+      },
+      {
+        "cmd": "show_hub"
+      },
+      {
+        "cmd": "set_slide",
+        "slide": "ev_visit_slughorn_letter",
+        "comment": "초록색 리본과 금박 밀랍 인장으로 봉인된 마법부 고위층 추천 친서를 들고 환하게 미소 짓는 카리나와 흐뭇하게 바라보는 슬러그혼 교수."
+      },
+      {
+        "cmd": "open_modal_slide"
+      },
+      {
+        "cmd": "show_dialog"
+      },
+      {
+        "cmd": "set_dialog",
+        "name": "슬러그혼 교수",
+        "mug": "slughorn_01",
+        "text": "카리나 양, 자네의 그릇은 이제 학교 울타리 안에만 머물기엔 너무 커졌어. 마법부 법집행부와 국제협력부에 있는 내 옛 제자들에게 자네를 극찬하는 친서를 보냈네. 방학이나 외출 때 언제든 찾아가 보게나!"
+      },
+      {
+        "cmd": "wait_for_dialog_touch"
+      },
+      {
+        "cmd": "set_dialog",
+        "name": "카리나 말포이",
+        "mug": "karina_smile",
+        "text": "마법부 핵심 라인과의 직통 다리라니… 역시 슬러그 클럽에 공들인 보람이 있네! 수고했어, 서기!"
+      },
+      {
+        "cmd": "wait_for_dialog_touch"
+      },
+      {
+        "cmd": "set_var",
+        "var": "eval_social",
+        "val": "eval_social + 15"
+      },
+      {
+        "cmd": "set_var",
+        "var": "net_ministry",
+        "val": "net_ministry + 10"
+      },
+      {
+        "cmd": "set_var",
+        "var": "visit_official_unlocked",
+        "val": 1
+      },
+      {
+        "cmd": "close_modal_slide"
+      },
+      {
+        "cmd": "hide_dialog"
+      },
+      {
+        "cmd": "set_var",
+        "var": "fired_visit_slughorn_3",
+        "val": 1
+      },
+      {
+        "cmd": "run",
+        "trigger_id": "set_idle"
+      }
+    ]
+  },
+  {
+    "id": "visit_snape_1",
+    "action": [
+      {
+        "cmd": "run_if",
+        "condition": "eval_magic < 100",
+        "trigger_id_true": "visit_locked_generic",
+        "trigger_id_false": "visit_snape_1_main"
+      }
+    ]
+  },
+  {
+    "id": "visit_snape_1_main",
+    "action": [
+      {
+        "cmd": "hide_control"
+      },
+      {
+        "cmd": "set_background",
+        "background": "classroom"
+      },
+      {
+        "cmd": "set_system_var",
+        "var": "_mood",
+        "val": "'neutral'"
+      },
+      {
+        "cmd": "hide_stand"
+      },
+      {
+        "cmd": "show_hub"
+      },
+      {
+        "cmd": "set_slide",
+        "slide": "ev_visit_snape_office",
+        "comment": "수백 개의 유리 표본병이 어두운 벽면을 가득 채운 지하 마법약 개인 연구실. 검은 망토 자락을 드리운 스네이프 교수가 싸늘한 눈빛으로 카리나와 그 뒤의 해리 포터를 내려다보는 장면."
+      },
+      {
+        "cmd": "open_modal_slide"
+      },
+      {
+        "cmd": "show_dialog"
+      },
+      {
+        "cmd": "set_dialog",
+        "name": "스네이프 교수",
+        "mug": "snape_01",
+        "text": "…내 개인 연구실 문을 두드린 간 큰 학생이 누군가 했더니, 루시우스의 딸이로군. 그리고 그 뒤에 그림자처럼 붙어 서 있는 건… 거만하기 짝이 없는 포터인가. 내 귀한 시간을 빼앗은 이유가 실없는 잡담이라면 기숙사 감점부터 먹이겠다."
+      },
+      {
+        "cmd": "wait_for_dialog_touch"
+      },
+      {
+        "cmd": "add_dialog_button",
+        "text": "해리를 핑계 삼아 불평한다",
+        "trigger_id": "visit_snape_1_complain"
+      },
+      {
+        "cmd": "add_dialog_button",
+        "text": "오직 마법약·주문 실력으로 대화 (마력·지력)",
+        "trigger_id": "visit_snape_1_skill"
+      }
+    ]
+  },
+  {
+    "id": "visit_snape_1_complain",
+    "action": [
+      {
+        "cmd": "set_system_var",
+        "var": "_mood",
+        "val": "'angry'"
+      },
+      {
+        "cmd": "show_dialog"
+      },
+      {
+        "cmd": "set_dialog",
+        "name": "카리나 말포이",
+        "mug": "karina_angry",
+        "text": "흥, 교수님 말씀대로 이 무능한 서기 녀석이 제 시중을 얼마나 답답하게 드는지 하소연이라도 하고 싶을 지경이에요! 슬리데린 사감으로서 이 그리핀도르 서기 기강 좀 잡아주세요!"
+      },
+      {
+        "cmd": "wait_for_dialog_touch"
+      },
+      {
+        "cmd": "set_dialog",
+        "name": "스네이프 교수",
+        "mug": "snape_01",
+        "text": "…포터가 말포이 가문의 가방모찌 노릇을 하는 꼴이라니, 올해 본 풍경 중 가장 볼만하군. 허나 사적인 투정은 방에 돌아가서 해라."
+      },
+      {
+        "cmd": "wait_for_dialog_touch"
+      },
+      {
+        "cmd": "set_var",
+        "var": "fav_snape",
+        "val": "fav_snape + 5"
+      },
+      {
+        "cmd": "set_system_var",
+        "var": "_stress",
+        "val": "_stress + 5"
+      },
+      {
+        "cmd": "run",
+        "trigger_id": "visit_snape_1_end"
+      }
+    ]
+  },
+  {
+    "id": "visit_snape_1_skill",
+    "action": [
+      {
+        "cmd": "show_dialog"
+      },
+      {
+        "cmd": "set_dialog",
+        "name": "카리나 말포이",
+        "mug": "karina_default",
+        "text": "잡담하러 온 게 아니에요, 교수님. 어제 실습한 투구꽃 추출물의 마력 응축비를 높이는 역설계 공식을 정리해 왔어요. 제 가설이 맞는지 검토해 주시겠어요?"
+      },
+      {
+        "cmd": "wait_for_dialog_touch"
+      },
+      {
+        "cmd": "set_dialog",
+        "name": "스네이프 교수",
+        "mug": "snape_01",
+        "text": "…제법이군. 아버지의 후광에만 기대는 온실 속 화초는 아니었던 모양이다. 좋다, 다음 주에도 연구 결과를 가져와 봐라."
+      },
+      {
+        "cmd": "wait_for_dialog_touch"
+      },
+      {
+        "cmd": "set_var",
+        "var": "fav_snape",
+        "val": "fav_snape + 15"
+      },
+      {
+        "cmd": "set_var",
+        "var": "eval_magic",
+        "val": "eval_magic + 5"
+      },
+      {
+        "cmd": "set_system_var",
+        "var": "_mag",
+        "val": "_mag + 5"
+      },
+      {
+        "cmd": "run",
+        "trigger_id": "visit_snape_1_end"
+      }
+    ]
+  },
+  {
+    "id": "visit_snape_1_end",
+    "action": [
+      {
+        "cmd": "close_modal_slide"
+      },
+      {
+        "cmd": "hide_dialog"
+      },
+      {
+        "cmd": "set_var",
+        "var": "fired_visit_snape_1",
+        "val": 1
+      },
+      {
+        "cmd": "run",
+        "trigger_id": "set_idle"
+      }
+    ]
+  },
+  {
+    "id": "visit_snape_2",
+    "action": [
+      {
+        "cmd": "run_if",
+        "condition": "fav_snape < 50",
+        "trigger_id_true": "visit_locked_generic",
+        "trigger_id_false": "visit_snape_2_main"
+      }
+    ]
+  },
+  {
+    "id": "visit_snape_2_main",
+    "action": [
+      {
+        "cmd": "hide_control"
+      },
+      {
+        "cmd": "set_background",
+        "background": "classroom"
+      },
+      {
+        "cmd": "set_system_var",
+        "var": "_mood",
+        "val": "'neutral'"
+      },
+      {
+        "cmd": "hide_stand"
+      },
+      {
+        "cmd": "show_hub"
+      },
+      {
+        "cmd": "set_slide",
+        "slide": "ev_visit_snape_spellcard",
+        "comment": "푸른 증기가 피어오르는 은제 가마솥 옆에서 스네이프 교수가 빽빽한 친필 주석이 적힌 낡은 비전 주문 카드를 카리나에게 건네주는 긴장감 어린 순간."
+      },
+      {
+        "cmd": "open_modal_slide"
+      },
+      {
+        "cmd": "show_dialog"
+      },
+      {
+        "cmd": "set_dialog",
+        "name": "스네이프 교수",
+        "mug": "snape_01",
+        "text": "거기 현무암 가루는 반 스푼만 넣어라, 말포이. 조금만 손이 떨려도 연구실 전체가 날아갈 테니. …흠, 호흡이 흔들리지 않는군. 조교 노릇을 한 대가로 내가 학창 시절 고안했던 비전 주문 공식을 하나 넘겨주지. 어설프게 휘두르다 피 보지 마라."
+      },
+      {
+        "cmd": "wait_for_dialog_touch"
+      },
+      {
+        "cmd": "set_system_var",
+        "var": "_mood",
+        "val": "'smile'"
+      },
+      {
+        "cmd": "set_dialog",
+        "name": "카리나 말포이",
+        "mug": "karina_smile",
+        "text": "이 날카로운 마력 구조는… 시중 마법서에선 본 적 없는 고효율 카드잖아요! 소중히 제 덱에 넣을게요, 교수님!"
+      },
+      {
+        "cmd": "wait_for_dialog_touch"
+      },
+      {
+        "cmd": "add_item",
+        "item": "sectumsempra_card",
+        "tab": "magic"
+      },
+      {
+        "cmd": "set_var",
+        "var": "snape_spell_card",
+        "val": 1
+      },
+      {
+        "cmd": "close_modal_slide"
+      },
+      {
+        "cmd": "hide_dialog"
+      },
+      {
+        "cmd": "set_var",
+        "var": "fired_visit_snape_2",
+        "val": 1
+      },
+      {
+        "cmd": "run_if",
+        "condition": "claimed_sectum != 1",
+        "trigger_id_true": "sys_grant_sectum"
+      },
+      {
+        "cmd": "run",
+        "trigger_id": "set_idle"
+      }
+    ]
+  },
+  {
+    "id": "visit_snape_3",
+    "action": [
+      {
+        "cmd": "run_if",
+        "condition": "fav_snape < 90 || eval_magic < 300",
+        "trigger_id_true": "visit_locked_generic",
+        "trigger_id_false": "visit_snape_3_main"
+      }
+    ]
+  },
+  {
+    "id": "visit_snape_3_main",
+    "action": [
+      {
+        "cmd": "hide_control"
+      },
+      {
+        "cmd": "set_background",
+        "background": "classroom"
+      },
+      {
+        "cmd": "set_system_var",
+        "var": "_mood",
+        "val": "'neutral'"
+      },
+      {
+        "cmd": "hide_stand"
+      },
+      {
+        "cmd": "show_hub"
+      },
+      {
+        "cmd": "set_slide",
+        "slide": "ev_visit_snape_acknowledge",
+        "comment": "지하 연구실 촛불 아래에서 스네이프 교수가 처음으로 스승다운 진중한 눈빛으로 카리나의 마력을 인정하고 해리에게 당부를 남기는 장면."
+      },
+      {
+        "cmd": "open_modal_slide"
+      },
+      {
+        "cmd": "show_dialog"
+      },
+      {
+        "cmd": "set_dialog",
+        "name": "스네이프 교수",
+        "mug": "snape_01",
+        "text": "…더 이상 내 연구실에서 네게 기초를 가르칠 건 없다, 카리나. 네 마력 제어력은 이미 졸업생 오러 수준을 넘어섰어."
+      },
+      {
+        "cmd": "wait_for_dialog_touch"
+      },
+      {
+        "cmd": "set_dialog",
+        "name": "스네이프 교수",
+        "mug": "snape_01",
+        "text": "교장 영감이 최근 너희 두 사람을 유심히 지켜보고 있더군. 가고일 석상 앞에서 '산성 사탕'이라고 대라. …포터, 옆에서 저 아이가 어리석은 길로 빠지지 않게 똑바로 보좌해라."
+      },
+      {
+        "cmd": "wait_for_dialog_touch"
+      },
+      {
+        "cmd": "set_system_var",
+        "var": "_mood",
+        "val": "'smile'"
+      },
+      {
+        "cmd": "set_dialog",
+        "name": "카리나 말포이",
+        "mug": "karina_smile",
+        "text": "스네이프 교수님 입에서 저런 극찬이 나오다니… 포터, 우리 방금 호그와트 최대 난관을 넘은 거 맞지?"
+      },
+      {
+        "cmd": "wait_for_dialog_touch"
+      },
+      {
+        "cmd": "set_system_var",
+        "var": "_mag",
+        "val": "_mag + 15"
+      },
+      {
+        "cmd": "set_var",
+        "var": "eval_magic",
+        "val": "eval_magic + 20"
+      },
+      {
+        "cmd": "set_var",
+        "var": "visit_dumbledore_unlocked",
+        "val": 1
+      },
+      {
+        "cmd": "close_modal_slide"
+      },
+      {
+        "cmd": "hide_dialog"
+      },
+      {
+        "cmd": "set_var",
+        "var": "fired_visit_snape_3",
+        "val": 1
+      },
+      {
+        "cmd": "run",
+        "trigger_id": "set_idle"
+      }
+    ]
+  },
+  {
+    "id": "visit_mcgonagall_1",
+    "action": [
+      {
+        "cmd": "run_if",
+        "condition": "visit_mcgonagall_unlocked != 1 && _int < 65",
+        "trigger_id_true": "visit_locked_generic",
+        "trigger_id_false": "visit_mcgonagall_1_main"
+      }
+    ]
+  },
+  {
+    "id": "visit_mcgonagall_1_main",
+    "action": [
+      {
+        "cmd": "hide_control"
+      },
+      {
+        "cmd": "set_background",
+        "background": "office"
+      },
+      {
+        "cmd": "set_system_var",
+        "var": "_mood",
+        "val": "'neutral'"
+      },
+      {
+        "cmd": "hide_stand"
+      },
+      {
+        "cmd": "show_hub"
+      },
+      {
+        "cmd": "set_slide",
+        "slide": "ev_visit_mcgonagall_tea",
+        "comment": "벽난로가 타오르는 부교장 집무실. 체크무늬 비스킷 틴케이스와 홍차 세트를 내어주며 온화하게 미소 짓는 맥고나걸 교수와 바른 자세로 앉은 카리나와 해리."
+      },
+      {
+        "cmd": "open_modal_slide"
+      },
+      {
+        "cmd": "show_dialog"
+      },
+      {
+        "cmd": "set_dialog",
+        "name": "맥고나걸 교수",
+        "mug": "mcgonagall_01",
+        "text": "들어오렴, 말포이 양, 포터 군. 비스킷 하나씩 들겠니? 변신술처럼 정교한 마법일수록 시전자의 올곧은 마음가짐과 절도 있는 예절에서 위력이 나온단다. 두 사람이 기숙사는 달라도 서로 모자란 부분을 훌륭히 채워주고 있다는 소식을 들었어."
+      },
+      {
+        "cmd": "wait_for_dialog_touch"
+      },
+      {
+        "cmd": "set_dialog",
+        "name": "카리나 말포이",
+        "mug": "karina_default",
+        "text": "과찬이세요, 부교장 선생님. 제가 워낙 완벽주의자라 이 서기 녀석을 조금 엄격하게 굴리고 있을 뿐인걸요."
+      },
+      {
+        "cmd": "wait_for_dialog_touch"
+      },
+      {
+        "cmd": "set_system_var",
+        "var": "_int",
+        "val": "_int + 5"
+      },
+      {
+        "cmd": "set_system_var",
+        "var": "_mag",
+        "val": "_mag + 5"
+      },
+      {
+        "cmd": "set_system_var",
+        "var": "_mor",
+        "val": "_mor + 5"
+      },
+      {
+        "cmd": "set_var",
+        "var": "fav_mcgonagall",
+        "val": "fav_mcgonagall + 10"
+      },
+      {
+        "cmd": "close_modal_slide"
+      },
+      {
+        "cmd": "hide_dialog"
+      },
+      {
+        "cmd": "set_var",
+        "var": "fired_visit_mcgonagall_1",
+        "val": 1
+      },
+      {
+        "cmd": "run",
+        "trigger_id": "set_idle"
+      }
+    ]
+  },
+  {
+    "id": "visit_mcgonagall_2",
+    "action": [
+      {
+        "cmd": "run_if",
+        "condition": "fav_mcgonagall < 50",
+        "trigger_id_true": "visit_locked_generic",
+        "trigger_id_false": "visit_mcgonagall_2_main"
+      }
+    ]
+  },
+  {
+    "id": "visit_mcgonagall_2_main",
+    "action": [
+      {
+        "cmd": "hide_control"
+      },
+      {
+        "cmd": "set_background",
+        "background": "office"
+      },
+      {
+        "cmd": "set_system_var",
+        "var": "_mood",
+        "val": "'neutral'"
+      },
+      {
+        "cmd": "hide_stand"
+      },
+      {
+        "cmd": "show_hub"
+      },
+      {
+        "cmd": "set_slide",
+        "slide": "ev_visit_mcgonagall_question",
+        "comment": "맥고나걸 교수의 책상 앞에서 눈을 가늘게 뜨고 중립구역 창고 배정의 진실을 따져 묻는 카리나와, 찻잔 뒤로 살짝 시선을 피하며 미소 짓는 맥고나걸 교수."
+      },
+      {
+        "cmd": "open_modal_slide"
+      },
+      {
+        "cmd": "show_dialog"
+      },
+      {
+        "cmd": "set_dialog",
+        "name": "카리나 말포이",
+        "mug": "karina_default",
+        "text": "선생님, 오늘만큼은 솔직히 말씀해 주세요. 천 년 된 마법의 성 호그와트에서 유독 저희 학년 때만 방이 모자라 중립 창고를 내주셨다는 거… 지금 생각해도 앞뒤가 안 맞잖아요!"
+      },
+      {
+        "cmd": "wait_for_dialog_touch"
+      },
+      {
+        "cmd": "add_dialog_button",
+        "text": "왜 둘을 창고에 묶었는지 집요하게 캐묻는다",
+        "trigger_id": "visit_mcgonagall_2_press"
+      },
+      {
+        "cmd": "add_dialog_button",
+        "text": "이제는 그 방이 제일 편하다고 당당히 말한다",
+        "trigger_id": "visit_mcgonagall_2_proud"
+      }
+    ]
+  },
+  {
+    "id": "visit_mcgonagall_2_press",
+    "action": [
+      {
+        "cmd": "show_dialog"
+      },
+      {
+        "cmd": "set_dialog",
+        "name": "맥고나걸 교수",
+        "mug": "mcgonagall_01",
+        "text": "어허, 교장 선생님의 깊은 뜻과 성의 오래된 마법 구조를 학부생이 다 알 필요는 없단다! 자, 비스킷이나 한 개 더 먹으렴."
+      },
+      {
+        "cmd": "wait_for_dialog_touch"
+      },
+      {
+        "cmd": "set_system_var",
+        "var": "_int",
+        "val": "_int + 5"
+      },
+      {
+        "cmd": "set_var",
+        "var": "fav_mcgonagall",
+        "val": "fav_mcgonagall + 5"
+      },
+      {
+        "cmd": "run",
+        "trigger_id": "visit_mcgonagall_2_end"
+      }
+    ]
+  },
+  {
+    "id": "visit_mcgonagall_2_proud",
+    "action": [
+      {
+        "cmd": "set_system_var",
+        "var": "_mood",
+        "val": "'smile'"
+      },
+      {
+        "cmd": "show_dialog"
+      },
+      {
+        "cmd": "set_dialog",
+        "name": "카리나 말포이",
+        "mug": "karina_smile",
+        "text": "…뭐, 이제 와서 방을 바꿔주신대도 거절할 거지만요! 제 손길과 이 서기의 노동력으로 이미 슬리데린 기숙사보다 훨씬 아늑한 특실로 개조해 놨거든요!"
+      },
+      {
+        "cmd": "wait_for_dialog_touch"
+      },
+      {
+        "cmd": "set_dialog",
+        "name": "맥고나걸 교수",
+        "mug": "mcgonagall_01",
+        "text": "후후, 그 말을 들으니 내 마음의 짐도 덜어지는구나. 겨울에도 외풍이 들지 않도록 너희 창고 벽면에 영구 보온 마법을 걸어주마."
+      },
+      {
+        "cmd": "wait_for_dialog_touch"
+      },
+      {
+        "cmd": "set_system_var",
+        "var": "_cha",
+        "val": "_cha + 10"
+      },
+      {
+        "cmd": "set_system_var",
+        "var": "_affection",
+        "val": "_affection + 5"
+      },
+      {
+        "cmd": "set_var",
+        "var": "dorm_warm_upgrade",
+        "val": 1
+      },
+      {
+        "cmd": "run",
+        "trigger_id": "visit_mcgonagall_2_end"
+      }
+    ]
+  },
+  {
+    "id": "visit_mcgonagall_2_end",
+    "action": [
+      {
+        "cmd": "close_modal_slide"
+      },
+      {
+        "cmd": "hide_dialog"
+      },
+      {
+        "cmd": "set_var",
+        "var": "fired_visit_mcgonagall_2",
+        "val": 1
+      },
+      {
+        "cmd": "run",
+        "trigger_id": "set_idle"
+      }
+    ]
+  },
+  {
+    "id": "visit_mcgonagall_3",
+    "action": [
+      {
+        "cmd": "run_if",
+        "condition": "fav_mcgonagall < 80",
+        "trigger_id_true": "visit_locked_generic",
+        "trigger_id_false": "visit_mcgonagall_3_main"
+      }
+    ]
+  },
+  {
+    "id": "visit_mcgonagall_3_main",
+    "action": [
+      {
+        "cmd": "hide_control"
+      },
+      {
+        "cmd": "set_background",
+        "background": "office"
+      },
+      {
+        "cmd": "set_system_var",
+        "var": "_mood",
+        "val": "'smile'"
+      },
+      {
+        "cmd": "hide_stand"
+      },
+      {
+        "cmd": "show_hub"
+      },
+      {
+        "cmd": "set_slide",
+        "slide": "ev_visit_mcgonagall_passcode",
+        "comment": "창가로 햇살이 스며드는 부교장실에서 맥고나걸 교수가 대견한 눈빛으로 카리나의 어깨를 다독이며 교장실 가고일 암호를 알려주는 따뜻한 장면."
+      },
+      {
+        "cmd": "open_modal_slide"
+      },
+      {
+        "cmd": "show_dialog"
+      },
+      {
+        "cmd": "set_dialog",
+        "name": "맥고나걸 교수",
+        "mug": "mcgonagall_01",
+        "text": "말포이 양, 네 안에 깃든 그 올곧은 용기와 책임감은 기숙사 색깔을 떠나 호그와트의 귀감이 되기에 충분하구나. 덤블도어 교장 선생님께서도 언제든 다과에 초대하고 싶다 하셨단다. 암호는 '레몬 셔벗'이란다."
+      },
+      {
+        "cmd": "wait_for_dialog_touch"
+      },
+      {
+        "cmd": "set_system_var",
+        "var": "_mor",
+        "val": "_mor + 10"
+      },
+      {
+        "cmd": "set_var",
+        "var": "eval_social",
+        "val": "eval_social + 10"
+      },
+      {
+        "cmd": "set_var",
+        "var": "visit_dumbledore_unlocked",
+        "val": 1
+      },
+      {
+        "cmd": "close_modal_slide"
+      },
+      {
+        "cmd": "hide_dialog"
+      },
+      {
+        "cmd": "set_var",
+        "var": "fired_visit_mcgonagall_3",
+        "val": 1
+      },
+      {
+        "cmd": "run",
+        "trigger_id": "set_idle"
+      }
+    ]
+  },
+  {
+    "id": "visit_official_1",
+    "action": [
+      {
+        "cmd": "run_if",
+        "condition": "visit_official_unlocked != 1",
+        "trigger_id_true": "visit_locked_generic",
+        "trigger_id_false": "visit_official_1_main"
+      }
+    ]
+  },
+  {
+    "id": "visit_official_1_main",
+    "action": [
+      {
+        "cmd": "hide_control"
+      },
+      {
+        "cmd": "set_background",
+        "background": "office"
+      },
+      {
+        "cmd": "set_system_var",
+        "var": "_mood",
+        "val": "'neutral'"
+      },
+      {
+        "cmd": "hide_stand"
+      },
+      {
+        "cmd": "show_hub"
+      },
+      {
+        "cmd": "set_slide",
+        "slide": "ev_visit_ministry_official",
+        "comment": "종이비행기 메모들이 천장을 날아다니는 마법부 고위 관료의 중후한 집무실. 외알 안경을 쓴 고위 관료가 카리나의 정치 철학을 시험하듯 날카롭게 질문하는 모습."
+      },
+      {
+        "cmd": "open_modal_slide"
+      },
+      {
+        "cmd": "show_dialog"
+      },
+      {
+        "cmd": "set_dialog",
+        "name": "마법부 고위 관료",
+        "mug": "official_01",
+        "text": "슬러그혼 교수의 추천장을 보고 시간을 냈소, 카리나 말포이 양. 만약 그대가 마법부 핵심 부서를 지휘하게 된다면, 원칙과 법전을 우선하겠소, 아니면 가문과 파벌 간의 정치적 조율을 우선하겠소?"
+      },
+      {
+        "cmd": "wait_for_dialog_touch"
+      },
+      {
+        "cmd": "add_dialog_button",
+        "text": "법과 원칙의 수호를 강조 (도덕·지력)",
+        "trigger_id": "visit_official_1_law"
+      },
+      {
+        "cmd": "add_dialog_button",
+        "text": "유연한 정치적 타협을 강조 (카리스마·매력)",
+        "trigger_id": "visit_official_1_politics"
+      }
+    ]
+  },
+  {
+    "id": "visit_official_1_law",
+    "action": [
+      {
+        "cmd": "show_dialog"
+      },
+      {
+        "cmd": "set_dialog",
+        "name": "카리나 말포이",
+        "mug": "karina_default",
+        "text": "특권 위에 군림하는 법이 없다면 마법 사회의 권위도 무너지는 법이죠. 누구 앞에서도 공평한 잣대가 곧 지도자의 진정한 카리스마라고 생각합니다."
+      },
+      {
+        "cmd": "wait_for_dialog_touch"
+      },
+      {
+        "cmd": "set_dialog",
+        "name": "마법부 고위 관료",
+        "mug": "official_01",
+        "text": "호오! 순수혈통 가문 영애의 입에서 이토록 청렴하고 명쾌한 답이 나오다니 인상적이군!"
+      },
+      {
+        "cmd": "wait_for_dialog_touch"
+      },
+      {
+        "cmd": "set_system_var",
+        "var": "_cha",
+        "val": "_cha + 8"
+      },
+      {
+        "cmd": "set_system_var",
+        "var": "_mor",
+        "val": "_mor + 5"
+      },
+      {
+        "cmd": "set_var",
+        "var": "net_ministry",
+        "val": "net_ministry + 10"
+      },
+      {
+        "cmd": "set_var",
+        "var": "fav_official",
+        "val": "fav_official + 15"
+      },
+      {
+        "cmd": "run",
+        "trigger_id": "visit_official_1_end"
+      }
+    ]
+  },
+  {
+    "id": "visit_official_1_politics",
+    "action": [
+      {
+        "cmd": "show_dialog"
+      },
+      {
+        "cmd": "set_dialog",
+        "name": "카리나 말포이",
+        "mug": "karina_default",
+        "text": "부러지기 쉬운 강철보다 모든 흐름을 품어 조율하는 물이 더 강한 법이죠. 명분과 실리를 동시에 챙겨 반대파마저 내 편으로 만드는 것이 일류 정치인의 수완 아닐까요?"
+      },
+      {
+        "cmd": "wait_for_dialog_touch"
+      },
+      {
+        "cmd": "set_dialog",
+        "name": "마법부 고위 관료",
+        "mug": "official_01",
+        "text": "과연 말포이 가문의 후계자답군. 지금 당장 차관보 자리에 앉혀도 손색없겠어!"
+      },
+      {
+        "cmd": "wait_for_dialog_touch"
+      },
+      {
+        "cmd": "set_system_var",
+        "var": "_cha",
+        "val": "_cha + 10"
+      },
+      {
+        "cmd": "set_var",
+        "var": "net_ministry",
+        "val": "net_ministry + 10"
+      },
+      {
+        "cmd": "set_var",
+        "var": "fav_official",
+        "val": "fav_official + 15"
+      },
+      {
+        "cmd": "run",
+        "trigger_id": "visit_official_1_end"
+      }
+    ]
+  },
+  {
+    "id": "visit_official_1_end",
+    "action": [
+      {
+        "cmd": "close_modal_slide"
+      },
+      {
+        "cmd": "hide_dialog"
+      },
+      {
+        "cmd": "set_var",
+        "var": "fired_visit_official_1",
+        "val": 1
+      },
+      {
+        "cmd": "run",
+        "trigger_id": "set_idle"
+      }
+    ]
+  },
+  {
+    "id": "visit_official_2",
+    "action": [
+      {
+        "cmd": "run_if",
+        "condition": "fav_official < 50 || _int < 75",
+        "trigger_id_true": "visit_locked_generic",
+        "trigger_id_false": "visit_official_2_main"
+      }
+    ]
+  },
+  {
+    "id": "visit_official_2_main",
+    "action": [
+      {
+        "cmd": "hide_control"
+      },
+      {
+        "cmd": "set_background",
+        "background": "office"
+      },
+      {
+        "cmd": "set_system_var",
+        "var": "_mood",
+        "val": "'smile'"
+      },
+      {
+        "cmd": "hide_stand"
+      },
+      {
+        "cmd": "show_hub"
+      },
+      {
+        "cmd": "set_slide",
+        "slide": "ev_visit_official_consulting",
+        "comment": "두꺼운 마법 법전과 판례 양피지 더미 위에서 조항의 모순점을 명쾌하게 짚어내는 카리나와 감탄하며 금화 자문료 봉투를 건네는 마법부 관료."
+      },
+      {
+        "cmd": "open_modal_slide"
+      },
+      {
+        "cmd": "show_dialog"
+      },
+      {
+        "cmd": "set_dialog",
+        "name": "마법부 고위 관료",
+        "mug": "official_01",
+        "text": "놀랍군! 우리 부서 실무진도 놓쳤던 미성년 마법 제한령 제4조의 모순점을 단숨에 짚어내다니! 이건 마법부 공식 외부 자문료이니 사양 말고 받도록 하시오."
+      },
+      {
+        "cmd": "wait_for_dialog_touch"
+      },
+      {
+        "cmd": "set_dialog",
+        "name": "카리나 말포이",
+        "mug": "karina_smile",
+        "text": "이 정도 판례 분석이야 저희 전속 서기랑 차 한 잔 마시는 동안 끝낸걸요. 보수는 감사히 연구비로 쓰겠어요!"
+      },
+      {
+        "cmd": "wait_for_dialog_touch"
+      },
+      {
+        "cmd": "set_system_var",
+        "var": "_coin",
+        "val": "_coin + 300"
+      },
+      {
+        "cmd": "set_var",
+        "var": "eval_social",
+        "val": "eval_social + 15"
+      },
+      {
+        "cmd": "set_system_var",
+        "var": "_int",
+        "val": "_int + 5"
+      },
+      {
+        "cmd": "close_modal_slide"
+      },
+      {
+        "cmd": "hide_dialog"
+      },
+      {
+        "cmd": "set_var",
+        "var": "fired_visit_official_2",
+        "val": 1
+      },
+      {
+        "cmd": "run",
+        "trigger_id": "set_idle"
+      }
+    ]
+  },
+  {
+    "id": "visit_official_3",
+    "action": [
+      {
+        "cmd": "run_if",
+        "condition": "fav_official < 85 || eval_social < 300",
+        "trigger_id_true": "visit_locked_generic",
+        "trigger_id_false": "visit_official_3_main"
+      }
+    ]
+  },
+  {
+    "id": "visit_official_3_main",
+    "action": [
+      {
+        "cmd": "hide_control"
+      },
+      {
+        "cmd": "set_background",
+        "background": "office"
+      },
+      {
+        "cmd": "set_system_var",
+        "var": "_mood",
+        "val": "'smile'"
+      },
+      {
+        "cmd": "hide_stand"
+      },
+      {
+        "cmd": "show_hub"
+      },
+      {
+        "cmd": "set_slide",
+        "slide": "ev_visit_official_minister_pass",
+        "comment": "마법부 황금 승강기 앞에서 고위 관료가 장관 집무실 직통 출입 패스를 카리나에게 수여하며 정중히 안내하는 장면."
+      },
+      {
+        "cmd": "open_modal_slide"
+      },
+      {
+        "cmd": "show_dialog"
+      },
+      {
+        "cmd": "set_dialog",
+        "name": "마법부 고위 관료",
+        "mug": "official_01",
+        "text": "말포이 양, 장관 각하께서도 최근 학계와 사교계를 동시에 뒤흔들고 있는 그대의 명성을 익히 듣고 계시오. 다음 외출 때는 장관 집무실로 곧장 올라오시오. 내가 일정을 비워두겠소."
+      },
+      {
+        "cmd": "wait_for_dialog_touch"
+      },
+      {
+        "cmd": "set_system_var",
+        "var": "_cha",
+        "val": "_cha + 10"
+      },
+      {
+        "cmd": "set_var",
+        "var": "visit_minister_unlocked",
+        "val": 1
+      },
+      {
+        "cmd": "close_modal_slide"
+      },
+      {
+        "cmd": "hide_dialog"
+      },
+      {
+        "cmd": "set_var",
+        "var": "fired_visit_official_3",
+        "val": 1
+      },
+      {
+        "cmd": "run",
+        "trigger_id": "set_idle"
+      }
+    ]
+  },
+  {
+    "id": "visit_dumbledore_1",
+    "action": [
+      {
+        "cmd": "run_if",
+        "condition": "visit_dumbledore_unlocked != 1",
+        "trigger_id_true": "visit_locked_generic",
+        "trigger_id_false": "visit_dumbledore_1_main"
+      }
+    ]
+  },
+  {
+    "id": "visit_dumbledore_1_main",
+    "action": [
+      {
+        "cmd": "hide_control"
+      },
+      {
+        "cmd": "set_background",
+        "background": "office"
+      },
+      {
+        "cmd": "set_system_var",
+        "var": "_mood",
+        "val": "'neutral'"
+      },
+      {
+        "cmd": "hide_stand"
+      },
+      {
+        "cmd": "show_hub"
+      },
+      {
+        "cmd": "set_slide",
+        "slide": "ev_visit_dumbledore_sherbet",
+        "comment": "신비로운 은제 관측기구들이 빙글거리는 호그와트 원형 교장실. 반달 안경 너머로 인자하게 웃는 알버스 덤블도어가 노란 레몬 셔벗 사탕 그릇을 카리나와 해리 앞에 내미는 모습."
+      },
+      {
+        "cmd": "open_modal_slide"
+      },
+      {
+        "cmd": "show_dialog"
+      },
+      {
+        "cmd": "set_dialog",
+        "name": "덤블도어",
+        "mug": "dumbledore_01",
+        "text": "어서 오렴, 카리나 양. 그리고 해리도 오랜만이구나. 책상 앞까지 오느라 목이 마를 텐데, 내가 아주 좋아하는 머글 과자인 레몬 셔벗을 하나씩 들어보지 않겠니?"
+      },
+      {
+        "cmd": "wait_for_dialog_touch"
+      },
+      {
+        "cmd": "add_dialog_button",
+        "text": "해리가 먼저 집어 들며 권유한다",
+        "trigger_id": "visit_dumbledore_1_eat"
+      },
+      {
+        "cmd": "add_dialog_button",
+        "text": "사탕은 사양하고 정중히 인사만 올린다",
+        "trigger_id": "visit_dumbledore_1_polite"
+      }
+    ]
+  },
+  {
+    "id": "visit_dumbledore_1_eat",
+    "action": [
+      {
+        "cmd": "set_system_var",
+        "var": "_mood",
+        "val": "'smile'"
+      },
+      {
+        "cmd": "show_dialog"
+      },
+      {
+        "cmd": "set_dialog",
+        "name": "카리나 말포이",
+        "mug": "karina_smile",
+        "text": "머글 사탕이라니 말포이 가문 식탁에선 상상도 못 할 물건이지만… 포터 네가 그렇게까지 권하니 딱 한 알만 맛보겠어. …어머? 새콤한 게 생각보다 나쁘지 않네요!"
+      },
+      {
+        "cmd": "wait_for_dialog_touch"
+      },
+      {
+        "cmd": "set_dialog",
+        "name": "덤블도어",
+        "mug": "dumbledore_01",
+        "text": "허허허, 편견을 넘어 새로운 맛을 받아들이는 그 마음이 바로 지혜의 시작이란다."
+      },
+      {
+        "cmd": "wait_for_dialog_touch"
+      },
+      {
+        "cmd": "set_system_var",
+        "var": "_int",
+        "val": "_int + 10"
+      },
+      {
+        "cmd": "set_system_var",
+        "var": "_mor",
+        "val": "_mor + 5"
+      },
+      {
+        "cmd": "set_var",
+        "var": "net_dumbledore",
+        "val": "net_dumbledore + 15"
+      },
+      {
+        "cmd": "set_var",
+        "var": "fav_dumbledore",
+        "val": "fav_dumbledore + 15"
+      },
+      {
+        "cmd": "set_system_var",
+        "var": "_stress",
+        "val": "_stress - 10"
+      },
+      {
+        "cmd": "run",
+        "trigger_id": "visit_dumbledore_1_end"
+      }
+    ]
+  },
+  {
+    "id": "visit_dumbledore_1_polite",
+    "action": [
+      {
+        "cmd": "show_dialog"
+      },
+      {
+        "cmd": "set_dialog",
+        "name": "카리나 말포이",
+        "mug": "karina_default",
+        "text": "마음만 감사히 받을게요, 교장 선생님. 호그와트 최고의 지성이신 분을 뵙게 되어 영광입니다."
+      },
+      {
+        "cmd": "wait_for_dialog_touch"
+      },
+      {
+        "cmd": "set_dialog",
+        "name": "덤블도어",
+        "mug": "dumbledore_01",
+        "text": "아주 의젓하고 기품 있는 숙녀로구나. 언제든 말벗이 필요하면 이 늙은이의 방을 찾아오렴."
+      },
+      {
+        "cmd": "wait_for_dialog_touch"
+      },
+      {
+        "cmd": "set_system_var",
+        "var": "_int",
+        "val": "_int + 10"
+      },
+      {
+        "cmd": "set_system_var",
+        "var": "_cha",
+        "val": "_cha + 5"
+      },
+      {
+        "cmd": "set_var",
+        "var": "net_dumbledore",
+        "val": "net_dumbledore + 15"
+      },
+      {
+        "cmd": "set_var",
+        "var": "fav_dumbledore",
+        "val": "fav_dumbledore + 15"
+      },
+      {
+        "cmd": "run",
+        "trigger_id": "visit_dumbledore_1_end"
+      }
+    ]
+  },
+  {
+    "id": "visit_dumbledore_1_end",
+    "action": [
+      {
+        "cmd": "close_modal_slide"
+      },
+      {
+        "cmd": "hide_dialog"
+      },
+      {
+        "cmd": "set_var",
+        "var": "fired_visit_dumbledore_1",
+        "val": 1
+      },
+      {
+        "cmd": "run",
+        "trigger_id": "set_idle"
+      }
+    ]
+  },
+  {
+    "id": "visit_dumbledore_2",
+    "action": [
+      {
+        "cmd": "run_if",
+        "condition": "fav_dumbledore < 60 || _mor < 75",
+        "trigger_id_true": "visit_locked_generic",
+        "trigger_id_false": "visit_dumbledore_2_main"
+      }
+    ]
+  },
+  {
+    "id": "visit_dumbledore_2_main",
+    "action": [
+      {
+        "cmd": "hide_control"
+      },
+      {
+        "cmd": "set_background",
+        "background": "office"
+      },
+      {
+        "cmd": "set_system_var",
+        "var": "_mood",
+        "val": "'smile'"
+      },
+      {
+        "cmd": "hide_stand"
+      },
+      {
+        "cmd": "show_hub"
+      },
+      {
+        "cmd": "set_slide",
+        "slide": "ev_visit_dumbledore_fawkes",
+        "comment": "교장실 횃대에 앉은 진홍빛 불사조 퍽스가 은은한 황금빛 꼬리 깃털 한 개를 떨어뜨려 두 손을 모은 카리나 말포이의 손바닥 위에 내려앉히는 환상적인 일러스트."
+      },
+      {
+        "cmd": "open_modal_slide"
+      },
+      {
+        "cmd": "show_dialog"
+      },
+      {
+        "cmd": "set_dialog",
+        "name": "덤블도어",
+        "mug": "dumbledore_01",
+        "text": "오호… 퍽스가 누군가에게 스스로 깃털을 내어주는 건 아주 드문 일이란다, 카리나 양. 가문의 이름 뒤에 숨겨진 네 올곧고 여린 선의를 퍽스도 알아본 모양이구나. 그 깃털을 지니고 있으면 어떤 절체절명의 위기에서도 다시 일어설 힘을 줄 거란다."
+      },
+      {
+        "cmd": "wait_for_dialog_touch"
+      },
+      {
+        "cmd": "set_dialog",
+        "name": "카리나 말포이",
+        "mug": "karina_smile",
+        "text": "불사조의 깃털이 이렇게 따뜻하다니… 가슴속까지 맑아지는 기분이에요. 포터, 이 기운 느껴져?"
+      },
+      {
+        "cmd": "wait_for_dialog_touch"
+      },
+      {
+        "cmd": "add_item",
+        "item": "fawkes_golden_feather",
+        "tab": "relic"
+      },
+      {
+        "cmd": "close_modal_slide"
+      },
+      {
+        "cmd": "hide_dialog"
+      },
+      {
+        "cmd": "set_var",
+        "var": "fired_visit_dumbledore_2",
+        "val": 1
+      },
+      {
+        "cmd": "run",
+        "trigger_id": "set_idle"
+      }
+    ]
+  },
+  {
+    "id": "visit_dumbledore_3",
+    "action": [
+      {
+        "cmd": "run_if",
+        "condition": "_grade < 6 || fav_dumbledore < 90 || _affection < 80",
+        "trigger_id_true": "visit_locked_generic",
+        "trigger_id_false": "visit_dumbledore_3_main"
+      }
+    ]
+  },
+  {
+    "id": "visit_dumbledore_3_main",
+    "action": [
+      {
+        "cmd": "hide_control"
+      },
+      {
+        "cmd": "set_background",
+        "background": "office"
+      },
+      {
+        "cmd": "set_system_var",
+        "var": "_mood",
+        "val": "'neutral'"
+      },
+      {
+        "cmd": "hide_stand"
+      },
+      {
+        "cmd": "show_hub"
+      },
+      {
+        "cmd": "set_slide",
+        "slide": "ev_visit_dumbledore_destiny",
+        "comment": "노을빛이 스며드는 교장실 나선형 계단에서 돌아선 카리나 말포이가 해리 포터의 손을 끌어당겨 열 손가락 깍지를 꼭 끼며 미소 짓는 감성적인 컷신."
+      },
+      {
+        "cmd": "open_modal_slide"
+      },
+      {
+        "cmd": "show_dialog"
+      },
+      {
+        "cmd": "set_dialog",
+        "name": "덤블도어",
+        "mug": "dumbledore_01",
+        "text": "두 사람이 나란히 서 있는 모습을 보고 있으면, 때로는 시간이라는 강물이 참으로 신비로운 방향으로 흐른다는 생각이 든단다."
+      },
+      {
+        "cmd": "wait_for_dialog_touch"
+      },
+      {
+        "cmd": "set_dialog",
+        "name": "덤블도어",
+        "mug": "dumbledore_01",
+        "text": "먼 길을 돌아 평화를 찾아온 영혼과, 스스로의 진심을 지키기 위해 가장 좁은 방으로 걸어 들어온 영혼… 맥고나걸 교수에게 중립구역 창고 열쇠를 내어달라 귀띔했던 이 노인의 작은 장난이, 두 사람에게도 나쁘지 않은 인연이었기를 바란단다."
+      },
+      {
+        "cmd": "wait_for_dialog_touch"
+      },
+      {
+        "cmd": "set_system_var",
+        "var": "_mood",
+        "val": "'smile'"
+      },
+      {
+        "cmd": "set_dialog",
+        "name": "카리나 말포이",
+        "mug": "karina_smile",
+        "text": "(교장실을 나와 나선형 계단을 내려오던 카리나가 우뚝 멈춰 서더니, 해리의 손을 끌어당겨 깍지를 낀다.) …들었지, 포터? 결국 처음부터 우연 따윈 없었어. 네가 다른 어디로도 가지 않고 내 창고 문을 열고 들어온 건 운명이란 소리잖아."
+      },
+      {
+        "cmd": "wait_for_dialog_touch"
+      },
+      {
+        "cmd": "set_dialog",
+        "name": "카리나 말포이",
+        "mug": "karina_smile",
+        "text": "그러니까… 졸업하고 나서도 계약 해지 같은 건 꿈도 꾸지 마. 넌 처음부터 내 거였으니까."
+      },
+      {
+        "cmd": "wait_for_dialog_touch"
+      },
+      {
+        "cmd": "set_system_var",
+        "var": "_chm",
+        "val": "_chm + 15"
+      },
+      {
+        "cmd": "set_system_var",
+        "var": "_mor",
+        "val": "_mor + 10"
+      },
+      {
+        "cmd": "set_system_var",
+        "var": "_affection",
+        "val": "_affection + 10"
+      },
+      {
+        "cmd": "set_var",
+        "var": "flag_guidance_of_time",
+        "val": 1
+      },
+      {
+        "cmd": "close_modal_slide"
+      },
+      {
+        "cmd": "hide_dialog"
+      },
+      {
+        "cmd": "set_var",
+        "var": "fired_visit_dumbledore_3",
+        "val": 1
+      },
+      {
+        "cmd": "run",
+        "trigger_id": "set_idle"
+      }
+    ]
+  },
+  {
+    "id": "visit_minister_1",
+    "action": [
+      {
+        "cmd": "run_if",
+        "condition": "visit_minister_unlocked != 1",
+        "trigger_id_true": "visit_locked_generic",
+        "trigger_id_false": "visit_minister_1_main"
+      }
+    ]
+  },
+  {
+    "id": "visit_minister_1_main",
+    "action": [
+      {
+        "cmd": "hide_control"
+      },
+      {
+        "cmd": "set_background",
+        "background": "office"
+      },
+      {
+        "cmd": "set_system_var",
+        "var": "_mood",
+        "val": "'neutral'"
+      },
+      {
+        "cmd": "hide_stand"
+      },
+      {
+        "cmd": "show_hub"
+      },
+      {
+        "cmd": "set_slide",
+        "slide": "ev_visit_minister_office",
+        "comment": "대리석 기둥과 영국 마법부 문장 깃발이 걸린 장관 집무실. 핀스트라이프 정장을 입은 마법부 장관이 환대하며 카리나와 악수를 청하는 격식 있는 자리."
+      },
+      {
+        "cmd": "open_modal_slide"
+      },
+      {
+        "cmd": "show_dialog"
+      },
+      {
+        "cmd": "set_dialog",
+        "name": "마법부 장관",
+        "mug": "minister_01",
+        "text": "오오, 이분이 바로 호그와트를 평정하고 있다는 루시우스 경의 따님, 카리나 말포이 양이군! 명성은 이미 마법부 국장들 귀에까지 자자하오. 옆의 청년은 든든한 전속 서기 포터 군이고! 젊은 인재들을 보니 영국 마법계의 미래가 아주 밝구먼!"
+      },
+      {
+        "cmd": "wait_for_dialog_touch"
+      },
+      {
+        "cmd": "set_system_var",
+        "var": "_mood",
+        "val": "'smile'"
+      },
+      {
+        "cmd": "set_dialog",
+        "name": "카리나 말포이",
+        "mug": "karina_smile",
+        "text": "만나 뵙게 되어 영광입니다, 장관 각하. 각하의 국정 운영을 가까이서 배울 수 있다면 더없는 기쁨이겠어요."
+      },
+      {
+        "cmd": "wait_for_dialog_touch"
+      },
+      {
+        "cmd": "set_var",
+        "var": "eval_social",
+        "val": "eval_social + 20"
+      },
+      {
+        "cmd": "set_var",
+        "var": "net_ministry",
+        "val": "net_ministry + 20"
+      },
+      {
+        "cmd": "set_var",
+        "var": "fav_minister",
+        "val": "fav_minister + 15"
+      },
+      {
+        "cmd": "set_system_var",
+        "var": "_cha",
+        "val": "_cha + 5"
+      },
+      {
+        "cmd": "close_modal_slide"
+      },
+      {
+        "cmd": "hide_dialog"
+      },
+      {
+        "cmd": "set_var",
+        "var": "fired_visit_minister_1",
+        "val": 1
+      },
+      {
+        "cmd": "run",
+        "trigger_id": "set_idle"
+      }
+    ]
+  },
+  {
+    "id": "visit_minister_2",
+    "action": [
+      {
+        "cmd": "run_if",
+        "condition": "fav_minister < 60 || _cha < 80",
+        "trigger_id_true": "visit_locked_generic",
+        "trigger_id_false": "visit_minister_2_main"
+      }
+    ]
+  },
+  {
+    "id": "visit_minister_2_main",
+    "action": [
+      {
+        "cmd": "hide_control"
+      },
+      {
+        "cmd": "set_background",
+        "background": "dining"
+      },
+      {
+        "cmd": "set_system_var",
+        "var": "_mood",
+        "val": "'smile'"
+      },
+      {
+        "cmd": "hide_stand"
+      },
+      {
+        "cmd": "show_hub"
+      },
+      {
+        "cmd": "set_slide",
+        "slide": "ev_visit_minister_banquet",
+        "comment": "마법부 국제 외교 만찬장. 프랑스 보바통 및 덤스트랭 외교 사절단 사이에서 유창한 화술과 우아한 매너로 좌중을 휘어잡는 카리나 말포이."
+      },
+      {
+        "cmd": "open_modal_slide"
+      },
+      {
+        "cmd": "show_dialog"
+      },
+      {
+        "cmd": "set_dialog",
+        "name": "마법부 장관",
+        "mug": "minister_01",
+        "text": "프랑스와 덤스트랭 대표단 앞에서도 조금도 주눅 들지 않고 대화를 주도하다니! 카리나 양, 그대는 훗날 이 장관석에 앉아도 손색이 없겠소!"
+      },
+      {
+        "cmd": "wait_for_dialog_touch"
+      },
+      {
+        "cmd": "set_dialog",
+        "name": "카리나 말포이",
+        "mug": "karina_smile",
+        "text": "후훗, 각하의 뒤를 잇기엔 아직 배울 게 많지만… 언젠가 그 자리에 어울리는 이름을 증명해 보이겠어요."
+      },
+      {
+        "cmd": "wait_for_dialog_touch"
+      },
+      {
+        "cmd": "set_system_var",
+        "var": "_cha",
+        "val": "_cha + 15"
+      },
+      {
+        "cmd": "set_system_var",
+        "var": "_chm",
+        "val": "_chm + 10"
+      },
+      {
+        "cmd": "set_var",
+        "var": "eval_social",
+        "val": "eval_social + 25"
+      },
+      {
+        "cmd": "set_var",
+        "var": "minister_career_unlocked",
+        "val": 1
+      },
+      {
+        "cmd": "close_modal_slide"
+      },
+      {
+        "cmd": "hide_dialog"
+      },
+      {
+        "cmd": "set_var",
+        "var": "fired_visit_minister_2",
+        "val": 1
+      },
+      {
+        "cmd": "run",
+        "trigger_id": "set_idle"
+      }
+    ]
+  },
+  {
+    "id": "visit_minister_3",
+    "action": [
+      {
+        "cmd": "run_if",
+        "condition": "fav_minister < 90",
+        "trigger_id_true": "visit_locked_generic",
+        "trigger_id_false": "visit_minister_3_main"
+      }
+    ]
+  },
+  {
+    "id": "visit_minister_3_main",
+    "action": [
+      {
+        "cmd": "hide_control"
+      },
+      {
+        "cmd": "set_background",
+        "background": "office"
+      },
+      {
+        "cmd": "set_system_var",
+        "var": "_mood",
+        "val": "'smile'"
+      },
+      {
+        "cmd": "hide_stand"
+      },
+      {
+        "cmd": "show_hub"
+      },
+      {
+        "cmd": "set_slide",
+        "slide": "ev_visit_minister_envoy",
+        "comment": "마법부 장관이 황금색 홍보 대사 임명장과 특별 활동비 보증서를 카리나에게 직접 수여하고, 해리가 옆에서 장부를 펼쳐 기록하는 모습."
+      },
+      {
+        "cmd": "open_modal_slide"
+      },
+      {
+        "cmd": "show_dialog"
+      },
+      {
+        "cmd": "set_dialog",
+        "name": "마법부 장관",
+        "mug": "minister_01",
+        "text": "내가 루시우스 경에게도 특별 친서를 보내두었소. 마법부 차세대 홍보 대사 자격으로 그대에게 매 학기 특별 활동비를 교부하도록 하지!"
+      },
+      {
+        "cmd": "wait_for_dialog_touch"
+      },
+      {
+        "cmd": "set_dialog",
+        "name": "카리나 말포이",
+        "mug": "karina_smile",
+        "text": "포터, 들었지? 내 이름값만으로 가문 지원금이 껑충 뛰었어! 장부 앞자리가 달라지겠네!"
+      },
+      {
+        "cmd": "wait_for_dialog_touch"
+      },
+      {
+        "cmd": "set_system_var",
+        "var": "_cha",
+        "val": "_cha + 20"
+      },
+      {
+        "cmd": "set_var",
+        "var": "minister_stipend_bonus",
+        "val": 300
+      },
+      {
+        "cmd": "close_modal_slide"
+      },
+      {
+        "cmd": "hide_dialog"
+      },
+      {
+        "cmd": "set_var",
+        "var": "fired_visit_minister_3",
+        "val": 1
+      },
+      {
+        "cmd": "run",
+        "trigger_id": "set_idle"
+      }
+    ]
+  },
+  {
+    "id": "visit_peeves_1",
+    "action": [
+      {
+        "cmd": "run_if",
+        "condition": "peeves_meet_count < 7",
+        "trigger_id_true": "visit_locked_generic",
+        "trigger_id_false": "visit_peeves_1_main"
+      }
+    ]
+  },
+  {
+    "id": "visit_peeves_1_main",
+    "action": [
+      {
+        "cmd": "hide_control"
+      },
+      {
+        "cmd": "set_background",
+        "background": "school_front"
+      },
+      {
+        "cmd": "set_system_var",
+        "var": "_mood",
+        "val": "'neutral'"
+      },
+      {
+        "cmd": "hide_stand"
+      },
+      {
+        "cmd": "show_hub"
+      },
+      {
+        "cmd": "set_slide",
+        "slide": "ev_visit_peeves_inkbomb",
+        "comment": "호그와트 복도 샹들리에에 거꾸로 매달려 잉크 풍선을 저글링하며 낄낄대는 폴터가이스트 피브스와, 조금도 당황하지 않고 여유롭게 장난 훈수를 두는 카리나."
+      },
+      {
+        "cmd": "open_modal_slide"
+      },
+      {
+        "cmd": "show_dialog"
+      },
+      {
+        "cmd": "set_dialog",
+        "name": "피브스",
+        "mug": "peeves_01",
+        "text": "키히히히! 창고 방 말포이 코딱지 아가씨랑 안경잡이 서기가 또 지나가네! 잉크 폭탄 맛 좀 볼래?!"
+      },
+      {
+        "cmd": "wait_for_dialog_touch"
+      },
+      {
+        "cmd": "set_system_var",
+        "var": "_mood",
+        "val": "'smile'"
+      },
+      {
+        "cmd": "set_dialog",
+        "name": "카리나 말포이",
+        "mug": "karina_smile",
+        "text": "어머, 피브스! 그 낡은 레퍼토리는 100년 전 유령들도 하품하겠다! 던질 거면 저기 필치 씨 고양이 밥그릇 쪽으로 조준하는 게 훨씬 예술적이지 않아?"
+      },
+      {
+        "cmd": "wait_for_dialog_touch"
+      },
+      {
+        "cmd": "set_dialog",
+        "name": "피브스",
+        "mug": "peeves_01",
+        "text": "푸하하하! 칙칙한 슬리데린 녀석들 중에 말 통하는 꼬맹이는 네가 처음이야! 특별히 이 몸이 금지된 숲 입구로 빠지는 지름길 구멍을 알려주지!"
+      },
+      {
+        "cmd": "wait_for_dialog_touch"
+      },
+      {
+        "cmd": "set_var",
+        "var": "peeves_forest_shortcut",
+        "val": 1
+      },
+      {
+        "cmd": "close_modal_slide"
+      },
+      {
+        "cmd": "hide_dialog"
+      },
+      {
+        "cmd": "set_var",
+        "var": "fired_visit_peeves_1",
+        "val": 1
+      },
+      {
+        "cmd": "run",
+        "trigger_id": "set_idle"
+      }
+    ]
+  },
+  {
+    "id": "visit_peeves_2",
+    "action": [
+      {
+        "cmd": "run_if",
+        "condition": "peeves_meet_count < 14",
+        "trigger_id_true": "visit_locked_generic",
+        "trigger_id_false": "visit_peeves_2_main"
+      }
+    ]
+  },
+  {
+    "id": "visit_peeves_2_main",
+    "action": [
+      {
+        "cmd": "hide_control"
+      },
+      {
+        "cmd": "set_background",
+        "background": "school_front"
+      },
+      {
+        "cmd": "set_system_var",
+        "var": "_mood",
+        "val": "'angry'"
+      },
+      {
+        "cmd": "hide_stand"
+      },
+      {
+        "cmd": "show_hub"
+      },
+      {
+        "cmd": "set_slide",
+        "slide": "ev_visit_peeves_brooch",
+        "comment": "공중제비를 도는 피브스가 방울 달린 광대 모자 모양의 마법 브로치를 카리나의 머리 위로 툭 떨어뜨리고, 머리카락이 헝클어져 발끈하는 귀여운 카리나."
+      },
+      {
+        "cmd": "open_modal_slide"
+      },
+      {
+        "cmd": "show_dialog"
+      },
+      {
+        "cmd": "set_dialog",
+        "name": "피브스",
+        "mug": "peeves_01",
+        "text": "얼쑤절쑤! 벌써 열네 번이나 이 피브스 님이랑 놀아주다니! 자, 내 보물창고에서 훔쳐 온 마법 모자 브로치다! 결투할 때 주머니에서 무슨 주문이 튀어나올지는 나도 몰라, 키히히!"
+      },
+      {
+        "cmd": "wait_for_dialog_touch"
+      },
+      {
+        "cmd": "set_dialog",
+        "name": "카리나 말포이",
+        "mug": "karina_angry",
+        "text": "야! 내 머리 망가지잖아!! …흥, 마력 반응은 꽤 진기하네. 포터, 유물 가방에 챙겨둬!"
+      },
+      {
+        "cmd": "wait_for_dialog_touch"
+      },
+      {
+        "cmd": "add_item",
+        "item": "prankster_hat_brooch",
+        "tab": "relic"
+      },
+      {
+        "cmd": "set_system_var",
+        "var": "_chm",
+        "val": "_chm + 20"
+      },
+      {
+        "cmd": "close_modal_slide"
+      },
+      {
+        "cmd": "hide_dialog"
+      },
+      {
+        "cmd": "set_var",
+        "var": "fired_visit_peeves_2",
+        "val": 1
+      },
+      {
+        "cmd": "run",
+        "trigger_id": "set_idle"
+      }
+    ]
+  },
+  {
+    "id": "visit_peeves_3",
+    "action": [
+      {
+        "cmd": "run_if",
+        "condition": "peeves_meet_count < 21",
+        "trigger_id_true": "visit_locked_generic",
+        "trigger_id_false": "visit_peeves_3_main"
+      }
+    ]
+  },
+  {
+    "id": "visit_peeves_3_main",
+    "action": [
+      {
+        "cmd": "hide_control"
+      },
+      {
+        "cmd": "set_background",
+        "background": "school_front"
+      },
+      {
+        "cmd": "set_system_var",
+        "var": "_mood",
+        "val": "'neutral'"
+      },
+      {
+        "cmd": "hide_stand"
+      },
+      {
+        "cmd": "show_hub"
+      },
+      {
+        "cmd": "set_slide",
+        "slide": "ev_visit_peeves_salute",
+        "comment": "노을 지는 호그와트 창가 복도에서 피브스가 장난기를 거두고 방울 모자를 벗어 가슴에 대며 카리나와 해리에게 기사처럼 정중하게 경례하고 사라지는 진귀한 장면."
+      },
+      {
+        "cmd": "open_modal_slide"
+      },
+      {
+        "cmd": "show_dialog"
+      },
+      {
+        "cmd": "set_dialog",
+        "name": "피브스",
+        "mug": "peeves_01",
+        "text": "…스물한 번이라. 호그와트에 수백 년 동안 머물면서, 날 쫓아내려 하지 않고 끝까지 장단 맞춰준 학생은 너희 둘뿐이었어. 말포이 아가씨, 그리고 그 옆의 묘한 서기 도련님! 너희는 정말 최고로 재밌는 녀석들이야! 이제 더는 귀찮게 안 할 테니 멋진 마법사가 되라고!"
+      },
+      {
+        "cmd": "wait_for_dialog_touch"
+      },
+      {
+        "cmd": "set_dialog",
+        "name": "카리나 말포이",
+        "mug": "karina_default",
+        "text": "…뭐야, 저 녀석까지 갑자기 진지하게 인사하고 가니까 괜히 기분 이상하잖아… 흥, 복도가 좀 심심해지겠네."
+      },
+      {
+        "cmd": "wait_for_dialog_touch"
+      },
+      {
+        "cmd": "set_system_var",
+        "var": "_chm",
+        "val": "_chm + 15"
+      },
+      {
+        "cmd": "set_system_var",
+        "var": "_mor",
+        "val": "_mor + 10"
+      },
+      {
+        "cmd": "set_system_var",
+        "var": "_stress",
+        "val": 0
+      },
+      {
+        "cmd": "set_var",
+        "var": "peeves_heir_unlocked",
+        "val": 1
+      },
+      {
+        "cmd": "close_modal_slide"
+      },
+      {
+        "cmd": "hide_dialog"
+      },
+      {
+        "cmd": "set_var",
+        "var": "fired_visit_peeves_3",
+        "val": 1
+      },
+      {
+        "cmd": "run",
+        "trigger_id": "set_idle"
+      }
+    ]
+  },
+  {
+    "id": "visit_lucius",
+    "action": [
+      {
+        "cmd": "hide_control"
+      },
+      {
+        "cmd": "set_background",
+        "background": "office"
+      },
+      {
+        "cmd": "set_system_var",
+        "var": "_mood",
+        "val": "'neutral'"
+      },
+      {
+        "cmd": "hide_stand"
+      },
+      {
+        "cmd": "show_hub"
+      },
+      {
+        "cmd": "set_slide",
+        "slide": "ev_visit_lucius_meeting",
+        "comment": "호그와트 이사장 응접실. 은빛 뱀 머리 지팡이를 짚고 서늘한 위엄을 내뿜는 루시우스 말포이 앞에 긴장 속에서도 허리를 꼿꼿이 편 카리나와 그 반보 뒤에 선 해리 포터."
+      },
+      {
+        "cmd": "open_modal_slide"
+      },
+      {
+        "cmd": "show_dialog"
+      },
+      {
+        "cmd": "set_dialog",
+        "name": "루시우스 말포이",
+        "mug": "lucius_01",
+        "text": "시간 맞춰 왔구나, 카리나. 이사회 안건 처리차 들렀다. 그래… 말포이의 피를 이은 딸로서 학업과 사교계의 고삐는 제대로 쥐고 있겠지? 그리고 그 뒤에 서 있는 소년이, 네가 편지마다 언급하던 전속 서기 해리 포터인가."
+      },
+      {
+        "cmd": "wait_for_dialog_touch"
+      },
+      {
+        "cmd": "add_dialog_button",
+        "text": "카리나가 단독으로 후계자 면모 보고",
+        "trigger_id": "visit_lucius_solo"
+      },
+      {
+        "cmd": "add_dialog_button",
+        "text": "해리의 보좌 공로를 함께 언급",
+        "trigger_id": "visit_lucius_together"
+      }
+    ]
+  },
+  {
+    "id": "visit_lucius_solo",
+    "action": [
+      {
+        "cmd": "show_dialog"
+      },
+      {
+        "cmd": "set_dialog",
+        "name": "카리나 말포이",
+        "mug": "karina_default",
+        "text": "걱정 마세요, 아버지. 성적도, 교내 영향력도 제 손아귀에서 한 치의 오차 없이 움직이고 있어요. 말포이의 이름에 걸맞은 결과로 증명하겠습니다."
+      },
+      {
+        "cmd": "wait_for_dialog_touch"
+      },
+      {
+        "cmd": "set_dialog",
+        "name": "루시우스 말포이",
+        "mug": "lucius_01",
+        "text": "…흐음, 눈빛에 흔들림이 없구나. 흡족하다. 가문의 품위를 잃지 않도록 정진해라."
+      },
+      {
+        "cmd": "wait_for_dialog_touch"
+      },
+      {
+        "cmd": "set_var",
+        "var": "net_house_family",
+        "val": "net_house_family + 15"
+      },
+      {
+        "cmd": "set_system_var",
+        "var": "_cha",
+        "val": "_cha + 10"
+      },
+      {
+        "cmd": "run",
+        "trigger_id": "visit_lucius_end"
+      }
+    ]
+  },
+  {
+    "id": "visit_lucius_together",
+    "action": [
+      {
+        "cmd": "show_dialog"
+      },
+      {
+        "cmd": "set_dialog",
+        "name": "카리나 말포이",
+        "mug": "karina_default",
+        "text": "물론이죠, 아버지. …그리고 제가 학업과 결투에만 온전히 집중할 수 있었던 건, 여기 있는 제 전속 서기가 일정과 전술을 빈틈없이 관리해 준 덕분이기도 해요. 제가 직접 고른 인재니까 얕보지 마세요."
+      },
+      {
+        "cmd": "wait_for_dialog_touch"
+      },
+      {
+        "cmd": "set_dialog",
+        "name": "루시우스 말포이",
+        "mug": "lucius_01",
+        "text": "호오… 내 까다로운 딸아이가 타인을 이토록 감싸고돌다니. 포터 군, 내 딸의 옆자리가 얼마나 무거운 자리인지 명심하고 앞으로도 그림자처럼 보좌하도록."
+      },
+      {
+        "cmd": "wait_for_dialog_touch"
+      },
+      {
+        "cmd": "set_system_var",
+        "var": "_mood",
+        "val": "'smile'"
+      },
+      {
+        "cmd": "set_slide",
+        "slide": "ev_visit_lucius_corridor_hand",
+        "comment": "응접실 문을 나서자마자 안도의 한숨을 내쉬며 해리의 손끝을 살며시 잡았다 놓는 붉어진 얼굴의 카리나 말포이."
+      },
+      {
+        "cmd": "set_dialog",
+        "name": "카리나 말포이",
+        "mug": "karina_smile",
+        "text": "(복도로 나오자마자 긴장이 풀린 듯 작게 한숨을 내쉬며 해리의 손을 슬쩍 잡았다 놓는다.) …심장 터지는 줄 알았네. 아버지 앞에서 네 편 들어줬으니까, 넌 이제 진짜 나한테 평생 코 꿰인 거야, 알았지?"
+      },
+      {
+        "cmd": "wait_for_dialog_touch"
+      },
+      {
+        "cmd": "set_system_var",
+        "var": "_affection",
+        "val": "_affection + 10"
+      },
+      {
+        "cmd": "set_var",
+        "var": "net_house_family",
+        "val": "net_house_family + 5"
+      },
+      {
+        "cmd": "set_system_var",
+        "var": "_cha",
+        "val": "_cha + 5"
+      },
+      {
+        "cmd": "run",
+        "trigger_id": "visit_lucius_end"
+      }
+    ]
+  },
+  {
+    "id": "visit_lucius_end",
+    "action": [
+      {
+        "cmd": "close_modal_slide"
+      },
+      {
+        "cmd": "hide_dialog"
+      },
+      {
+        "cmd": "set_var",
+        "var": "fired_visit_lucius",
+        "val": 1
+      },
+      {
+        "cmd": "run",
+        "trigger_id": "set_idle"
+      }
+    ]
+  },
+  {
+    "id": "visit_draco",
+    "action": [
+      {
+        "cmd": "run_if",
+        "condition": "_grade < 2 || eval_social < 150",
+        "trigger_id_true": "visit_draco_skip",
+        "trigger_id_false": "visit_draco_main"
+      }
+    ]
+  },
+  {
+    "id": "visit_draco_skip",
+    "action": [
+      {
+        "cmd": "hide_dialog"
+      }
+    ]
+  },
+  {
+    "id": "visit_draco_main",
+    "action": [
+      {
+        "cmd": "hide_control"
+      },
+      {
+        "cmd": "set_background",
+        "background": "school_front"
+      },
+      {
+        "cmd": "set_system_var",
+        "var": "_mood",
+        "val": "'neutral'"
+      },
+      {
+        "cmd": "hide_stand"
+      },
+      {
+        "cmd": "show_hub"
+      },
+      {
+        "cmd": "set_slide",
+        "slide": "ev_visit_draco_confront",
+        "comment": "호그와트 중정 회랑에서 백금발 남매인 드레이코 말포이와 카리나 말포이가 날 선 시선으로 대치하고, 해리가 카리나의 반보 뒤에 서 있는 긴장감 넘치는 장면."
+      },
+      {
+        "cmd": "open_modal_slide"
+      },
+      {
+        "cmd": "show_dialog"
+      },
+      {
+        "cmd": "set_dialog",
+        "name": "드레이코 말포이",
+        "mug": "draco_01",
+        "text": "잠깐 서 봐, 카리나! 요즘 네가 슬러그 클럽이니 교수진이니 혼자서 가문 점수를 다 독차지하고 다닌다면서? 게다가 아직도 저 흉터 난 포터 녀석을 서기랍시고 달고 다니는 거야? 말포이 체면 구기게!"
+      },
+      {
+        "cmd": "wait_for_dialog_touch"
+      },
+      {
+        "cmd": "add_dialog_button",
+        "text": "품위 있게 비웃으며 말발로 압도 (카리스마)",
+        "trigger_id": "visit_draco_talk"
+      },
+      {
+        "cmd": "add_dialog_button",
+        "text": "지팡이를 뽑아 1:1 카드 결투로 서열 정리",
+        "trigger_id": "visit_draco_duel"
+      }
+    ]
+  },
+  {
+    "id": "visit_draco_talk",
+    "action": [
+      {
+        "cmd": "set_system_var",
+        "var": "_mood",
+        "val": "'smile'"
+      },
+      {
+        "cmd": "show_dialog"
+      },
+      {
+        "cmd": "set_dialog",
+        "name": "카리나 말포이",
+        "mug": "karina_smile",
+        "text": "어머, 드레이코. 내 평판이 부러우면 뒤에서 수군대지 말고 너도 성적표에 'O'부터 채워 오지 그래? 내 유능한 서기 질투할 시간에 마법약 에세이나 한 줄 더 쓰는 게 아버지께 덜 혼나는 길일걸?"
+      },
+      {
+        "cmd": "wait_for_dialog_touch"
+      },
+      {
+        "cmd": "set_dialog",
+        "name": "드레이코 말포이",
+        "mug": "draco_01",
+        "text": "크, 크윽…! 두고 보자고!!"
+      },
+      {
+        "cmd": "wait_for_dialog_touch"
+      },
+      {
+        "cmd": "set_system_var",
+        "var": "_cha",
+        "val": "_cha + 10"
+      },
+      {
+        "cmd": "set_var",
+        "var": "eval_social",
+        "val": "eval_social + 5"
+      },
+      {
+        "cmd": "run",
+        "trigger_id": "visit_draco_end"
+      }
+    ]
+  },
+  {
+    "id": "visit_draco_duel",
+    "action": [
+      {
+        "cmd": "set_system_var",
+        "var": "_mood",
+        "val": "'angry'"
+      },
+      {
+        "cmd": "show_dialog"
+      },
+      {
+        "cmd": "set_dialog",
+        "name": "카리나 말포이",
+        "mug": "karina_angry",
+        "text": "시끄러워! 내 사람 욕하는 건 내 얼굴에 침 뱉는 거랑 똑같아! 지팡이 뽑아, 드레이코. 누가 말포이의 진짜 에이스인지 실력으로 똑똑히 가르쳐 줄게!"
+      },
+      {
+        "cmd": "wait_for_dialog_touch"
+      },
+      {
+        "cmd": "close_modal_slide"
+      },
+      {
+        "cmd": "hide_dialog"
+      },
+      {
+        "cmd": "open_full_modal_adventure"
+      },
+      {
+        "cmd": "set_system_var",
+        "var": "_mood",
+        "val": "'smile'"
+      },
+      {
+        "cmd": "hide_stand"
+      },
+      {
+        "cmd": "set_slide",
+        "slide": "ev_visit_draco_defeated",
+        "comment": "결투에서 패배해 바닥에 주저앉은 드레이코가 울상으로 가죽 용돈 주머니를 내밀고, 지팡이를 빙글 돌리며 의기양양하게 내려다보는 카리나."
+      },
+      {
+        "cmd": "open_modal_slide"
+      },
+      {
+        "cmd": "show_dialog"
+      },
+      {
+        "cmd": "set_dialog",
+        "name": "드레이코 말포이",
+        "mug": "draco_01",
+        "text": "히익! 알았어, 내가 졌다고! 아버지한테는 비밀로 해 줘, 여기 이번 달 내 용돈 줄 테니까!"
+      },
+      {
+        "cmd": "wait_for_dialog_touch"
+      },
+      {
+        "cmd": "set_system_var",
+        "var": "_cha",
+        "val": "_cha + 15"
+      },
+      {
+        "cmd": "set_var",
+        "var": "eval_duel",
+        "val": "eval_duel + 10"
+      },
+      {
+        "cmd": "set_system_var",
+        "var": "_coin",
+        "val": "_coin + 200"
+      },
+      {
+        "cmd": "set_system_var",
+        "var": "_affection",
+        "val": "_affection + 5"
+      },
+      {
+        "cmd": "run",
+        "trigger_id": "visit_draco_end"
+      }
+    ]
+  },
+  {
+    "id": "visit_draco_end",
+    "action": [
+      {
+        "cmd": "close_modal_slide"
+      },
+      {
+        "cmd": "hide_dialog"
+      },
+      {
+        "cmd": "set_var",
+        "var": "fired_visit_draco",
+        "val": 1
+      },
+      {
+        "cmd": "run",
+        "trigger_id": "set_idle"
+      }
+    ]
+  },
+  {
+    "id": "visit_fail",
+    "action": [
+      {
+        "cmd": "hide_control"
+      },
+      {
+        "cmd": "set_background",
+        "background": "office"
+      },
+      {
+        "cmd": "set_system_var",
+        "var": "_mood",
+        "val": "'angry'"
+      },
+      {
+        "cmd": "show_stand"
+      },
+      {
+        "cmd": "show_hub"
+      },
+      {
+        "cmd": "run_if",
+        "condition": "_madness >= 50",
+        "trigger_id_true": "visit_fail_madness",
+        "trigger_id_false": "visit_fail_gaffe"
+      }
+    ]
+  },
+  {
+    "id": "visit_fail_gaffe",
+    "action": [
+      {
+        "cmd": "set_slide",
+        "slide": "ev_visit_fail_slammed",
+        "comment": "고위 인사의 집무실 문이 코앞에서 쾅 닫히고, 당황해 얼굴이 새빨개진 채 옆에 선 해리에게 화풀이하는 카리나 말포이."
+      },
+      {
+        "cmd": "open_modal_slide"
+      },
+      {
+        "cmd": "show_dialog"
+      },
+      {
+        "cmd": "set_dialog",
+        "name": "카리나 말포이",
+        "mug": "karina_default",
+        "text": "어머, 그러니까 선생님께서는 결국 덤블도어 교장 선생님의… 그, 일종의 2인자 따까리(?) 같은 직책이신 거네요?"
+      },
+      {
+        "cmd": "wait_for_dialog_touch"
+      },
+      {
+        "cmd": "set_dialog",
+        "name": "상위 면회 인물",
+        "mug": "official_01",
+        "text": "…뭐라고 했나 지금? 참으로 무례하고 교양이 덜 된 아가씨로군! 당장 내 방에서 나가거라! 쾅!!"
+      },
+      {
+        "cmd": "wait_for_dialog_touch"
+      },
+      {
+        "cmd": "set_dialog",
+        "name": "카리나 말포이",
+        "mug": "karina_angry",
+        "text": "앗…! 아, 아니 그게 아니라 실세라는 뜻으로 한 말이었는데!! 포터, 네가 옆에서 기침이라도 해서 말렸어야지!!"
+      },
+      {
+        "cmd": "wait_for_dialog_touch"
+      },
+      {
+        "cmd": "set_system_var",
+        "var": "_stress",
+        "val": "_stress + 10"
+      },
+      {
+        "cmd": "set_system_var",
+        "var": "_cha",
+        "val": "_cha - 5"
+      },
+      {
+        "cmd": "close_modal_slide"
+      },
+      {
+        "cmd": "hide_dialog"
+      },
+      {
+        "cmd": "run",
+        "trigger_id": "set_idle"
+      }
+    ]
+  },
+  {
+    "id": "visit_fail_madness",
+    "action": [
+      {
+        "cmd": "set_slide",
+        "slide": "ev_visit_fail_madness",
+        "comment": "어두운 그늘이 드리운 카리나의 서늘한 눈빛에 겁을 먹은 문지기가 면회실 빗장을 걸어 잠그고, 도비가 발을 동동 구르는 장면."
+      },
+      {
+        "cmd": "open_modal_slide"
+      },
+      {
+        "cmd": "show_dialog"
+      },
+      {
+        "cmd": "set_dialog",
+        "name": "도비",
+        "mug": "dobby_01",
+        "text": "아이고, 서기님! 요즘 아가씨 눈빛에 위험한 광기가 어른거린다는 소문이 파다해서 문지기가 문도 안 열어 줘요! 먼저 마음의 안정이랑 도덕성부터 회복해야겠어요!"
+      },
+      {
+        "cmd": "wait_for_dialog_touch"
+      },
+      {
+        "cmd": "set_system_var",
+        "var": "_stress",
+        "val": "_stress + 10"
+      },
+      {
+        "cmd": "set_system_var",
+        "var": "_cha",
+        "val": "_cha - 5"
+      },
+      {
+        "cmd": "close_modal_slide"
+      },
+      {
+        "cmd": "hide_dialog"
+      },
+      {
+        "cmd": "run",
+        "trigger_id": "set_idle"
+      }
+    ]
+  },
+  {
+    "id": "bress_of_g_r1",
+    "action": [
+      {
+        "cmd": "hide_control"
+      },
+      {
+        "cmd": "set_background",
+        "background": "dorm"
+      },
+      {
+        "cmd": "set_system_var",
+        "var": "_mood",
+        "val": "'neutral'"
+      },
+      {
+        "cmd": "show_stand"
+      },
+      {
+        "cmd": "show_hub"
+      },
+      {
+        "cmd": "set_slide",
+        "slide": "ev_bless_gryffindor",
+        "comment": "한밤중 창고 기숙사 안이 진홍빛과 황금빛 마법 오라로 환하게 물들고, 사자 문양과 함께 현현한 고드릭 그리핀도르의 장엄한 환영이 카리나에게 축복을 내리는 장면."
+      },
+      {
+        "cmd": "open_modal_slide"
+      },
+      {
+        "cmd": "show_dialog"
+      },
+      {
+        "cmd": "set_dialog",
+        "name": "도비",
+        "mug": "dobby_01",
+        "text": "헉…! 서, 서기님! 한밤중에 호실 안이 대낮처럼 붉게 빛나고 있어요! 이 뜨거운 마력의 파장은 설마…!"
+      },
+      {
+        "cmd": "wait_for_dialog_touch"
+      },
+      {
+        "cmd": "set_dialog",
+        "name": "고드릭 그리핀도르의 환영",
+        "mug": "gryffindor_01",
+        "text": "두려움 앞에서도 지팡이를 거두지 않는 어린 마녀여. 초록빛 교복 아래 숨겨둔 그대의 뜨거운 심장 소리가 내 잠을 깨웠노라. 용기의 첫걸음을 뗀 그대에게 전사의 기백을 내리노라."
+      },
+      {
+        "cmd": "wait_for_dialog_touch"
+      },
+      {
+        "cmd": "set_system_var",
+        "var": "_mood",
+        "val": "'smile'"
+      },
+      {
+        "cmd": "set_dialog",
+        "name": "카리나 말포이",
+        "mug": "karina_smile",
+        "text": "그리핀도르의 창립자가 슬리데린인 나한테 축복을 내리다니…! 어, 어쩐지 몸속에서 뜨거운 힘이 솟구치는 것 같아, 포터!"
+      },
+      {
+        "cmd": "wait_for_dialog_touch"
+      },
+      {
+        "cmd": "set_system_var",
+        "var": "_sta",
+        "val": "_sta + 5"
+      },
+      {
+        "cmd": "set_system_var",
+        "var": "_cha",
+        "val": "_cha + 3"
+      },
+      {
+        "cmd": "set_var",
+        "var": "bless_gryffindor_1",
+        "val": 1
+      },
+      {
+        "cmd": "close_modal_slide"
+      },
+      {
+        "cmd": "hide_dialog"
+      },
+      {
+        "cmd": "set_var",
+        "var": "fired_bress_of_g_r1",
+        "val": 1
+      },
+      {
+        "cmd": "run",
+        "trigger_id": "set_idle"
+      }
+    ]
+  },
+  {
+    "id": "bress_of_g_r2",
+    "action": [
+      {
+        "cmd": "hide_control"
+      },
+      {
+        "cmd": "set_background",
+        "background": "dorm"
+      },
+      {
+        "cmd": "set_system_var",
+        "var": "_mood",
+        "val": "'smile'"
+      },
+      {
+        "cmd": "show_stand"
+      },
+      {
+        "cmd": "show_hub"
+      },
+      {
+        "cmd": "set_slide",
+        "slide": "ev_bless_gryffindor",
+        "comment": "불꽃 같은 붉은 오라를 두른 고드릭 그리핀도르의 환영이 지팡이를 높이 든 카리나 말포이에게 돌파의 기백을 불어넣는 장면."
+      },
+      {
+        "cmd": "open_modal_slide"
+      },
+      {
+        "cmd": "show_dialog"
+      },
+      {
+        "cmd": "set_dialog",
+        "name": "고드릭 그리핀도르의 환영",
+        "mug": "gryffindor_01",
+        "text": "훌륭하도다, 소녀여! 하늘을 가르는 그대의 비행과 단상을 지배하는 투지가 성안에 널리 울려 퍼지고 있구나. 거친 폭풍 속에서도 꺾이지 않을 돌파의 힘을 더해주마."
+      },
+      {
+        "cmd": "wait_for_dialog_touch"
+      },
+      {
+        "cmd": "set_dialog",
+        "name": "카리나 말포이",
+        "mug": "karina_smile",
+        "text": "빗자루 위에서든 결투 단상 위에서든, 이제 누구한테도 기세로 밀리지 않을 자신이 있어!"
+      },
+      {
+        "cmd": "wait_for_dialog_touch"
+      },
+      {
+        "cmd": "set_system_var",
+        "var": "_sta",
+        "val": "_sta + 5"
+      },
+      {
+        "cmd": "set_system_var",
+        "var": "_mag",
+        "val": "_mag + 5"
+      },
+      {
+        "cmd": "set_var",
+        "var": "bless_gryffindor_2",
+        "val": 1
+      },
+      {
+        "cmd": "close_modal_slide"
+      },
+      {
+        "cmd": "hide_dialog"
+      },
+      {
+        "cmd": "set_var",
+        "var": "fired_bress_of_g_r2",
+        "val": 1
+      },
+      {
+        "cmd": "run",
+        "trigger_id": "set_idle"
+      }
+    ]
+  },
+  {
+    "id": "bress_of_g_r3",
+    "action": [
+      {
+        "cmd": "hide_control"
+      },
+      {
+        "cmd": "set_background",
+        "background": "dorm"
+      },
+      {
+        "cmd": "set_system_var",
+        "var": "_mood",
+        "val": "'neutral'"
+      },
+      {
+        "cmd": "show_stand"
+      },
+      {
+        "cmd": "show_hub"
+      },
+      {
+        "cmd": "set_slide",
+        "slide": "ev_bless_gryffindor",
+        "comment": "황금빛 사자 문장 방패가 카리나의 주변을 감싸며 수호의 갑주 마력이 깃드는 웅장한 연출."
+      },
+      {
+        "cmd": "open_modal_slide"
+      },
+      {
+        "cmd": "show_dialog"
+      },
+      {
+        "cmd": "set_dialog",
+        "name": "고드릭 그리핀도르의 환영",
+        "mug": "gryffindor_01",
+        "text": "오오, 불굴의 결투사여! 수많은 강적을 물리치고도 약한 자를 등지지 않는 그대의 기개는 가히 일류 기사라 부르기에 부족함이 없도다. 적의 첫 칼날을 무력화할 수호의 갑주를 내리마."
+      },
+      {
+        "cmd": "wait_for_dialog_touch"
+      },
+      {
+        "cmd": "set_system_var",
+        "var": "_mood",
+        "val": "'smile'"
+      },
+      {
+        "cmd": "set_dialog",
+        "name": "카리나 말포이",
+        "mug": "karina_smile",
+        "text": "…흥, 일류 기사라니 말포이 영애한테 어울리는 호칭인지는 모르겠지만, 이 단단한 마력 방벽은 기쁘게 받아주겠어!"
+      },
+      {
+        "cmd": "wait_for_dialog_touch"
+      },
+      {
+        "cmd": "set_system_var",
+        "var": "_sta",
+        "val": "_sta + 8"
+      },
+      {
+        "cmd": "set_system_var",
+        "var": "_mor",
+        "val": "_mor + 5"
+      },
+      {
+        "cmd": "set_var",
+        "var": "bless_gryffindor_3",
+        "val": 1
+      },
+      {
+        "cmd": "close_modal_slide"
+      },
+      {
+        "cmd": "hide_dialog"
+      },
+      {
+        "cmd": "set_var",
+        "var": "fired_bress_of_g_r3",
+        "val": 1
+      },
+      {
+        "cmd": "run",
+        "trigger_id": "set_idle"
+      }
+    ]
+  },
+  {
+    "id": "bress_of_g_r4",
+    "action": [
+      {
+        "cmd": "hide_control"
+      },
+      {
+        "cmd": "set_background",
+        "background": "dorm"
+      },
+      {
+        "cmd": "set_system_var",
+        "var": "_mood",
+        "val": "'smile'"
+      },
+      {
+        "cmd": "show_stand"
+      },
+      {
+        "cmd": "show_hub"
+      },
+      {
+        "cmd": "set_slide",
+        "slide": "ev_bless_gryffindor_dagger",
+        "comment": "진홍빛 섬광 속에서 굵은 루비가 박힌 은빛 그리핀도르의 수련용 단검이 카리나 말포이의 두 손 위에 내려앉고, 카리나가 들킨 속마음에 얼굴을 붉히며 해리를 곁눈질하는 장면."
+      },
+      {
+        "cmd": "open_modal_slide"
+      },
+      {
+        "cmd": "show_dialog"
+      },
+      {
+        "cmd": "set_dialog",
+        "name": "고드릭 그리핀도르의 환영",
+        "mug": "gryffindor_01",
+        "text": "소녀여, 그대의 무용은 이미 온 마법 세계에 울려 퍼졌으니! 모자 아래에서 스스로의 이름을 감추었으나, 그 영혼의 불꽃만큼은 그대야말로 마땅히 나의 진정한 계승자라 불릴 만하다! 나의 검기를 담은 성물을 그대에게 맡기노라!"
+      },
+      {
+        "cmd": "wait_for_dialog_touch"
+      },
+      {
+        "cmd": "set_dialog",
+        "name": "카리나 말포이",
+        "mug": "karina_smile",
+        "text": "(진홍빛 섬광이 응축되어 루비가 박힌 찬란한 수련용 단검이 손안에 내려앉자, 들킨 속마음에 얼굴을 붉히며 해리의 눈치를 살핀다.) 크, 크흠! 방금 모자 아래 어쩌고 한 말은 못 들은 걸로 해, 포터! 아무튼 전설의 성물까지 손에 넣었으니 내 결투 덱은 이제 천하무적이야!"
+      },
+      {
+        "cmd": "wait_for_dialog_touch"
+      },
+      {
+        "cmd": "set_system_var",
+        "var": "_sta",
+        "val": "_sta + 10"
+      },
+      {
+        "cmd": "set_system_var",
+        "var": "_cha",
+        "val": "_cha + 10"
+      },
+      {
+        "cmd": "add_item",
+        "item": "gryffindor_training_dagger",
+        "tab": "relic"
+      },
+      {
+        "cmd": "set_var",
+        "var": "bless_gryffindor_4",
+        "val": 1
+      },
+      {
+        "cmd": "close_modal_slide"
+      },
+      {
+        "cmd": "hide_dialog"
+      },
+      {
+        "cmd": "set_var",
+        "var": "fired_bress_of_g_r4",
+        "val": 1
+      },
+      {
+        "cmd": "run",
+        "trigger_id": "set_idle"
+      }
+    ]
+  },
+  {
+    "id": "bress_of_r_r1",
+    "action": [
+      {
+        "cmd": "hide_control"
+      },
+      {
+        "cmd": "set_background",
+        "background": "dorm"
+      },
+      {
+        "cmd": "set_system_var",
+        "var": "_mood",
+        "val": "'neutral'"
+      },
+      {
+        "cmd": "show_stand"
+      },
+      {
+        "cmd": "show_hub"
+      },
+      {
+        "cmd": "set_slide",
+        "slide": "ev_bless_ravenclaw",
+        "comment": "깊은 청색 별무리와 독수리 문양이 방 안에 펼쳐지며 지성미 넘치는 로웨나 래번클로의 환영이 나타나 카리나의 이마에 푸른 지혜의 빛을 내려주는 모습."
+      },
+      {
+        "cmd": "open_modal_slide"
+      },
+      {
+        "cmd": "show_dialog"
+      },
+      {
+        "cmd": "set_dialog",
+        "name": "로웨나 래번클로의 환영",
+        "mug": "ravenclaw_01",
+        "text": "진리를 탐구하는 총명한 소녀여. 양피지 너머의 원리를 꿰뚫어 보려는 그대의 맑은 지성이 별빛처럼 반짝이는구나. 막힌 사고의 물꼬를 터줄 작은 통찰을 선물하마."
+      },
+      {
+        "cmd": "wait_for_dialog_touch"
+      },
+      {
+        "cmd": "set_system_var",
+        "var": "_mood",
+        "val": "'smile'"
+      },
+      {
+        "cmd": "set_dialog",
+        "name": "카리나 말포이",
+        "mug": "karina_smile",
+        "text": "머릿속이 수정처럼 맑아졌어! 포터, 방금 떠오른 이 주문 공식 당장 카드로 적어둬!"
+      },
+      {
+        "cmd": "wait_for_dialog_touch"
+      },
+      {
+        "cmd": "set_system_var",
+        "var": "_int",
+        "val": "_int + 5"
+      },
+      {
+        "cmd": "set_system_var",
+        "var": "_mag",
+        "val": "_mag + 3"
+      },
+      {
+        "cmd": "add_item",
+        "item": "insight_of_wisdom_card",
+        "tab": "magic"
+      },
+      {
+        "cmd": "set_var",
+        "var": "bless_ravenclaw_1",
+        "val": 1
+      },
+      {
+        "cmd": "close_modal_slide"
+      },
+      {
+        "cmd": "hide_dialog"
+      },
+      {
+        "cmd": "set_var",
+        "var": "fired_bress_of_r_r1",
+        "val": 1
+      },
+      {
+        "cmd": "run",
+        "trigger_id": "set_idle"
+      }
+    ]
+  },
+  {
+    "id": "bress_of_r_r2",
+    "action": [
+      {
+        "cmd": "hide_control"
+      },
+      {
+        "cmd": "set_background",
+        "background": "dorm"
+      },
+      {
+        "cmd": "set_system_var",
+        "var": "_mood",
+        "val": "'smile'"
+      },
+      {
+        "cmd": "show_stand"
+      },
+      {
+        "cmd": "show_hub"
+      },
+      {
+        "cmd": "set_slide",
+        "slide": "ev_bless_ravenclaw",
+        "comment": "사파이어 빛 마법진이 회전하며 로웨나 래번클로의 환영이 카리나의 마력 회로를 확장시키는 신비로운 장면."
+      },
+      {
+        "cmd": "open_modal_slide"
+      },
+      {
+        "cmd": "show_dialog"
+      },
+      {
+        "cmd": "set_dialog",
+        "name": "로웨나 래번클로의 환영",
+        "mug": "ravenclaw_01",
+        "text": "지식을 쌓는 데 그치지 않고 스스로의 마력으로 승화시켰구나. 남들보다 한 수 앞서 주문을 직조할 수 있도록 그대의 마력 그릇을 넓혀주마."
+      },
+      {
+        "cmd": "wait_for_dialog_touch"
+      },
+      {
+        "cmd": "set_dialog",
+        "name": "카리나 말포이",
+        "mug": "karina_smile",
+        "text": "첫 합에 쓸 수 있는 마력의 여유가 완전히 달라졌어. 역시 아는 것이 힘이라니까!"
+      },
+      {
+        "cmd": "wait_for_dialog_touch"
+      },
+      {
+        "cmd": "set_system_var",
+        "var": "_int",
+        "val": "_int + 5"
+      },
+      {
+        "cmd": "set_system_var",
+        "var": "_mag",
+        "val": "_mag + 5"
+      },
+      {
+        "cmd": "set_var",
+        "var": "bless_ravenclaw_2",
+        "val": 1
+      },
+      {
+        "cmd": "close_modal_slide"
+      },
+      {
+        "cmd": "hide_dialog"
+      },
+      {
+        "cmd": "set_var",
+        "var": "fired_bress_of_r_r2",
+        "val": 1
+      },
+      {
+        "cmd": "run",
+        "trigger_id": "set_idle"
+      }
+    ]
+  },
+  {
+    "id": "bress_of_r_r3",
+    "action": [
+      {
+        "cmd": "hide_control"
+      },
+      {
+        "cmd": "set_background",
+        "background": "dorm"
+      },
+      {
+        "cmd": "set_system_var",
+        "var": "_mood",
+        "val": "'neutral'"
+      },
+      {
+        "cmd": "show_stand"
+      },
+      {
+        "cmd": "show_hub"
+      },
+      {
+        "cmd": "set_slide",
+        "slide": "ev_bless_ravenclaw",
+        "comment": "투명한 푸른 수정 결계가 카리나의 정신을 감싸며 모든 현혹과 저주의 안개를 흩어내는 장면."
+      },
+      {
+        "cmd": "open_modal_slide"
+      },
+      {
+        "cmd": "show_dialog"
+      },
+      {
+        "cmd": "set_dialog",
+        "name": "로웨나 래번클로의 환영",
+        "mug": "ravenclaw_01",
+        "text": "심오한 고대 마법의 영역까지 발을 들인 탐구자여. 어떠한 현혹과 저주의 안개도 그대의 명징한 이성을 흐리지 못하리라."
+      },
+      {
+        "cmd": "wait_for_dialog_touch"
+      },
+      {
+        "cmd": "set_system_var",
+        "var": "_mood",
+        "val": "'smile'"
+      },
+      {
+        "cmd": "set_dialog",
+        "name": "카리나 말포이",
+        "mug": "karina_smile",
+        "text": "어설픈 상태 이상 주문 따위는 이제 내 지팡이 앞에서 전부 무효야!"
+      },
+      {
+        "cmd": "wait_for_dialog_touch"
+      },
+      {
+        "cmd": "set_system_var",
+        "var": "_int",
+        "val": "_int + 8"
+      },
+      {
+        "cmd": "set_system_var",
+        "var": "_mag",
+        "val": "_mag + 8"
+      },
+      {
+        "cmd": "set_var",
+        "var": "bless_ravenclaw_3",
+        "val": 1
+      },
+      {
+        "cmd": "close_modal_slide"
+      },
+      {
+        "cmd": "hide_dialog"
+      },
+      {
+        "cmd": "set_var",
+        "var": "fired_bress_of_r_r3",
+        "val": 1
+      },
+      {
+        "cmd": "run",
+        "trigger_id": "set_idle"
+      }
+    ]
+  },
+  {
+    "id": "bress_of_r_r4",
+    "action": [
+      {
+        "cmd": "hide_control"
+      },
+      {
+        "cmd": "set_background",
+        "background": "dorm"
+      },
+      {
+        "cmd": "set_system_var",
+        "var": "_mood",
+        "val": "'smile'"
+      },
+      {
+        "cmd": "show_stand"
+      },
+      {
+        "cmd": "show_hub"
+      },
+      {
+        "cmd": "set_slide",
+        "slide": "ev_bless_ravenclaw_diadem",
+        "comment": "푸른 사파이어와 독수리 날개 세공이 빛나는 래번클로의 지혜 서클릿이 백금발 카리나의 머리 위에 우아하게 씌워지는 성스러운 순간."
+      },
+      {
+        "cmd": "open_modal_slide"
+      },
+      {
+        "cmd": "show_dialog"
+      },
+      {
+        "cmd": "set_dialog",
+        "name": "로웨나 래번클로의 환영",
+        "mug": "ravenclaw_01",
+        "text": "과연 한 시대를 대표할 대마녀의 자질이로구나! 끝없는 배움으로 지혜의 정점에 닿은 그대야말로 내 보관의 축복을 받을 자격이 충분하다. 마법의 본질을 자유로이 다루거라!"
+      },
+      {
+        "cmd": "wait_for_dialog_touch"
+      },
+      {
+        "cmd": "set_dialog",
+        "name": "카리나 말포이",
+        "mug": "karina_smile",
+        "text": "로웨나 래번클로의 지혜가 깃든 서클릿 모형이라니…! 포터, 이제 기초 주문들은 마나 한 방울 안 들이고 물 흐르듯 연사할 수 있겠어!"
+      },
+      {
+        "cmd": "wait_for_dialog_touch"
+      },
+      {
+        "cmd": "set_system_var",
+        "var": "_int",
+        "val": "_int + 10"
+      },
+      {
+        "cmd": "set_system_var",
+        "var": "_mag",
+        "val": "_mag + 10"
+      },
+      {
+        "cmd": "add_item",
+        "item": "ravenclaw_wisdom_circlet",
+        "tab": "relic"
+      },
+      {
+        "cmd": "set_var",
+        "var": "bless_ravenclaw_4",
+        "val": 1
+      },
+      {
+        "cmd": "close_modal_slide"
+      },
+      {
+        "cmd": "hide_dialog"
+      },
+      {
+        "cmd": "set_var",
+        "var": "fired_bress_of_r_r4",
+        "val": 1
+      },
+      {
+        "cmd": "run",
+        "trigger_id": "set_idle"
+      }
+    ]
+  },
+  {
+    "id": "bress_of_s_r1",
+    "action": [
+      {
+        "cmd": "hide_control"
+      },
+      {
+        "cmd": "set_background",
+        "background": "dorm"
+      },
+      {
+        "cmd": "set_system_var",
+        "var": "_mood",
+        "val": "'neutral'"
+      },
+      {
+        "cmd": "show_stand"
+      },
+      {
+        "cmd": "show_hub"
+      },
+      {
+        "cmd": "set_slide",
+        "slide": "ev_bless_slytherin",
+        "comment": "에메랄드빛 안개와 은빛 뱀 문양이 피어오르며 위엄 있는 살라자르 슬리데린의 환영이 나타나 고귀하게 서 있는 카리나를 치하하는 장면."
+      },
+      {
+        "cmd": "open_modal_slide"
+      },
+      {
+        "cmd": "show_dialog"
+      },
+      {
+        "cmd": "set_dialog",
+        "name": "살라자르 슬리데린의 환영",
+        "mug": "slytherin_01",
+        "text": "나의 기숙사에 몸담은 자긍심 높은 후예여. 어떠한 누추한 곳에 머물지라도 스스로를 귀하게 여기는 그 당당함이 마음에 드는구나. 사람들의 시선을 사로잡을 품격을 더해주마."
+      },
+      {
+        "cmd": "wait_for_dialog_touch"
+      },
+      {
+        "cmd": "set_system_var",
+        "var": "_mood",
+        "val": "'smile'"
+      },
+      {
+        "cmd": "set_dialog",
+        "name": "카리나 말포이",
+        "mug": "karina_smile",
+        "text": "당연하지, 내가 있는 곳이 곧 상석이고 궁전이니까! 어머, 본가에서도 격려금이 추가로 왔네?"
+      },
+      {
+        "cmd": "wait_for_dialog_touch"
+      },
+      {
+        "cmd": "set_system_var",
+        "var": "_cha",
+        "val": "_cha + 5"
+      },
+      {
+        "cmd": "set_system_var",
+        "var": "_coin",
+        "val": "_coin + 50"
+      },
+      {
+        "cmd": "set_var",
+        "var": "bless_slytherin_1",
+        "val": 1
+      },
+      {
+        "cmd": "close_modal_slide"
+      },
+      {
+        "cmd": "hide_dialog"
+      },
+      {
+        "cmd": "set_var",
+        "var": "fired_bress_of_s_r1",
+        "val": 1
+      },
+      {
+        "cmd": "run",
+        "trigger_id": "set_idle"
+      }
+    ]
+  },
+  {
+    "id": "bress_of_s_r2",
+    "action": [
+      {
+        "cmd": "hide_control"
+      },
+      {
+        "cmd": "set_background",
+        "background": "dorm"
+      },
+      {
+        "cmd": "set_system_var",
+        "var": "_mood",
+        "val": "'smile'"
+      },
+      {
+        "cmd": "show_stand"
+      },
+      {
+        "cmd": "show_hub"
+      },
+      {
+        "cmd": "set_slide",
+        "slide": "ev_bless_slytherin",
+        "comment": "은록색 마력 빛줄기가 카리나를 감싸며 매혹적인 언변과 사교적 카리스마의 오라를 부여하는 장면."
+      },
+      {
+        "cmd": "open_modal_slide"
+      },
+      {
+        "cmd": "show_dialog"
+      },
+      {
+        "cmd": "set_dialog",
+        "name": "살라자르 슬리데린의 환영",
+        "mug": "slytherin_01",
+        "text": "야망을 이루기 위해선 사람의 마음을 쥐락펴락하는 달콤한 언변과 우아함이 필요한 법. 거래의 주도권이 늘 그대의 손안에 머물게 하리라."
+      },
+      {
+        "cmd": "wait_for_dialog_touch"
+      },
+      {
+        "cmd": "set_dialog",
+        "name": "카리나 말포이",
+        "mug": "karina_smile",
+        "text": "후훗, 이제 호그스미드 상인들도 내 눈빛 한 번이면 알아서 가격을 깎아줄걸?"
+      },
+      {
+        "cmd": "wait_for_dialog_touch"
+      },
+      {
+        "cmd": "set_system_var",
+        "var": "_cha",
+        "val": "_cha + 5"
+      },
+      {
+        "cmd": "set_system_var",
+        "var": "_chm",
+        "val": "_chm + 5"
+      },
+      {
+        "cmd": "set_var",
+        "var": "bless_slytherin_2",
+        "val": 1
+      },
+      {
+        "cmd": "close_modal_slide"
+      },
+      {
+        "cmd": "hide_dialog"
+      },
+      {
+        "cmd": "set_var",
+        "var": "fired_bress_of_s_r2",
+        "val": 1
+      },
+      {
+        "cmd": "run",
+        "trigger_id": "set_idle"
+      }
+    ]
+  },
+  {
+    "id": "bress_of_s_r3",
+    "action": [
+      {
+        "cmd": "hide_control"
+      },
+      {
+        "cmd": "set_background",
+        "background": "dorm"
+      },
+      {
+        "cmd": "set_system_var",
+        "var": "_mood",
+        "val": "'smile'"
+      },
+      {
+        "cmd": "show_stand"
+      },
+      {
+        "cmd": "show_hub"
+      },
+      {
+        "cmd": "set_slide",
+        "slide": "ev_bless_slytherin",
+        "comment": "은빛 뱀 형상의 마력 기운이 주문 카드로 응결되어 카리나의 손안에 쥐어지는 신비로운 연출."
+      },
+      {
+        "cmd": "open_modal_slide"
+      },
+      {
+        "cmd": "show_dialog"
+      },
+      {
+        "cmd": "set_dialog",
+        "name": "살라자르 슬리데린의 환영",
+        "mug": "slytherin_01",
+        "text": "훌륭하구나, 작은 여왕이여. 싸우지 않고도 적의 전의를 꺾는 것이야말로 진정한 지배자의 마법이니, 상대의 기세를 얼어붙게 할 속삭임을 내리마."
+      },
+      {
+        "cmd": "wait_for_dialog_touch"
+      },
+      {
+        "cmd": "set_dialog",
+        "name": "카리나 말포이",
+        "mug": "karina_smile",
+        "text": "싸우기 전부터 상대 공격력을 반토막 내는 주문이라니, 내 취향에 딱 맞아!"
+      },
+      {
+        "cmd": "wait_for_dialog_touch"
+      },
+      {
+        "cmd": "set_system_var",
+        "var": "_cha",
+        "val": "_cha + 8"
+      },
+      {
+        "cmd": "set_system_var",
+        "var": "_int",
+        "val": "_int + 5"
+      },
+      {
+        "cmd": "add_item",
+        "item": "serpent_whisper_card",
+        "tab": "magic"
+      },
+      {
+        "cmd": "set_var",
+        "var": "bless_slytherin_3",
+        "val": 1
+      },
+      {
+        "cmd": "close_modal_slide"
+      },
+      {
+        "cmd": "hide_dialog"
+      },
+      {
+        "cmd": "set_var",
+        "var": "fired_bress_of_s_r3",
+        "val": 1
+      },
+      {
+        "cmd": "run",
+        "trigger_id": "set_idle"
+      }
+    ]
+  },
+  {
+    "id": "bress_of_s_r4",
+    "action": [
+      {
+        "cmd": "hide_control"
+      },
+      {
+        "cmd": "set_background",
+        "background": "dorm"
+      },
+      {
+        "cmd": "set_system_var",
+        "var": "_mood",
+        "val": "'smile'"
+      },
+      {
+        "cmd": "show_stand"
+      },
+      {
+        "cmd": "show_hub"
+      },
+      {
+        "cmd": "set_slide",
+        "slide": "ev_bless_slytherin_perfume",
+        "comment": "에메랄드 세공 유리 향수병을 손에 든 카리나 말포이가 뺨을 붉힌 채 해리의 코앞으로 가녀린 흰 손목을 슬쩍 내밀어 향기를 맡아보게 하는 매혹적인 클로즈업."
+      },
+      {
+        "cmd": "open_modal_slide"
+      },
+      {
+        "cmd": "show_dialog"
+      },
+      {
+        "cmd": "set_dialog",
+        "name": "살라자르 슬리데린의 환영",
+        "mug": "slytherin_01",
+        "text": "찬란하도다! 마법사 사회의 정점에 군림할 위대한 그릇이 마침내 완성되었구나! 만인이 그대 앞에 무릎 꿇고 경애를 바치게 될 절대적인 매혹의 향기를 하사하노라!"
+      },
+      {
+        "cmd": "wait_for_dialog_touch"
+      },
+      {
+        "cmd": "set_dialog",
+        "name": "카리나 말포이",
+        "mug": "karina_smile",
+        "text": "(향기를 살짝 맡은 카리나가 뺨을 붉히며 해리 쪽으로 손목을 슬쩍 내밀어 보인다.) …포터, 향 어때? 사교계 사람들이 다 내 발밑에 홀린 듯 모여들 향이라는데… 전속 서기인 네가 제일 먼저 맡아보는 특권을 줄게. 딴 데 한눈팔 생각은 꿈도 꾸지 마."
+      },
+      {
+        "cmd": "wait_for_dialog_touch"
+      },
+      {
+        "cmd": "set_system_var",
+        "var": "_cha",
+        "val": "_cha + 10"
+      },
+      {
+        "cmd": "set_system_var",
+        "var": "_chm",
+        "val": "_chm + 15"
+      },
+      {
+        "cmd": "add_item",
+        "item": "salazar_alluring_perfume",
+        "tab": "relic"
+      },
+      {
+        "cmd": "set_var",
+        "var": "bless_slytherin_4",
+        "val": 1
+      },
+      {
+        "cmd": "close_modal_slide"
+      },
+      {
+        "cmd": "hide_dialog"
+      },
+      {
+        "cmd": "set_var",
+        "var": "fired_bress_of_s_r4",
+        "val": 1
+      },
+      {
+        "cmd": "run",
+        "trigger_id": "set_idle"
+      }
+    ]
+  },
+  {
+    "id": "bress_of_h_r1",
+    "action": [
+      {
+        "cmd": "hide_control"
+      },
+      {
+        "cmd": "set_background",
+        "background": "dorm"
+      },
+      {
+        "cmd": "set_system_var",
+        "var": "_mood",
+        "val": "'neutral'"
+      },
+      {
+        "cmd": "show_stand"
+      },
+      {
+        "cmd": "show_hub"
+      },
+      {
+        "cmd": "set_slide",
+        "slide": "ev_bless_hufflepuff",
+        "comment": "따스한 황금빛 밀밭 향기와 오소리 문양이 은은히 퍼지며 푸근한 인상의 헬가 후플푸프 환영이 쑥스러워하는 카리나의 두 손을 포근한 빛으로 감싸주는 장면."
+      },
+      {
+        "cmd": "open_modal_slide"
+      },
+      {
+        "cmd": "show_dialog"
+      },
+      {
+        "cmd": "set_dialog",
+        "name": "헬가 후플푸프의 환영",
+        "mug": "hufflepuff_01",
+        "text": "작은 풀잎과 여린 생명을 소중히 돌볼 줄 아는 다정한 아이야. 차가운 말투 뒤에 숨겨진 네 고운 손길을 나는 다 보았단다. 생명을 치유하는 따스한 기운을 나눠주마."
+      },
+      {
+        "cmd": "wait_for_dialog_touch"
+      },
+      {
+        "cmd": "set_dialog",
+        "name": "카리나 말포이",
+        "mug": "karina_default",
+        "text": "다, 다정하긴 누가 다정해요! 난 그냥 맡은 과제를 완벽하게 처리했을 뿐이라고요! …그래도 손끝이 포근해지는 게 기분은 나쁘지 않네."
+      },
+      {
+        "cmd": "wait_for_dialog_touch"
+      },
+      {
+        "cmd": "set_system_var",
+        "var": "_mor",
+        "val": "_mor + 5"
+      },
+      {
+        "cmd": "set_system_var",
+        "var": "_sta",
+        "val": "_sta + 3"
+      },
+      {
+        "cmd": "set_var",
+        "var": "bless_hufflepuff_1",
+        "val": 1
+      },
+      {
+        "cmd": "close_modal_slide"
+      },
+      {
+        "cmd": "hide_dialog"
+      },
+      {
+        "cmd": "set_var",
+        "var": "fired_bress_of_h_r1",
+        "val": 1
+      },
+      {
+        "cmd": "run",
+        "trigger_id": "set_idle"
+      }
+    ]
+  },
+  {
+    "id": "bress_of_h_r2",
+    "action": [
+      {
+        "cmd": "hide_control"
+      },
+      {
+        "cmd": "set_background",
+        "background": "dorm"
+      },
+      {
+        "cmd": "set_system_var",
+        "var": "_mood",
+        "val": "'smile'"
+      },
+      {
+        "cmd": "show_stand"
+      },
+      {
+        "cmd": "show_hub"
+      },
+      {
+        "cmd": "set_slide",
+        "slide": "ev_bless_hufflepuff",
+        "comment": "창고 호실 전체에 봄날 햇살 같은 황금빛 마법 입자가 내려앉아 아늑한 온기로 가득 차고 도비가 기뻐하며 깡충 뛰는 모습."
+      },
+      {
+        "cmd": "open_modal_slide"
+      },
+      {
+        "cmd": "show_dialog"
+      },
+      {
+        "cmd": "set_dialog",
+        "name": "헬가 후플푸프의 환영",
+        "mug": "hufflepuff_01",
+        "text": "성실히 흘린 땀방울은 결코 거짓말을 하지 않는 법이지. 네가 머무는 이 작은 방이 언제나 평온한 안식처가 되도록 포근한 온기를 불어넣어 주마."
+      },
+      {
+        "cmd": "wait_for_dialog_touch"
+      },
+      {
+        "cmd": "set_dialog",
+        "name": "도비",
+        "mug": "dobby_01",
+        "text": "와아! 호실 공기가 봄날처럼 훈훈해졌어요! 이제 조금만 쉬어도 피곤이 눈 녹듯 풀리겠어요!"
+      },
+      {
+        "cmd": "wait_for_dialog_touch"
+      },
+      {
+        "cmd": "set_system_var",
+        "var": "_mor",
+        "val": "_mor + 5"
+      },
+      {
+        "cmd": "set_system_var",
+        "var": "_fatigue",
+        "val": "_fatigue - 10"
+      },
+      {
+        "cmd": "set_var",
+        "var": "bless_hufflepuff_2",
+        "val": 1
+      },
+      {
+        "cmd": "close_modal_slide"
+      },
+      {
+        "cmd": "hide_dialog"
+      },
+      {
+        "cmd": "set_var",
+        "var": "fired_bress_of_h_r2",
+        "val": 1
+      },
+      {
+        "cmd": "run",
+        "trigger_id": "set_idle"
+      }
+    ]
+  },
+  {
+    "id": "bress_of_h_r3",
+    "action": [
+      {
+        "cmd": "hide_control"
+      },
+      {
+        "cmd": "set_background",
+        "background": "dorm"
+      },
+      {
+        "cmd": "set_system_var",
+        "var": "_mood",
+        "val": "'smile'"
+      },
+      {
+        "cmd": "show_stand"
+      },
+      {
+        "cmd": "show_hub"
+      },
+      {
+        "cmd": "set_slide",
+        "slide": "ev_bless_hufflepuff",
+        "comment": "헬가 후플푸프의 축복이 깃든 금빛 꽃잎 오라가 카리나와 해리의 주변을 부드럽게 맴도는 온화한 장면."
+      },
+      {
+        "cmd": "open_modal_slide"
+      },
+      {
+        "cmd": "show_dialog"
+      },
+      {
+        "cmd": "set_dialog",
+        "name": "헬가 후플푸프의 환영",
+        "mug": "hufflepuff_01",
+        "text": "동료를 아끼고 묵묵히 헌신할 줄 아는 아름다운 영혼이여. 그대와 함께 뛰는 벗들 또한 그 따스한 보살핌 아래 다치지 않고 힘을 내게 되리라."
+      },
+      {
+        "cmd": "wait_for_dialog_touch"
+      },
+      {
+        "cmd": "set_dialog",
+        "name": "카리나 말포이",
+        "mug": "karina_smile",
+        "text": "우리 퀴디치 팀원들까지 덜 다치게 해주는 축복이라니… 매니저인 너한테도 희소식이네, 포터!"
+      },
+      {
+        "cmd": "wait_for_dialog_touch"
+      },
+      {
+        "cmd": "set_system_var",
+        "var": "_mor",
+        "val": "_mor + 8"
+      },
+      {
+        "cmd": "set_system_var",
+        "var": "_chm",
+        "val": "_chm + 5"
+      },
+      {
+        "cmd": "set_var",
+        "var": "bless_hufflepuff_3",
+        "val": 1
+      },
+      {
+        "cmd": "close_modal_slide"
+      },
+      {
+        "cmd": "hide_dialog"
+      },
+      {
+        "cmd": "set_var",
+        "var": "fired_bress_of_h_r3",
+        "val": 1
+      },
+      {
+        "cmd": "run",
+        "trigger_id": "set_idle"
+      }
+    ]
+  },
+  {
+    "id": "bress_of_h_r4",
+    "action": [
+      {
+        "cmd": "hide_control"
+      },
+      {
+        "cmd": "set_background",
+        "background": "dorm"
+      },
+      {
+        "cmd": "set_system_var",
+        "var": "_mood",
+        "val": "'smile'"
+      },
+      {
+        "cmd": "show_stand"
+      },
+      {
+        "cmd": "show_hub"
+      },
+      {
+        "cmd": "set_slide",
+        "slide": "ev_bless_hufflepuff_teapot",
+        "comment": "향긋한 김이 피어오르는 헬가 후플푸프의 황금 주전자로 직접 두 잔의 차를 따라 해리 앞으로 한 잔을 쓱 밀어주며 다정한 눈빛을 숨기는 카리나 말포이."
+      },
+      {
+        "cmd": "open_modal_slide"
+      },
+      {
+        "cmd": "show_dialog"
+      },
+      {
+        "cmd": "set_dialog",
+        "name": "헬가 후플푸프의 환영",
+        "mug": "hufflepuff_01",
+        "text": "오오, 사랑스러운 아이야! 가장 높은 가문에서 태어나 가장 낮은 곳의 수고로움까지 모두 품어냈으니, 네 마음이 곧 세상에서 가장 풍요로운 성배로구나! 지친 모든 이를 달래줄 나의 황금 주전자를 선물하마!"
+      },
+      {
+        "cmd": "wait_for_dialog_touch"
+      },
+      {
+        "cmd": "set_dialog",
+        "name": "카리나 말포이",
+        "mug": "karina_smile",
+        "text": "(따뜻한 김이 피어오르는 황금 주전자에서 찻잔 두 개에 차를 따라 하나를 해리 앞으로 쓱 밀어준다.) …흥, 창립자님께서 직접 주신 주전자니까 맛이나 보라고 따라주는 거야. 늘 내 뒤치다꺼리하느라 피곤에 절어 있는 건 너잖아, 서기. 식기 전에 마셔."
+      },
+      {
+        "cmd": "wait_for_dialog_touch"
+      },
+      {
+        "cmd": "set_system_var",
+        "var": "_mor",
+        "val": "_mor + 10"
+      },
+      {
+        "cmd": "set_system_var",
+        "var": "_sta",
+        "val": "_sta + 10"
+      },
+      {
+        "cmd": "add_item",
+        "item": "helga_golden_teapot",
+        "tab": "relic"
+      },
+      {
+        "cmd": "set_var",
+        "var": "bless_hufflepuff_4",
+        "val": 1
+      },
+      {
+        "cmd": "close_modal_slide"
+      },
+      {
+        "cmd": "hide_dialog"
+      },
+      {
+        "cmd": "set_var",
+        "var": "fired_bress_of_h_r4",
+        "val": 1
+      },
+      {
+        "cmd": "run",
+        "trigger_id": "set_idle"
+      }
+    ]
+  },
+  {
+    "id": "sys_grant_sectum",
+    "action": [
+      {
+        "cmd": "set_var",
+        "var": "claimed_sectum",
+        "val": 1
+      },
+      {
+        "cmd": "add_item",
+        "item": "sectum",
+        "tab": "magic"
+      }
+    ]
+  }
+]

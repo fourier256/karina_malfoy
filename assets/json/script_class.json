@@ -1,0 +1,1090 @@
+[
+  {
+    "id": "class_roll_10days",
+    "action": [
+      {
+        "cmd": "set_var",
+        "var": "results",
+        "val": "[0, 0, 0]"
+      },
+      {
+        "cmd": "eval_chance",
+        "var": "results[0]",
+        "chance": 10,
+        "multiple": "class_mult"
+      },
+      {
+        "cmd": "eval_chance",
+        "var": "results[1]",
+        "chance": 10,
+        "multiple": "class_mult"
+      },
+      {
+        "cmd": "eval_chance",
+        "var": "results[2]",
+        "chance": 10,
+        "multiple": "class_mult"
+      }
+    ]
+  },
+  {
+    "id": "class_magic",
+    "action": [
+      {
+        "cmd": "set_background",
+        "background": "classroom"
+      },
+      {
+        "cmd": "set_slide",
+        "slide": "class_magic_progress"
+      },
+      {
+        "cmd": "open_modal_slide"
+      },
+      {
+        "cmd": "show_dialog"
+      },
+      {
+        "cmd": "all_fade_in",
+        "color": "black"
+      },
+      {
+        "cmd": "set_var",
+        "var": "class_mult",
+        "val": "4 + (_mag - _fatigue * 0.6 - _stress * 0.3) / 15"
+      },
+      {
+        "cmd": "run",
+        "trigger_id": "class_roll_10days"
+      },
+      {
+        "cmd": "run_foreach",
+        "var": "result",
+        "list": "results",
+        "trigger_id": "class_magic_day"
+      },
+      {
+        "cmd": "run",
+        "trigger_id": "sys_term_holiday"
+      },
+      {
+        "cmd": "toast",
+        "text": "마법학 10일 과정 수료!",
+        "duration": 2
+      }
+    ]
+  },
+  {
+    "id": "class_magic_day",
+    "action": [
+      {
+        "cmd": "run_if",
+        "condition": "result == 1",
+        "trigger_id_true": "class_magic_day_succ",
+        "trigger_id_false": "class_magic_day_fail"
+      },
+      {
+        "cmd": "set_system_var",
+        "var": "_fatigue",
+        "val": "_fatigue + 6"
+      },
+      {
+        "cmd": "set_system_var",
+        "var": "_stress",
+        "val": "_stress + 3"
+      },
+      {
+        "cmd": "run",
+        "trigger_id": "sys_pass_one_day"
+      },
+      {
+        "cmd": "run",
+        "trigger_id": "sys_pass_one_day"
+      },
+      {
+        "cmd": "run",
+        "trigger_id": "sys_pass_one_day"
+      }
+    ]
+  },
+  {
+    "id": "class_magic_day_succ",
+    "action": [
+      {
+        "cmd": "set_slide",
+        "slide": "class_magic_progress"
+      },
+      {
+        "cmd": "set_dialog",
+        "name": "카리나 말포이",
+        "mug": "karina_neutral",
+        "text": "이번에는 잘 할 수 있을 거야."
+      },
+      {
+        "cmd": "wait",
+        "time": 1
+      },
+      {
+        "cmd": "set_dialog",
+        "name": "플리트윅 교수",
+        "mug": "prof_magic",
+        "text": "이론은 잘 숙지하고 왔겠지, 말포이 양? 자, 지팡이부터 들어 보게."
+      },
+      {
+        "cmd": "wait",
+        "time": 1
+      },
+      {
+        "cmd": "set_slide",
+        "slide": "class_magic_success"
+      },
+      {
+        "cmd": "set_dialog",
+        "name": "카리나 말포이",
+        "mug": "karina_smile",
+        "text": "완벽해."
+      },
+      {
+        "cmd": "wait",
+        "time": 1
+      },
+      {
+        "cmd": "set_dialog",
+        "name": "플리트윅 교수",
+        "mug": "prof_magic",
+        "text": "오오, 기대한 것보다 잘 하는군. 다음에는 기대치를 더 높이도록 하지."
+      },
+      {
+        "cmd": "wait",
+        "time": 1
+      },
+      {
+        "cmd": "set_system_var",
+        "var": "_mag",
+        "val": "_mag + 3"
+      },
+      {
+        "cmd": "set_var",
+        "var": "term_succ_count",
+        "val": "term_succ_count + 1"
+      },
+      {
+        "cmd": "run",
+        "trigger_id": "class_bonus_int_2"
+      }
+    ]
+  },
+  {
+    "id": "class_magic_day_fail",
+    "action": [
+      {
+        "cmd": "set_slide",
+        "slide": "class_magic_progress"
+      },
+      {
+        "cmd": "set_dialog",
+        "name": "카리나 말포이",
+        "mug": "karina_neutral",
+        "text": "오늘은 어제보다 나은 모습을 보여 주지."
+      },
+      {
+        "cmd": "wait",
+        "time": 1
+      },
+      {
+        "cmd": "set_dialog",
+        "name": "플리트윅 교수",
+        "mug": "prof_magic",
+        "text": "이론은 잘 숙지하고 왔겠지, 말포이 양? 자, 지팡이부터 들어 보게."
+      },
+      {
+        "cmd": "wait",
+        "time": 1
+      },
+      {
+        "cmd": "set_slide",
+        "slide": "class_magic_fail"
+      },
+      {
+        "cmd": "set_dialog",
+        "name": "카리나 말포이",
+        "mug": "karina_angry",
+        "text": "작은 실수가 있었어."
+      },
+      {
+        "cmd": "wait",
+        "time": 1
+      },
+      {
+        "cmd": "set_dialog",
+        "name": "플리트윅 교수",
+        "mug": "prof_magic",
+        "text": "흠, 실망이군. 자네에게는 특별 과제를 주겠네."
+      },
+      {
+        "cmd": "wait",
+        "time": 1
+      },
+      {
+        "cmd": "set_system_var",
+        "var": "_stress",
+        "val": "_stress + 3"
+      }
+    ]
+  },
+  {
+    "id": "class_trans",
+    "action": [
+      {
+        "cmd": "set_background",
+        "background": "classroom"
+      },
+      {
+        "cmd": "set_slide",
+        "slide": "class_trans_progress"
+      },
+      {
+        "cmd": "open_modal_slide"
+      },
+      {
+        "cmd": "show_dialog"
+      },
+      {
+        "cmd": "all_fade_in",
+        "color": "black"
+      },
+      {
+        "cmd": "set_var",
+        "var": "class_mult",
+        "val": "4 + (_int - _fatigue * 0.6 - _stress * 0.3) / 15"
+      },
+      {
+        "cmd": "run",
+        "trigger_id": "class_roll_10days"
+      },
+      {
+        "cmd": "run_foreach",
+        "var": "result",
+        "list": "results",
+        "trigger_id": "class_trans_day"
+      },
+      {
+        "cmd": "run",
+        "trigger_id": "sys_term_holiday"
+      },
+      {
+        "cmd": "toast",
+        "text": "변신술 10일 과정 수료!",
+        "duration": 2
+      }
+    ]
+  },
+  {
+    "id": "class_trans_day",
+    "action": [
+      {
+        "cmd": "run_if",
+        "condition": "result == 1",
+        "trigger_id_true": "class_trans_day_succ",
+        "trigger_id_false": "class_trans_day_fail"
+      },
+      {
+        "cmd": "set_system_var",
+        "var": "_fatigue",
+        "val": "_fatigue + 6"
+      },
+      {
+        "cmd": "set_system_var",
+        "var": "_stress",
+        "val": "_stress + 3"
+      },
+      {
+        "cmd": "run",
+        "trigger_id": "sys_pass_one_day"
+      },
+      {
+        "cmd": "run",
+        "trigger_id": "sys_pass_one_day"
+      },
+      {
+        "cmd": "run",
+        "trigger_id": "sys_pass_one_day"
+      }
+    ]
+  },
+  {
+    "id": "class_trans_day_succ",
+    "action": [
+      {
+        "cmd": "set_slide",
+        "slide": "class_trans_progress"
+      },
+      {
+        "cmd": "set_dialog",
+        "name": "카리나 말포이",
+        "mug": "karina_neutral",
+        "text": "지팡이부터 고쳐 쥐고, 시작해 볼까."
+      },
+      {
+        "cmd": "wait",
+        "time": 1
+      },
+      {
+        "cmd": "set_dialog",
+        "name": "맥고나걸 교수",
+        "mug": "mcgonagall_01",
+        "text": "이론은 잘 숙지하고 왔겠지, 말포이 양. 변신술의 기본 공식부터 확인하겠다."
+      },
+      {
+        "cmd": "wait",
+        "time": 1
+      },
+      {
+        "cmd": "set_slide",
+        "slide": "class_trans_success"
+      },
+      {
+        "cmd": "set_dialog",
+        "name": "카리나 말포이",
+        "mug": "karina_smile",
+        "text": "완벽해."
+      },
+      {
+        "cmd": "wait",
+        "time": 1
+      },
+      {
+        "cmd": "set_dialog",
+        "name": "맥고나걸 교수",
+        "mug": "mcgonagall_01",
+        "text": "기대한 것보다 잘 하는군. 다음 수업부터는 기대치를 더 높이지."
+      },
+      {
+        "cmd": "wait",
+        "time": 1
+      },
+      {
+        "cmd": "set_system_var",
+        "var": "_int",
+        "val": "_int + 3"
+      },
+      {
+        "cmd": "set_var",
+        "var": "term_succ_count",
+        "val": "term_succ_count + 1"
+      },
+      {
+        "cmd": "run",
+        "trigger_id": "class_bonus_cha_2"
+      }
+    ]
+  },
+  {
+    "id": "class_trans_day_fail",
+    "action": [
+      {
+        "cmd": "set_slide",
+        "slide": "class_trans_progress"
+      },
+      {
+        "cmd": "set_dialog",
+        "name": "카리나 말포이",
+        "mug": "karina_neutral",
+        "text": "이번에는 잘 할 수 있을 거야."
+      },
+      {
+        "cmd": "wait",
+        "time": 1
+      },
+      {
+        "cmd": "set_dialog",
+        "name": "맥고나걸 교수",
+        "mug": "mcgonagall_01",
+        "text": "이론은 잘 숙지하고 왔겠지, 말포이 양. 변신술의 기본 공식부터 확인하겠다."
+      },
+      {
+        "cmd": "wait",
+        "time": 1
+      },
+      {
+        "cmd": "set_slide",
+        "slide": "class_trans_fail"
+      },
+      {
+        "cmd": "set_dialog",
+        "name": "카리나 말포이",
+        "mug": "karina_angry",
+        "text": "작은 실수가 있었어."
+      },
+      {
+        "cmd": "wait",
+        "time": 1
+      },
+      {
+        "cmd": "set_dialog",
+        "name": "맥고나걸 교수",
+        "mug": "mcgonagall_01",
+        "text": "실망이군. 자네에게는 특별 과제를 주겠네."
+      },
+      {
+        "cmd": "wait",
+        "time": 1
+      },
+      {
+        "cmd": "set_system_var",
+        "var": "_stress",
+        "val": "_stress + 3"
+      }
+    ]
+  },
+  {
+    "id": "class_potion",
+    "action": [
+      {
+        "cmd": "set_background",
+        "background": "classroom"
+      },
+      {
+        "cmd": "set_slide",
+        "slide": "class_potion_progress"
+      },
+      {
+        "cmd": "open_modal_slide"
+      },
+      {
+        "cmd": "show_dialog"
+      },
+      {
+        "cmd": "all_fade_in",
+        "color": "black"
+      },
+      {
+        "cmd": "set_var",
+        "var": "class_mult",
+        "val": "4 + ((_int + _mag) * 0.5 - _fatigue * 0.6 - _stress * 0.3) / 15"
+      },
+      {
+        "cmd": "run",
+        "trigger_id": "class_roll_10days"
+      },
+      {
+        "cmd": "run_foreach",
+        "var": "result",
+        "list": "results",
+        "trigger_id": "class_potion_day"
+      },
+      {
+        "cmd": "run",
+        "trigger_id": "sys_term_holiday"
+      },
+      {
+        "cmd": "toast",
+        "text": "마법약 10일 과정 수료!",
+        "duration": 2
+      }
+    ]
+  },
+  {
+    "id": "class_potion_day",
+    "action": [
+      {
+        "cmd": "run_if",
+        "condition": "result == 1",
+        "trigger_id_true": "class_potion_day_succ",
+        "trigger_id_false": "class_potion_day_fail"
+      },
+      {
+        "cmd": "set_system_var",
+        "var": "_fatigue",
+        "val": "_fatigue + 6"
+      },
+      {
+        "cmd": "set_system_var",
+        "var": "_stress",
+        "val": "_stress + 6"
+      },
+      {
+        "cmd": "run",
+        "trigger_id": "sys_pass_one_day"
+      },
+      {
+        "cmd": "run",
+        "trigger_id": "sys_pass_one_day"
+      },
+      {
+        "cmd": "run",
+        "trigger_id": "sys_pass_one_day"
+      }
+    ]
+  },
+  {
+    "id": "class_potion_day_succ",
+    "action": [
+      {
+        "cmd": "set_slide",
+        "slide": "class_potion_progress"
+      },
+      {
+        "cmd": "set_dialog",
+        "name": "카리나 말포이",
+        "mug": "karina_neutral",
+        "text": "오늘은 어제보다 나은 모습을 보여 주지."
+      },
+      {
+        "cmd": "wait",
+        "time": 1
+      },
+      {
+        "cmd": "set_dialog",
+        "name": "스네이프 교수",
+        "mug": "snape_01",
+        "text": "이론은 잘 숙지하고 왔겠지, 말포이 양. 아니면 오늘 수업은 고통스러울 걸세."
+      },
+      {
+        "cmd": "wait",
+        "time": 1
+      },
+      {
+        "cmd": "set_slide",
+        "slide": "class_potion_success"
+      },
+      {
+        "cmd": "set_dialog",
+        "name": "카리나 말포이",
+        "mug": "karina_smile",
+        "text": "완벽해."
+      },
+      {
+        "cmd": "wait",
+        "time": 1
+      },
+      {
+        "cmd": "set_dialog",
+        "name": "스네이프 교수",
+        "mug": "snape_01",
+        "text": "기대한 것보다는 잘 하는군. 다음 번에는 기대치를 더 높이도록 하지."
+      },
+      {
+        "cmd": "wait",
+        "time": 1
+      },
+      {
+        "cmd": "set_system_var",
+        "var": "_int",
+        "val": "_int + 3"
+      },
+      {
+        "cmd": "set_var",
+        "var": "term_succ_count",
+        "val": "term_succ_count + 1"
+      },
+      {
+        "cmd": "run",
+        "trigger_id": "class_bonus_mag_2"
+      }
+    ]
+  },
+  {
+    "id": "class_potion_day_fail",
+    "action": [
+      {
+        "cmd": "set_slide",
+        "slide": "class_potion_progress"
+      },
+      {
+        "cmd": "set_dialog",
+        "name": "카리나 말포이",
+        "mug": "karina_neutral",
+        "text": "지팡이부터 고쳐 쥐고, 시작해 볼까."
+      },
+      {
+        "cmd": "wait",
+        "time": 1
+      },
+      {
+        "cmd": "set_dialog",
+        "name": "스네이프 교수",
+        "mug": "snape_01",
+        "text": "이론은 잘 숙지하고 왔겠지, 말포이 양. 아니면 오늘 수업은 고통스러울 걸세."
+      },
+      {
+        "cmd": "wait",
+        "time": 1
+      },
+      {
+        "cmd": "set_slide",
+        "slide": "class_potion_fail"
+      },
+      {
+        "cmd": "set_dialog",
+        "name": "카리나 말포이",
+        "mug": "karina_angry",
+        "text": "작은 실수가 있었어."
+      },
+      {
+        "cmd": "wait",
+        "time": 1
+      },
+      {
+        "cmd": "set_dialog",
+        "name": "스네이프 교수",
+        "mug": "snape_01",
+        "text": "실망이군. 자네에게는 특별 과제를 주겠네."
+      },
+      {
+        "cmd": "wait",
+        "time": 1
+      },
+      {
+        "cmd": "set_system_var",
+        "var": "_stress",
+        "val": "_stress + 3"
+      }
+    ]
+  },
+  {
+    "id": "class_flying",
+    "action": [
+      {
+        "cmd": "set_background",
+        "background": "school_front"
+      },
+      {
+        "cmd": "set_slide",
+        "slide": "class_flying_progress"
+      },
+      {
+        "cmd": "open_modal_slide"
+      },
+      {
+        "cmd": "show_dialog"
+      },
+      {
+        "cmd": "all_fade_in",
+        "color": "black"
+      },
+      {
+        "cmd": "set_var",
+        "var": "class_mult",
+        "val": "4 + (_sta - _fatigue * 0.7 - _stress * 0.2) / 15"
+      },
+      {
+        "cmd": "run",
+        "trigger_id": "class_roll_10days"
+      },
+      {
+        "cmd": "run_foreach",
+        "var": "result",
+        "list": "results",
+        "trigger_id": "class_flying_day"
+      },
+      {
+        "cmd": "run",
+        "trigger_id": "sys_term_holiday"
+      },
+      {
+        "cmd": "toast",
+        "text": "비행술 10일 훈련 수료!",
+        "duration": 2
+      }
+    ]
+  },
+  {
+    "id": "class_flying_day",
+    "action": [
+      {
+        "cmd": "run_if",
+        "condition": "result == 1",
+        "trigger_id_true": "class_flying_day_succ",
+        "trigger_id_false": "class_flying_day_fail"
+      },
+      {
+        "cmd": "set_system_var",
+        "var": "_fatigue",
+        "val": "_fatigue + 9"
+      },
+      {
+        "cmd": "run",
+        "trigger_id": "sys_pass_one_day"
+      },
+      {
+        "cmd": "run",
+        "trigger_id": "sys_pass_one_day"
+      },
+      {
+        "cmd": "run",
+        "trigger_id": "sys_pass_one_day"
+      }
+    ]
+  },
+  {
+    "id": "class_flying_day_succ",
+    "action": [
+      {
+        "cmd": "set_slide",
+        "slide": "class_flying_progress"
+      },
+      {
+        "cmd": "set_dialog",
+        "name": "카리나 말포이",
+        "mug": "karina_neutral",
+        "text": "이번에는 잘 할 수 있을 거야."
+      },
+      {
+        "cmd": "wait",
+        "time": 1
+      },
+      {
+        "cmd": "set_dialog",
+        "name": "후치 부인",
+        "mug": "prof_flying",
+        "text": "이론은 잘 숙지하고 왔겠지, 말포이! 자루를 잡기 전에 기본 자세부터 보자!"
+      },
+      {
+        "cmd": "wait",
+        "time": 1
+      },
+      {
+        "cmd": "set_slide",
+        "slide": "class_flying_success"
+      },
+      {
+        "cmd": "set_dialog",
+        "name": "카리나 말포이",
+        "mug": "karina_smile",
+        "text": "완벽해."
+      },
+      {
+        "cmd": "wait",
+        "time": 1
+      },
+      {
+        "cmd": "set_dialog",
+        "name": "후치 부인",
+        "mug": "prof_flying",
+        "text": "기대한 것보다 잘 하는군! 다음엔 기대치를 더 높여 보자고!"
+      },
+      {
+        "cmd": "wait",
+        "time": 1
+      },
+      {
+        "cmd": "set_system_var",
+        "var": "_sta",
+        "val": "_sta + 3"
+      },
+      {
+        "cmd": "set_var",
+        "var": "term_succ_count",
+        "val": "term_succ_count + 1"
+      },
+      {
+        "cmd": "run",
+        "trigger_id": "class_bonus_cha_2"
+      }
+    ]
+  },
+  {
+    "id": "class_flying_day_fail",
+    "action": [
+      {
+        "cmd": "set_slide",
+        "slide": "class_flying_progress"
+      },
+      {
+        "cmd": "set_dialog",
+        "name": "카리나 말포이",
+        "mug": "karina_neutral",
+        "text": "오늘은 어제보다 나은 모습을 보여 주지."
+      },
+      {
+        "cmd": "wait",
+        "time": 1
+      },
+      {
+        "cmd": "set_dialog",
+        "name": "후치 부인",
+        "mug": "prof_flying",
+        "text": "이론은 잘 숙지하고 왔겠지, 말포이! 자루를 잡기 전에 기본 자세부터 보자!"
+      },
+      {
+        "cmd": "wait",
+        "time": 1
+      },
+      {
+        "cmd": "set_slide",
+        "slide": "class_flying_fail"
+      },
+      {
+        "cmd": "set_dialog",
+        "name": "카리나 말포이",
+        "mug": "karina_angry",
+        "text": "작은 실수가 있었어."
+      },
+      {
+        "cmd": "wait",
+        "time": 1
+      },
+      {
+        "cmd": "set_dialog",
+        "name": "후치 부인",
+        "mug": "prof_flying",
+        "text": "실망이군. 자네에게는 특별 과제를 주겠네!"
+      },
+      {
+        "cmd": "wait",
+        "time": 1
+      },
+      {
+        "cmd": "set_system_var",
+        "var": "_stress",
+        "val": "_stress + 6"
+      }
+    ]
+  },
+  {
+    "id": "class_manner",
+    "action": [
+      {
+        "cmd": "set_background",
+        "background": "dining"
+      },
+      {
+        "cmd": "set_slide",
+        "slide": "class_manner_progress"
+      },
+      {
+        "cmd": "open_modal_slide"
+      },
+      {
+        "cmd": "show_dialog"
+      },
+      {
+        "cmd": "all_fade_in",
+        "color": "black"
+      },
+      {
+        "cmd": "set_var",
+        "var": "class_mult",
+        "val": "4 + ((_cha + _chm) * 0.5 - _fatigue * 0.5 - _stress * 0.4) / 15"
+      },
+      {
+        "cmd": "run",
+        "trigger_id": "class_roll_10days"
+      },
+      {
+        "cmd": "run_foreach",
+        "var": "result",
+        "list": "results",
+        "trigger_id": "class_manner_day"
+      },
+      {
+        "cmd": "run",
+        "trigger_id": "sys_term_holiday"
+      },
+      {
+        "cmd": "toast",
+        "text": "제왕예절 10일 교육 수료!",
+        "duration": 2
+      }
+    ]
+  },
+  {
+    "id": "class_manner_day",
+    "action": [
+      {
+        "cmd": "run_if",
+        "condition": "result == 1",
+        "trigger_id_true": "class_manner_day_succ",
+        "trigger_id_false": "class_manner_day_fail"
+      },
+      {
+        "cmd": "set_system_var",
+        "var": "_fatigue",
+        "val": "_fatigue + 3"
+      },
+      {
+        "cmd": "set_system_var",
+        "var": "_stress",
+        "val": "_stress + 6"
+      },
+      {
+        "cmd": "run",
+        "trigger_id": "sys_pass_one_day"
+      },
+      {
+        "cmd": "run",
+        "trigger_id": "sys_pass_one_day"
+      },
+      {
+        "cmd": "run",
+        "trigger_id": "sys_pass_one_day"
+      }
+    ]
+  },
+  {
+    "id": "class_manner_day_succ",
+    "action": [
+      {
+        "cmd": "set_slide",
+        "slide": "class_manner_progress"
+      },
+      {
+        "cmd": "set_dialog",
+        "name": "카리나 말포이",
+        "mug": "karina_neutral",
+        "text": "지팡이부터 고쳐 쥐고, 시작해 볼까."
+      },
+      {
+        "cmd": "wait",
+        "time": 1
+      },
+      {
+        "cmd": "set_dialog",
+        "name": "예법 교사",
+        "mug": "prof_manner",
+        "text": "이론은 잘 숙지하고 오셨겠지요, 말포이 영애. 그럼 예를 갖춰 시작하지요."
+      },
+      {
+        "cmd": "wait",
+        "time": 1
+      },
+      {
+        "cmd": "set_slide",
+        "slide": "class_manner_success"
+      },
+      {
+        "cmd": "set_dialog",
+        "name": "카리나 말포이",
+        "mug": "karina_smile",
+        "text": "완벽해."
+      },
+      {
+        "cmd": "wait",
+        "time": 1
+      },
+      {
+        "cmd": "set_dialog",
+        "name": "예법 교사",
+        "mug": "prof_manner",
+        "text": "기대한 것보다 잘 하십니다. 다음 번에는 기대치를 더 높이도록 하지요."
+      },
+      {
+        "cmd": "wait",
+        "time": 1
+      },
+      {
+        "cmd": "set_system_var",
+        "var": "_cha",
+        "val": "_cha + 3"
+      },
+      {
+        "cmd": "set_var",
+        "var": "term_succ_count",
+        "val": "term_succ_count + 1"
+      },
+      {
+        "cmd": "run",
+        "trigger_id": "class_bonus_chm_2"
+      }
+    ]
+  },
+  {
+    "id": "class_manner_day_fail",
+    "action": [
+      {
+        "cmd": "set_slide",
+        "slide": "class_manner_progress"
+      },
+      {
+        "cmd": "set_dialog",
+        "name": "카리나 말포이",
+        "mug": "karina_neutral",
+        "text": "이번에는 잘 할 수 있을 거야."
+      },
+      {
+        "cmd": "wait",
+        "time": 1
+      },
+      {
+        "cmd": "set_dialog",
+        "name": "예법 교사",
+        "mug": "prof_manner",
+        "text": "이론은 잘 숙지하고 오셨겠지요, 말포이 영애. 그럼 예를 갖춰 시작하지요."
+      },
+      {
+        "cmd": "wait",
+        "time": 1
+      },
+      {
+        "cmd": "set_slide",
+        "slide": "class_manner_fail"
+      },
+      {
+        "cmd": "set_dialog",
+        "name": "카리나 말포이",
+        "mug": "karina_angry",
+        "text": "작은 실수가 있었어."
+      },
+      {
+        "cmd": "wait",
+        "time": 1
+      },
+      {
+        "cmd": "set_dialog",
+        "name": "예법 교사",
+        "mug": "prof_manner",
+        "text": "실망이군요. 영애께는 특별 과제를 드리겠습니다."
+      },
+      {
+        "cmd": "wait",
+        "time": 1
+      },
+      {
+        "cmd": "set_system_var",
+        "var": "_stress",
+        "val": "_stress + 3"
+      }
+    ]
+  },
+  {
+    "id": "class_bonus_int_2",
+    "action": [
+      {
+        "cmd": "set_system_var",
+        "var": "_int",
+        "val": "_int + 2"
+      }
+    ]
+  },
+  {
+    "id": "class_bonus_mag_2",
+    "action": [
+      {
+        "cmd": "set_system_var",
+        "var": "_mag",
+        "val": "_mag + 2"
+      }
+    ]
+  },
+  {
+    "id": "class_bonus_cha_2",
+    "action": [
+      {
+        "cmd": "set_system_var",
+        "var": "_cha",
+        "val": "_cha + 2"
+      }
+    ]
+  },
+  {
+    "id": "class_bonus_chm_2",
+    "action": [
+      {
+        "cmd": "set_system_var",
+        "var": "_chm",
+        "val": "_chm + 2"
+      }
+    ]
+  }
+]

@@ -1,0 +1,2702 @@
+[
+  {
+    "id": "ending_judge",
+    "action": [
+      {
+        "cmd": "hide_control"
+      },
+      {
+        "cmd": "hide_hub"
+      },
+      {
+        "cmd": "hide_stand"
+      },
+      {
+        "cmd": "run_if",
+        "condition": "_madness >= 75",
+        "trigger_id_true": "ending_judge_dark",
+        "trigger_id_false": "ej_top_1"
+      }
+    ]
+  },
+  {
+    "id": "ej_top_1",
+    "action": [
+      {
+        "cmd": "run_if",
+        "condition": "eval_magic >= 400 && eval_duel >= 400 && eval_social >= 400 && eval_life >= 300 && _cha >= 90 && minister_career_unlocked == 1 && _madness < 35",
+        "trigger_id_true": "career_01",
+        "trigger_id_false": "ej_top_2"
+      }
+    ]
+  },
+  {
+    "id": "ej_top_2",
+    "action": [
+      {
+        "cmd": "run_if",
+        "condition": "eval_magic >= 350 && eval_social >= 350 && eval_life >= 250 && _int >= 95 && fav_dumbledore >= 90 && _mor >= 80",
+        "trigger_id_true": "career_02",
+        "trigger_id_false": "ej_top_3"
+      }
+    ]
+  },
+  {
+    "id": "ej_top_3",
+    "action": [
+      {
+        "cmd": "run_if",
+        "condition": "eval_social >= 450 && _int >= 90 && _cha >= 90 && top_career_unlocked == 1",
+        "trigger_id_true": "career_03",
+        "trigger_id_false": "ej_top_4"
+      }
+    ]
+  },
+  {
+    "id": "ej_top_4",
+    "action": [
+      {
+        "cmd": "run_if",
+        "condition": "net_house_family >= 150 && eval_social >= 350 && _cha >= 85 && stipend_cut != 1",
+        "trigger_id_true": "career_04",
+        "trigger_id_false": "ej_cat_duel"
+      }
+    ]
+  },
+  {
+    "id": "ej_cat_duel",
+    "action": [
+      {
+        "cmd": "run_if",
+        "condition": "eval_duel >= eval_magic && eval_duel >= eval_social && eval_duel >= eval_life && eval_duel >= 200",
+        "trigger_id_true": "ending_judge_duel",
+        "trigger_id_false": "ej_cat_magic"
+      }
+    ]
+  },
+  {
+    "id": "ej_cat_magic",
+    "action": [
+      {
+        "cmd": "run_if",
+        "condition": "eval_magic >= eval_duel && eval_magic >= eval_social && eval_magic >= eval_life && eval_magic >= 250",
+        "trigger_id_true": "ending_judge_magic",
+        "trigger_id_false": "ej_cat_social"
+      }
+    ]
+  },
+  {
+    "id": "ej_cat_social",
+    "action": [
+      {
+        "cmd": "run_if",
+        "condition": "eval_social >= eval_duel && eval_social >= eval_magic && eval_social >= eval_life && eval_social >= 200",
+        "trigger_id_true": "ending_judge_social",
+        "trigger_id_false": "ej_cat_life"
+      }
+    ]
+  },
+  {
+    "id": "ej_cat_life",
+    "action": [
+      {
+        "cmd": "run_if",
+        "condition": "eval_life >= 150",
+        "trigger_id_true": "ending_judge_life",
+        "trigger_id_false": "ending_judge_normal"
+      }
+    ]
+  },
+  {
+    "id": "ending_judge_dark",
+    "action": [
+      {
+        "cmd": "run_if",
+        "condition": "eval_magic >= 350 && eval_duel >= 350 && _madness >= 90 && _mor <= 5",
+        "trigger_id_true": "career_05",
+        "trigger_id_false": "ej_dark_2"
+      }
+    ]
+  },
+  {
+    "id": "ej_dark_2",
+    "action": [
+      {
+        "cmd": "run_if",
+        "condition": "_madness >= 95 && eval_magic < 200 && eval_duel < 200",
+        "trigger_id_true": "career_10",
+        "trigger_id_false": "ej_dark_3"
+      }
+    ]
+  },
+  {
+    "id": "ej_dark_3",
+    "action": [
+      {
+        "cmd": "run_if",
+        "condition": "eval_social >= 280 && _madness >= 85",
+        "trigger_id_true": "career_06",
+        "trigger_id_false": "ej_dark_4"
+      }
+    ]
+  },
+  {
+    "id": "ej_dark_4",
+    "action": [
+      {
+        "cmd": "run_if",
+        "condition": "eval_magic >= 300 && _int >= 80 && _madness >= 80",
+        "trigger_id_true": "career_07",
+        "trigger_id_false": "ej_dark_5"
+      }
+    ]
+  },
+  {
+    "id": "ej_dark_5",
+    "action": [
+      {
+        "cmd": "run_if",
+        "condition": "_cha >= 75 && _madness >= 80 && _coin >= 5000",
+        "trigger_id_true": "career_08",
+        "trigger_id_false": "ej_dark_6"
+      }
+    ]
+  },
+  {
+    "id": "ej_dark_6",
+    "action": [
+      {
+        "cmd": "run_if",
+        "condition": "eval_duel >= 300 && _madness >= 80",
+        "trigger_id_true": "career_09",
+        "trigger_id_false": "career_11"
+      }
+    ]
+  },
+  {
+    "id": "ending_judge_duel",
+    "action": [
+      {
+        "cmd": "run_if",
+        "condition": "eval_duel >= 420 && _mor >= 75 && net_ministry >= 100",
+        "trigger_id_true": "career_12",
+        "trigger_id_false": "ej_duel_2"
+      }
+    ]
+  },
+  {
+    "id": "ej_duel_2",
+    "action": [
+      {
+        "cmd": "run_if",
+        "condition": "eval_duel >= 420 && dual_cup_wins >= 4",
+        "trigger_id_true": "career_13",
+        "trigger_id_false": "ej_duel_3"
+      }
+    ]
+  },
+  {
+    "id": "ej_duel_3",
+    "action": [
+      {
+        "cmd": "run_if",
+        "condition": "eval_duel >= 380 && _sta >= 90 && quididch_cup_wins >= 3",
+        "trigger_id_true": "career_14",
+        "trigger_id_false": "ej_duel_4"
+      }
+    ]
+  },
+  {
+    "id": "ej_duel_4",
+    "action": [
+      {
+        "cmd": "run_if",
+        "condition": "eval_duel >= 330 && eval_social >= 250 && quididch_cup_wins >= 2",
+        "trigger_id_true": "career_15",
+        "trigger_id_false": "ej_duel_5"
+      }
+    ]
+  },
+  {
+    "id": "ej_duel_5",
+    "action": [
+      {
+        "cmd": "run_if",
+        "condition": "eval_duel >= 280 && _mor >= 65",
+        "trigger_id_true": "career_16",
+        "trigger_id_false": "ej_duel_6"
+      }
+    ]
+  },
+  {
+    "id": "ej_duel_6",
+    "action": [
+      {
+        "cmd": "run_if",
+        "condition": "eval_duel >= 280 && any_boss_cleared_once == 1",
+        "trigger_id_true": "career_17",
+        "trigger_id_false": "ej_duel_7"
+      }
+    ]
+  },
+  {
+    "id": "ej_duel_7",
+    "action": [
+      {
+        "cmd": "run_if",
+        "condition": "eval_duel >= 240 && _sta >= 75",
+        "trigger_id_true": "career_18",
+        "trigger_id_false": "career_19"
+      }
+    ]
+  },
+  {
+    "id": "ending_judge_magic",
+    "action": [
+      {
+        "cmd": "run_if",
+        "condition": "eval_magic >= 450 && _int >= 95 && _mag >= 95",
+        "trigger_id_true": "career_20",
+        "trigger_id_false": "ej_mag_2"
+      }
+    ]
+  },
+  {
+    "id": "ej_mag_2",
+    "action": [
+      {
+        "cmd": "run_if",
+        "condition": "eval_magic >= 400 && _int >= 92",
+        "trigger_id_true": "career_21",
+        "trigger_id_false": "ej_mag_3"
+      }
+    ]
+  },
+  {
+    "id": "ej_mag_3",
+    "action": [
+      {
+        "cmd": "run_if",
+        "condition": "eval_magic >= 360 && fav_snape >= 90",
+        "trigger_id_true": "career_22",
+        "trigger_id_false": "ej_mag_4"
+      }
+    ]
+  },
+  {
+    "id": "ej_mag_4",
+    "action": [
+      {
+        "cmd": "run_if",
+        "condition": "eval_magic >= 360 && fav_mcgonagall >= 80",
+        "trigger_id_true": "career_23",
+        "trigger_id_false": "ej_mag_5"
+      }
+    ]
+  },
+  {
+    "id": "ej_mag_5",
+    "action": [
+      {
+        "cmd": "run_if",
+        "condition": "eval_magic >= 320 && _chm >= 80 && ollivander_deck_upgrade == 1",
+        "trigger_id_true": "career_24",
+        "trigger_id_false": "ej_mag_6"
+      }
+    ]
+  },
+  {
+    "id": "ej_mag_6",
+    "action": [
+      {
+        "cmd": "run_if",
+        "condition": "eval_magic >= 320 && eval_life >= 220 && _mor >= 75",
+        "trigger_id_true": "career_26",
+        "trigger_id_false": "ej_mag_7"
+      }
+    ]
+  },
+  {
+    "id": "ej_mag_7",
+    "action": [
+      {
+        "cmd": "run_if",
+        "condition": "eval_magic >= 280 && _chm >= 75 && _int >= 80",
+        "trigger_id_true": "career_25",
+        "trigger_id_false": "career_27"
+      }
+    ]
+  },
+  {
+    "id": "ending_judge_social",
+    "action": [
+      {
+        "cmd": "run_if",
+        "condition": "eval_social >= 450 && _chm >= 92 && _cha >= 92 && yule_queen_won == 1",
+        "trigger_id_true": "career_28",
+        "trigger_id_false": "ej_soc_2"
+      }
+    ]
+  },
+  {
+    "id": "ej_soc_2",
+    "action": [
+      {
+        "cmd": "run_if",
+        "condition": "eval_social >= 400 && _cha >= 85 && net_ministry >= 120",
+        "trigger_id_true": "career_29",
+        "trigger_id_false": "ej_soc_3"
+      }
+    ]
+  },
+  {
+    "id": "ej_soc_3",
+    "action": [
+      {
+        "cmd": "run_if",
+        "condition": "eval_social >= 320 && _cha >= 85 && _int >= 75",
+        "trigger_id_true": "career_30",
+        "trigger_id_false": "ej_soc_4"
+      }
+    ]
+  },
+  {
+    "id": "ej_soc_4",
+    "action": [
+      {
+        "cmd": "run_if",
+        "condition": "eval_social >= 320 && _int >= 80 && _coin >= 10000",
+        "trigger_id_true": "career_31",
+        "trigger_id_false": "ej_soc_5"
+      }
+    ]
+  },
+  {
+    "id": "ej_soc_5",
+    "action": [
+      {
+        "cmd": "run_if",
+        "condition": "eval_social >= 300 && _chm >= 88",
+        "trigger_id_true": "career_32",
+        "trigger_id_false": "ej_soc_6"
+      }
+    ]
+  },
+  {
+    "id": "ej_soc_6",
+    "action": [
+      {
+        "cmd": "run_if",
+        "condition": "eval_social >= 240 && _cha >= 70",
+        "trigger_id_true": "career_33",
+        "trigger_id_false": "career_34"
+      }
+    ]
+  },
+  {
+    "id": "ending_judge_life",
+    "action": [
+      {
+        "cmd": "run_if",
+        "condition": "eval_life >= 320 && _mor >= 85 && any_boss_cleared_once == 1",
+        "trigger_id_true": "career_35",
+        "trigger_id_false": "ej_life_2"
+      }
+    ]
+  },
+  {
+    "id": "ej_life_2",
+    "action": [
+      {
+        "cmd": "run_if",
+        "condition": "eval_life >= 300 && _mor >= 85",
+        "trigger_id_true": "career_36",
+        "trigger_id_false": "ej_life_3"
+      }
+    ]
+  },
+  {
+    "id": "ej_life_3",
+    "action": [
+      {
+        "cmd": "run_if",
+        "condition": "eval_life >= 260 && eval_social >= 220",
+        "trigger_id_true": "career_37",
+        "trigger_id_false": "ej_life_4"
+      }
+    ]
+  },
+  {
+    "id": "ej_life_4",
+    "action": [
+      {
+        "cmd": "run_if",
+        "condition": "eval_life >= 230 && _chm >= 85",
+        "trigger_id_true": "career_38",
+        "trigger_id_false": "ej_life_5"
+      }
+    ]
+  },
+  {
+    "id": "ej_life_5",
+    "action": [
+      {
+        "cmd": "run_if",
+        "condition": "eval_life >= 210 && _int >= 80",
+        "trigger_id_true": "career_39",
+        "trigger_id_false": "ej_life_6"
+      }
+    ]
+  },
+  {
+    "id": "ej_life_6",
+    "action": [
+      {
+        "cmd": "run_if",
+        "condition": "eval_life >= 180 && _chm >= 75",
+        "trigger_id_true": "career_40",
+        "trigger_id_false": "career_41"
+      }
+    ]
+  },
+  {
+    "id": "ending_judge_normal",
+    "action": [
+      {
+        "cmd": "run_if",
+        "condition": "peeves_heir_unlocked == 1 && _chm >= 80 && _cha < 45",
+        "trigger_id_true": "career_45",
+        "trigger_id_false": "ej_norm_2"
+      }
+    ]
+  },
+  {
+    "id": "ej_norm_2",
+    "action": [
+      {
+        "cmd": "run_if",
+        "condition": "_chm >= 80 && net_ministry < 30 && net_house_family < 30",
+        "trigger_id_true": "career_43",
+        "trigger_id_false": "ej_norm_3"
+      }
+    ]
+  },
+  {
+    "id": "ej_norm_3",
+    "action": [
+      {
+        "cmd": "run_if",
+        "condition": "_coin >= 3000",
+        "trigger_id_true": "career_42",
+        "trigger_id_false": "career_44"
+      }
+    ]
+  },
+  {
+    "id": "career_01",
+    "action": [
+      {
+        "cmd": "set_background",
+        "background": "office"
+      },
+      {
+        "cmd": "set_var",
+        "var": "career_ending_id",
+        "val": 1
+      },
+      {
+        "cmd": "set_slide",
+        "slide": "end_career_01_minister",
+        "comment": "프린세스 메이커2 여왕 엔딩 오마주! 영국 마법부 아트리움 황금 단상 위에서 성인이 된 카리나 말포이가 최연소 마법부 장관 취임 선서를 하며 수많은 관료들의 기립 박수를 받는 압도적인 위엄의 엔딩 일러스트."
+      },
+      {
+        "cmd": "open_modal_slide"
+      },
+      {
+        "cmd": "show_dialog"
+      },
+      {
+        "cmd": "set_dialog",
+        "name": "도비",
+        "mug": "dobby_01",
+        "text": "[진로 01: 마법부 장관] 학식과 무용, 인품과 기품을 모두 갖춘 카리나 아가씨는 역대 최연소 영국 마법부 장관이 되었어요!"
+      },
+      {
+        "cmd": "wait_for_dialog_touch"
+      },
+      {
+        "cmd": "set_dialog",
+        "name": "카리나 말포이",
+        "mug": "karina_smile",
+        "text": "영국 마법계의 정점에 마침내 내 이름이 새겨졌어. 자, 장관 비서실장 책상은 바로 내 옆자리에 비워뒀으니까 어서 결재 서류부터 가져와, 포터!"
+      },
+      {
+        "cmd": "wait_for_dialog_touch"
+      },
+      {
+        "cmd": "run",
+        "trigger_id": "partner_judge"
+      }
+    ]
+  },
+  {
+    "id": "career_02",
+    "action": [
+      {
+        "cmd": "set_background",
+        "background": "office"
+      },
+      {
+        "cmd": "set_var",
+        "var": "career_ending_id",
+        "val": 2
+      },
+      {
+        "cmd": "set_slide",
+        "slide": "end_career_02_headmistress",
+        "comment": "호그와트 원형 교장실의 역대 교장 초상화들과 덤블도어의 흐뭇한 시선 속에서 기품 있는 교장 예복을 입은 성인 카리나 말포이가 연단에 서서 신입생들을 맞이하는 엔딩 일러스트."
+      },
+      {
+        "cmd": "open_modal_slide"
+      },
+      {
+        "cmd": "show_dialog"
+      },
+      {
+        "cmd": "set_dialog",
+        "name": "도비",
+        "mug": "dobby_01",
+        "text": "[진로 02: 호그와트 교장] 깊은 지혜와 자애로운 덕망으로 모두의 존경을 받은 아가씨는 덤블도어 선생님의 뒤를 이어 호그와트 교장이 되었어요!"
+      },
+      {
+        "cmd": "wait_for_dialog_touch"
+      },
+      {
+        "cmd": "set_dialog",
+        "name": "카리나 말포이",
+        "mug": "karina_smile",
+        "text": "기숙사 벽을 넘어 모든 아이들이 평화롭게 꿈꾸는 학교를 지킬 거야. 우리가 열한 살에 머물렀던 그 창고 방처럼 말이야!"
+      },
+      {
+        "cmd": "wait_for_dialog_touch"
+      },
+      {
+        "cmd": "run",
+        "trigger_id": "partner_judge"
+      }
+    ]
+  },
+  {
+    "id": "career_03",
+    "action": [
+      {
+        "cmd": "set_background",
+        "background": "office"
+      },
+      {
+        "cmd": "set_var",
+        "var": "career_ending_id",
+        "val": 3
+      },
+      {
+        "cmd": "set_slide",
+        "slide": "end_career_03_icw_supreme",
+        "comment": "전 세계 마법사 대표단 국기가 걸린 국제마법사연맹 본회의장 최상석에서 황금 의사봉을 쥐고 세계 마법 질서를 지휘하는 최고 의장 카리나 말포이."
+      },
+      {
+        "cmd": "open_modal_slide"
+      },
+      {
+        "cmd": "show_dialog"
+      },
+      {
+        "cmd": "set_dialog",
+        "name": "카리나 말포이",
+        "mug": "karina_smile",
+        "text": "[진로 03: 국제마법사연맹 최고 의장] 영국 하나로는 내 그릇을 담기에 좁았지! 전 세계 마법사 사회의 법도와 평화는 이제 이 카리나 말포이가 이끌겠어!"
+      },
+      {
+        "cmd": "wait_for_dialog_touch"
+      },
+      {
+        "cmd": "run",
+        "trigger_id": "partner_judge"
+      }
+    ]
+  },
+  {
+    "id": "career_04",
+    "action": [
+      {
+        "cmd": "set_background",
+        "background": "dining"
+      },
+      {
+        "cmd": "set_var",
+        "var": "career_ending_id",
+        "val": 4
+      },
+      {
+        "cmd": "set_slide",
+        "slide": "end_career_04_matriarch",
+        "comment": "백공작이 노니는 말포이 저택 대연회장 상석에 가문의 반지와 은빛 지팡이를 짚고 앉아 순수혈통 가문들을 호령하는 당주 카리나 말포이."
+      },
+      {
+        "cmd": "open_modal_slide"
+      },
+      {
+        "cmd": "show_dialog"
+      },
+      {
+        "cmd": "set_dialog",
+        "name": "카리나 말포이",
+        "mug": "karina_smile",
+        "text": "[진로 04: 말포이 가문 당주] 어둠에 기대지 않고도 우리 가문을 가장 찬란한 반석 위에 올려놓았어. 아버지도 이제 내 결정엔 토를 달지 못하신다고!"
+      },
+      {
+        "cmd": "wait_for_dialog_touch"
+      },
+      {
+        "cmd": "run",
+        "trigger_id": "partner_judge"
+      }
+    ]
+  },
+  {
+    "id": "career_05",
+    "action": [
+      {
+        "cmd": "set_background",
+        "background": "vain_hero"
+      },
+      {
+        "cmd": "set_var",
+        "var": "career_ending_id",
+        "val": 5
+      },
+      {
+        "cmd": "set_slide",
+        "slide": "end_career_05_dark_lady",
+        "comment": "프린세스 메이커2 마왕 엔딩 오마주! 검붉은 번개가 치는 어둠의 옥좌 위에 칠흑색 드레스를 입고 앉아 냉혹하고 치명적인 미소로 마법 세계를 내려다보는 어둠의 여제 카리나."
+      },
+      {
+        "cmd": "open_modal_slide"
+      },
+      {
+        "cmd": "show_dialog"
+      },
+      {
+        "cmd": "set_dialog",
+        "name": "도비",
+        "mug": "dobby_01",
+        "text": "[진로 05: 어둠의 여제] 압도적인 마력과 깊어진 광기 끝에, 아가씨는 모든 마법사가 두려움에 떨며 경배하는 새로운 밤의 지배자가 되었어요…"
+      },
+      {
+        "cmd": "wait_for_dialog_touch"
+      },
+      {
+        "cmd": "set_dialog",
+        "name": "카리나 말포이",
+        "mug": "karina_default",
+        "text": "위선적인 법 따위 내 발아래 무릎 꿇었어. 두려워하지 마, 나의 서기… 네 자리만큼은 이 옥좌 바로 옆에 남겨두었으니까."
+      },
+      {
+        "cmd": "wait_for_dialog_touch"
+      },
+      {
+        "cmd": "run",
+        "trigger_id": "partner_judge"
+      }
+    ]
+  },
+  {
+    "id": "career_06",
+    "action": [
+      {
+        "cmd": "set_background",
+        "background": "vain_hero"
+      },
+      {
+        "cmd": "set_var",
+        "var": "career_ending_id",
+        "val": 6
+      },
+      {
+        "cmd": "set_slide",
+        "slide": "end_career_dark_general",
+        "comment": "붉은 벨벳 장막 뒤에서 마법부 고위 인사들을 체스 말처럼 조종하며 와인잔을 기울이는 흑막의 실세 카리나 말포이."
+      },
+      {
+        "cmd": "open_modal_slide"
+      },
+      {
+        "cmd": "show_dialog"
+      },
+      {
+        "cmd": "set_dialog",
+        "name": "도비",
+        "mug": "dobby_01",
+        "text": "[진로 06: 막후의 그림자 실세] 화려한 사교술과 냉혹한 책략으로 마법 정계를 뒤에서 쥐락펴락하는 밤의 여왕이 되었어요."
+      },
+      {
+        "cmd": "wait_for_dialog_touch"
+      },
+      {
+        "cmd": "run",
+        "trigger_id": "partner_judge"
+      }
+    ]
+  },
+  {
+    "id": "career_07",
+    "action": [
+      {
+        "cmd": "set_background",
+        "background": "vain_hero"
+      },
+      {
+        "cmd": "set_var",
+        "var": "career_ending_id",
+        "val": 7
+      },
+      {
+        "cmd": "set_slide",
+        "slide": "end_career_dark_general",
+        "comment": "금지된 고대 마도서와 푸른 연금술 불꽃으로 가득한 은밀한 탑에서 금기된 비전을 연구하는 심연의 마도 학자 카리나."
+      },
+      {
+        "cmd": "open_modal_slide"
+      },
+      {
+        "cmd": "show_dialog"
+      },
+      {
+        "cmd": "set_dialog",
+        "name": "도비",
+        "mug": "dobby_01",
+        "text": "[진로 07: 금기 마법 연구가] 도덕의 경계를 넘어 심연의 마법 진리를 끝없이 파헤치는 이단의 천재 학자가 되었어요."
+      },
+      {
+        "cmd": "wait_for_dialog_touch"
+      },
+      {
+        "cmd": "run",
+        "trigger_id": "partner_judge"
+      }
+    ]
+  },
+  {
+    "id": "career_08",
+    "action": [
+      {
+        "cmd": "set_background",
+        "background": "vain_hero"
+      },
+      {
+        "cmd": "set_var",
+        "var": "career_ending_id",
+        "val": 8
+      },
+      {
+        "cmd": "set_slide",
+        "slide": "end_career_dark_general",
+        "comment": "녹턴 앨리 전체를 인수한 화려한 지하 경매장 발코니에서 황금 파이프를 들고 암시장을 통솔하는 뒷골목의 대모 카리나."
+      },
+      {
+        "cmd": "open_modal_slide"
+      },
+      {
+        "cmd": "show_dialog"
+      },
+      {
+        "cmd": "set_dialog",
+        "name": "도비",
+        "mug": "dobby_01",
+        "text": "[진로 08: 녹턴 앨리의 대모] 막대한 자금력과 카리스마로 영국 마법 암시장의 모든 유물 거래를 독점하는 거물이 되었어요."
+      },
+      {
+        "cmd": "wait_for_dialog_touch"
+      },
+      {
+        "cmd": "run",
+        "trigger_id": "partner_judge"
+      }
+    ]
+  },
+  {
+    "id": "career_09",
+    "action": [
+      {
+        "cmd": "set_background",
+        "background": "vain_hero"
+      },
+      {
+        "cmd": "set_var",
+        "var": "career_ending_id",
+        "val": 9
+      },
+      {
+        "cmd": "set_slide",
+        "slide": "end_career_dark_general",
+        "comment": "안개 낀 유럽의 밤거리를 배경으로 현상 수배 전단지를 태우며 걸어가는 무자비한 현상금 사냥꾼 카리나 말포이."
+      },
+      {
+        "cmd": "open_modal_slide"
+      },
+      {
+        "cmd": "show_dialog"
+      },
+      {
+        "cmd": "set_dialog",
+        "name": "도비",
+        "mug": "dobby_01",
+        "text": "[진로 09: 냉혹한 현상금 사냥꾼] 범죄자들조차 이름만 들으면 벌벌 떠는 무자비한 어둠의 추적자가 되었어요."
+      },
+      {
+        "cmd": "wait_for_dialog_touch"
+      },
+      {
+        "cmd": "run",
+        "trigger_id": "partner_judge"
+      }
+    ]
+  },
+  {
+    "id": "career_10",
+    "action": [
+      {
+        "cmd": "set_background",
+        "background": "vain_hero"
+      },
+      {
+        "cmd": "set_var",
+        "var": "career_ending_id",
+        "val": 10
+      },
+      {
+        "cmd": "set_slide",
+        "slide": "end_career_10_azkaban",
+        "comment": "거친 파도가 몰아치는 북해 아즈카반 요새의 차가운 철창 너머로 창백하게 달빛을 올려다보는 비운의 카리나 말포이."
+      },
+      {
+        "cmd": "open_modal_slide"
+      },
+      {
+        "cmd": "show_dialog"
+      },
+      {
+        "cmd": "set_dialog",
+        "name": "도비",
+        "mug": "dobby_01",
+        "text": "[진로 10: 아즈카반 수감자] 폭주하는 광기를 제어할 실력이 모자라서, 결국 차가운 바다 위 감옥에 갇히는 신세가 되었어요…"
+      },
+      {
+        "cmd": "wait_for_dialog_touch"
+      },
+      {
+        "cmd": "run",
+        "trigger_id": "partner_judge"
+      }
+    ]
+  },
+  {
+    "id": "career_11",
+    "action": [
+      {
+        "cmd": "set_background",
+        "background": "vain_hero"
+      },
+      {
+        "cmd": "set_var",
+        "var": "career_ending_id",
+        "val": 11
+      },
+      {
+        "cmd": "set_slide",
+        "slide": "end_career_dark_general",
+        "comment": "어둑한 뒷골목 노천카페에서 검은 망토 후드를 눌러쓴 채 자유롭게 방랑하는 이단 마녀 카리나."
+      },
+      {
+        "cmd": "open_modal_slide"
+      },
+      {
+        "cmd": "show_dialog"
+      },
+      {
+        "cmd": "set_dialog",
+        "name": "도비",
+        "mug": "dobby_01",
+        "text": "[진로 11: 방랑하는 흑마녀] 가문과 규율을 모두 등지고 제멋대로 세상을 유랑하는 자유로운 이단아가 되었어요."
+      },
+      {
+        "cmd": "wait_for_dialog_touch"
+      },
+      {
+        "cmd": "run",
+        "trigger_id": "partner_judge"
+      }
+    ]
+  },
+  {
+    "id": "career_12",
+    "action": [
+      {
+        "cmd": "set_background",
+        "background": "office"
+      },
+      {
+        "cmd": "set_var",
+        "var": "career_ending_id",
+        "val": 12
+      },
+      {
+        "cmd": "set_slide",
+        "slide": "end_career_12_auror_chief",
+        "comment": "프린세스 메이커2 장군/근위대장 오마주! 진홍빛 정예 오러 본부장 롱코트를 휘날리며 마법부 작전 상황실 중앙에서 정예 오러들을 지휘하는 카리나 말포이."
+      },
+      {
+        "cmd": "open_modal_slide"
+      },
+      {
+        "cmd": "show_dialog"
+      },
+      {
+        "cmd": "set_dialog",
+        "name": "카리나 말포이",
+        "mug": "karina_smile",
+        "text": "[진로 12: 마법부 오러 본부장] 말포이 가문에서 오러 대장이 나올 줄 누가 상상이나 했겠어? 어둠의 잔당들은 내 지팡이 앞에서 한 놈도 못 빠져나가!"
+      },
+      {
+        "cmd": "wait_for_dialog_touch"
+      },
+      {
+        "cmd": "run",
+        "trigger_id": "partner_judge"
+      }
+    ]
+  },
+  {
+    "id": "career_13",
+    "action": [
+      {
+        "cmd": "set_background",
+        "background": "victory"
+      },
+      {
+        "cmd": "set_var",
+        "var": "career_ending_id",
+        "val": 13
+      },
+      {
+        "cmd": "set_slide",
+        "slide": "end_career_duel_general",
+        "comment": "유럽 국제 결투 챔피언십 경기장 중앙에서 황금 지팡이 트로피를 높이 치켜든 무패의 세계 결투 챔피언 카리나."
+      },
+      {
+        "cmd": "open_modal_slide"
+      },
+      {
+        "cmd": "show_dialog"
+      },
+      {
+        "cmd": "set_dialog",
+        "name": "도비",
+        "mug": "dobby_01",
+        "text": "[진로 13: 세계 결투 그랜드 챔피언] 전 유럽의 내로라하는 결투사들을 모두 무릎 꿇린 살아 있는 전설이 되었어요!"
+      },
+      {
+        "cmd": "wait_for_dialog_touch"
+      },
+      {
+        "cmd": "run",
+        "trigger_id": "partner_judge"
+      }
+    ]
+  },
+  {
+    "id": "career_14",
+    "action": [
+      {
+        "cmd": "set_background",
+        "background": "school_front"
+      },
+      {
+        "cmd": "set_var",
+        "var": "career_ending_id",
+        "val": 14
+      },
+      {
+        "cmd": "set_slide",
+        "slide": "end_career_14_quidditch_star",
+        "comment": "10만 관중이 열광하는 퀴디치 월드컵 스타디움 상공에서 골든 스니치를 움켜쥐고 환호하는 국가대표 에이스 시커 카리나 말포이."
+      },
+      {
+        "cmd": "open_modal_slide"
+      },
+      {
+        "cmd": "show_dialog"
+      },
+      {
+        "cmd": "set_dialog",
+        "name": "카리나 말포이",
+        "mug": "karina_smile",
+        "text": "[진로 14: 퀴디치 월드컵 슈퍼스타] 함성 소리 들려?! 전 세계 하늘에서 가장 빠르고 눈부신 시커는 바로 나야, 내 전담 매니저!"
+      },
+      {
+        "cmd": "wait_for_dialog_touch"
+      },
+      {
+        "cmd": "run",
+        "trigger_id": "partner_judge"
+      }
+    ]
+  },
+  {
+    "id": "career_15",
+    "action": [
+      {
+        "cmd": "set_background",
+        "background": "school_front"
+      },
+      {
+        "cmd": "set_var",
+        "var": "career_ending_id",
+        "val": 15
+      },
+      {
+        "cmd": "set_slide",
+        "slide": "end_career_duel_general",
+        "comment": "프로 퀴디치 명문 구단 감독석에서 세련된 코트를 입고 전술 보드를 지휘하는 명장 감독 카리나 말포이."
+      },
+      {
+        "cmd": "open_modal_slide"
+      },
+      {
+        "cmd": "show_dialog"
+      },
+      {
+        "cmd": "set_dialog",
+        "name": "도비",
+        "mug": "dobby_01",
+        "text": "[진로 15: 프로 퀴디치 명장 감독] 서기님께 배운 전술 매니지먼트로 만년 하위 구단을 리그 우승으로 이끌었어요!"
+      },
+      {
+        "cmd": "wait_for_dialog_touch"
+      },
+      {
+        "cmd": "run",
+        "trigger_id": "partner_judge"
+      }
+    ]
+  },
+  {
+    "id": "career_16",
+    "action": [
+      {
+        "cmd": "set_background",
+        "background": "office"
+      },
+      {
+        "cmd": "set_var",
+        "var": "career_ending_id",
+        "val": 16
+      },
+      {
+        "cmd": "set_slide",
+        "slide": "end_career_duel_general",
+        "comment": "마법부 법집행부 순찰대 제복을 단정히 차려입고 다이건 앨리의 치안을 당당히 수호하는 정예 오러 카리나."
+      },
+      {
+        "cmd": "open_modal_slide"
+      },
+      {
+        "cmd": "show_dialog"
+      },
+      {
+        "cmd": "set_dialog",
+        "name": "도비",
+        "mug": "dobby_01",
+        "text": "[진로 16: 마법부 정예 오러] 정의로운 지팡이로 시민들의 평온한 일상을 지키는 자랑스러운 오러가 되었어요!"
+      },
+      {
+        "cmd": "wait_for_dialog_touch"
+      },
+      {
+        "cmd": "run",
+        "trigger_id": "partner_judge"
+      }
+    ]
+  },
+  {
+    "id": "career_17",
+    "action": [
+      {
+        "cmd": "set_background",
+        "background": "victory"
+      },
+      {
+        "cmd": "set_var",
+        "var": "career_ending_id",
+        "val": 17
+      },
+      {
+        "cmd": "set_slide",
+        "slide": "end_career_duel_general",
+        "comment": "이집트 피라미드와 고대 마법 유적을 배경으로 탐험가 복장을 한 채 고대 저주를 해체하는 그린고트 수석 저주 해체사 카리나."
+      },
+      {
+        "cmd": "open_modal_slide"
+      },
+      {
+        "cmd": "show_dialog"
+      },
+      {
+        "cmd": "set_dialog",
+        "name": "도비",
+        "mug": "dobby_01",
+        "text": "[진로 17: 특급 저주 해체사] 전 세계 위험한 고대 유적을 누비며 잠든 보물을 깨우는 전설적인 모험가가 되었어요!"
+      },
+      {
+        "cmd": "wait_for_dialog_touch"
+      },
+      {
+        "cmd": "run",
+        "trigger_id": "partner_judge"
+      }
+    ]
+  },
+  {
+    "id": "career_18",
+    "action": [
+      {
+        "cmd": "set_background",
+        "background": "victory"
+      },
+      {
+        "cmd": "set_var",
+        "var": "career_ending_id",
+        "val": 18
+      },
+      {
+        "cmd": "set_slide",
+        "slide": "end_career_duel_general",
+        "comment": "루마니아 용 보호구역 협곡에서 내화 가죽 코트를 입고 거대한 드래곤들을 능숙하게 통제하는 드래곤 키퍼 카리나."
+      },
+      {
+        "cmd": "open_modal_slide"
+      },
+      {
+        "cmd": "show_dialog"
+      },
+      {
+        "cmd": "set_dialog",
+        "name": "도비",
+        "mug": "dobby_01",
+        "text": "[진로 18: 왕립 드래곤 조련사] 사나운 야생 용들조차 아가씨의 호령 한마디에 얌전해지는 최고의 드래곤 전문가가 되었어요!"
+      },
+      {
+        "cmd": "wait_for_dialog_touch"
+      },
+      {
+        "cmd": "run",
+        "trigger_id": "partner_judge"
+      }
+    ]
+  },
+  {
+    "id": "career_19",
+    "action": [
+      {
+        "cmd": "set_background",
+        "background": "classroom"
+      },
+      {
+        "cmd": "set_var",
+        "var": "career_ending_id",
+        "val": 19
+      },
+      {
+        "cmd": "set_slide",
+        "slide": "end_career_duel_general",
+        "comment": "세련된 사설 결투 아카데미 도장에서 상류층 자제들에게 호신술과 결투 예법을 지도하는 수석 사범 카리나."
+      },
+      {
+        "cmd": "open_modal_slide"
+      },
+      {
+        "cmd": "show_dialog"
+      },
+      {
+        "cmd": "set_dialog",
+        "name": "도비",
+        "mug": "dobby_01",
+        "text": "[진로 19: 결투 클럽 사범] 명문가 자제들에게 실전 호신 주문을 가르치는 인기 만점 결투 사범이 되었어요."
+      },
+      {
+        "cmd": "wait_for_dialog_touch"
+      },
+      {
+        "cmd": "run",
+        "trigger_id": "partner_judge"
+      }
+    ]
+  },
+  {
+    "id": "career_20",
+    "action": [
+      {
+        "cmd": "set_background",
+        "background": "empty_office"
+      },
+      {
+        "cmd": "set_var",
+        "var": "career_ending_id",
+        "val": 20
+      },
+      {
+        "cmd": "set_slide",
+        "slide": "end_career_20_archwitch",
+        "comment": "별빛과 고대 마법진이 공중에 떠다니는 대마법사의 첨탑에서 멀린 훈장 1등급 퍼플 리본을 패용한 세기의 대마녀 카리나 말포이."
+      },
+      {
+        "cmd": "open_modal_slide"
+      },
+      {
+        "cmd": "show_dialog"
+      },
+      {
+        "cmd": "set_dialog",
+        "name": "카리나 말포이",
+        "mug": "karina_smile",
+        "text": "[진로 20: 세기의 대마녀(멀린 1등급)] 현대 마법 이론의 새 역사를 썼어! 백 년 뒤 교과서 표지에도 내 이름이 실릴 거야!"
+      },
+      {
+        "cmd": "wait_for_dialog_touch"
+      },
+      {
+        "cmd": "run",
+        "trigger_id": "partner_judge"
+      }
+    ]
+  },
+  {
+    "id": "career_21",
+    "action": [
+      {
+        "cmd": "set_background",
+        "background": "empty_office"
+      },
+      {
+        "cmd": "set_var",
+        "var": "career_ending_id",
+        "val": 21
+      },
+      {
+        "cmd": "set_slide",
+        "slide": "end_career_magic_general",
+        "comment": "마법부 미스터리 부서의 시간과 공간의 방에서 신비로운 에너지 구체를 관측하는 수석 언스피커블 연구관 카리나."
+      },
+      {
+        "cmd": "open_modal_slide"
+      },
+      {
+        "cmd": "show_dialog"
+      },
+      {
+        "cmd": "set_dialog",
+        "name": "도비",
+        "mug": "dobby_01",
+        "text": "[진로 21: 미스터리 부서 수석 연구관] 시간과 영혼, 우주의 심오한 비밀을 연구하는 마법부 최고 두뇌 집단의 수장이 되었어요!"
+      },
+      {
+        "cmd": "wait_for_dialog_touch"
+      },
+      {
+        "cmd": "run",
+        "trigger_id": "partner_judge"
+      }
+    ]
+  },
+  {
+    "id": "career_22",
+    "action": [
+      {
+        "cmd": "set_background",
+        "background": "shop_potion"
+      },
+      {
+        "cmd": "set_var",
+        "var": "career_ending_id",
+        "val": 22
+      },
+      {
+        "cmd": "set_slide",
+        "slide": "end_career_magic_general",
+        "comment": "황금 가마솥 협회 메달을 목에 걸고 불치의 마법 질환 치료약을 발표해 학계의 기립 박수를 받는 연금술·마법약 거장 카리나."
+      },
+      {
+        "cmd": "open_modal_slide"
+      },
+      {
+        "cmd": "show_dialog"
+      },
+      {
+        "cmd": "set_dialog",
+        "name": "도비",
+        "mug": "dobby_01",
+        "text": "[진로 22: 왕립 마법약학회 마스터] 스네이프 교수님조차 미소 짓게 한 세기의 연금술·신약 조제 거장이 되었어요!"
+      },
+      {
+        "cmd": "wait_for_dialog_touch"
+      },
+      {
+        "cmd": "run",
+        "trigger_id": "partner_judge"
+      }
+    ]
+  },
+  {
+    "id": "career_23",
+    "action": [
+      {
+        "cmd": "set_background",
+        "background": "classroom"
+      },
+      {
+        "cmd": "set_var",
+        "var": "career_ending_id",
+        "val": 23
+      },
+      {
+        "cmd": "set_slide",
+        "slide": "end_career_magic_general",
+        "comment": "호그와트 강단 위에서 우아한 교수용 로브를 입고 학생들에게 정교한 고등 마법을 강의하는 카리나 교수."
+      },
+      {
+        "cmd": "open_modal_slide"
+      },
+      {
+        "cmd": "show_dialog"
+      },
+      {
+        "cmd": "set_dialog",
+        "name": "도비",
+        "mug": "dobby_01",
+        "text": "[진로 23: 호그와트 전임 교수] 모교 강단에 금의환향해서 후학들을 이끄는 카리스마 넘치는 명교수님이 되었어요!"
+      },
+      {
+        "cmd": "wait_for_dialog_touch"
+      },
+      {
+        "cmd": "run",
+        "trigger_id": "partner_judge"
+      }
+    ]
+  },
+  {
+    "id": "career_24",
+    "action": [
+      {
+        "cmd": "set_background",
+        "background": "shop_wand"
+      },
+      {
+        "cmd": "set_var",
+        "var": "career_ending_id",
+        "val": 24
+      },
+      {
+        "cmd": "set_slide",
+        "slide": "end_career_magic_general",
+        "comment": "은빛 룬과 희귀 심재를 세공해 세상에 단 하나뿐인 명품 지팡이를 탄생시키는 마스터 지팡이 장인 카리나."
+      },
+      {
+        "cmd": "open_modal_slide"
+      },
+      {
+        "cmd": "show_dialog"
+      },
+      {
+        "cmd": "set_dialog",
+        "name": "도비",
+        "mug": "dobby_01",
+        "text": "[진로 24: 명장 지팡이 제작자] 올리밴더 옹의 비전을 이어받아 유럽 귀족들이 줄을 서서 주문하는 전설의 마도구 장인이 되었어요!"
+      },
+      {
+        "cmd": "wait_for_dialog_touch"
+      },
+      {
+        "cmd": "run",
+        "trigger_id": "partner_judge"
+      }
+    ]
+  },
+  {
+    "id": "career_25",
+    "action": [
+      {
+        "cmd": "set_background",
+        "background": "shop_book"
+      },
+      {
+        "cmd": "set_var",
+        "var": "career_ending_id",
+        "val": 25
+      },
+      {
+        "cmd": "set_slide",
+        "slide": "end_career_magic_general",
+        "comment": "플러리쉬 앤 블로츠 서점 중앙에서 자신의 베스트셀러 마법 이론서 사인회를 열며 플래시 세례를 받는 스타 저술가 카리나."
+      },
+      {
+        "cmd": "open_modal_slide"
+      },
+      {
+        "cmd": "show_dialog"
+      },
+      {
+        "cmd": "set_dialog",
+        "name": "도비",
+        "mug": "dobby_01",
+        "text": "[진로 25: 베스트셀러 마법 저술가] 출간하는 마법 서적마다 대히트를 기록하는 지성과 미모의 스타 작가가 되었어요!"
+      },
+      {
+        "cmd": "wait_for_dialog_touch"
+      },
+      {
+        "cmd": "run",
+        "trigger_id": "partner_judge"
+      }
+    ]
+  },
+  {
+    "id": "career_26",
+    "action": [
+      {
+        "cmd": "set_background",
+        "background": "office"
+      },
+      {
+        "cmd": "set_var",
+        "var": "career_ending_id",
+        "val": 26
+      },
+      {
+        "cmd": "set_slide",
+        "slide": "end_career_magic_general",
+        "comment": "성 뭉고 마법 질병 상해 병원의 라임그린 수석 치유사 가운을 입고 난치병 환자를 따뜻하게 치유하는 성 뭉고 수석 치유사 카리나."
+      },
+      {
+        "cmd": "open_modal_slide"
+      },
+      {
+        "cmd": "show_dialog"
+      },
+      {
+        "cmd": "set_dialog",
+        "name": "도비",
+        "mug": "dobby_01",
+        "text": "[진로 26: 성 뭉고 병원 수석 치유사] 탁월한 마법 의술과 따뜻한 인술로 수많은 생명을 구하는 백의의 마녀가 되었어요!"
+      },
+      {
+        "cmd": "wait_for_dialog_touch"
+      },
+      {
+        "cmd": "run",
+        "trigger_id": "partner_judge"
+      }
+    ]
+  },
+  {
+    "id": "career_27",
+    "action": [
+      {
+        "cmd": "set_background",
+        "background": "office"
+      },
+      {
+        "cmd": "set_var",
+        "var": "career_ending_id",
+        "val": 27
+      },
+      {
+        "cmd": "set_slide",
+        "slide": "end_career_magic_general",
+        "comment": "마법부 표준 주문 시험관리국 집무실에서 안경을 살짝 걸치고 학술 문헌을 검수하는 마법 학예관 카리나."
+      },
+      {
+        "cmd": "open_modal_slide"
+      },
+      {
+        "cmd": "show_dialog"
+      },
+      {
+        "cmd": "set_dialog",
+        "name": "도비",
+        "mug": "dobby_01",
+        "text": "[진로 27: 왕립 마법 학예관] 탄탄한 마법 지식을 바탕으로 국가 학술 자산을 관리하는 엘리트 연구원이 되었어요!"
+      },
+      {
+        "cmd": "wait_for_dialog_touch"
+      },
+      {
+        "cmd": "run",
+        "trigger_id": "partner_judge"
+      }
+    ]
+  },
+  {
+    "id": "career_28",
+    "action": [
+      {
+        "cmd": "set_background",
+        "background": "dining"
+      },
+      {
+        "cmd": "set_var",
+        "var": "career_ending_id",
+        "val": 28
+      },
+      {
+        "cmd": "set_slide",
+        "slide": "end_career_28_social_queen",
+        "comment": "유럽 최고급 마법 살롱 무도회장 중앙에서 다이아몬드 샹들리에보다 더 눈부시게 빛나며 모든 사교계 귀족들의 경배를 받는 사교계의 절대 여왕 카리나 말포이."
+      },
+      {
+        "cmd": "open_modal_slide"
+      },
+      {
+        "cmd": "show_dialog"
+      },
+      {
+        "cmd": "set_dialog",
+        "name": "카리나 말포이",
+        "mug": "karina_smile",
+        "text": "[진로 28: 유럽 사교계의 절대 여왕] 내가 입는 드레스가 곧 유행이고, 내 살롱 초대장이 곧 권력이야, 포터! 오늘 밤도 에스코트 늦지 마!"
+      },
+      {
+        "cmd": "wait_for_dialog_touch"
+      },
+      {
+        "cmd": "run",
+        "trigger_id": "partner_judge"
+      }
+    ]
+  },
+  {
+    "id": "career_29",
+    "action": [
+      {
+        "cmd": "set_background",
+        "background": "office"
+      },
+      {
+        "cmd": "set_var",
+        "var": "career_ending_id",
+        "val": 29
+      },
+      {
+        "cmd": "set_slide",
+        "slide": "end_career_social_general",
+        "comment": "파리와 런던을 오가는 국제 마법 외교 회담장에서 능수능란하게 조약을 이끌어내는 특명 전권 외교 대사 카리나."
+      },
+      {
+        "cmd": "open_modal_slide"
+      },
+      {
+        "cmd": "show_dialog"
+      },
+      {
+        "cmd": "set_dialog",
+        "name": "도비",
+        "mug": "dobby_01",
+        "text": "[진로 29: 국제 마법 외교 대사] 우아한 화술과 정치력으로 국가 간 마법 협약을 조율하는 외교계의 꽃이 되었어요!"
+      },
+      {
+        "cmd": "wait_for_dialog_touch"
+      },
+      {
+        "cmd": "run",
+        "trigger_id": "partner_judge"
+      }
+    ]
+  },
+  {
+    "id": "career_30",
+    "action": [
+      {
+        "cmd": "set_background",
+        "background": "office"
+      },
+      {
+        "cmd": "set_var",
+        "var": "career_ending_id",
+        "val": 30
+      },
+      {
+        "cmd": "set_slide",
+        "slide": "end_career_social_general",
+        "comment": "자주색 위젠가모트 법복을 입고 최고 법정 배심석에서 명쾌한 판결을 내리는 최연소 위젠가모트 법관 카리나."
+      },
+      {
+        "cmd": "open_modal_slide"
+      },
+      {
+        "cmd": "show_dialog"
+      },
+      {
+        "cmd": "set_dialog",
+        "name": "도비",
+        "mug": "dobby_01",
+        "text": "[진로 30: 위젠가모트 최고 법관] 명철한 지성과 흔들림 없는 품위로 마법 법정을 수호하는 존경받는 판사님이 되었어요!"
+      },
+      {
+        "cmd": "wait_for_dialog_touch"
+      },
+      {
+        "cmd": "run",
+        "trigger_id": "partner_judge"
+      }
+    ]
+  },
+  {
+    "id": "career_31",
+    "action": [
+      {
+        "cmd": "set_background",
+        "background": "diagon_alley"
+      },
+      {
+        "cmd": "set_var",
+        "var": "career_ending_id",
+        "val": 31
+      },
+      {
+        "cmd": "set_slide",
+        "slide": "end_career_social_general",
+        "comment": "그린고트 은행 VIP 금고와 다이건 앨리 상권을 아우르는 황금빛 마법 투자 상단 총수 집무실의 카리나 말포이."
+      },
+      {
+        "cmd": "open_modal_slide"
+      },
+      {
+        "cmd": "show_dialog"
+      },
+      {
+        "cmd": "set_dialog",
+        "name": "도비",
+        "mug": "dobby_01",
+        "text": "[진로 31: 마법 금융 재벌 총수] 그린고트 고블린들조차 VIP로 모시는 영국 마법 경제계의 거부로 우뚝 섰어요!"
+      },
+      {
+        "cmd": "wait_for_dialog_touch"
+      },
+      {
+        "cmd": "run",
+        "trigger_id": "partner_judge"
+      }
+    ]
+  },
+  {
+    "id": "career_32",
+    "action": [
+      {
+        "cmd": "set_background",
+        "background": "shop_cloth"
+      },
+      {
+        "cmd": "set_var",
+        "var": "career_ending_id",
+        "val": 32
+      },
+      {
+        "cmd": "set_slide",
+        "slide": "end_career_social_general",
+        "comment": "'마녀 주간지' 표지 모델이자 자신의 이름을 내건 하이엔드 오트쿠튀르 부티크 런웨이 피날레에 선 스타 디자이너 카리나."
+      },
+      {
+        "cmd": "open_modal_slide"
+      },
+      {
+        "cmd": "show_dialog"
+      },
+      {
+        "cmd": "set_dialog",
+        "name": "도비",
+        "mug": "dobby_01",
+        "text": "[진로 32: 마법 패션계 아이콘] 눈부신 미모와 감각으로 전 유럽 마녀들의 선망을 한 몸에 받는 셀러브리티 디자이너가 되었어요!"
+      },
+      {
+        "cmd": "wait_for_dialog_touch"
+      },
+      {
+        "cmd": "run",
+        "trigger_id": "partner_judge"
+      }
+    ]
+  },
+  {
+    "id": "career_33",
+    "action": [
+      {
+        "cmd": "set_background",
+        "background": "office"
+      },
+      {
+        "cmd": "set_var",
+        "var": "career_ending_id",
+        "val": 33
+      },
+      {
+        "cmd": "set_slide",
+        "slide": "end_career_social_general",
+        "comment": "예언자 일보 편집국 중앙에서 기사를 지휘하며 마법 사회의 여론을 이끄는 명성 높은 편집장 카리나."
+      },
+      {
+        "cmd": "open_modal_slide"
+      },
+      {
+        "cmd": "show_dialog"
+      },
+      {
+        "cmd": "set_dialog",
+        "name": "도비",
+        "mug": "dobby_01",
+        "text": "[진로 33: 예언자 일보 편집장] 날카로운 안목과 세련된 필치로 마법 언론계를 이끄는 오피니언 리더가 되었어요."
+      },
+      {
+        "cmd": "wait_for_dialog_touch"
+      },
+      {
+        "cmd": "run",
+        "trigger_id": "partner_judge"
+      }
+    ]
+  },
+  {
+    "id": "career_34",
+    "action": [
+      {
+        "cmd": "set_background",
+        "background": "dining"
+      },
+      {
+        "cmd": "set_var",
+        "var": "career_ending_id",
+        "val": 34
+      },
+      {
+        "cmd": "set_slide",
+        "slide": "end_career_social_general",
+        "comment": "햇살 가득한 정원 티파티에서 우아하게 문화 예술인들을 후원하는 상류 사교계 명사 카리나."
+      },
+      {
+        "cmd": "open_modal_slide"
+      },
+      {
+        "cmd": "show_dialog"
+      },
+      {
+        "cmd": "set_dialog",
+        "name": "도비",
+        "mug": "dobby_01",
+        "text": "[진로 34: 귀족 사교 살롱 후원자] 예술과 문화를 후원하며 우아하고 여유로운 상류층 영애의 삶을 누리게 되었어요."
+      },
+      {
+        "cmd": "wait_for_dialog_touch"
+      },
+      {
+        "cmd": "run",
+        "trigger_id": "partner_judge"
+      }
+    ]
+  },
+  {
+    "id": "career_35",
+    "action": [
+      {
+        "cmd": "set_background",
+        "background": "school_front"
+      },
+      {
+        "cmd": "set_var",
+        "var": "career_ending_id",
+        "val": 35
+      },
+      {
+        "cmd": "set_slide",
+        "slide": "end_career_life_general",
+        "comment": "유니콘과 불사조, 히포그리프들이 평화롭게 노니는 광활한 마법 동물 보호구역에서 제2의 뉴트 스캐맨더로 추앙받는 신비한 동물학자 카리나."
+      },
+      {
+        "cmd": "open_modal_slide"
+      },
+      {
+        "cmd": "show_dialog"
+      },
+      {
+        "cmd": "set_dialog",
+        "name": "도비",
+        "mug": "dobby_01",
+        "text": "[진로 35: 세계 마법동물 보호학자] 희귀 환수들과 교감하며 생명을 지키는 제2의 뉴트 스캐맨더로 이름을 떨쳤어요!"
+      },
+      {
+        "cmd": "wait_for_dialog_touch"
+      },
+      {
+        "cmd": "run",
+        "trigger_id": "partner_judge"
+      }
+    ]
+  },
+  {
+    "id": "career_36",
+    "action": [
+      {
+        "cmd": "set_background",
+        "background": "office"
+      },
+      {
+        "cmd": "set_var",
+        "var": "career_ending_id",
+        "val": 36
+      },
+      {
+        "cmd": "set_slide",
+        "slide": "end_career_life_general",
+        "comment": "집요정과 전쟁 고아들을 위한 자선 재단 개원식에서 아이들에게 둘러싸여 따뜻한 미소를 짓는 자선사업가 카리나."
+      },
+      {
+        "cmd": "open_modal_slide"
+      },
+      {
+        "cmd": "show_dialog"
+      },
+      {
+        "cmd": "set_dialog",
+        "name": "도비",
+        "mug": "dobby_01",
+        "text": "[진로 36: 마법 자선재단 이사장] 가문의 부와 명예를 소외된 이웃과 집요정 복지를 위해 베푸는 성녀 같은 분이 되었어요!"
+      },
+      {
+        "cmd": "wait_for_dialog_touch"
+      },
+      {
+        "cmd": "run",
+        "trigger_id": "partner_judge"
+      }
+    ]
+  },
+  {
+    "id": "career_37",
+    "action": [
+      {
+        "cmd": "set_background",
+        "background": "diagon_alley"
+      },
+      {
+        "cmd": "set_var",
+        "var": "career_ending_id",
+        "val": 37
+      },
+      {
+        "cmd": "set_slide",
+        "slide": "end_career_life_general",
+        "comment": "호그스미드와 다이건 앨리에서 가장 세련된 홍차 & 디저트 티하우스 테라스에서 손님들을 맞이하는 오너 카리나."
+      },
+      {
+        "cmd": "open_modal_slide"
+      },
+      {
+        "cmd": "show_dialog"
+      },
+      {
+        "cmd": "set_dialog",
+        "name": "도비",
+        "mug": "dobby_01",
+        "text": "[진로 37: 왕실 납품 티하우스 오너] 아가씨의 까다로운 홍차 미각으로 차린 살롱 카페가 마법계 최고 명소가 되었어요!"
+      },
+      {
+        "cmd": "wait_for_dialog_touch"
+      },
+      {
+        "cmd": "run",
+        "trigger_id": "partner_judge"
+      }
+    ]
+  },
+  {
+    "id": "career_38",
+    "action": [
+      {
+        "cmd": "set_background",
+        "background": "shop_potion"
+      },
+      {
+        "cmd": "set_var",
+        "var": "career_ending_id",
+        "val": 38
+      },
+      {
+        "cmd": "set_slide",
+        "slide": "end_career_life_general",
+        "comment": "향긋한 마법 장미와 희귀 허브에 둘러싸인 공방에서 신비로운 향수를 조향하는 마법 조향사 카리나."
+      },
+      {
+        "cmd": "open_modal_slide"
+      },
+      {
+        "cmd": "show_dialog"
+      },
+      {
+        "cmd": "set_dialog",
+        "name": "도비",
+        "mug": "dobby_01",
+        "text": "[진로 38: 마법 향수·미용 연금술사] 마음을 치유하는 향기와 미용 비약으로 큰 사랑을 받는 아틀리에 주인이 되었어요!"
+      },
+      {
+        "cmd": "wait_for_dialog_touch"
+      },
+      {
+        "cmd": "run",
+        "trigger_id": "partner_judge"
+      }
+    ]
+  },
+  {
+    "id": "career_39",
+    "action": [
+      {
+        "cmd": "set_background",
+        "background": "office"
+      },
+      {
+        "cmd": "set_var",
+        "var": "career_ending_id",
+        "val": 39
+      },
+      {
+        "cmd": "set_slide",
+        "slide": "end_career_life_general",
+        "comment": "깔끔하게 정돈된 마법부 행정청 집무실에서 예산안과 법령 서류를 빈틈없이 결재하는 수석 행정관 카리나."
+      },
+      {
+        "cmd": "open_modal_slide"
+      },
+      {
+        "cmd": "show_dialog"
+      },
+      {
+        "cmd": "set_dialog",
+        "name": "도비",
+        "mug": "dobby_01",
+        "text": "[진로 39: 마법부 수석 행정관] 한 치의 오차도 없는 실무 능력으로 마법부 행정을 떠받치는 엘리트 공직자가 되었어요!"
+      },
+      {
+        "cmd": "wait_for_dialog_touch"
+      },
+      {
+        "cmd": "run",
+        "trigger_id": "partner_judge"
+      }
+    ]
+  },
+  {
+    "id": "career_40",
+    "action": [
+      {
+        "cmd": "set_background",
+        "background": "school_front"
+      },
+      {
+        "cmd": "set_var",
+        "var": "career_ending_id",
+        "val": 40
+      },
+      {
+        "cmd": "set_slide",
+        "slide": "end_career_life_general",
+        "comment": "사계절 꽃이 지지 않는 유리 마법 식물원에서 환상적인 발광 화초들을 가꾸는 왕립 원예가 카리나."
+      },
+      {
+        "cmd": "open_modal_slide"
+      },
+      {
+        "cmd": "show_dialog"
+      },
+      {
+        "cmd": "set_dialog",
+        "name": "도비",
+        "mug": "dobby_01",
+        "text": "[진로 40: 마법 보타니컬 원예가] 희귀 마법 화초들로 아름다운 정원을 빚어내는 평화로운 식물 예술가가 되었어요!"
+      },
+      {
+        "cmd": "wait_for_dialog_touch"
+      },
+      {
+        "cmd": "run",
+        "trigger_id": "partner_judge"
+      }
+    ]
+  },
+  {
+    "id": "career_41",
+    "action": [
+      {
+        "cmd": "set_background",
+        "background": "shop_book"
+      },
+      {
+        "cmd": "set_var",
+        "var": "career_ending_id",
+        "val": 41
+      },
+      {
+        "cmd": "set_slide",
+        "slide": "end_career_life_general",
+        "comment": "고풍스러운 고서적 도서관 창가에서 차분히 고서를 분류하며 평온한 오후를 보내는 사서 카리나."
+      },
+      {
+        "cmd": "open_modal_slide"
+      },
+      {
+        "cmd": "show_dialog"
+      },
+      {
+        "cmd": "set_dialog",
+        "name": "도비",
+        "mug": "dobby_01",
+        "text": "[진로 41: 마법 도서관 사서] 책 향기와 홍차 속에서 조용하고 아늑한 일상을 가꾸는 지적인 사서가 되었어요."
+      },
+      {
+        "cmd": "wait_for_dialog_touch"
+      },
+      {
+        "cmd": "run",
+        "trigger_id": "partner_judge"
+      }
+    ]
+  },
+  {
+    "id": "career_42",
+    "action": [
+      {
+        "cmd": "set_background",
+        "background": "dorm"
+      },
+      {
+        "cmd": "set_var",
+        "var": "career_ending_id",
+        "val": 42
+      },
+      {
+        "cmd": "set_slide",
+        "slide": "end_career_normal_general",
+        "comment": "호화로운 별장 테라스 선베드에서 여유롭게 홍차를 마시며 유유자적한 귀족 영애 생활을 만끽하는 카리나."
+      },
+      {
+        "cmd": "open_modal_slide"
+      },
+      {
+        "cmd": "show_dialog"
+      },
+      {
+        "cmd": "set_dialog",
+        "name": "도비",
+        "mug": "dobby_01",
+        "text": "[진로 42: 유유자적 금수저 한량] 든든하게 모아 둔 재산으로 평생 일하지 않고 취미와 여행을 즐기는 귀족 영애가 되었어요!"
+      },
+      {
+        "cmd": "wait_for_dialog_touch"
+      },
+      {
+        "cmd": "run",
+        "trigger_id": "partner_judge"
+      }
+    ]
+  },
+  {
+    "id": "career_43",
+    "action": [
+      {
+        "cmd": "set_background",
+        "background": "diagon_alley"
+      },
+      {
+        "cmd": "set_var",
+        "var": "career_ending_id",
+        "val": 43
+      },
+      {
+        "cmd": "set_slide",
+        "slide": "end_career_normal_general",
+        "comment": "런던 머글 거리의 세련된 트렌치코트와 선글라스를 착용하고 머글 문화와 패션을 즐기는 자유분방한 카리나."
+      },
+      {
+        "cmd": "open_modal_slide"
+      },
+      {
+        "cmd": "show_dialog"
+      },
+      {
+        "cmd": "set_dialog",
+        "name": "도비",
+        "mug": "dobby_01",
+        "text": "[진로 43: 머글 세계 문화 탐방가] 고루한 가문 잔소리를 피해 런던 머글 거리의 패션과 문화를 만끽하는 자유인이 되었어요!"
+      },
+      {
+        "cmd": "wait_for_dialog_touch"
+      },
+      {
+        "cmd": "run",
+        "trigger_id": "partner_judge"
+      }
+    ]
+  },
+  {
+    "id": "career_44",
+    "action": [
+      {
+        "cmd": "set_background",
+        "background": "dorm"
+      },
+      {
+        "cmd": "set_var",
+        "var": "career_ending_id",
+        "val": 44
+      },
+      {
+        "cmd": "set_slide",
+        "slide": "end_career_normal_general",
+        "comment": "소박하고 평화로운 마법사 마을 골목길을 가벼운 발걸음으로 산책하는 평범하고 건강한 졸업생 카리나."
+      },
+      {
+        "cmd": "open_modal_slide"
+      },
+      {
+        "cmd": "show_dialog"
+      },
+      {
+        "cmd": "set_dialog",
+        "name": "도비",
+        "mug": "dobby_01",
+        "text": "[진로 44: 평범한 자유 마녀] 거창한 감투 대신 소소하고 평화로운 마법사의 일상을 살아가게 되었어요!"
+      },
+      {
+        "cmd": "wait_for_dialog_touch"
+      },
+      {
+        "cmd": "run",
+        "trigger_id": "partner_judge"
+      }
+    ]
+  },
+  {
+    "id": "career_45",
+    "action": [
+      {
+        "cmd": "set_background",
+        "background": "diagon_alley"
+      },
+      {
+        "cmd": "set_var",
+        "var": "career_ending_id",
+        "val": 45
+      },
+      {
+        "cmd": "set_slide",
+        "slide": "end_career_45_joke_ceo",
+        "comment": "프린세스 메이커 광대/기인 히든 엔딩 오마주! 다이건 앨리의 화려한 마법 장난감 백화점 앞에서 위즐리 형제 못지않은 천재 발명가 CEO가 되어 폭죽을 터뜨리며 유쾌하게 웃는 카리나 말포이."
+      },
+      {
+        "cmd": "open_modal_slide"
+      },
+      {
+        "cmd": "show_dialog"
+      },
+      {
+        "cmd": "set_dialog",
+        "name": "도비",
+        "mug": "dobby_01",
+        "text": "[진로 45: 전설의 장난감 발명왕(히든)] 피브스의 후계자답게 엄숙한 귀족 체면을 벗어던지고 온 마법계를 웃음바다로 만드는 발명가 사장이 되었어요!"
+      },
+      {
+        "cmd": "wait_for_dialog_touch"
+      },
+      {
+        "cmd": "run",
+        "trigger_id": "partner_judge"
+      }
+    ]
+  },
+  {
+    "id": "partner_judge",
+    "action": [
+      {
+        "cmd": "run_if",
+        "condition": "partner_dragon_bride == 1",
+        "trigger_id_true": "partner_06",
+        "trigger_id_false": "pj_check_01"
+      }
+    ]
+  },
+  {
+    "id": "pj_check_01",
+    "action": [
+      {
+        "cmd": "run_if",
+        "condition": "_affection >= 95 && flag_clocktower == 1 && flag_guidance_of_time == 1 && flag_night_called_name == 1",
+        "trigger_id_true": "partner_01",
+        "trigger_id_false": "pj_check_02"
+      }
+    ]
+  },
+  {
+    "id": "pj_check_02",
+    "action": [
+      {
+        "cmd": "run_if",
+        "condition": "_affection >= 75",
+        "trigger_id_true": "partner_02",
+        "trigger_id_false": "pj_check_07"
+      }
+    ]
+  },
+  {
+    "id": "pj_check_07",
+    "action": [
+      {
+        "cmd": "run_if",
+        "condition": "_madness >= 80 && career_ending_id >= 5 && career_ending_id <= 11",
+        "trigger_id_true": "partner_07",
+        "trigger_id_false": "pj_check_03"
+      }
+    ]
+  },
+  {
+    "id": "pj_check_03",
+    "action": [
+      {
+        "cmd": "run_if",
+        "condition": "partner_pureblood_fiance == 1 && _cha >= 75 && net_house_family >= 120",
+        "trigger_id_true": "partner_03",
+        "trigger_id_false": "pj_check_04"
+      }
+    ]
+  },
+  {
+    "id": "pj_check_04",
+    "action": [
+      {
+        "cmd": "run_if",
+        "condition": "net_ministry >= 120 && eval_social >= 350",
+        "trigger_id_true": "partner_04",
+        "trigger_id_false": "pj_check_05"
+      }
+    ]
+  },
+  {
+    "id": "pj_check_05",
+    "action": [
+      {
+        "cmd": "run_if",
+        "condition": "_affection < 70 && (cedric_final_defeated == 1 || ginny_wins >= 2 || hermione_exam_defeated == 1)",
+        "trigger_id_true": "partner_05",
+        "trigger_id_false": "partner_08"
+      }
+    ]
+  },
+  {
+    "id": "partner_01",
+    "action": [
+      {
+        "cmd": "set_background",
+        "background": "victory"
+      },
+      {
+        "cmd": "set_system_var",
+        "var": "_mood",
+        "val": "'smile'"
+      },
+      {
+        "cmd": "show_stand"
+      },
+      {
+        "cmd": "set_slide",
+        "slide": "end_partner_01_wedding_harry",
+        "comment": "진엔딩 트루 로맨스 웨딩 CG! 햇살과 하얀 꽃잎이 쏟아지는 호그와트 정원 식장에서 순백의 웨딩드레스와 은빛 베일을 쓴 눈부신 신부 카리나 말포이가 신랑 예복을 입은 해리 포터의 팔을 꼭 껴안고 세상에서 가장 행복한 미소를 짓고, 꽃바구니를 든 도비가 오열하는 대망의 피날레 일러스트."
+      },
+      {
+        "cmd": "open_modal_slide"
+      },
+      {
+        "cmd": "show_dialog"
+      },
+      {
+        "cmd": "set_dialog",
+        "name": "도비",
+        "mug": "dobby_01",
+        "text": "흐어엉!! 세상에 이런 일이! 7년 전 창고 방의 주종 계약서가 오늘 두 분의 영원한 혼인 서약서로 바뀌었어요!!"
+      },
+      {
+        "cmd": "wait_for_dialog_touch"
+      },
+      {
+        "cmd": "set_dialog",
+        "name": "카리나 말포이",
+        "mug": "karina_smile",
+        "text": "뭘 새삼스럽게 놀라, 도비? 애초에 난 처음부터 이 녀석 놓아줄 생각 따위 손톱만큼도 없었다고."
+      },
+      {
+        "cmd": "wait_for_dialog_touch"
+      },
+      {
+        "cmd": "set_dialog",
+        "name": "카리나 말포이",
+        "mug": "karina_smile",
+        "text": "잘 들어, 해리. 네가 건너온 그 외롭고 아팠던 시간의 몫까지, 앞으로의 모든 계절은 내가 제일 따뜻하고 시끌벅적하게 채워줄 거야. 서기가 아니라… 내 평생의 반려로서 말이야."
+      },
+      {
+        "cmd": "wait_for_dialog_touch"
+      },
+      {
+        "cmd": "set_dialog",
+        "name": "카리나 말포이",
+        "mug": "karina_smile",
+        "text": "(순백의 베일 아래서 눈부시게 미소 지으며 해리의 손을 맞잡는다.) 평생 내 곁에서 행복해야 해. 계약 완료야, 나의 해리. — FIN: 평화로운 7년, 그리고 영원 —"
+      },
+      {
+        "cmd": "wait_for_dialog_touch"
+      },
+      {
+        "cmd": "run",
+        "trigger_id": "game_complete_credits"
+      }
+    ]
+  },
+  {
+    "id": "partner_02",
+    "action": [
+      {
+        "cmd": "set_background",
+        "background": "office"
+      },
+      {
+        "cmd": "set_system_var",
+        "var": "_mood",
+        "val": "'smile'"
+      },
+      {
+        "cmd": "show_stand"
+      },
+      {
+        "cmd": "set_slide",
+        "slide": "end_partner_02_lifelong_partner",
+        "comment": "성인이 된 카리나 말포이와 해리 포터가 세련된 집무실에서 나란히 등 맞대고 서서 은빛 만년필과 서류를 주고받으며 미소 짓는 평생의 파트너 엔딩 일러스트."
+      },
+      {
+        "cmd": "open_modal_slide"
+      },
+      {
+        "cmd": "show_dialog"
+      },
+      {
+        "cmd": "set_dialog",
+        "name": "카리나 말포이",
+        "mug": "karina_smile",
+        "text": "[인연 02: 영원한 전속 파트너] 졸업했다고 끝인 줄 알았어, 포터! 내 옆자리를 너 말고 누가 감당하겠어? 앞으로 수십 년은 더 내 곁에서 보좌하면서 천천히 마음을 정해보자고!"
+      },
+      {
+        "cmd": "wait_for_dialog_touch"
+      },
+      {
+        "cmd": "run",
+        "trigger_id": "game_complete_credits"
+      }
+    ]
+  },
+  {
+    "id": "partner_03",
+    "action": [
+      {
+        "cmd": "set_background",
+        "background": "dining"
+      },
+      {
+        "cmd": "set_system_var",
+        "var": "_mood",
+        "val": "'neutral'"
+      },
+      {
+        "cmd": "show_stand"
+      },
+      {
+        "cmd": "set_slide",
+        "slide": "end_partner_03_noble_marriage",
+        "comment": "성대한 순수혈통 가문 약혼식 발코니에서 예복을 입은 카리나가 하객석의 해리를 향해 아련하면서도 품위 있는 목례로 작별 인사를 건네는 장면."
+      },
+      {
+        "cmd": "open_modal_slide"
+      },
+      {
+        "cmd": "show_dialog"
+      },
+      {
+        "cmd": "set_dialog",
+        "name": "카리나 말포이",
+        "mug": "karina_default",
+        "text": "[인연 03: 명문가 정략결혼] 가문의 부흥을 위한 귀족다운 선택이야. 7년 동안 나를 완벽한 숙녀로 키워줘서 고마웠어, 포터. 네 앞날에도 축복이 있기를."
+      },
+      {
+        "cmd": "wait_for_dialog_touch"
+      },
+      {
+        "cmd": "run",
+        "trigger_id": "game_complete_credits"
+      }
+    ]
+  },
+  {
+    "id": "partner_04",
+    "action": [
+      {
+        "cmd": "set_background",
+        "background": "office"
+      },
+      {
+        "cmd": "set_system_var",
+        "var": "_mood",
+        "val": "'smile'"
+      },
+      {
+        "cmd": "show_stand"
+      },
+      {
+        "cmd": "set_slide",
+        "slide": "end_partner_04_ministry_elite",
+        "comment": "예언자 일보 1면을 장식한 마법부 차세대 엘리트 파워 커플 약혼 발표 사진 속 당당한 카리나 말포이."
+      },
+      {
+        "cmd": "open_modal_slide"
+      },
+      {
+        "cmd": "show_dialog"
+      },
+      {
+        "cmd": "set_dialog",
+        "name": "카리나 말포이",
+        "mug": "karina_smile",
+        "text": "[인연 04: 정계 엘리트와의 결합] 마법부 최상류층에서 내 야망과 보조를 맞출 유망주와 손을 잡았어. 정상에서 다시 만나자, 나의 옛 서기!"
+      },
+      {
+        "cmd": "wait_for_dialog_touch"
+      },
+      {
+        "cmd": "run",
+        "trigger_id": "game_complete_credits"
+      }
+    ]
+  },
+  {
+    "id": "partner_05",
+    "action": [
+      {
+        "cmd": "set_background",
+        "background": "school_front"
+      },
+      {
+        "cmd": "set_system_var",
+        "var": "_mood",
+        "val": "'smile'"
+      },
+      {
+        "cmd": "show_stand"
+      },
+      {
+        "cmd": "set_slide",
+        "slide": "end_partner_05_rivals_bond",
+        "comment": "졸업 후에도 호그와트 시절 라이벌이었던 지니, 헤르미온느, 세드릭, 해리와 함께 호그스미드 테라스에 모여 유쾌하게 잔을 부딪치는 황금 세대 우정 엔딩."
+      },
+      {
+        "cmd": "open_modal_slide"
+      },
+      {
+        "cmd": "show_dialog"
+      },
+      {
+        "cmd": "set_dialog",
+        "name": "카리나 말포이",
+        "mug": "karina_smile",
+        "text": "[인연 05: 7년의 호적수들과 함께] 연애할 틈이 어딨어, 저 지독한 라이벌들이랑 승부 내는 것만으로도 하루가 모자란데! 자, 다들 건배야!"
+      },
+      {
+        "cmd": "wait_for_dialog_touch"
+      },
+      {
+        "cmd": "run",
+        "trigger_id": "game_complete_credits"
+      }
+    ]
+  },
+  {
+    "id": "partner_06",
+    "action": [
+      {
+        "cmd": "set_background",
+        "background": "victory"
+      },
+      {
+        "cmd": "set_system_var",
+        "var": "_mood",
+        "val": "'smile'"
+      },
+      {
+        "cmd": "show_stand"
+      },
+      {
+        "cmd": "set_slide",
+        "slide": "end_partner_06_dragon_bride",
+        "comment": "프린세스 메이커2 드래곤 유스 결혼 엔딩 오마주! 구름 위 천공의 드래곤 성채에서 화려한 용비늘 웨딩드레스를 입은 카리나가 거대한 붉은 용(인간형 유스)의 에스코트를 받으며 하늘을 날아오르는 전설적인 일러스트."
+      },
+      {
+        "cmd": "open_modal_slide"
+      },
+      {
+        "cmd": "show_dialog"
+      },
+      {
+        "cmd": "set_dialog",
+        "name": "도비",
+        "mug": "dobby_01",
+        "text": "[인연 06: 드래곤의 신부] 세상에! 아가씨가 정말 전설 속 용족 왕자의 반려가 되어 구름 너머 성채로 시집을 갔어요!"
+      },
+      {
+        "cmd": "wait_for_dialog_touch"
+      },
+      {
+        "cmd": "set_dialog",
+        "name": "카리나 말포이",
+        "mug": "karina_smile",
+        "text": "인간 세계는 내게 너무 좁았나 봐! 포터, 가끔 드래곤 등 타고 호실 창문으로 놀러 올 테니까 홍차나 데워놔!"
+      },
+      {
+        "cmd": "wait_for_dialog_touch"
+      },
+      {
+        "cmd": "run",
+        "trigger_id": "game_complete_credits"
+      }
+    ]
+  },
+  {
+    "id": "partner_07",
+    "action": [
+      {
+        "cmd": "set_background",
+        "background": "vain_hero"
+      },
+      {
+        "cmd": "set_system_var",
+        "var": "_mood",
+        "val": "'smile'"
+      },
+      {
+        "cmd": "show_stand"
+      },
+      {
+        "cmd": "set_slide",
+        "slide": "end_partner_07_abyss_accomplice",
+        "comment": "촛불 꺼진 심연의 집무실에서 어둠의 여제가 된 카리나가 해리의 턱 끝을 손가락으로 들어 올리며 영원한 공범의 맹세를 속삭이는 퇴폐적이고 매혹적인 일러스트."
+      },
+      {
+        "cmd": "open_modal_slide"
+      },
+      {
+        "cmd": "show_dialog"
+      },
+      {
+        "cmd": "set_dialog",
+        "name": "카리나 말포이",
+        "mug": "karina_smile",
+        "text": "[인연 07: 심연의 공범자] 나를 이 어두운 왕좌까지 데려온 건 다름 아닌 네 선택들이었잖아, 포터. 도망칠 생각 마… 영원히 나와 함께 이 밤을 지배하는 거야."
+      },
+      {
+        "cmd": "wait_for_dialog_touch"
+      },
+      {
+        "cmd": "run",
+        "trigger_id": "game_complete_credits"
+      }
+    ]
+  },
+  {
+    "id": "partner_08",
+    "action": [
+      {
+        "cmd": "set_background",
+        "background": "school_front"
+      },
+      {
+        "cmd": "set_system_var",
+        "var": "_mood",
+        "val": "'smile'"
+      },
+      {
+        "cmd": "show_stand"
+      },
+      {
+        "cmd": "set_slide",
+        "slide": "end_partner_08_proud_solo",
+        "comment": "푸른 하늘 아래 백금발을 휘날리며 누구에게도 얽매이지 않고 당당하게 자기만의 길을 걸어 나가는 독립적인 숙녀 카리나 말포이."
+      },
+      {
+        "cmd": "open_modal_slide"
+      },
+      {
+        "cmd": "show_dialog"
+      },
+      {
+        "cmd": "set_dialog",
+        "name": "카리나 말포이",
+        "mug": "karina_smile",
+        "text": "[인연 08: 고고한 독신 귀족] 결혼? 흥, 이 완벽한 카리나 말포이의 성에 차는 남자가 세상에 어디 있다고! 난 누구의 아내도 아닌 오직 내 이름 하나로 살아갈 거야! 그동안 수고 많았어, 나의 서기!"
+      },
+      {
+        "cmd": "wait_for_dialog_touch"
+      },
+      {
+        "cmd": "run",
+        "trigger_id": "game_complete_credits"
+      }
+    ]
+  },
+  {
+    "id": "game_complete_credits",
+    "action": [
+      {
+        "cmd": "close_modal_slide"
+      },
+      {
+        "cmd": "hide_dialog"
+      },
+      {
+        "cmd": "set_var",
+        "var": "game_cleared",
+        "val": 1
+      },
+      {
+        "cmd": "all_fade_out",
+        "color": "black"
+      },
+      {
+        "cmd": "set_title_card",
+        "title": "FIN"
+      },
+      {
+        "cmd": "toast",
+        "text": "7년간의 호그와트 서기 일지를 완주하셨습니다!",
+        "duration": 3.5
+      }
+    ]
+  }
+]

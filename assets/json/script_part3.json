@@ -51,25 +51,13 @@
   },
   {
     "id": "class_promo_charms_mid",
+    "once": true,
+    "when": "cur_term_act == 'class_magic' && cnt_class_magic == 4",
     "action": [
-      {"cmd": "hide_control"},
-      {"cmd": "set_background", "background": "classroom"},
-      {"cmd": "set_system_var", "var": "_mood", "val": "'smile'"},
-      {"cmd": "show_stand"},
-      {"cmd": "show_hub"},
-      {"cmd": "set_slide", "slide": "ev_promo_charms_mid", "comment": "책더미 위에 올라선 플리트윅 교수가 박수를 치고, 카리나가 교과서적인 손목 스냅으로 기절 주문 스투페파이의 붉은 고리를 과녁 정중앙에 명중시키는 장면."},
-      {"cmd": "open_modal_slide"},
-      {"cmd": "show_dialog"},
-      {"cmd": "set_dialog", "name": "플리트윅 교수", "mug": "flitwick_01", "text": "삑삑! 정말 정교한 손목 스냅이에요, 말포이 양! 이제 중급 타격 주문을 배울 자격이 충분합니다!"},
-      {"cmd": "wait_for_dialog_touch"},
-      {"cmd": "set_system_var", "var": "_mag", "val": "_mag + 5"},
-      {"cmd": "set_system_var", "var": "_int", "val": "_int + 3"},
-      {"cmd": "add_item", "item": "stupefy_card", "tab": "magic"},
-      {"cmd": "toast", "text": "【마법학 중급 수료】 마법 +5 · 지능 +3 · 신규 주문 「스투페파이」", "duration": 3},
-      {"cmd": "close_modal_slide"},
-      {"cmd": "hide_dialog"},
-      {"cmd": "set_var", "var": "fired_class_promo_charms_mid", "val": 1},
-      {"cmd": "run", "trigger_id": "set_idle"}
+      {"cmd": "scene_start", "bg": "classroom", "slide": "ev_promo_charms_mid", "mood": "smile"},
+      {"cmd": "say", "name": "플리트윅 교수", "mug": "flitwick_01", "text": "삑삑! 정말 정교한 손목 스냅이에요, 말포이 양! 이제 중급 타격 주문을 배울 자격이 충분합니다!"},
+      {"cmd": "grant_reward", "title": "마법학 중급 수료", "stats": {"_mag": 5, "_int": 3}, "items": [{"id": "stupefy_card", "tab": "magic"}], "toast": "【마법학 중급 수료】 마법 +5 · 지능 +3 · 신규 주문 「스투페파이」", "duration": 3},
+      {"cmd": "scene_end"}
     ]
   },
   {
@@ -484,77 +472,9 @@
   {
     "id": "class_acc_cauldron_boom",
     "action": [
-      {"cmd": "hide_control"},
-      {"cmd": "set_background", "background": "classroom"},
-      {"cmd": "set_system_var", "var": "_mood", "val": "'angry'"},
-      {"cmd": "show_stand"},
-      {"cmd": "show_hub"},
-      {"cmd": "set_slide", "slide": "ev_acc_cauldron_unstable", "comment": "마법약 실습실 책상 위에서 보라색 거품과 붉은 불꽃이 위험하게 부글거리며 폭발 직전으로 팽창하는 가마솥과 다급하게 외치는 도비."},
-      {"cmd": "open_modal_slide"},
-      {"cmd": "show_dialog"},
-      {"cmd": "set_dialog", "name": "도비", "mug": "dobby_01", "text": "꺄아악!! 불길 온도가 너무 높았어요! 가마솥이 터지려고 해요, 서기님!!"},
-      {"cmd": "wait_for_dialog_touch"},
-      {"cmd": "add_dialog_button", "text": "해리가 몸을 날려 폭발을 막아낸다", "trigger_id": "class_acc_cauldron_shield_harry"},
-      {"cmd": "add_dialog_button", "text": "즉시 방어 마법 전개 수신호 (마력)", "trigger_id": "class_acc_cauldron_protego"},
-      {"cmd": "wait_for_dialog_choice"}
-    ]
-  },
-  {
-    "id": "class_acc_cauldron_shield_harry",
-    "action": [
-      {"cmd": "set_system_var", "var": "_fatigue", "val": "_fatigue + 15"},
-      {"cmd": "set_slide", "slide": "ev_acc_cauldron_harry_hug", "comment": "자욱한 보라색 연기 속에서 해리 포터가 검은 교복 망토로 카리나를 완전히 감싸 안아 폭발로부터 지켜내고, 품속에 안긴 카리나가 눈을 동그랗게 뜬 채 해리의 옷자락을 꽉 쥐고 걱정하는 장면."},
-      {"cmd": "show_dialog"},
-      {"cmd": "set_dialog", "name": "카리나 말포이", "mug": "karina_angry", "text": "(매캐한 연기가 걷히자, 해리의 망토 품속에 쏙 갇힌 카리나가 눈을 동그랗게 뜬 채 옷자락을 꽉 움켜쥐고 있다.) …바, 바보야!! 왜 네가 몸으로 막아?! 지팡이로 막으면 되잖아, 등 데었으면 어쩔 뻔했어!!"},
-      {"cmd": "wait_for_dialog_touch"},
-      {"cmd": "set_system_var", "var": "_mood", "val": "'neutral'"},
-      {"cmd": "set_dialog", "name": "카리나 말포이", "mug": "karina_default", "text": "전속 서기가 내 허락도 없이 다치는 건 중대한 계약 위반이야! 당장 병동 가자, 내가 직접 연고 발라줄 테니까…!"},
-      {"cmd": "wait_for_dialog_touch"},
-      {"cmd": "set_system_var", "var": "_affection", "val": "_affection + 10"},
-      {"cmd": "set_system_var", "var": "_mor", "val": "_mor + 5"},
-      {"cmd": "run", "trigger_id": "class_acc_cauldron_end"}
-    ]
-  },
-  {
-    "id": "class_acc_cauldron_protego",
-    "action": [
-      {"cmd": "run_if", "condition": "_mag >= 65", "trigger_id_true": "class_acc_cauldron_protego_ok", "trigger_id_false": "class_acc_cauldron_protego_fail"}
-    ]
-  },
-  {
-    "id": "class_acc_cauldron_protego_ok",
-    "action": [
-      {"cmd": "set_system_var", "var": "_mood", "val": "'smile'"},
-      {"cmd": "set_slide", "slide": "ev_acc_cauldron_protego_ok", "comment": "폭발하는 가마솥 위로 반투명한 은청색 프로테고 돔 결계를 순식간에 씌워 파편 한 방울 튀지 않게 완벽히 제압한 카리나 말포이."},
-      {"cmd": "show_dialog"},
-      {"cmd": "set_dialog", "name": "스네이프 교수", "mug": "snape_01", "text": "…폭발 직전의 순간에 반사적으로 프로테고를 전개하다니, 위기 대처 능력만큼은 인정해 주지."},
-      {"cmd": "wait_for_dialog_touch"},
-      {"cmd": "set_var", "var": "eval_magic", "val": "eval_magic + 10"},
-      {"cmd": "set_system_var", "var": "_mag", "val": "_mag + 5"},
-      {"cmd": "run", "trigger_id": "class_acc_cauldron_end"}
-    ]
-  },
-  {
-    "id": "class_acc_cauldron_protego_fail",
-    "action": [
-      {"cmd": "set_system_var", "var": "_mood", "val": "'angry'"},
-      {"cmd": "set_slide", "slide": "ev_acc_cauldron_boom_soot", "comment": "가마솥이 펑 터져 앞머리와 교복 끝단이 보라색 그을음으로 복슬복슬해진 채 눈물을 글썽이며 기침하는 귀여운 카리나 말포이."},
-      {"cmd": "show_dialog"},
-      {"cmd": "set_dialog", "name": "카리나 말포이", "mug": "karina_angry", "text": "콜록, 콜록…! 으아앙, 내 앞머리랑 로브가 보라색으로 다 탔잖아!! 스네이프 교수님 눈초리 무서워 죽겠어!!"},
-      {"cmd": "wait_for_dialog_touch"},
-      {"cmd": "set_system_var", "var": "_sta", "val": "_sta - 15"},
-      {"cmd": "set_system_var", "var": "_fatigue", "val": "_fatigue + 10"},
-      {"cmd": "set_system_var", "var": "_stress", "val": "_stress + 15"},
-      {"cmd": "run", "trigger_id": "class_acc_cauldron_end"}
-    ]
-  },
-  {
-    "id": "class_acc_cauldron_end",
-    "action": [
-      {"cmd": "close_modal_slide"},
-      {"cmd": "hide_dialog"},
-      {"cmd": "set_var", "var": "fired_class_acc_potion_explode", "val": 1},
-      {"cmd": "run", "trigger_id": "set_idle"}
+      {"cmd": "scene_start", "bg": "classroom", "slide": "ev_acc_cauldron_unstable", "mood": "angry"},
+      {"cmd": "say", "name": "도비", "mug": "dobby_01", "text": "꺄아악!! 불길 온도가 너무 높았어요! 가마솥이 터지려고 해요, 서기님!!"},
+      {"cmd": "choice", "options": [{"text": "해리가 몸을 날려 폭발을 막아낸다", "then": [{"cmd": "set_system_var", "var": "_fatigue", "val": "_fatigue + 15"}, {"cmd": "set_slide", "slide": "ev_acc_cauldron_harry_hug"}, {"cmd": "show_dialog"}, {"cmd": "say", "name": "카리나 말포이", "mug": "karina_angry", "text": "(매캐한 연기가 걷히자, 해리의 망토 품속에 쏙 갇힌 카리나가 눈을 동그랗게 뜬 채 옷자락을 꽉 움켜쥐고 있다.) …바, 바보야!! 왜 네가 몸으로 막아?! 지팡이로 막으면 되잖아, 등 데었으면 어쩔 뻔했어!!"}, {"cmd": "set_system_var", "var": "_mood", "val": "'neutral'"}, {"cmd": "say", "name": "카리나 말포이", "mug": "karina_default", "text": "전속 서기가 내 허락도 없이 다치는 건 중대한 계약 위반이야! 당장 병동 가자, 내가 직접 연고 발라줄 테니까…!"}, {"cmd": "grant_reward", "stats": {"_affection": 10, "_mor": 5}}, {"cmd": "scene_end", "fired": "fired_class_acc_potion_explode", "mark": false}]}, {"text": "즉시 방어 마법 전개 수신호 (마력)", "then": [{"cmd": "if", "cond": "_mag >= 65", "then": [{"cmd": "set_system_var", "var": "_mood", "val": "'smile'"}, {"cmd": "set_slide", "slide": "ev_acc_cauldron_protego_ok"}, {"cmd": "show_dialog"}, {"cmd": "say", "name": "스네이프 교수", "mug": "snape_01", "text": "…폭발 직전의 순간에 반사적으로 프로테고를 전개하다니, 위기 대처 능력만큼은 인정해 주지."}, {"cmd": "set_var", "var": "eval_magic", "val": "eval_magic + 10"}, {"cmd": "grant_reward", "stats": {"_mag": 5}}, {"cmd": "scene_end", "fired": "fired_class_acc_potion_explode", "mark": false}], "else": [{"cmd": "set_system_var", "var": "_mood", "val": "'angry'"}, {"cmd": "set_slide", "slide": "ev_acc_cauldron_boom_soot"}, {"cmd": "show_dialog"}, {"cmd": "say", "name": "카리나 말포이", "mug": "karina_angry", "text": "콜록, 콜록…! 으아앙, 내 앞머리랑 로브가 보라색으로 다 탔잖아!! 스네이프 교수님 눈초리 무서워 죽겠어!!"}, {"cmd": "set_system_var", "var": "_sta", "val": "_sta - 15"}, {"cmd": "set_system_var", "var": "_fatigue", "val": "_fatigue + 10"}, {"cmd": "set_system_var", "var": "_stress", "val": "_stress + 15"}, {"cmd": "scene_end", "fired": "fired_class_acc_potion_explode", "mark": false}]}]}]}
     ]
   },
   {

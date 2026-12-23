@@ -14,6 +14,121 @@
 
   function frame(actions, scope, id){ return { actions: actions||[], pc:0, _hasScope: !!scope, id: id||null }; }
 
+  /* ── 인라인 액션(choice.then / if.then·else) 가상 트리거 ──
+   * 별도 트리거 ID 를 새로 파지 않고 그 자리에서 then/else 배열을 실행하기 위한 내부 프레임이다. */
+  const inlineTriggers = new Map();
+  let inlineSeq = 0;
+  function isInlineId(id){ return typeof id === 'string' && id.indexOf('#inline:') === 0; }
+  function registerInlineActions(actions){
+    const id = '#inline:' + (++inlineSeq);
+    inlineTriggers.set(id, actions);
+    return id;
+  }
+  function getTriggerActions(id){
+    if(!id) return null;
+    if(isInlineId(id)) return inlineTriggers.get(id) || null;
+    return D.trigger(id);
+  }
+  function getTriggerDef(id){
+    if(!id || isInlineId(id)) return null;
+    return (typeof D.triggerDef === 'function') ? D.triggerDef(id) : null;
+  }
+  /* 트리거 루트 once / when 판정 — 건너뛰어야 하면 사유('when'|'once'), 실행하면 null */
+  function triggerSkipReason(id){
+    const def = getTriggerDef(id);
+    if(!def) return null;
+    if(def.when != null && def.when !== ''){
+      const ok = (typeof def.when === 'boolean') ? def.when : D.testCond(def.when);
+      if(!ok) return 'when';
+    }
+    if(def.once && Number(D.getVar('fired_' + id)) === 1) return 'once';
+    return null;
+  }
+  function markOnceFire(id){
+    const def = getTriggerDef(id);
+    if(def && def.once) D.setVar('fired_' + id, 1);
+  }
+  function quotedStr(v){
+    if(typeof v !== 'string') return null;
+    const s = v.trim();
+    if(s.length >= 2 && ((s[0] === "'" && s[s.length-1] === "'") || (s[0] === '"' && s[s.length-1] === '"'))) return s.slice(1,-1);
+    return null;
+  }
+  /* 인벤토리 선택 아이템 조회 — 옛 별칭(uniform/dress)과 인피니툼 카드(*_inf → 원본 주문 댓글 필드)를 해석 */
+  function lookupInvItem(sel){
+    if(sel == null || sel === '') return null;
+    let it = D.itemById(sel);
+    if(it) return { it: it, inf: false };
+    const s = String(sel);
+    if(s === 'uniform'){ const x = D.itemById(0); if(x) return { it: x, inf: false }; }
+    if(s === 'dress'){ const x = D.itemById(1); if(x) return { it: x, inf: false }; }
+    if(/_inf$/.test(s)){
+      const base = D.itemById(s.replace(/_inf$/, ''));
+      if(base) return { it: base, inf: true };
+    }
+    return null;
+  }
+  function defaultInvMode(it){
+    if(!it) return 'view';
+    if(it.tab === 'cloth' || it.tab === 'relic') return 'equip';
+    if(it.tab === 'magic') return 'view';
+    if(it.potion) return 'use_potion';
+    return 'view';
+  }
+  /* 정산 브리핑 문자열 조립 — 기존 sys_sb_* 트리거 체인이 만들던 텍스트를 그대로 재현한다 */
+  function fmtEv(expr){ return D.evalExpr(expr); }
+  function fmtEvNum(expr){ return Number(D.evalExpr(expr)) || 0; }
+  function fmtDeltaTxt(k){
+    const sd = fmtEvNum(k + ' - term_t0_' + k.slice(1));
+    return { sd: sd, txt: (sd > 0.05 ? '+' : '') + sd };
+  }
+  function formatSettleStats(){
+    const keys = [['_int','지능'],['_sta','체력'],['_mag','마법'],['_cha','카리스마'],['_chm','매력'],['_mor','도덕성']];
+    const sd = {};
+    keys.forEach(([k]) => { sd[k] = fmtEvNum(k + ' - term_t0_' + k.slice(1)); });
+    let line1 = '능력치에는 변동이 없었어요.';
+    const changed = keys.some(([k]) => sd[k] >= 0.5 || sd[k] <= -0.5);
+    if(changed){
+      line1 = '능력치 변화예요';
+      for(const [k, name] of keys){
+        if(sd[k] >= 0.5) line1 += ' · ' + name + ' +' + sd[k];
+        else if(sd[k] <= -0.5) line1 += ' · ' + name + ' ' + sd[k];
+      }
+      line1 += '.';
+    }
+    const st = fmtDeltaTxt('_stress'), fa = fmtDeltaTxt('_fatigue'), af = fmtDeltaTxt('_affection'), ma = fmtDeltaTxt('_madness');
+    const line2 = '스트레스 ' + fmtEv('_stress') + ' (' + st.txt + ') · 피로도 ' + fmtEv('_fatigue') + ' (' + fa.txt + ').';
+    const line3 = '호감도 ' + fmtEv('_affection') + ' (' + af.txt + ') · 광기 ' + fmtEv('_madness') + ' (' + ma.txt + ').';
+    return line1 + '\n' + line2 + '\n' + line3;
+  }
+  function formatSettleGold(){
+    const succ = fmtEvNum('term_succ_count');
+    const act = D.getVar('cur_term_act');
+    const THREE = { class_magic:1, class_trans:1, class_potion:1, class_flying:1, class_manner:1, work_clerk:1, work_library:1, work_herb:1, work_potion:1 };
+    const line1 = THREE[act]
+      ? ('이번 열흘 정산이에요. 세 번의 판정 중 성공 ' + succ + '회 · 실패 ' + (3 - succ) + '회.')
+      : ('이번 열흘 정산이에요. 성공 ' + succ + '회 · 실패 ' + (10 - succ) + '회.');
+    let line2 = '이번 열흘은 따로 드나든 돈이 없어요.';
+    const income = fmtEvNum('term_income');
+    const cost = fmtEvNum('term_cost');
+    if(income > 0) line2 = '아르바이트로 총 ' + income + ' G를 벌었어요.';
+    if(cost > 0) line2 = '수업비로 총 ' + cost + ' G를 썼어요. 하루 ' + (cost / 10) + ' G씩 열흘이에요.';
+    const dcoin = fmtEvNum('_coin - term_t0_coin');
+    const delta = dcoin >= 0 ? ('+' + dcoin) : ('-' + (0 - dcoin));
+    let text = line1 + '\n' + line2 + '\n소지금 ' + delta + ' G → 현재 ' + fmtEv('_coin') + ' G예요.';
+    if(Number(fmtEv('prac_done')) === 1){
+      const wins = fmtEv('_prac_wins'), losses = fmtEv('_prac_losses');
+      const prac = (Number(wins) > Number(losses))
+        ? ('연습 경기에서는 ' + wins + '승 ' + losses + '패로 이겼어요. 실전에서도 이 기세면 충분해요!')
+        : ('연습 경기에서는 ' + wins + '승 ' + losses + '패로 아쉽게 졌어요. 하지만 실전에서는 꼭 이기실 거예요!');
+      const prac2 = '카리나 지능 ' + fmtEvNum('_int - term_t0_int') + ' · 체력 ' + fmtEvNum('_sta - term_t0_sta') + ' 만큼 성장했어요.';
+      const prac3 = '선수들이 얼마나 성장했는지는 능력치 창의 [퀴디치] 탭에서 확인할 수 있어요.';
+      text = text + '\n' + prac + '\n' + prac2 + '\n' + prac3;
+      D.setVar('prac_done', 0);
+    }
+    return text;
+  }
+
   /* ── set_idle 안전 가드 ────────────────────────────────────────────────
    * set_idle 은 본편 idle 화면(스탠드·허브/상단 UI·콘솔, 배경 dorm)을 켜는 트리거다.
    * 그런데 이벤트씬(모험 이벤트·퀴디치/결투 미니게임·슬라이드 이벤트·연속 이벤트 체인)의
@@ -185,10 +300,12 @@
       if(why){ runGuardedIdle(why); return; }
       idleEpoch++; idleHoldUntil = 0;
     }
-    const actions = D.trigger(triggerId);
+    if(triggerSkipReason(triggerId)) return;
+    const actions = getTriggerActions(triggerId);
     if(!actions){ console.warn('트리거 없음:', triggerId); return; }
+    markOnceFire(triggerId);
     D.clearScopes();
-    stack = [ frame(actions, false, triggerId) ];
+    stack = [ frame(actions, false, isInlineId(triggerId) ? null : triggerId) ];
     waiting = null;
     heldDepth = -1;
     running = true;
@@ -202,10 +319,12 @@
       if(why){ runGuardedIdle(why); return true; }
       idleEpoch++; idleHoldUntil = 0;
     }
-    const actions = D.trigger(triggerId);
+    if(triggerSkipReason(triggerId)) return true;
+    const actions = getTriggerActions(triggerId);
     if(!actions){ console.warn('서브 트리거 없음:', triggerId); return false; }
+    markOnceFire(triggerId);
     if(scope) D.pushScope(scope);
-    stack.push(frame(actions, !!scope, triggerId));
+    stack.push(frame(actions, !!scope, isInlineId(triggerId) ? null : triggerId));
     return true;
   }
 
@@ -598,6 +717,167 @@
       /* 한꺼번에 스택에 밀어 넣지 않고 반복자 프레임을 두어 한 원소씩 순차 callSub 한다.
        * 중간에 강제 휴식(rest_mode=1) 등으로 흐름이 바뀌어도 남은 회차가 이전 판정으로 오염되지 않는다. */
       stack.push({ kind:'foreach', list: arr, idx:0, varName, subId, actions:[], pc:0, _hasScope:false, id:null });
+    },
+
+    // 12. 고수준 매크로 DSL (기존 명령어와 100% 공존) ---------------------
+    scene_start(act){
+      if(act.hide_control !== false) HANDLERS.hide_control();
+      const bg = strResolve(act, ['bg','background']);
+      if(bg != null && bg !== '') HANDLERS.set_background({ background: bg });
+      if(act.mood != null && act.mood !== ''){
+        let m = strResolve(act, ['mood']);
+        const q = (typeof act.mood === 'string') ? quotedStr(act.mood) : null;
+        if(q != null) m = q;
+        D.setSystemVar('_mood', m);
+      }
+      if(act.stand !== false) HANDLERS.show_stand();
+      if(act.hub !== false) HANDLERS.show_hub();
+      const slide = strResolve(act, ['slide']);
+      if(slide != null && slide !== ''){
+        HANDLERS.set_slide({ slide: slide });
+        if(act.open_slide !== false) HANDLERS.open_modal_slide();
+      }
+      if(act.dialog !== false) HANDLERS.show_dialog();
+    },
+    scene_end(act){
+      let trigId = null;
+      for(let i = stack.length - 1; i >= 0; i--){
+        const fr = stack[i];
+        if(fr && fr.id && !isInlineId(fr.id)){ trigId = fr.id; break; }
+      }
+      HANDLERS.close_modal_slide();
+      HANDLERS.hide_dialog();
+      if(act.restore !== false){
+        try { D.setSystemVar('_mood', 'auto'); D.setSystemVar('_temp_cloth', ''); } catch(e){}
+      }
+      let fk = null;
+      if(typeof act.fired === 'string' && act.fired.trim()){
+        const fv = strResolve(act, ['fired']);
+        fk = (fv.indexOf('fired_') === 0) ? fv : ('fired_' + fv);
+      } else if(act.mark !== false && trigId){
+        fk = 'fired_' + trigId;
+      }
+      if(fk) D.setVar(fk, 1);
+      if(act.idle !== false) callSub('set_idle');
+    },
+    say(act){
+      if(!L.isVisible('dialog')) HANDLERS.show_dialog();
+      HANDLERS.set_dialog(act);
+      if(act.wait === false) return;
+      HANDLERS.wait_for_dialog_touch();
+    },
+    choice(act){
+      const opts = Array.isArray(act.options) ? act.options : [];
+      let added = 0;
+      for(const op of opts){
+        if(!op) continue;
+        const w = (op.when !== undefined) ? op.when : op.cond;
+        if(w !== undefined && w !== null && w !== '' && w !== true){
+          if(w === false) continue;
+          if(!D.testCond(w)) continue;
+        }
+        let target = null;
+        if(op.trigger_id != null && op.trigger_id !== '') target = strResolve(op, ['trigger_id']);
+        if(!target && Array.isArray(op.then)) target = registerInlineActions(op.then);
+        if(!target) continue;
+        global.DrawDialog.addButton(strResolve(op, ['text','label']) || '', target);
+        added++;
+      }
+      if(added > 0) HANDLERS.wait_for_dialog_choice();
+    },
+    grant_reward(act){
+      const stats = (act.stats && typeof act.stats === 'object') ? act.stats : null;
+      if(stats){
+        for(const k of Object.keys(stats)){
+          const delta = Number(stats[k]);
+          if(!Number.isFinite(delta)) continue;
+          const key = D.normSysKey(k);
+          const cur = Number(D.getSystemVar(key, true)) || 0;
+          D.setSystemVar(key, cur + delta);
+        }
+      }
+      if(Array.isArray(act.items)){
+        for(const it of act.items){
+          if(it == null) continue;
+          if(typeof it === 'string') D.addItem(it, act.tab);
+          else if(typeof it === 'object') D.addItem(strResolve(it, ['id','item']), it.tab || act.tab);
+        }
+      }
+      const toastVal = strResolve(act, ['toast','msg']);
+      let text = (toastVal != null && toastVal !== '') ? String(toastVal) : '';
+      if(!text && act.title){
+        const LABEL = { _int:'지능', _sta:'체력', _mag:'마법', _cha:'카리스마', _chm:'매력', _mor:'도덕성', _stress:'스트레스', _fatigue:'피로도', _affection:'호감도', _madness:'광기', _coin:'소지금' };
+        const parts = [];
+        if(stats) for(const k of Object.keys(stats)){
+          const d = Number(stats[k]); if(!Number.isFinite(d) || !d) continue;
+          parts.push((LABEL[D.normSysKey(k)] || k) + ' ' + (d > 0 ? '+' : '') + d);
+        }
+        if(Array.isArray(act.items) && act.items.length){
+          const names = act.items.map(it => {
+            const id = (it && typeof it === 'object') ? (it.id || it.item) : it;
+            const found = D.itemById(id);
+            return (found && found.name) ? found.name : String(id);
+          });
+          parts.push('신규 ' + names.join(', '));
+        }
+        text = '【' + strResolve(act, ['title']) + '】' + (parts.length ? ' ' + parts.join(' · ') : '');
+      }
+      if(text){
+        const dur = act.duration != null ? num(act, ['duration'], 2) : 2;
+        global.DrawToast.show(text, dur || 2);
+      }
+    },
+    ['if'](act){
+      const cond = act.cond !== undefined ? act.cond : (act.condition !== undefined ? act.condition : act.when);
+      const ok = (typeof cond === 'boolean') ? cond : D.testCond(cond);
+      const branch = ok ? act.then : act.else;
+      if(Array.isArray(branch) && branch.length) stack.push(frame(branch, false, null));
+    },
+    resolve_item_info(act){
+      const sel = D.getSystemVar('_inv_selected_item');
+      const found = lookupInvItem(sel);
+      if(found){
+        const it = found.it;
+        const text = found.inf ? it.karinaCommentInvInf : it.karinaCommentInv;
+        if(text){
+          D.setVar('inv_item_mode', it.karinaModeInv || defaultInvMode(it));
+          D.setVar('inv_item_line', text);
+          return;
+        }
+      }
+      /* items.json 에 댓글이 없는 아이템: 기존 탭별 폴백 트리거로 안내 (호환) */
+      if(D.trigger('inv_info_fallback_by_tab')){ callSub('inv_info_fallback_by_tab'); return; }
+      D.setVar('inv_item_mode', 'view');
+      D.setVar('inv_item_line', '');
+    },
+    item_comment(act){
+      let kind = strResolve(act, ['kind','mode']);
+      if(kind !== 'buy' && kind !== 'sell') kind = String(D.getSystemVar('_shop_mode') || 'buy');
+      const sel = D.getSystemVar('_shop_selected_item');
+      const it = D.itemById(sel);
+      let text = null, mug = null;
+      if(it){
+        if(kind === 'sell'){ text = it.karinaCommentSell || null; mug = it.karinaMugSell || it.karinaMugBuy || null; }
+        else { text = it.karinaCommentBuy || null; mug = it.karinaMugBuy || null; }
+      }
+      if(text){
+        D.setVar('shop_line', text);
+        if(mug) D.setVar('shop_mug', mug);
+        return;
+      }
+      /* items.json 에 대사가 없는 상품: 남아 있는 레거시 트리거가 있으면 폴백 호출 */
+      const legacy = kind === 'sell' ? 'sys_shop_line_sell' : 'sys_shop_line_buy';
+      if(D.trigger(legacy)){ callSub(legacy); return; }
+    },
+    settle_brief_gold(){
+      const text = formatSettleGold();
+      D.setVar('sb_text', text);
+      global.DrawDialog.setDialog(text, { name:'도비', mug:'dobby_01' });
+    },
+    settle_brief_stats(){
+      const text = formatSettleStats();
+      D.setVar('sb_text', text);
+      global.DrawDialog.setDialog(text, { name:'도비', mug:'dobby_01' });
     },
   };
 

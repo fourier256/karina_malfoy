@@ -111,7 +111,13 @@
     config:{}, stats:{}, items:{}, shops:{}, slideshows:{}, backgrounds:{},
     triggers:{},
     cards:{}, cardTips:{},   // assets/json/combat/cards.json · tooltips.json (마법 탭 전체 주문 카탈로그)
+    duplicateTriggers: [],   // loadMasters() 가 발견한 중복 trigger.id 목록
   };
+  /* 트리거 원본 정의(once / when 메타 포함)와 출처 파일 — trigger(id) 는 호환을 위해 action 배열을 그대로 돌려준다 */
+  const triggerDefs = {};
+  const triggerSources = {};
+  function triggerDef(id){ return triggerDefs[id] || null; }
+  function triggerSource(id){ return triggerSources[id] || null; }
 
   const JSON_ROOT = 'assets/json/';
   const JSON_SINGLE = {
@@ -137,7 +143,28 @@
     catch(_){ return null; }
   }
 
+  /* 중복 트리거 ID 경고 배너 — 조용히 덮어쓰지 않고 화면 상단에 명확히 알린다 */
+  function showDuplicateBanner(list){
+    if(typeof document === 'undefined' || !document.body) return;
+    let el = document.getElementById('dupTriggerBanner');
+    if(!el){
+      el = document.createElement('div');
+      el.id = 'dupTriggerBanner';
+      el.style.cssText = 'position:fixed;top:0;left:0;right:0;z-index:99999;background:#8a1f1f;color:#fff;' +
+        'padding:6px 12px;font:13px/1.45 sans-serif;white-space:pre-wrap;border-bottom:2px solid #ffb3b3;text-align:left;';
+      document.body.appendChild(el);
+    }
+    const rows = list.slice(0, 8).map(d => '• ' + d.id + '  (' + d.first + ' ↔ ' + d.duplicate + ')').join('\n');
+    el.textContent = '⚠ 중복 트리거 ID ' + list.length + '건 — 먼저 정의된 트리거를 유지합니다.\n' + rows +
+      (list.length > 8 ? '\n…외 ' + (list.length - 8) + '건' : '');
+  }
+
   async function loadMasters(){
+    /* 재로드(에디터/테스트) 시 이전 정의가 남아 중복으로 오인되지 않게 초기화 */
+    for(const k of Object.keys(masters.triggers)) delete masters.triggers[k];
+    for(const k of Object.keys(triggerDefs)) delete triggerDefs[k];
+    for(const k of Object.keys(triggerSources)) delete triggerSources[k];
+    masters.duplicateTriggers = [];
     const single = await Promise.all(Object.entries(JSON_SINGLE).map(async ([k,f])=>[k, await fetchJson(f)]));
     for(const [k,d] of single){
       if(!d) continue;
@@ -145,13 +172,26 @@
       else masters[k] = d;
     }
     const parts = await Promise.all(SCRIPT_PARTS.map(fetchJson));
-    for(const part of parts){
+    const duplicates = [];
+    for(let pi = 0; pi < parts.length; pi++){
+      const part = parts[pi];
+      const file = SCRIPT_PARTS[pi];
       if(!Array.isArray(part)) continue;
       for(const trig of part){
         if(!trig || !trig.id) continue;
+        if(Object.prototype.hasOwnProperty.call(masters.triggers, trig.id)){
+          const first = triggerSources[trig.id] || '?';
+          duplicates.push({ id: trig.id, first: first, duplicate: file });
+          console.error('[GAME_DATA] 중복 트리거 ID: ' + trig.id + ' — ' + first + ' ↔ ' + file + ' (먼저 정의된 것을 유지)');
+          continue;   // 덮어쓰지 않는다
+        }
         masters.triggers[trig.id] = trig.action || [];
+        triggerDefs[trig.id] = trig;
+        triggerSources[trig.id] = file;
       }
     }
+    masters.duplicateTriggers = duplicates;
+    if(duplicates.length) showDuplicateBanner(duplicates);
     // 전투 카드 정의(전체 주문 목록·티어·계열·툴팁). 미니앱에서는 data_bundle 이 대신 응답한다.
     const [cards, cardTips] = await Promise.all([
       fetchJsonRel('assets/json/combat/cards.json'),
@@ -163,6 +203,32 @@
   }
 
   function trigger(id){ return masters.triggers[id] || null; }
+  /* 에디터 라이브 프리뷰용: 편집 중인 트리거 정의/items 를 런타임 마스터에 즉시 반영 */
+  function applyDraft(patch){
+    if(!patch) return;
+    if(patch.triggers && typeof patch.triggers === 'object'){
+      for(const id of Object.keys(patch.triggers)){
+        const def = patch.triggers[id];
+        if(Array.isArray(def)){ masters.triggers[id] = def; triggerDefs[id] = { id: id, action: def }; }
+        else if(def && typeof def === 'object'){
+          masters.triggers[id] = Array.isArray(def.action) ? def.action : [];
+          triggerDefs[id] = def;
+        }
+      }
+    }
+    if(patch.items){
+      const incoming = Array.isArray(patch.items) ? patch.items : (patch.items.items || []);
+      const cur = Array.isArray(masters.items) ? masters.items : ((masters.items && masters.items.items) || null);
+      if(cur && Array.isArray(incoming)){
+        const map = {};
+        incoming.forEach(it => { if(it && it.id != null) map[String(it.id)] = it; });
+        for(let i = 0; i < cur.length; i++){
+          const it = cur[i];
+          if(it && map[String(it.id)]) cur[i] = map[String(it.id)];
+        }
+      }
+    }
+  }
   function background(key){
     const map = masters.backgrounds || {};
     return map[key] || (map.map && map.map[key]) || null;
@@ -503,7 +569,7 @@
     get shopItems(){ return state.shopItems; },
 
     loadMasters, save, load, reset,
-    trigger, background, itemById,
+    trigger, triggerDef, triggerSource, applyDraft, background, itemById,
     equipModifiers, finalStat, finalHexArray,
     hasSystemVar, getSystemVar, setSystemVar,
     hasVar, getVar, setVar, resolveStringOrVar,

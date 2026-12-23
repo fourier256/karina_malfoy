@@ -2430,9 +2430,6 @@
   {
     "id": "sys_quidditch_sub_event_dispatch",
     "action": [
-      {"cmd": "run_if", "condition": "_month == 12 && fired_quididch_broken != 1", "trigger_id_true": "quididch_broken"},
-      {"cmd": "run_if", "condition": "_month == 1 && fired_quididch_foul != 1", "trigger_id_true": "quididch_foul"},
-      {"cmd": "run_if", "condition": "_month == 4 && fired_quididch_secret_training != 1", "trigger_id_true": "quididch_secret_training"}
     ]
   },
   {

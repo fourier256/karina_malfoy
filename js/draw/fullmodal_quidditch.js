@@ -466,6 +466,18 @@
       boost: boost || 1,
       series: seriesSnapshot(),
     });
+    try {
+      const df = ensureDomFade();
+      df.style.transition = 'none';
+      df.style.opacity = '1';
+      df.style.display = 'block';
+      try { if (global.DrawFilter && global.DrawFilter.set) global.DrawFilter.set('all', { color: 'black', alpha: 0 }); } catch (e) {}
+      requestAnimationFrame(() => requestAnimationFrame(() => {
+        df.style.transition = 'opacity 420ms ease-out';
+        df.style.opacity = '0';
+        setTimeout(() => { try { df.style.display = 'none'; df.style.transition = 'none'; } catch (e) {} }, 460);
+      }));
+    } catch (e) {}
   }
   /* 한 경기를 시리즈 전적에 반영. 반환값 = 시리즈 종료 여부 */
   function countMatch(win) {

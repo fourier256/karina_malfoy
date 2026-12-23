@@ -572,7 +572,7 @@
         hitPlayer(p, b); break;
       }
       const struck = b.struckT > 0;
-      trail(b.x, b.y, struck ? '235,190,255' : '170,80,255', struck ? 6 : 4.5, struck ? .6 : .45);
+      trail(b.x, b.y, struck ? '95,70,70' : '48,40,46', struck ? 3.8 : 2.8, struck ? .38 : .30);
     }
   }
 
@@ -640,7 +640,8 @@
         Q.holder = p; p.holdT = 0; Q.shotTeam = -1; p.aimHoop = null; break;
       }
     }
-    trail(Q.x, Q.y, '255,70,30', 3.8, .4);
+    trail(Q.x, Q.y, '255,45,35', 5.2, .52);
+    trail(Q.x, Q.y, '255,248,240', 3.8, .18);
   }
 
   function stepSnitch() {

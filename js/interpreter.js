@@ -163,14 +163,21 @@
       case 8:  tip = (grade >= 7) ? '8월이에요. 7학년 졸업이 코앞이에요! 남은 한 달을 알차게 보내요.' : '8월이에요. 여름방학 마지막 달, 곧 9월 새 학년이 시작돼요!'; break;
       default: tip = '이번 달도 카리나 아가씨의 일정을 잘 챙겨 주세요!';
     }
-    const warns = [];
-    if(fat >= 75) warns.push('피로도가 ' + fat + '까지 쌓였어요! 이번 달엔 꼭 휴식을 넣어 주세요.');
-    if(stress >= 70) warns.push('스트레스가 ' + stress + '이나 돼요! [대화]나 [약방 진정제], [휴식]으로 풀어 주세요.');
-    if(mad >= 50) warns.push('광기가 ' + mad + '까지 올랐어요! 정신을 다스리는 마법과 휴식이 필요해요.');
-    if(coin < 150) warns.push('소지금이 ' + coin + ' G뿐이에요! 수업비도 빠듯하니 알바나 녹턴앨리 투기장으로 벌어 두세요.');
-    let diag = warns.length ? warns.join(' ') : '컨디션은 아주 좋아요! 지금 같은 흐름이면 어떤 일정이든 잘 해낼 수 있어요.';
-    if(swim) diag += ' 지금 수영복 차림이니 피로가 60 이하라면 이번 달 [휴식]에서 해변 바캉스를 즐길 수 있어요!';
-    return tip + '\n' + diag;
+    return tip;
+  }
+  function formatMonthlyDiag(){
+    const coin = Math.round(fmtBaseNum('_coin'));
+    const fat = fmtBaseNum('_fatigue'), stress = fmtBaseNum('_stress'), mad = fmtBaseNum('_madness');
+    let swim = false;
+    try { const c = String(D.getSystemVar('_cloth') || ''); swim = (c === 'sports_swimsuit' || c === 'bikini'); } catch(e){}
+    const lines = [];
+    if(fat >= 75) lines.push('피로도가 ' + fat + '이에요! 이번 달엔 꼭 쉬어 주세요.');
+    if(stress >= 70) lines.push('스트레스 ' + stress + '! [대화]·[진정제]·[휴식]으로 풀어 주세요.');
+    if(mad >= 50) lines.push('광기가 ' + mad + '까지 올랐어요! 휴식이 필요해요.');
+    if(coin < 150) lines.push('소지금 ' + coin + ' G뿐! 알바나 투기장으로 벌어 두세요.');
+    if(!lines.length) lines.push('컨디션이 좋아요! 어떤 일정이든 잘 해낼 수 있어요.');
+    if(swim) lines.push('수영복 차림이니 피로 60↓면 [휴식]이 해변 바캉스가 돼요!');
+    return lines.slice(0, 3).join('\n');
   }
 
   /* ── set_idle 안전 가드 ────────────────────────────────────────────────
@@ -1017,6 +1024,11 @@
     dobby_monthly_brief(){
       const text = formatMonthlyBrief();
       D.setVar('mb_text', text);
+      global.DrawDialog.setDialog(text, { name:'도비', mug:'dobby_01' });
+    },
+    dobby_monthly_brief_diag(){
+      const text = formatMonthlyDiag();
+      D.setVar('mb_diag_text', text);
       global.DrawDialog.setDialog(text, { name:'도비', mug:'dobby_01' });
     },
   };

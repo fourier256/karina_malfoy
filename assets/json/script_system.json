@@ -2412,6 +2412,8 @@
       {"cmd": "show_dialog"},
       {"cmd": "dobby_monthly_brief"},
       {"cmd": "wait_for_dialog_touch"},
+      {"cmd": "dobby_monthly_brief_diag"},
+      {"cmd": "wait_for_dialog_touch"},
       {"cmd": "hide_dialog"},
       {"cmd": "run_if", "condition": "_month == 9", "trigger_id_true": "semester_start"},
       {"cmd": "run_if", "condition": "(_month == 6 && fired_karina_birthday_year != _year) || (_month == 7 && fired_harry_birthday_year != _year)", "trigger_id_true": "birthday_main"},
@@ -2580,6 +2582,8 @@
       {"cmd": "run", "trigger_id": "set_idle"},
       {"cmd": "show_dialog"},
       {"cmd": "dobby_monthly_brief"},
+      {"cmd": "wait_for_dialog_touch"},
+      {"cmd": "dobby_monthly_brief_diag"},
       {"cmd": "wait_for_dialog_touch"},
       {"cmd": "hide_dialog"}
     ]
@@ -2926,6 +2930,8 @@
       {"cmd": "set_background", "background": "dorm"},
       {"cmd": "show_dialog"},
       {"cmd": "dobby_monthly_brief"},
+      {"cmd": "wait_for_dialog_touch"},
+      {"cmd": "dobby_monthly_brief_diag"},
       {"cmd": "wait_for_dialog_touch"},
       {"cmd": "hide_dialog"},
       {"cmd": "run", "trigger_id": "set_idle"}

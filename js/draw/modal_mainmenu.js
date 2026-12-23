@@ -4,9 +4,9 @@
  *  - 게임 진입 시 fsm.js 가 가장 먼저 띄우는 화면. 깔끔한 다크 에메랄드·금장 톤.
  *  - view: 'menu'      새로하기 / 이어하기 / 특전
  *          'confirm'   새로하기 확인 (세이브 초기화 · 메타 기록은 보존)
- *          'bonus'     특전 — 엔딩 도감(클리어 엔딩 ID) + 회차 수(loop_count) + 2회차 인계(New Game+)
+ *          'bonus'     특전 — 엔딩 도감(클리어 엔딩 ID) + 회차 수(loop_count) + 회차 인계(New Game+)
  *  - 버튼은 모달 로컬 좌표로 그리고, input.js 의 modal-action 경로(hitAction/doAction)로 동작한다.
- *  - 실제 상태 변경(초기화·이어하기·2회차 인계)은 각각 트리거(mainmenu_new_game /
+ *  - 실제 상태 변경(초기화·이어하기·회차 인계)은 각각 트리거(mainmenu_new_game /
  *    mainmenu_continue / mainmenu_ng_plus)가 담당한다.
  */
 (function (global) {
@@ -39,8 +39,10 @@
     { key: 'confirm_new', label: '초기화하고 새로 시작', y: 650, x: 84,  w: 424, h: 112 },
     { key: 'cancel',      label: '취소',                 y: 650, x: 540, w: 424, h: 112 },
   ];
+  // 다음 회차 번호(현재 회차 loop_count+1 의 다음 = loop_count+2) — 라벨을 회차에 맞게 동적으로 표시
+  const nextLoop = () => (Number((D.getMeta && D.getMeta().loop_count) || 0) || 0) + 2;
   const BONUS_BTNS = [
-    { key: 'ngplus',     label: '2회차 인계로 시작', y: 746, x: 124, w: 800, h: 92 },
+    { key: 'ngplus',     label: () => `제 ${nextLoop()}회차 인계로 시작`, y: 746, x: 124, w: 800, h: 92 },
     { key: 'bonus_back', label: '메인으로',          y: 898, x: 324, w: 400, h: 86 },
   ];
 
@@ -125,6 +127,7 @@
 
   function drawLongButton(ctx, b, disabled, pushed) {
     const x = b.x, y = b.y, w = b.w, h = b.h;
+    const label = typeof b.label === 'function' ? b.label() : b.label;
     const base = (pushed && !disabled) ? (IMG.btn_long_push || IMG.btn_long) : IMG.btn_long;
     ctx.save();
     if (disabled) ctx.filter = 'saturate(0.12) brightness(0.40)';
@@ -135,14 +138,14 @@
       ctx.font = `700 32px ${TITLE_FONT}`;
       ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
       ctx.fillStyle = '#5a5444';
-      ctx.fillText(b.label, x + w / 2, y + h / 2);
+      ctx.fillText(label, x + w / 2, y + h / 2);
       ctx.restore();
     } else {
       let fs = Math.min(38, h * 0.36);
       ctx.save(); ctx.font = `700 ${fs}px ${TITLE_FONT}`;
-      const tw = ctx.measureText(b.label).width; ctx.restore();
+      const tw = ctx.measureText(label).width; ctx.restore();
       if (tw > w - 48) fs = Math.max(20, Math.floor(fs * (w - 48) / tw));
-      goldText(ctx, b.label, x + w / 2, y + h / 2, fs, TITLE_FONT,
+      goldText(ctx, label, x + w / 2, y + h / 2, fs, TITLE_FONT,
         { align: 'center', baseline: 'middle', weight: 700 });
     }
     strokeBox(ctx, x, y, w, h, 'rgba(120,255,120,0.9)');
@@ -274,14 +277,14 @@
       ctx.restore();
     }
 
-    // ── 2회차 인계 (New Game+) 패널 ──
+    // ── 회차 인계 (New Game+) 패널 ──
     const px = 56, py = 578, pw = W() - 112, ph = 150;
     ctx.save();
     roundRect(ctx, px, py, pw, ph, 14);
     ctx.fillStyle = 'rgba(16,52,36,0.55)'; ctx.fill();
     ctx.strokeStyle = 'rgba(212,175,95,0.45)'; ctx.lineWidth = 1.4; ctx.stroke();
     ctx.restore();
-    goldText(ctx, '2회차 인계  (New Game+)', px + 24, py + 30, 27, TITLE_FONT, { align: 'left', baseline: 'middle', weight: 700 });
+    goldText(ctx, `제 ${nextLoop()}회차 인계  (New Game+)`, px + 24, py + 30, 27, TITLE_FONT, { align: 'left', baseline: 'middle', weight: 700 });
     bodyText(ctx, '보스 유물 4종과 습득한 마법 도감을 지닌 채 1991년 9월 1일로 되돌아갑니다.', px + 24, py + 54, 20, BODY_FONT, pw - 48, 6, true);
     const carry = D.ngPlusCarrySummary ? D.ngPlusCarrySummary() : null;
     ctx.save();
@@ -295,7 +298,7 @@
       const dis = (b.key === 'ngplus' && ngDis);
       drawLongButton(ctx, b, dis, pressed === b.key);
     }
-    if (ngDis) smallCenter(ctx, '엔딩을 한 번 이상 클리어하면 2회차 인계가 열립니다', W() / 2, BONUS_NOTICE_Y, 18, 'rgba(150,160,150,0.78)', 500);
+    if (ngDis) smallCenter(ctx, `엔딩을 한 번 이상 클리어하면 제 ${nextLoop()}회차 인계가 열립니다`, W() / 2, BONUS_NOTICE_Y, 18, 'rgba(150,160,150,0.78)', 500);
   }
 
   function currentButtons() {

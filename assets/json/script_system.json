@@ -750,6 +750,13 @@
     ]
   },
   {
+    "id": "sys_shop_sell_no",
+    "action": [
+      {"cmd": "set_dialog", "name": "카리나 말포이", "mug": "karina_neutral", "text": "그래, 팔기 아까우면 다시 가방에 넣어 두자. 다른 것도 둘러볼까?"},
+      {"cmd": "run", "trigger_id": "sys_shop_idle_buttons"}
+    ]
+  },
+  {
     "id": "sys_shop_brief_sell",
     "action": [
       {"cmd": "set_var", "var": "shop_line", "val": "'가방에 보관해 둔 귀중품이네. 상점 주인이 제시한 값에 처분할까?'"},
@@ -770,7 +777,7 @@
           {"cmd": "run", "trigger_id": "sys_shop_idle_buttons"}
         ],
         "2": [
-          {"cmd": "run", "trigger_id": "sys_shop_buy_no"}
+          {"cmd": "run", "trigger_id": "sys_shop_sell_no"}
         ],
         "-1": [
           {"cmd": "run", "trigger_id": "sys_shop_exit_to_street"}
@@ -973,7 +980,7 @@
   {
     "id": "sys_social_dumbledore_chk2",
     "action": [
-      {"cmd": "run_if", "condition": "fired_visit_dumbledore_3 == 1", "trigger_id_true": "sys_social_dumbledore_repeat", "trigger_id_false": "sys_visit_dumbledore"}
+      {"cmd": "run_if", "condition": "fired_visit_dumbledore_3 == 1", "trigger_id_true": "sys_visit_dumbledore_done", "trigger_id_false": "sys_visit_dumbledore"}
     ]
   },
   {
@@ -1092,7 +1099,15 @@
     "id": "sys_visit_dumbledore",
     "action": [
       {"cmd": "set_var", "var": "social_this_month", "val": 1},
-      {"cmd": "run_if", "condition": "fired_visit_dumbledore_2 == 1", "trigger_id_true": "visit_dumbledore_3", "trigger_id_false": "sys_visit_dumbledore_chk2"}
+      {"cmd": "run_if", "condition": "fired_visit_dumbledore_3 == 1", "trigger_id_true": "sys_visit_dumbledore_done"},
+      {"cmd": "run_if", "condition": "fired_visit_dumbledore_3 != 1 && fired_visit_dumbledore_2 == 1", "trigger_id_true": "visit_dumbledore_3"},
+      {"cmd": "run_if", "condition": "fired_visit_dumbledore_3 != 1 && fired_visit_dumbledore_2 != 1", "trigger_id_true": "sys_visit_dumbledore_chk2"}
+    ]
+  },
+  {
+    "id": "sys_visit_dumbledore_done",
+    "action": [
+      {"cmd": "run_if", "condition": "boss_relic_south == 1 && boss_relic_east == 1 && boss_relic_north == 1 && boss_relic_west == 1", "trigger_id_true": "visit_dumbledore_4th_wall", "trigger_id_false": "sys_social_dumbledore_repeat"}
     ]
   },
   {
@@ -2782,16 +2797,10 @@
       {"cmd": "hide_dialog"},
       {"cmd": "all_fade_out", "color": "black"},
       {"cmd": "ng_plus_start"},
+      {"cmd": "run", "trigger_id": "init_new_game"},
       {"cmd": "set_background", "background": "dorm"},
-      {"cmd": "all_fade_in", "color": "black"},
       {"cmd": "toast", "text": "ng_plus_msg", "duration": 3.6},
-      {"cmd": "run", "trigger_id": "set_idle"},
-      {"cmd": "show_dialog"},
-      {"cmd": "dobby_monthly_brief"},
-      {"cmd": "wait_for_dialog_touch"},
-      {"cmd": "dobby_monthly_brief_diag"},
-      {"cmd": "wait_for_dialog_touch"},
-      {"cmd": "hide_dialog"}
+      {"cmd": "run", "trigger_id": "sys_check_calendar_events"}
     ]
   },
   {
@@ -3433,7 +3442,12 @@
       {"cmd": "run_if", "condition": "_tourney_round == 1", "trigger_id_true": "arena_prize_400"},
       {"cmd": "run_if", "condition": "_tourney_round == 2", "trigger_id_true": "arena_prize_800"},
       {"cmd": "run_if", "condition": "_tourney_round == 3", "trigger_id_true": "arena_prize_1500"},
-      {"cmd": "run_if", "condition": "_tourney_round == 3", "trigger_id_true": "arena_champion"},
+      {"cmd": "run_if", "condition": "_tourney_round == 3", "trigger_id_true": "arena_champion", "trigger_id_false": "arena_ask_continue"}
+    ]
+  },
+  {
+    "id": "arena_ask_continue",
+    "action": [
       {"cmd": "set_var", "var": "arena_win_line", "val": "'상대가 바닥을 구르며 쓰러졌습니다! ' + arena_won + '승 달성, 현재 상금은 ' + arena_prize + ' G. 계속 도전하시겠습니까? 지면 상금은 몰수됩니다.'"},
       {"cmd": "show_dialog"},
       {"cmd": "set_dialog", "name": "녹턴앨리 투기장 진행자", "mug": "smuggler_01", "text": "arena_win_line"},
@@ -3473,7 +3487,8 @@
       {"cmd": "hide_dialog"},
       {"cmd": "show_dialog"},
       {"cmd": "set_dialog", "name": "도비", "mug": "dobby_01", "text": "녹턴앨리 투기장 우승! 상금 +1,500 G"},
-      {"cmd": "wait_for_dialog_touch"}
+      {"cmd": "wait_for_dialog_touch"},
+      {"cmd": "hide_dialog"}
     ]
   },
   {
@@ -3630,7 +3645,7 @@
       {"cmd": "set_dialog", "name": "결투 클럽 진행요원", "mug": "official_01", "text": "(상대의 지팡이가 튕겨 나가 바닥을 굴렀다.) 승리다! 숨을 고르게, 말포이 양. 상품을 하나 고를 수 있네."},
       {"cmd": "wait_for_dialog_touch"},
       {"cmd": "add_dialog_button", "text": "지식 — 지능 +3, 마법 +3"},
-      {"cmd": "add_dialog_button", "text": "유물 — 행운의 물방울"},
+      {"cmd": "add_dialog_button", "text": "유물 — 펠릭스 펠리시스 원액"},
       {"cmd": "add_dialog_button", "text": "상금 — 금화 +800, 스트레스 -5"},
       {"cmd": "wait_for_dialog_button"},
       {"cmd": "switch", "var": "idx_selected", "cases": {
@@ -3643,11 +3658,7 @@
           {"cmd": "run", "trigger_id": "duel_club_next"}
         ],
         "1": [
-          {"cmd": "add_item", "item": "felix_felicis_drop", "tab": "relic"},
-          {"cmd": "show_dialog"},
-          {"cmd": "set_dialog", "name": "도비", "mug": "dobby_01", "text": "【보상】 「펠릭스 펠리시스 원액」 획득"},
-          {"cmd": "wait_for_dialog_touch"},
-          {"cmd": "run", "trigger_id": "duel_club_next"}
+          {"cmd": "run_if", "condition": "dual_felix_owned != 1 && fired_visit_slughorn_2 != 1", "trigger_id_true": "duel_club_relic_grant", "trigger_id_false": "duel_club_relic_dup"}
         ],
         "2": [
           {"cmd": "set_system_var", "var": "_coin", "val": "_coin + 800"},
@@ -3658,6 +3669,27 @@
           {"cmd": "run", "trigger_id": "duel_club_next"}
         ]
       }}
+    ]
+  },
+  {
+    "id": "duel_club_relic_grant",
+    "action": [
+      {"cmd": "add_item", "item": "felix_felicis_drop", "tab": "relic"},
+      {"cmd": "set_var", "var": "dual_felix_owned", "val": 1},
+      {"cmd": "show_dialog"},
+      {"cmd": "set_dialog", "name": "도비", "mug": "dobby_01", "text": "【보상】 「펠릭스 펠리시스 원액」 획득"},
+      {"cmd": "wait_for_dialog_touch"},
+      {"cmd": "run", "trigger_id": "duel_club_next"}
+    ]
+  },
+  {
+    "id": "duel_club_relic_dup",
+    "action": [
+      {"cmd": "set_system_var", "var": "_coin", "val": "_coin + 300"},
+      {"cmd": "show_dialog"},
+      {"cmd": "set_dialog", "name": "도비", "mug": "dobby_01", "text": "이미 「펠릭스 펠리시스 원액」을 가지고 있네요! 대신 상금 300 G로 바꿔 드릴게요!"},
+      {"cmd": "wait_for_dialog_touch"},
+      {"cmd": "run", "trigger_id": "duel_club_next"}
     ]
   },
   {

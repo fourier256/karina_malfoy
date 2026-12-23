@@ -844,7 +844,6 @@
       {"cmd": "close_modal_slide"},
       {"cmd": "hide_dialog"},
       {"cmd": "set_var", "var": "fired_visit_snape_2", "val": 1},
-      {"cmd": "run_if", "condition": "claimed_sectum != 1", "trigger_id_true": "sys_grant_sectum"},
       {"cmd": "run", "trigger_id": "set_idle"}
     ]
   },
@@ -1144,7 +1143,7 @@
   {
     "id": "visit_dumbledore_1",
     "action": [
-      {"cmd": "run_if", "condition": "boss_relic_south == 1 && boss_relic_east == 1 && boss_relic_north == 1 && boss_relic_west == 1", "trigger_id_true": "visit_dumbledore_4th_wall", "trigger_id_false": "visit_dumbledore_1_norm"}
+      {"cmd": "run_if", "condition": "boss_relic_south == 1 && boss_relic_east == 1 && boss_relic_north == 1 && boss_relic_west == 1 && dumbledore_4th_wall_seen != 1", "trigger_id_true": "visit_dumbledore_4th_wall", "trigger_id_false": "visit_dumbledore_1_norm"}
     ]
   },
   {
@@ -1211,7 +1210,7 @@
   {
     "id": "visit_dumbledore_2",
     "action": [
-      {"cmd": "run_if", "condition": "boss_relic_south == 1 && boss_relic_east == 1 && boss_relic_north == 1 && boss_relic_west == 1", "trigger_id_true": "visit_dumbledore_4th_wall", "trigger_id_false": "visit_dumbledore_2_norm"}
+      {"cmd": "run_if", "condition": "boss_relic_south == 1 && boss_relic_east == 1 && boss_relic_north == 1 && boss_relic_west == 1 && dumbledore_4th_wall_seen != 1", "trigger_id_true": "visit_dumbledore_4th_wall", "trigger_id_false": "visit_dumbledore_2_norm"}
     ]
   },
   {
@@ -1251,7 +1250,7 @@
   {
     "id": "visit_dumbledore_3",
     "action": [
-      {"cmd": "run_if", "condition": "boss_relic_south == 1 && boss_relic_east == 1 && boss_relic_north == 1 && boss_relic_west == 1", "trigger_id_true": "visit_dumbledore_4th_wall", "trigger_id_false": "visit_dumbledore_3_norm"}
+      {"cmd": "run_if", "condition": "boss_relic_south == 1 && boss_relic_east == 1 && boss_relic_north == 1 && boss_relic_west == 1 && dumbledore_4th_wall_seen != 1", "trigger_id_true": "visit_dumbledore_4th_wall", "trigger_id_false": "visit_dumbledore_3_norm"}
     ]
   },
   {
@@ -1582,7 +1581,12 @@
   {
     "id": "visit_draco_skip",
     "action": [
-      {"cmd": "hide_dialog"}
+      {"cmd": "set_var", "var": "social_this_month", "val": 0},
+      {"cmd": "show_dialog"},
+      {"cmd": "set_dialog", "name": "도비", "mug": "dobby_01", "text": "서기님, 드레이코 말포이 도련님은 아직… 2학년이 되고 사교 평가 150 이상이 쌓여야 만나 주신대요!"},
+      {"cmd": "wait_for_dialog_touch"},
+      {"cmd": "hide_dialog"},
+      {"cmd": "run", "trigger_id": "set_idle"}
     ]
   },
   {
@@ -2188,13 +2192,6 @@
       {"cmd": "hide_dialog"},
       {"cmd": "set_var", "var": "fired_bress_of_h_r4", "val": 1},
       {"cmd": "run", "trigger_id": "set_idle"}
-    ]
-  },
-  {
-    "id": "sys_grant_sectum",
-    "action": [
-      {"cmd": "set_var", "var": "claimed_sectum", "val": 1},
-      {"cmd": "add_item", "item": "sectum", "tab": "magic"}
     ]
   },
   {

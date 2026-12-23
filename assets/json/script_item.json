@@ -420,10 +420,10 @@
   {
     "id": "inv_do_equip_cloth_apply",
     "action": [
-      {"cmd": "all_fade_out", "color": "white"},
+      {"cmd": "all_fade_out", "color": "black"},
       {"cmd": "set_system_var", "var": "_cloth", "val": "_inv_selected_item"},
-      {"cmd": "wait", "time": 1},
-      {"cmd": "all_fade_in", "color": "white"}
+      {"cmd": "wait_for_load_webm"},
+      {"cmd": "all_fade_in", "color": "black"}
     ]
   }
 ]

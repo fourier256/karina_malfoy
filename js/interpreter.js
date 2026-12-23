@@ -631,6 +631,14 @@
     wait(act){
       waitTime(num(act, ['time','duration'], 1));
     },
+    wait_for_load_webm(act){
+      if(isFast()) return;
+      const timeoutSec = num(act, ['timeout','time'], 6);
+      const ds = global.DrawStand;
+      if(!ds || typeof ds.forceSwitchNow !== 'function'){ waitTime(0.2); return; }
+      try { if(ds.forceSwitchNow()) return; } catch(e){ return; }
+      waiting = { kind:'load_webm', until: performance.now() + Math.max(0.5, Number(timeoutSec)||6)*1000 };
+    },
     wait_for_dialog_touch(){
       global.DrawDialog.setNudge(false);
       if(isFast()){ global.DrawDialog.finish(); return; }
@@ -1103,6 +1111,17 @@
     if(waiting && waiting.kind === 'time' && now >= waiting.until){
       waiting = null;
       pump();
+      return;
+    }
+    if(waiting && waiting.kind === 'load_webm'){
+      let done = false;
+      try {
+        done = !global.DrawStand || typeof global.DrawStand.forceSwitchNow !== 'function' || global.DrawStand.forceSwitchNow();
+      } catch(e){ done = true; }
+      if(done || now >= waiting.until){
+        waiting = null;
+        pump();
+      }
     }
   }
   function pollAnimations(){

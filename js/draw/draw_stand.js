@@ -838,6 +838,44 @@
       return out;
     },
 
+    // 페이드 아웃으로 화면이 가려진 상태에서 즉시 대상 WebM을 로딩·교체 완료한다.
+    // 반환: true = 교체 완료(또는 오류 폴백), false = 아직 로딩/디코딩 중
+    forceSwitchNow() {
+      ensurePreload();
+      const want = currentPrefix();
+      const clip = CLIPS[want];
+      if (!clip) return true;
+      if (clip.state === 'error' || clip.state === 'missing') return true;
+      if (clip.state !== 'ready') {
+        try { if (typeof prioritizeClip === 'function') prioritizeClip(want); } catch (e) {}
+        return false;
+      }
+      if (P.front && P.front.prefix === want && frameReady(P.front) && !P.trans) {
+        return true;
+      }
+      const c = cfg();
+      const now = performance.now() / 1000;
+      if (!P.front) {
+        startInitial(c);
+        return !!(P.front && P.front.prefix === want && frameReady(P.front));
+      }
+      if (P.trans) {
+        try { P.trans.out.video.pause(); } catch (e) {}
+        P.front = P.trans.inn;
+        P.trans = null;
+      }
+      ensurePending(c, now);
+      const back = otherSlot(P.front);
+      if (back && back.ready && back.prefix === want) {
+        activate(back);
+        try { P.front.video.pause(); } catch (e) {}
+        P.front = back;
+        P.pending = null;
+        return frameReady(P.front);
+      }
+      return false;
+    },
+
     get params() { return PARAMS; },
     get progress() { return { done: PRELOAD.done, total: PRELOAD.total, failed: PRELOAD.failed }; },
 

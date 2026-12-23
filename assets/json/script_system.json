@@ -3731,9 +3731,16 @@
   {
     "id": "sys_potion_expire",
     "action": [
+      {"cmd": "run_if", "condition": "_potion_age != ''", "trigger_id_true": "sys_potion_expire_reset_cloth"},
       {"cmd": "set_system_var", "var": "_potion_age", "val": "''"},
       {"cmd": "set_system_var", "var": "_potion_mood", "val": "''"},
       {"cmd": "set_system_var", "var": "_potion_month", "val": 0}
+    ]
+  },
+  {
+    "id": "sys_potion_expire_reset_cloth",
+    "action": [
+      {"cmd": "set_system_var", "var": "_cloth", "val": "'slytherin_uniform'"}
     ]
   },
   {

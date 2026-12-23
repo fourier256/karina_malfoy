@@ -125,18 +125,17 @@
     if(cost > 0) line2 = '수업비로 총 ' + cost + ' G를 썼어요. 하루 ' + (cost / 10) + ' G씩 열흘이에요.';
     const dcoin = fmtEvNum('_coin - term_t0_coin');
     const delta = dcoin >= 0 ? ('+' + dcoin) : ('-' + (0 - dcoin));
-    let text = line1 + '\n' + line2 + '\n소지금 ' + delta + ' G → 현재 ' + fmtEv('_coin') + ' G예요.';
-    if(Number(fmtEv('prac_done')) === 1){
-      const wins = fmtEv('_prac_wins'), losses = fmtEv('_prac_losses');
-      const prac = (Number(wins) > Number(losses))
-        ? ('연습 경기에서는 ' + wins + '승 ' + losses + '패로 이겼어요. 실전에서도 이 기세면 충분해요!')
-        : ('연습 경기에서는 ' + wins + '승 ' + losses + '패로 아쉽게 졌어요. 하지만 실전에서는 꼭 이기실 거예요!');
-      const prac2 = '카리나 지능 ' + fmtBaseDelta('_int') + ' · 체력 ' + fmtBaseDelta('_sta') + ' 만큼 성장했어요.';
-      const prac3 = '선수들이 얼마나 성장했는지는 능력치 창의 [퀴디치] 탭에서 확인할 수 있어요.';
-      text = text + '\n' + prac + '\n' + prac2 + '\n' + prac3;
-      D.setVar('prac_done', 0);
-    }
-    return text;
+    return line1 + '\n' + line2 + '\n소지금 ' + delta + ' G → 현재 ' + fmtEv('_coin') + ' G예요.';
+  }
+  function formatSettlePrac(){
+    const wins = fmtEv('_prac_wins'), losses = fmtEv('_prac_losses');
+    const prac = (Number(wins) > Number(losses))
+      ? ('연습 경기 ' + wins + '승 ' + losses + '패로 이겼어요! 실전에서도 이 기세예요!')
+      : ('연습 경기 ' + wins + '승 ' + losses + '패로 졌어요. 다음엔 꼭 이길 거예요!');
+    const prac2 = '카리나 지능 ' + fmtBaseDelta('_int') + ' · 체력 ' + fmtBaseDelta('_sta') + ' 성장했어요.';
+    const prac3 = '선수 성장은 능력치 창의 [퀴디치] 탭에서 확인해요.';
+    D.setVar('prac_done', 0);
+    return prac + '\n' + prac2 + '\n' + prac3;
   }
 
   /* 월초 도비 브리핑: ① 이번 달 일정/사전 예고 + 공략 팁 ② 현재 컨디션 진단 */
@@ -1002,6 +1001,11 @@
     },
     settle_brief_gold(){
       const text = formatSettleGold();
+      D.setVar('sb_text', text);
+      global.DrawDialog.setDialog(text, { name:'도비', mug:'dobby_01' });
+    },
+    settle_brief_prac(){
+      const text = formatSettlePrac();
       D.setVar('sb_text', text);
       global.DrawDialog.setDialog(text, { name:'도비', mug:'dobby_01' });
     },

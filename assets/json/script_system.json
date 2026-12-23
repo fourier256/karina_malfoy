@@ -2322,6 +2322,7 @@
       {"cmd": "show_dialog"},
       {"cmd": "run", "trigger_id": "sys_settle_brief_gold"},
       {"cmd": "wait_for_dialog_touch"},
+      {"cmd": "run_if", "condition": "prac_done == 1", "trigger_id_true": "sys_settle_brief_prac"},
       {"cmd": "run", "trigger_id": "sys_settle_brief_stats"},
       {"cmd": "wait_for_dialog_touch"},
       {"cmd": "run_if", "condition": "_fatigue >= 60 && _fatigue < 85", "trigger_id_true": "sys_settle_warn_fatigue"}
@@ -2795,6 +2796,13 @@
     "id": "sys_settle_brief_gold",
     "action": [
       {"cmd": "settle_brief_gold"}
+    ]
+  },
+  {
+    "id": "sys_settle_brief_prac",
+    "action": [
+      {"cmd": "settle_brief_prac"},
+      {"cmd": "wait_for_dialog_touch"}
     ]
   },
   {

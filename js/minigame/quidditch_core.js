@@ -8,6 +8,7 @@
  *  [수정 4] 골든스니치 25점
  *  [수정 5] 능력치 보정 계수 2배 (cfg.tuning.statScale)
  *  [수정 6] 팀 전원 능력치가 카리나의 체력·카리스마로 보정
+ *  [수정 7] 선수 최고 속도 제한 = 골든 스니치 최고 속도(270 px/s) × 1.5 = 405 px/s (질량 무관 공통 상한)
  *
  *  데이터: assets/json/quidditch.json (tuning / pool / houses / ...)
  */
@@ -21,6 +22,20 @@
   let QR = 4.5, BR = 6, BSTRIKE = 410;
   let PITCH = null;   // 일러스트 경기장 배경 이미지 (없으면 도형 경기장으로 fallback)
   const SS = () => Number((cfg && cfg.tuning.statScale) || 1);
+
+  /* [수정 7] 선수 최고 속도 제한 — 골든 스니치 최고 속도의 1.5배
+   *  스니치는 jink 마다 150~270 px/s 로 움직이고(gtime 60초 이후 서서히 감소, 최소 ×0.5),
+   *  벽 반사(e=1)는 속력 크기를 그대로 보존하므로 스니치의 실제 최고 속도는 270 px/s 다.
+   *  질량(무게)과 무관하게 모든 선수에게 같은 속도 상한 405 px/s 을 적용한다
+   *  → 무거운 선수의 상한 운동에너지(½mv²)가 더 크다(의도된 설계). */
+  const SNITCH_SPEED_MIN = 150, SNITCH_SPEED_RAND = 120;
+  const SNITCH_MAX_SPEED = SNITCH_SPEED_MIN + SNITCH_SPEED_RAND; // 270 px/s
+  const PLAYER_SPEED_CAP = SNITCH_MAX_SPEED * 1.5;              // 405 px/s
+  function clampPlayerSpeed(p) {
+    const s = Math.hypot(p.vx, p.vy);
+    if (s > PLAYER_SPEED_CAP) { const k = PLAYER_SPEED_CAP / s; p.vx *= k; p.vy *= k; }
+    return p;
+  }
 
   const rnd = a => (Math.random() - .5) * 2 * a;
   const dist = (a, b) => Math.hypot(a.x - b.x, a.y - b.y);
@@ -401,6 +416,7 @@
     const nl = Math.hypot(nx, ny) || 1; nx /= nl; ny /= nl;
     const imp = (170 + bs * .9) * Math.pow(85 / p.m, 1.4);
     p.vx = nx * imp + p.vx * .2; p.vy = ny * imp + p.vy * .2;
+    clampPlayerSpeed(p);   // [수정 7] 블러저 넉백도 선수 최고 속도(스니치×1.5) 이하로 제한
     p.ctrl = Math.max(0, p.ctrl - (1.05 - p.stab / 200));
     p.spin = Math.random() < .5 ? 14 : -14; p.immune = .5; p.hitT = .5;
     b.vx = -nx * bs * .35 + rnd(40); b.vy = -ny * bs * .35 + rnd(40);
@@ -423,6 +439,7 @@
     setShake: v => { shake = v; },
     stats: p => ({ skill: p.skill, maxSpd: p.maxSpd, acc: p.acc, st: p.st, staMax: p.staMax, down: p.down }),
   };
+  QD.limits = { snitchMaxSpeed: SNITCH_MAX_SPEED, playerMaxSpeed: PLAYER_SPEED_CAP };
 
   function stepPlayers() {
     const st = cfg.tuning.stamina, ko = cfg.tuning.ko;
@@ -464,6 +481,7 @@
       p.vx += dvx; p.vy += dvy;
       p.x += p.vx * DT; p.y += p.vy * DT;
       wallBounce(p, p.r, .6);
+      clampPlayerSpeed(p);   // [수정 7] 이동·가속·벽 반사 후에도 속도 상한 유지
       const s2 = Math.hypot(p.vx, p.vy);
       if (s2 > 10) {
         let df = Math.atan2(p.vy, p.vx) - p.heading;
@@ -509,6 +527,8 @@
           else if (Q.holder === b && Math.random() < pb) dropQ(b);
         }
       }
+      // [수정 7] 충돌 반발(탄성 임펄스 + 추가 bump boost) 뒤에도 두 선수 모두 속도 상한 이하로
+      clampPlayerSpeed(a); clampPlayerSpeed(b);
     }
   }
   const bumpMap = new Map();
@@ -638,7 +658,7 @@
       SN.jinkT = .25 + Math.random() * .6;
       let a = Math.random() * 6.283;
       for (const s of seekers) if (dist(s, SN) < 70) a = Math.atan2(SN.y - s.y, SN.x - s.x) + rnd(1.2);
-      const sp = (150 + Math.random() * 120) * Math.max(.5, 1 - Math.max(0, gtime - 60) / 200);
+      const sp = (SNITCH_SPEED_MIN + Math.random() * SNITCH_SPEED_RAND) * Math.max(.5, 1 - Math.max(0, gtime - 60) / 200);
       SN.vx = Math.cos(a) * sp; SN.vy = Math.sin(a) * sp;
     }
     SN.x += SN.vx * DT; SN.y += SN.vy * DT; wallBounce(SN, 4, 1);

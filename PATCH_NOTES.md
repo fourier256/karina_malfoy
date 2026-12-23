@@ -460,3 +460,8 @@ Boss: 청동 자동인형 300 / 수집가 282 / 챔피언 420 / 깨어난 자 30
    - 선수 배치 화면 `기권` 버튼 높이를 `경기 시작` 버튼과 동일한 60px 로 맞춤(`.ks-exit` 42px → 60px, 렌더 높이 둘 다 60px).
 3) `malfoy.html` BUILD_TAG 20261223-1106, README 에 기권 동작 메모 추가.
 - 검증(Playwright, 로컬): 결과 화면 재경기 없음, 배치 화면/결과 화면 `기권` → `_quididch_result=0`·시리즈 2패 종료(0-2·1-2 모두)·다음 경기 미오픈·본편 패배 분기 정상 진행, 정상 시리즈 2-0 승리·단판 승리 유지, 두 버튼 렌더 높이 60px 동일. console.error/pageerror/4xx 0.
+
+## 2026-12-23 11:20 퀴디치 선수 최고 속도 제한 (골든 스니치 최고 속도 × 1.5)
+1) `js/minigame/quidditch_core.js`: `SNITCH_SPEED_MIN=150`·`SNITCH_SPEED_RAND=120` 상수로 스니치 jink 속도(150~270 px/s, 60초 이후 감소·최소 ×0.5)를 분리하고 `SNITCH_MAX_SPEED = 270 px/s`, `PLAYER_SPEED_CAP = SNITCH_MAX_SPEED * 1.5 = 405 px/s` 를 정의.
+2) 선수 속도 갱신 지점 전부에 벡터 크기 클램프(`clampPlayerSpeed`) 적용 — 블러저 피격 넉백(`hitPlayer`), 이동·가속·벽 반사(`stepPlayers`), 선수 간 충돌의 탄성 임펄스와 추가 bump boost 뒤. 질량(무게) 구분 없이 모든 선수에 동일한 405 px/s 상한 → 무거운 선수의 상한 운동에너지(½mv²)가 더 큼(의도된 설계).
+3) 검증(Playwright, 코어 단독 + 실제 malfoy.html): 수정 전 실측은 최대 블러저 넉백 1531 px/s(경량 m=56)·다단 충돌 연쇄 21,279 px/s까지 폭주. 수정 후 블러저 최대 타격(760) 연속 피격·14명 군집 다단 충돌(1,500프레임·bump 173회)·자연 경기 5경기(12,014프레임)·인게임 2,105프레임에서 실측 최대 속력 405.000 px/s, 상한 초과 샘플 0. 스니치 실측 최고 267.88 px/s(이론 최대 270). console.error/pageerror/HTTP 4xx·5xx 0. `malfoy.html` BUILD_TAG 20261223-1120.

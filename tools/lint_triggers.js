@@ -93,7 +93,7 @@
     return out;
   }
 
-  /* 액션 트리의 모든 오브젝트를 순회 (중첩 then/else/options 포함) */
+  /* 액션 트리의 모든 오브젝트를 순회 (중첩 then/else/options/switch cases·default 포함) */
   function walkActions(actions, fn, parent) {
     if (!isArr(actions)) return;
     for (let i = 0; i < actions.length; i++) {
@@ -107,6 +107,12 @@
           if (op && isArr(op.then)) walkActions(op.then, fn, op);
         }
       }
+      if (a.cases && typeof a.cases === 'object' && !isArr(a.cases)) {
+        for (const k of Object.keys(a.cases)) {
+          if (isArr(a.cases[k])) walkActions(a.cases[k], fn, a);
+        }
+      }
+      if (isArr(a.default)) walkActions(a.default, fn, a);
     }
   }
 
@@ -132,7 +138,7 @@
       while ((m = re.exec(jsText))) jsVarNames.add(m[1]);
     }
     ['term_t0_int','term_t0_sta','term_t0_mag','term_t0_cha','term_t0_chm','term_t0_mor','term_t0_stress','term_t0_fatigue','term_t0_affection','term_t0_madness','term_t0_coin'].forEach(v => jsVarNames.add(v));
-    ['_fast','_skip_on','_mood','_temp_cloth','btn_trig','btn_idx','btn_text','sys_btn_x','sys_btn_y'].forEach(v => jsVarNames.add(v));
+    ['_fast','_skip_on','_mood','_temp_cloth','btn_trig','btn_idx','btn_text','sys_btn_x','sys_btn_y','idx_pushed_btn','idx_selected'].forEach(v => jsVarNames.add(v));
 
     // ── 1) 트리거 수집 + 중복 검출 ────────────────────────────────────
     const triggers = {};          // id -> { id, file, index, def, actions }
@@ -245,6 +251,9 @@
         }
         if ((cmd === 'set_var' || cmd === 'set_system_var' || cmd === 'eval_chance') && typeof a.multiple === 'string') {
           identifiers(stripQuoted(a.multiple)).forEach(w => addRead(w, id));
+        }
+        if (cmd === 'switch' && typeof (a.var || a.name) === 'string') {
+          addRead(String(a.var || a.name), id);
         }
         if (cmd === 'set_var') {
           const v = a.val !== undefined ? a.val : (a.value !== undefined ? a.value : a.b);
@@ -387,13 +396,13 @@
       const flat = T.actions.filter(a => a && typeof a === 'object');
       const hasAdd = flat.some(a => a.cmd === 'add_dialog_button');
       if (!hasAdd) continue;
-      const hasWait = flat.some(a => a.cmd === 'wait_for_dialog_choice');
+      const hasWait = flat.some(a => a.cmd === 'wait_for_dialog_choice' || a.cmd === 'wait_for_dialog_button');
       if (hasWait) {
         // wait 가 마지막 add_dialog_button 보다 앞에 있으면 실질 누락
         const lastAdd = flat.map(a => a.cmd).lastIndexOf('add_dialog_button');
-        const waitIdx = flat.findIndex(a => a.cmd === 'wait_for_dialog_choice');
+        const waitIdx = flat.findIndex(a => a.cmd === 'wait_for_dialog_choice' || a.cmd === 'wait_for_dialog_button');
         if (lastAdd < 0 || waitIdx > lastAdd) continue;
-        choiceMissingWait.push({ id, file: T.file, reason: 'wait_for_dialog_choice_before_button' });
+        choiceMissingWait.push({ id, file: T.file, reason: 'wait_before_button' });
         continue;
       }
       const buttonOnly = flat.length > 0 && flat.every(a => a.cmd === 'add_dialog_button');
@@ -403,6 +412,67 @@
         choiceMissingWait.push({ id, file: T.file, reason: 'no_wait_for_dialog_choice', buttons: flat.filter(a => a.cmd === 'add_dialog_button').length });
       }
     }
+
+    // ── 5b) switch / 새 대기 명령 검증 ────────────────────────────────
+    const invalidSwitches = [];
+    const waitWithoutButton = [];
+    function checkWaitAndSwitch(actions, tid) {
+      if (!isArr(actions)) return;
+      let sawDialogBtn = false, sawTextBtn = false;
+      for (const a of actions) {
+        if (!a || typeof a !== 'object') continue;
+        if (a.cmd === 'add_dialog_button') sawDialogBtn = true;
+        if (a.cmd === 'add_text_button') sawTextBtn = true;
+        if (a.cmd === 'set_var' && a.var === 'btn_trig') sawTextBtn = true;
+        if (a.cmd === 'wait_for_dialog_button' && !sawDialogBtn) {
+          waitWithoutButton.push({ id: tid, file: triggers[tid].file, cmd: a.cmd });
+        }
+        if (a.cmd === 'wait_for_text_button' && !sawTextBtn) {
+          waitWithoutButton.push({ id: tid, file: triggers[tid].file, cmd: a.cmd });
+        }
+        if (a.cmd === 'wait_for_dialog_button' || a.cmd === 'wait_for_text_button') {
+          sawDialogBtn = false; sawTextBtn = false;
+        }
+        if (a.cmd === 'switch') {
+          const v = a.var || a.name;
+          if (!v || typeof v !== 'string') {
+            invalidSwitches.push({ id: tid, file: triggers[tid].file, reason: 'missing_var' });
+          }
+          const cs = a.cases;
+          if (!cs || typeof cs !== 'object' || isArr(cs)) {
+            invalidSwitches.push({ id: tid, file: triggers[tid].file, reason: 'missing_cases' });
+          } else {
+            for (const k of Object.keys(cs)) {
+              if (!/^-?\d+$/.test(k)) {
+                invalidSwitches.push({ id: tid, file: triggers[tid].file, reason: 'non_numeric_case_key', key: k });
+              } else if (v === 'idx_pushed_btn' && (Number(k) < -1 || Number(k) > 5)) {
+                invalidSwitches.push({ id: tid, file: triggers[tid].file, reason: 'unreachable_button_index', key: k });
+              } else if (v === 'idx_selected' && Number(k) < 0) {
+                invalidSwitches.push({ id: tid, file: triggers[tid].file, reason: 'invalid_choice_index', key: k });
+              }
+              if (!isArr(cs[k])) {
+                invalidSwitches.push({ id: tid, file: triggers[tid].file, reason: 'case_not_array', key: k });
+              } else {
+                checkWaitAndSwitch(cs[k], tid);
+              }
+            }
+          }
+          if (a.default !== undefined && !isArr(a.default)) {
+            invalidSwitches.push({ id: tid, file: triggers[tid].file, reason: 'default_not_array' });
+          } else if (isArr(a.default)) {
+            checkWaitAndSwitch(a.default, tid);
+          }
+        }
+        if (isArr(a.then)) checkWaitAndSwitch(a.then, tid);
+        if (isArr(a.else)) checkWaitAndSwitch(a.else, tid);
+        if (isArr(a.options)) {
+          for (const op of a.options) {
+            if (op && isArr(op.then)) checkWaitAndSwitch(op.then, tid);
+          }
+        }
+      }
+    }
+    for (const id of triggerIds) checkWaitAndSwitch(triggers[id].actions, id);
 
     // ── 6) 외부 참조 (JS/config) + 고아 ──────────────────────────────
     function quotedIn(text, id) {
@@ -443,6 +513,7 @@
       .map(k => ({ name: k, triggers: Array.from(writes[k]).sort() }));
 
     const errorsCount = duplicates.length + brokenLinks.length + choiceMissingWait.length +
+      invalidSwitches.length + waitWithoutButton.length +
       missingAssets.background.length + missingAssets.mug.length + missingAssets.item.length;
     const missingSlides = missingAssets.slide.slice();
     missingAssets.slide = [];
@@ -465,6 +536,8 @@
         duplicateIds: duplicates,
         brokenLinks,
         choiceMissingWait,
+        invalidSwitches,
+        waitWithoutButton,
         missingAssets,
       },
       warnings: {
@@ -573,6 +646,8 @@ if (typeof require !== 'undefined' && require.main === module) {
     if (listMode || e.brokenLinks.length) e.brokenLinks.slice(0, listMode ? 9999 : 20).forEach(b => console.log(`      - [${b.from}] ${b.cmd}.${b.field} → ${b.target}`));
     console.log(`  · 선택지 대기 누락  : ${e.choiceMissingWait.length}  (버튼 추가 전용 예외 ${w.choiceExempt.length})`);
     if (listMode || e.choiceMissingWait.length) e.choiceMissingWait.forEach(c => console.log(`      - [${c.id}] ${c.reason} (${c.file})`));
+    if (listMode || e.invalidSwitches.length) e.invalidSwitches.slice(0, listMode ? 9999 : 20).forEach(c => console.log(`      - [${c.id}] switch ${c.reason}${c.key !== undefined ? ' (' + c.key + ')' : ''} (${c.file})`));
+    if (listMode || e.waitWithoutButton.length) e.waitWithoutButton.slice(0, listMode ? 9999 : 20).forEach(c => console.log(`      - [${c.id}] ${c.cmd} without button (${c.file})`));
     if (listMode) w.choiceExempt.forEach(c => console.log(`      예외: [${c.id}] ${c.reason}`));
     const ma = e.missingAssets;
     console.log(`  · 에셋 참조 누락    : ${ma.background.length + ma.mug.length + ma.item.length}  (background ${ma.background.length} / mug ${ma.mug.length} / item ${ma.item.length})`);

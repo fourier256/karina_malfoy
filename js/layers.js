@@ -479,11 +479,22 @@
   let customBtns = [];
   let pressedCustom = -1;
   const DEF_CIRCLE_SIZE = 148;
+  // 하단 3×2 텍스트 버튼 그리드(x = 16 + col*356, y = 1624 + row*144)의 0..5 인덱스.
+  // 그리드 밖 버튼이면 -1.
+  function textBtnGridIdx(x, y){
+    if(Number(y) >= 1600){
+      const col = Math.round((Number(x) - 16) / 356);
+      const row = Math.round((Number(y) - 1624) / 144);
+      if(col >= 0 && col < 3 && row >= 0 && row < 2) return row * 3 + col;
+    }
+    return -1;
+  }
 
   global.DrawCustomButtons = {
     get list(){ return customBtns; },
     addText(x, y, text, trigger){
-      customBtns.push({ kind:'text', x:Number(x)||0, y:Number(y)||0, text:String(text||''), trigger });
+      customBtns.push({ kind:'text', x:Number(x)||0, y:Number(y)||0, text:String(text||''), trigger,
+        gridIdx: textBtnGridIdx(x, y) });
     },
     addCircle(x, y, icon, trigger){
       customBtns.push({ kind:'circle', x:Number(x)||0, y:Number(y)||0, icon:String(icon||''), trigger });
@@ -499,6 +510,7 @@
     setPressed(i){ pressedCustom = i; },
     clearPressed(){ pressedCustom = -1; },
     triggerAt(i){ return (i>=0 && i<customBtns.length) ? customBtns[i].trigger : null; },
+    gridAt(i){ return (i>=0 && i<customBtns.length) ? (customBtns[i].gridIdx != null ? customBtns[i].gridIdx : -1) : -1; },
     hit(px, py){
       for(let i = customBtns.length - 1; i >= 0; i--){
         const b = customBtns[i];

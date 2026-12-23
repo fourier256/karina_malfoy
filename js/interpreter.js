@@ -235,6 +235,15 @@
         const a = acts[j];
         if(!a) continue;
         if(COSMETIC_CMDS[a.cmd]) continue;
+        // 조건 분기 run_if: 지금 조건상 실제로 호출되지 않는 가지는 남은 작업으로 치지 않는다.
+        // (예: sys_pick_work_bar 의 상호배타 run_if 4개 중 하나가 이미 실행되어 텍스트 버튼 대기 중일 때)
+        if(a.cmd === 'run_if'){
+          let ok = true;
+          try { ok = (typeof a.condition === 'boolean') ? a.condition : D.testCond(a.condition); } catch(e){ ok = true; }
+          if(ok && a.trigger_id_true) return true;
+          if(!ok && a.trigger_id_false) return true;
+          continue;
+        }
         return true;
       }
     }
@@ -665,6 +674,19 @@
       global.DrawDialog.setNudge(false);
       waiting = isFast() ? { kind:'choice', auto:true } : { kind:'choice' };
     },
+    // 하단 3×2 텍스트 버튼(0..5) 중 하나를 누를 때까지 멈춘다. 누른 칸 인덱스는 시스템 변수 idx_pushed_btn 에 기록.
+    wait_for_text_button(){
+      const list = global.DrawCustomButtons && global.DrawCustomButtons.list;
+      if(!list || !list.length) return;
+      global.DrawDialog.setNudge(false);
+      waiting = { kind:'text_btn' };
+    },
+    // 대화상자 선택지 버튼(0..N-1) 중 하나를 누를 때까지 멈춘다. 누른 순번은 시스템 변수 idx_selected 에 기록.
+    wait_for_dialog_button(){
+      if(!global.DrawDialog.buttons.length) return;
+      global.DrawDialog.setNudge(false);
+      waiting = isFast() ? { kind:'dialog_btn', auto:true } : { kind:'dialog_btn' };
+    },
     wait_for_text_crawl_touch(){
       global.DrawTextCrawl.finish();
       global.DrawTextCrawl.setNudge(true);
@@ -989,6 +1011,22 @@
       const branch = ok ? act.then : act.else;
       if(Array.isArray(branch) && branch.length) stack.push(frame(branch, false, null));
     },
+    // switch: 변수값(String())과 일치하는 cases[키] 배열을 인라인 프레임으로 실행(없으면 default).
+    // 점프/서브 호출 없이 같은 트리거 안에서 분기하며, cases 안에서 중첩 switch·if·wait_for_*·set_idle 모두 동작한다.
+    ['switch'](act){
+      const varName = strKey(act, ['var','name']);
+      if(!varName) return;
+      let raw;
+      if(D.hasSystemVar && D.hasSystemVar(varName)) raw = D.getSystemVar(varName, true);
+      else if(D.hasVar && D.hasVar(varName)) raw = D.getVar(varName);
+      else raw = D.evalExpr(varName);
+      const key = String(raw);
+      const cases = (act.cases && typeof act.cases === 'object') ? act.cases : {};
+      let branch;
+      if(Object.prototype.hasOwnProperty.call(cases, key)) branch = cases[key];
+      else if(Array.isArray(act.default)) branch = act.default;
+      if(Array.isArray(branch) && branch.length) stack.push(frame(branch, false, null));
+    },
     resolve_item_info(act){
       const sel = D.getSystemVar('_inv_selected_item');
       const found = lookupInvItem(sel);
@@ -1170,12 +1208,38 @@
     }
     return bs[bs.length - 1].trigger;
   }
+  function lastEnabledChoiceIndex(){
+    const bs = global.DrawDialog.buttons || [];
+    if(!bs.length) return -1;
+    for(let i = bs.length - 1; i >= 0; i--){
+      const dis = global.DrawDialog.isDisabled && global.DrawDialog.isDisabled(i);
+      if(!dis) return i;
+    }
+    return bs.length - 1;
+  }
+  function clearInteractionButtons(){
+    global.DrawDialog.clearButtons();
+    global.DrawDialog.setNudge(false);
+    if(global.DrawCustomButtons) global.DrawCustomButtons.clear();
+  }
   function autoResolveChoice(){
-    if(!waiting || waiting.kind !== 'choice' || !waiting.auto) return;
-    waiting.auto = false;
-    const bs = global.DrawDialog.buttons;
-    if(!bs.length){ waiting = null; pump(); return; }
-    chooseButton(lastEnabledChoiceTrigger());
+    if(!waiting || !waiting.auto) return;
+    if(waiting.kind === 'choice'){
+      waiting.auto = false;
+      const bs = global.DrawDialog.buttons;
+      if(!bs.length){ waiting = null; pump(); return; }
+      chooseButton(lastEnabledChoiceTrigger());
+      return;
+    }
+    if(waiting.kind === 'dialog_btn'){
+      waiting.auto = false;
+      const bs = global.DrawDialog.buttons;
+      if(!bs.length){ waiting = null; pump(); return; }
+      D.setSystemVar('idx_selected', lastEnabledChoiceIndex());
+      clearInteractionButtons();
+      waiting = null;
+      pump();
+    }
   }
 
   function chooseButton(triggerId){
@@ -1217,14 +1281,56 @@
     if(stack.length){ running = true; pump(); }
   }
 
+  // ── 새 텍스트/대화 버튼 대기 해제 경로 ──────────────────────────────
+  // 하단 3×2 텍스트 버튼 클릭: 그리드 인덱스(0..5)를 idx_pushed_btn 에 기록하고 같은 스택에서 이어간다.
+  function clickTextButton(btnListIdx){
+    if(!waiting || waiting.kind !== 'text_btn') return false;
+    const CB = global.DrawCustomButtons;
+    const idx = (CB && typeof CB.gridAt === 'function') ? CB.gridAt(btnListIdx) : -1;
+    D.setSystemVar('idx_pushed_btn', idx);
+    clearInteractionButtons();
+    waiting = null;
+    pump();
+    return true;
+  }
+  // 대화상자 선택지 클릭: 순번(0..N-1)을 idx_selected 에 기록하고 같은 스택에서 이어간다.
+  function clickDialogButton(i){
+    if(!waiting || waiting.kind !== 'dialog_btn') return false;
+    D.setSystemVar('idx_selected', i);
+    clearInteractionButtons();
+    waiting = null;
+    pump();
+    return true;
+  }
+  // 모달 X 닫기 등 취소: idx_pushed_btn = -1 로 텍스트 버튼 대기를 해제한다.
+  function cancelTextButton(){
+    if(!waiting || waiting.kind !== 'text_btn') return false;
+    D.setSystemVar('idx_pushed_btn', -1);
+    clearInteractionButtons();
+    waiting = null;
+    pump();
+    return true;
+  }
+
   global.GAME_INTERP = {
     run, callSub, touch, update, chooseButton,
+    clickTextButton, clickDialogButton, cancelTextButton,
+    isWaitingTextButton(){ return !!(waiting && waiting.kind === 'text_btn'); },
+    isWaitingDialogButton(){ return !!(waiting && waiting.kind === 'dialog_btn'); },
     resumeFromFullModal,
     holdAtCurrentDepth, isHolding, isHeldAtRest, runHeld, releaseHold,
     /* set_idle 안전 가드 상태(디버그/검증용) */
     idleGuardReason, get idleGuardLog(){ return idleGuardLog; },
     skipTerm(){
       instant = true;
+      if(waiting && waiting.kind === 'dialog_btn'){
+        const bs = global.DrawDialog.buttons || [];
+        if(bs.length){
+          D.setSystemVar('idx_selected', lastEnabledChoiceIndex());
+          clearInteractionButtons();
+        }
+        waiting = null; pump(); return;
+      }
       if(waiting && waiting.kind === 'choice'){
         const trig = lastEnabledChoiceTrigger();
         if(trig){ chooseButton(trig); return; }

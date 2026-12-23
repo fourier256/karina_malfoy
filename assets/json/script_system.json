@@ -128,49 +128,50 @@
     "id": "sys_talk_open_menu",
     "action": [
       {"cmd": "run_if", "condition": "_fatigue >= 70 || _stress >= 70", "trigger_id_true": "sys_talk_greet_tired", "trigger_id_false": "sys_talk_greet_check_aff"},
-      {"cmd": "set_var", "var": "btn_idx", "val": 0},
-      {"cmd": "set_var", "var": "btn_text", "val": "'일상 담소'"},
-      {"cmd": "set_var", "var": "btn_trig", "val": "'sys_talk_daily'"},
-      {"cmd": "run", "trigger_id": "add_sys_button"},
-      {"cmd": "set_var", "var": "btn_idx", "val": 1},
-      {"cmd": "set_var", "var": "btn_text", "val": "'나에 대해'"},
-      {"cmd": "set_var", "var": "btn_trig", "val": "'sys_talk_about_me'"},
-      {"cmd": "run", "trigger_id": "add_sys_button"},
-      {"cmd": "set_var", "var": "btn_idx", "val": 2},
-      {"cmd": "set_var", "var": "btn_text", "val": "'엄격한 조언'"},
-      {"cmd": "set_var", "var": "btn_trig", "val": "'sys_talk_strict'"},
-      {"cmd": "run", "trigger_id": "add_sys_button"},
-      {"cmd": "set_var", "var": "btn_idx", "val": 5},
-      {"cmd": "set_var", "var": "btn_text", "val": "'돌아가기'"},
-      {"cmd": "set_var", "var": "btn_trig", "val": "'set_idle'"},
-      {"cmd": "run", "trigger_id": "add_sys_button"}
-    ]
-  },
-  {
-    "id": "sys_talk_daily",
-    "action": [
-      {"cmd": "set_var", "var": "talked_this_month", "val": 1},
-      {"cmd": "show_dialog"},
-      {"cmd": "pick_talk", "cat": "daily"},
-      {"cmd": "wait_for_dialog_touch"},
-      {"cmd": "set_system_var", "var": "_stress", "val": "_stress - 5"},
-      {"cmd": "set_system_var", "var": "_affection", "val": "_affection + 2"},
-      {"cmd": "set_var", "var": "eval_magic", "val": "eval_magic + 2"},
-      {"cmd": "set_var", "var": "eval_social", "val": "eval_social + 2"},
-      {"cmd": "show_dialog"},
-      {"cmd": "set_dialog", "name": "도비", "mug": "dobby_01", "text": "일상 담소 — 스트레스 -5 · 호감도 +2 · 학업·교양 소폭 상승"},
-      {"cmd": "wait_for_dialog_touch"},
-      {"cmd": "run", "trigger_id": "set_idle"}
-    ]
-  },
-  {
-    "id": "sys_talk_about_me",
-    "action": [
-      {"cmd": "set_var", "var": "talked_this_month", "val": 1},
-      {"cmd": "show_dialog"},
-      {"cmd": "pick_talk", "cat": "about_me"},
-      {"cmd": "wait_for_dialog_touch"},
-      {"cmd": "run_if", "condition": "_fatigue >= 70 || _stress >= 70", "trigger_id_true": "sys_talk_about_me_tired", "trigger_id_false": "sys_talk_about_me_ok"}
+      {"cmd": "add_text_button", "x": 16, "y": 1624, "text": "'일상 담소'"},
+      {"cmd": "add_text_button", "x": 372, "y": 1624, "text": "'나에 대해'"},
+      {"cmd": "add_text_button", "x": 728, "y": 1624, "text": "'엄격한 조언'"},
+      {"cmd": "add_text_button", "x": 728, "y": 1768, "text": "'돌아가기'"},
+      {"cmd": "wait_for_text_button"},
+      {"cmd": "switch", "var": "idx_pushed_btn", "cases": {
+        "0": [
+          {"cmd": "set_var", "var": "talked_this_month", "val": 1},
+          {"cmd": "show_dialog"},
+          {"cmd": "pick_talk", "cat": "daily"},
+          {"cmd": "wait_for_dialog_touch"},
+          {"cmd": "set_system_var", "var": "_stress", "val": "_stress - 5"},
+          {"cmd": "set_system_var", "var": "_affection", "val": "_affection + 2"},
+          {"cmd": "set_var", "var": "eval_magic", "val": "eval_magic + 2"},
+          {"cmd": "set_var", "var": "eval_social", "val": "eval_social + 2"},
+          {"cmd": "show_dialog"},
+          {"cmd": "set_dialog", "name": "도비", "mug": "dobby_01", "text": "일상 담소 — 스트레스 -5 · 호감도 +2 · 학업·교양 소폭 상승"},
+          {"cmd": "wait_for_dialog_touch"},
+          {"cmd": "run", "trigger_id": "set_idle"}
+        ],
+        "1": [
+          {"cmd": "set_var", "var": "talked_this_month", "val": 1},
+          {"cmd": "show_dialog"},
+          {"cmd": "pick_talk", "cat": "about_me"},
+          {"cmd": "wait_for_dialog_touch"},
+          {"cmd": "run_if", "condition": "_fatigue >= 70 || _stress >= 70", "trigger_id_true": "sys_talk_about_me_tired", "trigger_id_false": "sys_talk_about_me_ok"}
+        ],
+        "2": [
+          {"cmd": "set_var", "var": "talked_this_month", "val": 1},
+          {"cmd": "show_dialog"},
+          {"cmd": "pick_talk", "cat": "strict"},
+          {"cmd": "wait_for_dialog_touch"},
+          {"cmd": "set_system_var", "var": "_mor", "val": "_mor + 5"},
+          {"cmd": "set_system_var", "var": "_madness", "val": "_madness - 4"},
+          {"cmd": "set_system_var", "var": "_stress", "val": "_stress + 4"},
+          {"cmd": "show_dialog"},
+          {"cmd": "set_dialog", "name": "도비", "mug": "dobby_01", "text": "엄격한 조언 — 도덕 +5 · 광기 -4 · 스트레스 +4"},
+          {"cmd": "wait_for_dialog_touch"},
+          {"cmd": "run", "trigger_id": "set_idle"}
+        ],
+        "5": [
+          {"cmd": "run", "trigger_id": "set_idle"}
+        ]
+      }}
     ]
   },
   {
@@ -191,22 +192,6 @@
       {"cmd": "set_system_var", "var": "_affection", "val": "_affection + 4"},
       {"cmd": "show_dialog"},
       {"cmd": "set_dialog", "name": "도비", "mug": "dobby_01", "text": "호감도 +4"},
-      {"cmd": "wait_for_dialog_touch"},
-      {"cmd": "run", "trigger_id": "set_idle"}
-    ]
-  },
-  {
-    "id": "sys_talk_strict",
-    "action": [
-      {"cmd": "set_var", "var": "talked_this_month", "val": 1},
-      {"cmd": "show_dialog"},
-      {"cmd": "pick_talk", "cat": "strict"},
-      {"cmd": "wait_for_dialog_touch"},
-      {"cmd": "set_system_var", "var": "_mor", "val": "_mor + 5"},
-      {"cmd": "set_system_var", "var": "_madness", "val": "_madness - 4"},
-      {"cmd": "set_system_var", "var": "_stress", "val": "_stress + 4"},
-      {"cmd": "show_dialog"},
-      {"cmd": "set_dialog", "name": "도비", "mug": "dobby_01", "text": "엄격한 조언 — 도덕 +5 · 광기 -4 · 스트레스 +4"},
       {"cmd": "wait_for_dialog_touch"},
       {"cmd": "run", "trigger_id": "set_idle"}
     ]
@@ -452,26 +437,37 @@
   {
     "id": "sys_outing_render_buttons",
     "action": [
-      {"cmd": "set_var", "var": "btn_idx", "val": 0},
-      {"cmd": "set_var", "var": "btn_text", "val": "'지팡이 상점'"},
-      {"cmd": "set_var", "var": "btn_trig", "val": "'sys_outing_prev_wand'"},
-      {"cmd": "run", "trigger_id": "add_sys_button"},
-      {"cmd": "set_var", "var": "btn_idx", "val": 1},
-      {"cmd": "set_var", "var": "btn_text", "val": "'마법약 상점'"},
-      {"cmd": "set_var", "var": "btn_trig", "val": "'sys_outing_prev_potion'"},
-      {"cmd": "run", "trigger_id": "add_sys_button"},
-      {"cmd": "set_var", "var": "btn_idx", "val": 2},
-      {"cmd": "set_var", "var": "btn_text", "val": "'의상 부티크'"},
-      {"cmd": "set_var", "var": "btn_trig", "val": "'sys_outing_prev_cloth'"},
-      {"cmd": "run", "trigger_id": "add_sys_button"},
-      {"cmd": "set_var", "var": "btn_idx", "val": 3},
-      {"cmd": "set_var", "var": "btn_text", "val": "'고서적 서점'"},
-      {"cmd": "set_var", "var": "btn_trig", "val": "'sys_outing_prev_book'"},
-      {"cmd": "run", "trigger_id": "add_sys_button"},
-      {"cmd": "set_var", "var": "btn_idx", "val": 4},
-      {"cmd": "set_var", "var": "btn_text", "val": "'기숙사 복귀'"},
-      {"cmd": "set_var", "var": "btn_trig", "val": "'sys_outing_return'"},
-      {"cmd": "run", "trigger_id": "add_sys_button"}
+      {"cmd": "add_text_button", "x": 16, "y": 1624, "text": "'지팡이 상점'"},
+      {"cmd": "add_text_button", "x": 372, "y": 1624, "text": "'마법약 상점'"},
+      {"cmd": "add_text_button", "x": 728, "y": 1624, "text": "'의상 부티크'"},
+      {"cmd": "add_text_button", "x": 16, "y": 1768, "text": "'고서적 서점'"},
+      {"cmd": "add_text_button", "x": 372, "y": 1768, "text": "'기숙사 복귀'"},
+      {"cmd": "wait_for_text_button"},
+      {"cmd": "switch", "var": "idx_pushed_btn", "cases": {
+        "0": [
+          {"cmd": "set_var", "var": "pending_shop_trig", "val": "'sys_shop_enter_wand'"},
+          {"cmd": "set_dialog", "name": "카리나 말포이", "mug": "karina_neutral", "text": "올리밴더스 지팡이 공방이야. 마력을 북돋워 주는 보조구나 손질용 마법 도구를 취급하지. 여기로 갈까?"},
+          {"cmd": "run", "trigger_id": "sys_outing_ask_yes_no"}
+        ],
+        "1": [
+          {"cmd": "set_var", "var": "pending_shop_trig", "val": "'sys_shop_enter_potion'"},
+          {"cmd": "set_dialog", "name": "카리나 말포이", "mug": "karina_neutral", "text": "슬러그 앤 지거스 약방이네. 피로 회복제나 집중력 비약을 구할 수 있어. 여기로 갈까?"},
+          {"cmd": "run", "trigger_id": "sys_outing_ask_yes_no"}
+        ],
+        "2": [
+          {"cmd": "set_var", "var": "pending_shop_trig", "val": "'sys_shop_enter_cloth'"},
+          {"cmd": "set_dialog", "name": "카리나 말포이", "mug": "karina_smile", "text": "마담 말킨의 고급 의상 부티크야! 계절 예복과 사교용 드레스가 진열되어 있어. 여기로 갈까?"},
+          {"cmd": "run", "trigger_id": "sys_outing_ask_yes_no"}
+        ],
+        "3": [
+          {"cmd": "set_var", "var": "pending_shop_trig", "val": "'sys_shop_enter_book'"},
+          {"cmd": "set_dialog", "name": "카리나 말포이", "mug": "karina_neutral", "text": "플러리쉬 앤 블로츠 서점이야. 지력과 예절을 높여주는 희귀 원서들을 팔고 있어. 여기로 갈까?"},
+          {"cmd": "run", "trigger_id": "sys_outing_ask_yes_no"}
+        ],
+        "4": [
+          {"cmd": "run", "trigger_id": "sys_outing_return"}
+        ]
+      }}
     ]
   },
   {
@@ -483,48 +479,19 @@
     ]
   },
   {
-    "id": "sys_outing_prev_wand",
-    "action": [
-      {"cmd": "set_var", "var": "pending_shop_trig", "val": "'sys_shop_enter_wand'"},
-      {"cmd": "set_dialog", "name": "카리나 말포이", "mug": "karina_neutral", "text": "올리밴더스 지팡이 공방이야. 마력을 북돋워 주는 보조구나 손질용 마법 도구를 취급하지. 여기로 갈까?"},
-      {"cmd": "run", "trigger_id": "sys_outing_ask_yes_no"}
-    ]
-  },
-  {
-    "id": "sys_outing_prev_potion",
-    "action": [
-      {"cmd": "set_var", "var": "pending_shop_trig", "val": "'sys_shop_enter_potion'"},
-      {"cmd": "set_dialog", "name": "카리나 말포이", "mug": "karina_neutral", "text": "슬러그 앤 지거스 약방이네. 피로 회복제나 집중력 비약을 구할 수 있어. 여기로 갈까?"},
-      {"cmd": "run", "trigger_id": "sys_outing_ask_yes_no"}
-    ]
-  },
-  {
-    "id": "sys_outing_prev_cloth",
-    "action": [
-      {"cmd": "set_var", "var": "pending_shop_trig", "val": "'sys_shop_enter_cloth'"},
-      {"cmd": "set_dialog", "name": "카리나 말포이", "mug": "karina_smile", "text": "마담 말킨의 고급 의상 부티크야! 계절 예복과 사교용 드레스가 진열되어 있어. 여기로 갈까?"},
-      {"cmd": "run", "trigger_id": "sys_outing_ask_yes_no"}
-    ]
-  },
-  {
-    "id": "sys_outing_prev_book",
-    "action": [
-      {"cmd": "set_var", "var": "pending_shop_trig", "val": "'sys_shop_enter_book'"},
-      {"cmd": "set_dialog", "name": "카리나 말포이", "mug": "karina_neutral", "text": "플러리쉬 앤 블로츠 서점이야. 지력과 예절을 높여주는 희귀 원서들을 팔고 있어. 여기로 갈까?"},
-      {"cmd": "run", "trigger_id": "sys_outing_ask_yes_no"}
-    ]
-  },
-  {
     "id": "sys_outing_ask_yes_no",
     "action": [
-      {"cmd": "set_var", "var": "btn_idx", "val": 1},
-      {"cmd": "set_var", "var": "btn_text", "val": "'응'"},
-      {"cmd": "set_var", "var": "btn_trig", "val": "pending_shop_trig"},
-      {"cmd": "run", "trigger_id": "add_sys_button"},
-      {"cmd": "set_var", "var": "btn_idx", "val": 2},
-      {"cmd": "set_var", "var": "btn_text", "val": "'아니'"},
-      {"cmd": "set_var", "var": "btn_trig", "val": "'sys_outing_select_again'"},
-      {"cmd": "run", "trigger_id": "add_sys_button"}
+      {"cmd": "add_text_button", "x": 372, "y": 1624, "text": "'응'"},
+      {"cmd": "add_text_button", "x": 728, "y": 1624, "text": "'아니'"},
+      {"cmd": "wait_for_text_button"},
+      {"cmd": "switch", "var": "idx_pushed_btn", "cases": {
+        "1": [
+          {"cmd": "run", "trigger_id": "pending_shop_trig"}
+        ],
+        "2": [
+          {"cmd": "run", "trigger_id": "sys_outing_select_again"}
+        ]
+      }}
     ]
   },
   {
@@ -665,10 +632,16 @@
   {
     "id": "sys_shop_idle_buttons",
     "action": [
-      {"cmd": "set_var", "var": "btn_idx", "val": 5},
-      {"cmd": "set_var", "var": "btn_text", "val": "'가게 나가기'"},
-      {"cmd": "set_var", "var": "btn_trig", "val": "'sys_shop_exit_to_street'"},
-      {"cmd": "run", "trigger_id": "add_sys_button"}
+      {"cmd": "add_text_button", "x": 728, "y": 1768, "text": "'가게 나가기'"},
+      {"cmd": "wait_for_text_button"},
+      {"cmd": "switch", "var": "idx_pushed_btn", "cases": {
+        "5": [
+          {"cmd": "run", "trigger_id": "sys_shop_exit_to_street"}
+        ],
+        "-1": [
+          {"cmd": "run", "trigger_id": "sys_shop_exit_to_street"}
+        ]
+      }}
     ]
   },
   {
@@ -719,20 +692,20 @@
       {"cmd": "item_comment", "kind": "buy"},
       {"cmd": "set_var", "var": "shop_line", "val": "shop_line + '\n' + _shop_selected_spec"},
       {"cmd": "set_dialog", "name": "카리나 말포이", "mug": "shop_mug", "text": "shop_line"},
-      {"cmd": "set_var", "var": "btn_idx", "val": 1},
-      {"cmd": "set_var", "var": "btn_text", "val": "'응'"},
-      {"cmd": "set_var", "var": "btn_trig", "val": "'sys_shop_buy_yes'"},
-      {"cmd": "run", "trigger_id": "add_sys_button"},
-      {"cmd": "set_var", "var": "btn_idx", "val": 2},
-      {"cmd": "set_var", "var": "btn_text", "val": "'아니'"},
-      {"cmd": "set_var", "var": "btn_trig", "val": "'sys_shop_buy_no'"},
-      {"cmd": "run", "trigger_id": "add_sys_button"}
-    ]
-  },
-  {
-    "id": "sys_shop_buy_yes",
-    "action": [
-      {"cmd": "run_if", "condition": "_coin < _shop_selected_price", "trigger_id_true": "sys_shop_buy_lack_coin", "trigger_id_false": "sys_shop_buy_slot_chk"}
+      {"cmd": "add_text_button", "x": 372, "y": 1624, "text": "'응'"},
+      {"cmd": "add_text_button", "x": 728, "y": 1624, "text": "'아니'"},
+      {"cmd": "wait_for_text_button"},
+      {"cmd": "switch", "var": "idx_pushed_btn", "cases": {
+        "1": [
+          {"cmd": "run_if", "condition": "_coin < _shop_selected_price", "trigger_id_true": "sys_shop_buy_lack_coin", "trigger_id_false": "sys_shop_buy_slot_chk"}
+        ],
+        "2": [
+          {"cmd": "run", "trigger_id": "sys_shop_buy_no"}
+        ],
+        "-1": [
+          {"cmd": "run", "trigger_id": "sys_shop_exit_to_street"}
+        ]
+      }}
     ]
   },
   {
@@ -784,25 +757,25 @@
       {"cmd": "item_comment", "kind": "sell"},
       {"cmd": "set_var", "var": "shop_line", "val": "shop_line + '\n' + _shop_selected_spec"},
       {"cmd": "set_dialog", "name": "카리나 말포이", "mug": "shop_mug", "text": "shop_line"},
-      {"cmd": "set_var", "var": "btn_idx", "val": 1},
-      {"cmd": "set_var", "var": "btn_text", "val": "'응'"},
-      {"cmd": "set_var", "var": "btn_trig", "val": "'sys_shop_sell_yes'"},
-      {"cmd": "run", "trigger_id": "add_sys_button"},
-      {"cmd": "set_var", "var": "btn_idx", "val": 2},
-      {"cmd": "set_var", "var": "btn_text", "val": "'아니'"},
-      {"cmd": "set_var", "var": "btn_trig", "val": "'sys_shop_buy_no'"},
-      {"cmd": "run", "trigger_id": "add_sys_button"}
-    ]
-  },
-  {
-    "id": "sys_shop_sell_yes",
-    "action": [
-      {"cmd": "remove_item", "item": "_shop_selected_item"},
-      {"cmd": "run_if", "condition": "_shop_selected_item == 'prankster_hat_brooch'", "trigger_id_true": "sys_sold_peeves_brooch"},
-      {"cmd": "set_system_var", "var": "_coin", "val": "_coin + _shop_selected_price"},
-      {"cmd": "toast", "text": "귀중품을 판매했습니다!", "duration": 2},
-      {"cmd": "set_dialog", "name": "카리나 말포이", "mug": "karina_smile", "text": "제법 쏠쏠한 자금이 확보됐네. 장부에 수입으로 기입해 둬, 포터."},
-      {"cmd": "run", "trigger_id": "sys_shop_idle_buttons"}
+      {"cmd": "add_text_button", "x": 372, "y": 1624, "text": "'응'"},
+      {"cmd": "add_text_button", "x": 728, "y": 1624, "text": "'아니'"},
+      {"cmd": "wait_for_text_button"},
+      {"cmd": "switch", "var": "idx_pushed_btn", "cases": {
+        "1": [
+          {"cmd": "remove_item", "item": "_shop_selected_item"},
+          {"cmd": "run_if", "condition": "_shop_selected_item == 'prankster_hat_brooch'", "trigger_id_true": "sys_sold_peeves_brooch"},
+          {"cmd": "set_system_var", "var": "_coin", "val": "_coin + _shop_selected_price"},
+          {"cmd": "toast", "text": "귀중품을 판매했습니다!", "duration": 2},
+          {"cmd": "set_dialog", "name": "카리나 말포이", "mug": "karina_smile", "text": "제법 쏠쏠한 자금이 확보됐네. 장부에 수입으로 기입해 둬, 포터."},
+          {"cmd": "run", "trigger_id": "sys_shop_idle_buttons"}
+        ],
+        "2": [
+          {"cmd": "run", "trigger_id": "sys_shop_buy_no"}
+        ],
+        "-1": [
+          {"cmd": "run", "trigger_id": "sys_shop_exit_to_street"}
+        ]
+      }}
     ]
   },
   {
@@ -892,37 +865,54 @@
     "action": [
       {"cmd": "eval_chance", "var": "dobby_social_line", "chance": 50, "multiple": 1},
       {"cmd": "run_if", "condition": "dobby_social_line == 1", "trigger_id_true": "sys_social_greet_dobby", "trigger_id_false": "sys_social_greet_karina"},
-      {"cmd": "set_var", "var": "btn_idx", "val": 0},
-      {"cmd": "set_var", "var": "btn_text", "val": "'루시우스 본가'"},
-      {"cmd": "set_var", "var": "btn_trig", "val": "'sys_social_house'"},
-      {"cmd": "run", "trigger_id": "add_sys_button"},
-      {"cmd": "set_var", "var": "btn_idx", "val": 1},
-      {"cmd": "set_var", "var": "btn_text", "val": "'헤르미온느'"},
-      {"cmd": "set_var", "var": "btn_trig", "val": "'sys_social_hermione'"},
-      {"cmd": "run", "trigger_id": "add_sys_button"},
-      {"cmd": "set_var", "var": "btn_idx", "val": 2},
-      {"cmd": "set_var", "var": "btn_text", "val": "'스네이프 교수'"},
-      {"cmd": "set_var", "var": "btn_trig", "val": "'sys_social_snape_btn'"},
-      {"cmd": "run", "trigger_id": "add_sys_button"},
-      {"cmd": "set_var", "var": "btn_idx", "val": 3},
-      {"cmd": "set_var", "var": "btn_text", "val": "'마법부 장관'"},
-      {"cmd": "set_var", "var": "btn_trig", "val": "'sys_social_minister_btn'"},
-      {"cmd": "run", "trigger_id": "add_sys_button"},
-      {"cmd": "set_var", "var": "btn_idx", "val": 4},
-      {"cmd": "set_var", "var": "btn_text", "val": "'덤블도어 교장'"},
-      {"cmd": "set_var", "var": "btn_trig", "val": "'sys_social_dumbledore_btn'"},
-      {"cmd": "run", "trigger_id": "add_sys_button"},
-      {"cmd": "set_var", "var": "btn_idx", "val": 5},
-      {"cmd": "set_var", "var": "btn_text", "val": "'돌아가기'"},
-      {"cmd": "set_var", "var": "btn_trig", "val": "'set_idle'"},
-      {"cmd": "run", "trigger_id": "add_sys_button"}
-    ]
-  },
-  {
-    "id": "sys_social_house",
-    "action": [
-      {"cmd": "set_var", "var": "social_this_month", "val": 1},
-      {"cmd": "run_if", "condition": "fired_visit_lucius_2 != 1", "trigger_id_true": "sys_visit_malfoy_kin", "trigger_id_false": "sys_social_house_chk"}
+      {"cmd": "add_text_button", "x": 16, "y": 1624, "text": "'루시우스 본가'"},
+      {"cmd": "add_text_button", "x": 372, "y": 1624, "text": "'헤르미온느'"},
+      {"cmd": "add_text_button", "x": 728, "y": 1624, "text": "'스네이프 교수'"},
+      {"cmd": "add_text_button", "x": 16, "y": 1768, "text": "'마법부 장관'"},
+      {"cmd": "add_text_button", "x": 372, "y": 1768, "text": "'덤블도어 교장'"},
+      {"cmd": "add_text_button", "x": 728, "y": 1768, "text": "'돌아가기'"},
+      {"cmd": "wait_for_text_button"},
+      {"cmd": "switch", "var": "idx_pushed_btn", "cases": {
+        "0": [
+          {"cmd": "set_var", "var": "social_this_month", "val": 1},
+          {"cmd": "run_if", "condition": "fired_visit_lucius_2 != 1", "trigger_id_true": "sys_visit_malfoy_kin", "trigger_id_false": "sys_social_house_chk"}
+        ],
+        "1": [
+          {"cmd": "set_var", "var": "social_this_month", "val": 1},
+          {"cmd": "all_fade_out", "color": "black"},
+          {"cmd": "set_background", "background": "classroom"},
+          {"cmd": "all_fade_in", "color": "black"},
+          {"cmd": "set_dialog", "name": "헤르미온느 그레인저", "mug": "hermione_01", "text": "해리, 그리고 말포이 양? 고대 마법사 주석서를 찾고 있다면 내가 정리한 색인 목록을 빌려줄 수 있어."},
+          {"cmd": "wait_for_dialog_touch"},
+          {"cmd": "set_dialog", "name": "카리나 말포이", "mug": "karina_neutral", "text": "흥, 내용 정리가 꽤 치밀하긴 하네. 빚지는 건 싫으니까 다음번엔 내 쪽에서 희귀 문헌 노트를 공유해 주지."},
+          {"cmd": "wait_for_dialog_touch"},
+          {"cmd": "set_system_var", "var": "_mood", "val": "'smile'"},
+          {"cmd": "set_dialog", "name": "헤르미온느 그레인저", "mug": "hermione_01", "text": "후훗, 말포이 양이랑은 경쟁만 할 줄 알았는데 의외로 말이 잘 통하네? 다음엔 도서관에서 함께 고서를 뒤져 보자."},
+          {"cmd": "wait_for_dialog_touch"},
+          {"cmd": "set_var", "var": "net_school", "val": "net_school + 4"},
+          {"cmd": "set_var", "var": "eval_magic", "val": "eval_magic + 4"},
+          {"cmd": "set_var", "var": "eval_social", "val": "eval_social + 5"},
+          {"cmd": "set_system_var", "var": "_int", "val": "_int + 2"},
+          {"cmd": "set_system_var", "var": "_mor", "val": "_mor + 2"},
+          {"cmd": "set_system_var", "var": "_stress", "val": "_stress - 4"},
+          {"cmd": "show_dialog"},
+          {"cmd": "set_dialog", "name": "도비", "mug": "dobby_01", "text": "학우 교류 — 지력 +2 · 도덕 +2 · 사교 평가 +5 · 스트레스 -4 · 학교 인맥 +4"},
+          {"cmd": "wait_for_dialog_touch"},
+          {"cmd": "run", "trigger_id": "sys_outing_return"}
+        ],
+        "2": [
+          {"cmd": "run_if", "condition": "fired_visit_snape_3 == 1", "trigger_id_true": "sys_social_snape", "trigger_id_false": "sys_social_snape_btn_chk"}
+        ],
+        "3": [
+          {"cmd": "run_if", "condition": "eval_social < 180 && net_house_family < 120", "trigger_id_true": "sys_social_minister_locked", "trigger_id_false": "sys_social_minister_gate"}
+        ],
+        "4": [
+          {"cmd": "run_if", "condition": "boss_relic_south == 1 && boss_relic_east == 1 && boss_relic_north == 1 && boss_relic_west == 1", "trigger_id_true": "sys_visit_dumbledore", "trigger_id_false": "sys_social_dumbledore_chk"}
+        ],
+        "5": [
+          {"cmd": "run", "trigger_id": "set_idle"}
+        ]
+      }}
     ]
   },
   {
@@ -932,21 +922,9 @@
     ]
   },
   {
-    "id": "sys_social_snape_btn",
-    "action": [
-      {"cmd": "run_if", "condition": "fired_visit_snape_3 == 1", "trigger_id_true": "sys_social_snape", "trigger_id_false": "sys_social_snape_btn_chk"}
-    ]
-  },
-  {
     "id": "sys_social_snape_btn_chk",
     "action": [
       {"cmd": "run_if", "condition": "(fired_visit_snape_2 == 1 && fav_snape >= 90 && eval_magic >= 300) || (fired_visit_snape_2 != 1 && fired_visit_snape_1 == 1 && fav_snape >= 50) || (fired_visit_snape_1 != 1 && eval_magic >= 100)", "trigger_id_true": "sys_visit_snape", "trigger_id_false": "sys_social_snape"}
-    ]
-  },
-  {
-    "id": "sys_social_minister_btn",
-    "action": [
-      {"cmd": "run_if", "condition": "eval_social < 180 && net_house_family < 120", "trigger_id_true": "sys_social_minister_locked", "trigger_id_false": "sys_social_minister_gate"}
     ]
   },
   {
@@ -984,12 +962,6 @@
       {"cmd": "set_dialog", "name": "도비", "mug": "dobby_01", "text": "마법부 인맥 +20 / 사교 평가 +5"},
       {"cmd": "wait_for_dialog_touch"},
       {"cmd": "run", "trigger_id": "sys_outing_return"}
-    ]
-  },
-  {
-    "id": "sys_social_dumbledore_btn",
-    "action": [
-      {"cmd": "run_if", "condition": "boss_relic_south == 1 && boss_relic_east == 1 && boss_relic_north == 1 && boss_relic_west == 1", "trigger_id_true": "sys_visit_dumbledore", "trigger_id_false": "sys_social_dumbledore_chk"}
     ]
   },
   {
@@ -1037,30 +1009,35 @@
     "action": [
       {"cmd": "show_dialog"},
       {"cmd": "set_dialog", "name": "도비", "mug": "dobby_01", "text": "격식을 갖춰 공식 면담을 청할 사람을 골라 주세요! (1/2)"},
-      {"cmd": "set_var", "var": "btn_idx", "val": 0},
-      {"cmd": "set_var", "var": "btn_text", "val": "'덤블도어 교장'"},
-      {"cmd": "set_var", "var": "btn_trig", "val": "'sys_visit_dumbledore'"},
-      {"cmd": "run", "trigger_id": "add_sys_button"},
-      {"cmd": "set_var", "var": "btn_idx", "val": 1},
-      {"cmd": "set_var", "var": "btn_text", "val": "'맥고나걸 부교장'"},
-      {"cmd": "set_var", "var": "btn_trig", "val": "'sys_visit_mcgonagall'"},
-      {"cmd": "run", "trigger_id": "add_sys_button"},
-      {"cmd": "set_var", "var": "btn_idx", "val": 2},
-      {"cmd": "set_var", "var": "btn_text", "val": "'스네이프 사감'"},
-      {"cmd": "set_var", "var": "btn_trig", "val": "'sys_visit_snape'"},
-      {"cmd": "run", "trigger_id": "add_sys_button"},
-      {"cmd": "set_var", "var": "btn_idx", "val": 3},
-      {"cmd": "set_var", "var": "btn_text", "val": "'슬러그혼 교수'"},
-      {"cmd": "set_var", "var": "btn_trig", "val": "'sys_visit_slughorn'"},
-      {"cmd": "run", "trigger_id": "add_sys_button"},
-      {"cmd": "set_var", "var": "btn_idx", "val": 4},
-      {"cmd": "set_var", "var": "btn_text", "val": "'다음 목록'"},
-      {"cmd": "set_var", "var": "btn_trig", "val": "'sys_social_special_page2'"},
-      {"cmd": "run", "trigger_id": "add_sys_button"},
-      {"cmd": "set_var", "var": "btn_idx", "val": 5},
-      {"cmd": "set_var", "var": "btn_text", "val": "'이전으로'"},
-      {"cmd": "set_var", "var": "btn_trig", "val": "'sys_social_open_menu'"},
-      {"cmd": "run", "trigger_id": "add_sys_button"}
+      {"cmd": "add_text_button", "x": 16, "y": 1624, "text": "'덤블도어 교장'"},
+      {"cmd": "add_text_button", "x": 372, "y": 1624, "text": "'맥고나걸 부교장'"},
+      {"cmd": "add_text_button", "x": 728, "y": 1624, "text": "'스네이프 사감'"},
+      {"cmd": "add_text_button", "x": 16, "y": 1768, "text": "'슬러그혼 교수'"},
+      {"cmd": "add_text_button", "x": 372, "y": 1768, "text": "'다음 목록'"},
+      {"cmd": "add_text_button", "x": 728, "y": 1768, "text": "'이전으로'"},
+      {"cmd": "wait_for_text_button"},
+      {"cmd": "switch", "var": "idx_pushed_btn", "cases": {
+        "0": [
+          {"cmd": "run", "trigger_id": "sys_visit_dumbledore"}
+        ],
+        "1": [
+          {"cmd": "set_var", "var": "social_this_month", "val": 1},
+          {"cmd": "run_if", "condition": "fired_visit_mcgonagall_2 == 1", "trigger_id_true": "visit_mcgonagall_3", "trigger_id_false": "sys_visit_mcgonagall_chk2"}
+        ],
+        "2": [
+          {"cmd": "run", "trigger_id": "sys_visit_snape"}
+        ],
+        "3": [
+          {"cmd": "set_var", "var": "social_this_month", "val": 1},
+          {"cmd": "run_if", "condition": "fired_visit_slughorn_2 == 1", "trigger_id_true": "visit_slughorn_3", "trigger_id_false": "sys_visit_slughorn_chk2"}
+        ],
+        "4": [
+          {"cmd": "run", "trigger_id": "sys_social_special_page2"}
+        ],
+        "5": [
+          {"cmd": "run", "trigger_id": "sys_social_open_menu"}
+        ]
+      }}
     ]
   },
   {
@@ -1068,30 +1045,47 @@
     "action": [
       {"cmd": "show_dialog"},
       {"cmd": "set_dialog", "name": "도비", "mug": "dobby_01", "text": "학내외 유력 인사랑 가문 관계자 예방 목록이에요! (2/2)"},
-      {"cmd": "set_var", "var": "btn_idx", "val": 0},
-      {"cmd": "set_var", "var": "btn_text", "val": "'기숙사 반장·주장'"},
-      {"cmd": "set_var", "var": "btn_trig", "val": "'sys_visit_student_leaders'"},
-      {"cmd": "run", "trigger_id": "add_sys_button"},
-      {"cmd": "set_var", "var": "btn_idx", "val": 1},
-      {"cmd": "set_var", "var": "btn_text", "val": "'마법부 관료·장관'"},
-      {"cmd": "set_var", "var": "btn_trig", "val": "'sys_visit_ministry'"},
-      {"cmd": "run", "trigger_id": "add_sys_button"},
-      {"cmd": "set_var", "var": "btn_idx", "val": 2},
-      {"cmd": "set_var", "var": "btn_text", "val": "'루시우스·드레이코'"},
-      {"cmd": "set_var", "var": "btn_trig", "val": "'sys_visit_malfoy_kin'"},
-      {"cmd": "run", "trigger_id": "add_sys_button"},
-      {"cmd": "set_var", "var": "btn_idx", "val": 3},
-      {"cmd": "set_var", "var": "btn_text", "val": "'폴터가이스트 피브스'"},
-      {"cmd": "set_var", "var": "btn_trig", "val": "'sys_visit_peeves'"},
-      {"cmd": "run", "trigger_id": "add_sys_button"},
-      {"cmd": "set_var", "var": "btn_idx", "val": 4},
-      {"cmd": "set_var", "var": "btn_text", "val": "'맥고나걸 다과'"},
-      {"cmd": "set_var", "var": "btn_trig", "val": "'sys_social_mcgonagall'"},
-      {"cmd": "run", "trigger_id": "add_sys_button"},
-      {"cmd": "set_var", "var": "btn_idx", "val": 5},
-      {"cmd": "set_var", "var": "btn_text", "val": "'이전 목록'"},
-      {"cmd": "set_var", "var": "btn_trig", "val": "'sys_social_special_page1'"},
-      {"cmd": "run", "trigger_id": "add_sys_button"}
+      {"cmd": "add_text_button", "x": 16, "y": 1624, "text": "'기숙사 반장·주장'"},
+      {"cmd": "add_text_button", "x": 372, "y": 1624, "text": "'마법부 관료·장관'"},
+      {"cmd": "add_text_button", "x": 728, "y": 1624, "text": "'루시우스·드레이코'"},
+      {"cmd": "add_text_button", "x": 16, "y": 1768, "text": "'폴터가이스트 피브스'"},
+      {"cmd": "add_text_button", "x": 372, "y": 1768, "text": "'맥고나걸 다과'"},
+      {"cmd": "add_text_button", "x": 728, "y": 1768, "text": "'이전 목록'"},
+      {"cmd": "wait_for_text_button"},
+      {"cmd": "switch", "var": "idx_pushed_btn", "cases": {
+        "0": [
+          {"cmd": "set_var", "var": "social_this_month", "val": 1},
+          {"cmd": "run_if", "condition": "fired_visit_prefect_3 == 1", "trigger_id_true": "sys_visit_captain_chain", "trigger_id_false": "sys_visit_prefect_chain"}
+        ],
+        "1": [
+          {"cmd": "set_var", "var": "social_this_month", "val": 1},
+          {"cmd": "run_if", "condition": "fired_visit_official_3 == 1", "trigger_id_true": "sys_visit_minister_chain", "trigger_id_false": "sys_visit_official_chain"}
+        ],
+        "2": [
+          {"cmd": "run", "trigger_id": "sys_visit_malfoy_kin"}
+        ],
+        "3": [
+          {"cmd": "run", "trigger_id": "sys_visit_peeves"}
+        ],
+        "4": [
+          {"cmd": "set_var", "var": "social_this_month", "val": 1},
+          {"cmd": "all_fade_out", "color": "black"},
+          {"cmd": "set_background", "background": "office"},
+          {"cmd": "all_fade_in", "color": "black"},
+          {"cmd": "set_dialog", "name": "미네르바 맥고나걸", "mug": "mcgonagall_01", "text": "임시 호실 생활에 불편함은 없느냐? 두 기숙사 학생이 모범적으로 화합하는 모습이 참으로 대견하구나."},
+          {"cmd": "wait_for_dialog_touch"},
+          {"cmd": "set_var", "var": "net_faculty", "val": "net_faculty + 5"},
+          {"cmd": "set_var", "var": "fav_mcgonagall", "val": "fav_mcgonagall + 5"},
+          {"cmd": "set_system_var", "var": "_mor", "val": "_mor + 2"},
+          {"cmd": "show_dialog"},
+          {"cmd": "set_dialog", "name": "도비", "mug": "dobby_01", "text": "교수진 인맥 +5 / 도덕 +2 · 맥고나걸 교수 호감도 +5"},
+          {"cmd": "wait_for_dialog_touch"},
+          {"cmd": "run", "trigger_id": "sys_outing_return"}
+        ],
+        "5": [
+          {"cmd": "run", "trigger_id": "sys_social_special_page1"}
+        ]
+      }}
     ]
   },
   {
@@ -1105,13 +1099,6 @@
     "id": "sys_visit_dumbledore_chk2",
     "action": [
       {"cmd": "run_if", "condition": "fired_visit_dumbledore_1 == 1", "trigger_id_true": "visit_dumbledore_2", "trigger_id_false": "visit_dumbledore_1"}
-    ]
-  },
-  {
-    "id": "sys_visit_mcgonagall",
-    "action": [
-      {"cmd": "set_var", "var": "social_this_month", "val": 1},
-      {"cmd": "run_if", "condition": "fired_visit_mcgonagall_2 == 1", "trigger_id_true": "visit_mcgonagall_3", "trigger_id_false": "sys_visit_mcgonagall_chk2"}
     ]
   },
   {
@@ -1134,23 +1121,9 @@
     ]
   },
   {
-    "id": "sys_visit_slughorn",
-    "action": [
-      {"cmd": "set_var", "var": "social_this_month", "val": 1},
-      {"cmd": "run_if", "condition": "fired_visit_slughorn_2 == 1", "trigger_id_true": "visit_slughorn_3", "trigger_id_false": "sys_visit_slughorn_chk2"}
-    ]
-  },
-  {
     "id": "sys_visit_slughorn_chk2",
     "action": [
       {"cmd": "run_if", "condition": "fired_visit_slughorn_1 == 1", "trigger_id_true": "visit_slughorn_2", "trigger_id_false": "visit_slughorn_1"}
-    ]
-  },
-  {
-    "id": "sys_visit_student_leaders",
-    "action": [
-      {"cmd": "set_var", "var": "social_this_month", "val": 1},
-      {"cmd": "run_if", "condition": "fired_visit_prefect_3 == 1", "trigger_id_true": "sys_visit_captain_chain", "trigger_id_false": "sys_visit_prefect_chain"}
     ]
   },
   {
@@ -1175,13 +1148,6 @@
     "id": "sys_visit_captain_chk2",
     "action": [
       {"cmd": "run_if", "condition": "fired_visit_captain_1 == 1", "trigger_id_true": "visit_captain_2", "trigger_id_false": "visit_captain_1"}
-    ]
-  },
-  {
-    "id": "sys_visit_ministry",
-    "action": [
-      {"cmd": "set_var", "var": "social_this_month", "val": 1},
-      {"cmd": "run_if", "condition": "fired_visit_official_3 == 1", "trigger_id_true": "sys_visit_minister_chain", "trigger_id_false": "sys_visit_official_chain"}
     ]
   },
   {
@@ -1308,50 +1274,6 @@
     ]
   },
   {
-    "id": "sys_social_hermione",
-    "action": [
-      {"cmd": "set_var", "var": "social_this_month", "val": 1},
-      {"cmd": "all_fade_out", "color": "black"},
-      {"cmd": "set_background", "background": "classroom"},
-      {"cmd": "all_fade_in", "color": "black"},
-      {"cmd": "set_dialog", "name": "헤르미온느 그레인저", "mug": "hermione_01", "text": "해리, 그리고 말포이 양? 고대 마법사 주석서를 찾고 있다면 내가 정리한 색인 목록을 빌려줄 수 있어."},
-      {"cmd": "wait_for_dialog_touch"},
-      {"cmd": "set_dialog", "name": "카리나 말포이", "mug": "karina_neutral", "text": "흥, 내용 정리가 꽤 치밀하긴 하네. 빚지는 건 싫으니까 다음번엔 내 쪽에서 희귀 문헌 노트를 공유해 주지."},
-      {"cmd": "wait_for_dialog_touch"},
-      {"cmd": "set_system_var", "var": "_mood", "val": "'smile'"},
-      {"cmd": "set_dialog", "name": "헤르미온느 그레인저", "mug": "hermione_01", "text": "후훗, 말포이 양이랑은 경쟁만 할 줄 알았는데 의외로 말이 잘 통하네? 다음엔 도서관에서 함께 고서를 뒤져 보자."},
-      {"cmd": "wait_for_dialog_touch"},
-      {"cmd": "set_var", "var": "net_school", "val": "net_school + 4"},
-      {"cmd": "set_var", "var": "eval_magic", "val": "eval_magic + 4"},
-      {"cmd": "set_var", "var": "eval_social", "val": "eval_social + 5"},
-      {"cmd": "set_system_var", "var": "_int", "val": "_int + 2"},
-      {"cmd": "set_system_var", "var": "_mor", "val": "_mor + 2"},
-      {"cmd": "set_system_var", "var": "_stress", "val": "_stress - 4"},
-      {"cmd": "show_dialog"},
-      {"cmd": "set_dialog", "name": "도비", "mug": "dobby_01", "text": "학우 교류 — 지력 +2 · 도덕 +2 · 사교 평가 +5 · 스트레스 -4 · 학교 인맥 +4"},
-      {"cmd": "wait_for_dialog_touch"},
-      {"cmd": "run", "trigger_id": "sys_outing_return"}
-    ]
-  },
-  {
-    "id": "sys_social_mcgonagall",
-    "action": [
-      {"cmd": "set_var", "var": "social_this_month", "val": 1},
-      {"cmd": "all_fade_out", "color": "black"},
-      {"cmd": "set_background", "background": "office"},
-      {"cmd": "all_fade_in", "color": "black"},
-      {"cmd": "set_dialog", "name": "미네르바 맥고나걸", "mug": "mcgonagall_01", "text": "임시 호실 생활에 불편함은 없느냐? 두 기숙사 학생이 모범적으로 화합하는 모습이 참으로 대견하구나."},
-      {"cmd": "wait_for_dialog_touch"},
-      {"cmd": "set_var", "var": "net_faculty", "val": "net_faculty + 5"},
-      {"cmd": "set_var", "var": "fav_mcgonagall", "val": "fav_mcgonagall + 5"},
-      {"cmd": "set_system_var", "var": "_mor", "val": "_mor + 2"},
-      {"cmd": "show_dialog"},
-      {"cmd": "set_dialog", "name": "도비", "mug": "dobby_01", "text": "교수진 인맥 +5 / 도덕 +2 · 맥고나걸 교수 호감도 +5"},
-      {"cmd": "wait_for_dialog_touch"},
-      {"cmd": "run", "trigger_id": "sys_outing_return"}
-    ]
-  },
-  {
     "id": "ui_schedule",
     "action": [
       {"cmd": "hide_control"},
@@ -1401,18 +1323,24 @@
     "action": [
       {"cmd": "show_dialog"},
       {"cmd": "run_if", "condition": "_sched_selected_term == 1", "trigger_id_true": "sys_sched_ask_term1", "trigger_id_false": "sys_sched_ask_term23"},
-      {"cmd": "set_var", "var": "btn_idx", "val": 0},
-      {"cmd": "set_var", "var": "btn_text", "val": "'수업'"},
-      {"cmd": "set_var", "var": "btn_trig", "val": "'sys_sched_cat_class'"},
-      {"cmd": "run", "trigger_id": "add_sys_button"},
-      {"cmd": "set_var", "var": "btn_idx", "val": 1},
-      {"cmd": "set_var", "var": "btn_text", "val": "'일'"},
-      {"cmd": "set_var", "var": "btn_trig", "val": "'sys_sched_cat_work'"},
-      {"cmd": "run", "trigger_id": "add_sys_button"},
-      {"cmd": "set_var", "var": "btn_idx", "val": 2},
-      {"cmd": "set_var", "var": "btn_text", "val": "'기타'"},
-      {"cmd": "set_var", "var": "btn_trig", "val": "'sys_sched_cat_etc'"},
-      {"cmd": "run", "trigger_id": "add_sys_button"}
+      {"cmd": "add_text_button", "x": 16, "y": 1624, "text": "'수업'"},
+      {"cmd": "add_text_button", "x": 372, "y": 1624, "text": "'일'"},
+      {"cmd": "add_text_button", "x": 728, "y": 1624, "text": "'기타'"},
+      {"cmd": "wait_for_text_button"},
+      {"cmd": "switch", "var": "idx_pushed_btn", "cases": {
+        "0": [
+          {"cmd": "run", "trigger_id": "sys_sched_cat_class"}
+        ],
+        "1": [
+          {"cmd": "run", "trigger_id": "sys_sched_cat_work"}
+        ],
+        "2": [
+          {"cmd": "run", "trigger_id": "sys_sched_cat_etc"}
+        ],
+        "-1": [
+          {"cmd": "run", "trigger_id": "set_idle"}
+        ]
+      }}
     ]
   },
   {
@@ -1443,112 +1371,136 @@
     "id": "sys_sched_cat_etc",
     "action": [
       {"cmd": "set_dialog", "name": "도비", "mug": "dobby_01", "text": "그 밖의 일정은 무엇으로 할까요?"},
-      {"cmd": "set_var", "var": "btn_idx", "val": 0},
-      {"cmd": "set_var", "var": "btn_text", "val": "'휴식'"},
-      {"cmd": "set_var", "var": "btn_trig", "val": "'sys_pick_vac_rest'"},
-      {"cmd": "run", "trigger_id": "add_sys_button"},
-      {"cmd": "set_var", "var": "btn_idx", "val": 1},
-      {"cmd": "set_var", "var": "btn_text", "val": "'모험'"},
-      {"cmd": "set_var", "var": "btn_trig", "val": "'sys_sched_cat_adventure'"},
-      {"cmd": "run", "trigger_id": "add_sys_button"},
-      {"cmd": "set_var", "var": "btn_idx", "val": 2},
-      {"cmd": "set_var", "var": "btn_text", "val": "'퀴디치'"},
-      {"cmd": "set_var", "var": "btn_trig", "val": "'sys_sched_cat_quidditch'"},
-      {"cmd": "run", "trigger_id": "add_sys_button"},
-      {"cmd": "set_var", "var": "btn_idx", "val": 5},
-      {"cmd": "set_var", "var": "btn_text", "val": "'뒤로'"},
-      {"cmd": "set_var", "var": "btn_trig", "val": "'sys_sched_on_term_click'"},
-      {"cmd": "run", "trigger_id": "add_sys_button"}
+      {"cmd": "add_text_button", "x": 16, "y": 1624, "text": "'휴식'"},
+      {"cmd": "add_text_button", "x": 372, "y": 1624, "text": "'모험'"},
+      {"cmd": "add_text_button", "x": 728, "y": 1624, "text": "'퀴디치'"},
+      {"cmd": "add_text_button", "x": 728, "y": 1768, "text": "'뒤로'"},
+      {"cmd": "wait_for_text_button"},
+      {"cmd": "switch", "var": "idx_pushed_btn", "cases": {
+        "0": [
+          {"cmd": "run", "trigger_id": "sys_pick_vac_rest"}
+        ],
+        "1": [
+          {"cmd": "run", "trigger_id": "sys_sched_cat_adventure"}
+        ],
+        "2": [
+          {"cmd": "run", "trigger_id": "sys_sched_cat_quidditch"}
+        ],
+        "5": [
+          {"cmd": "run", "trigger_id": "sys_sched_on_term_click"}
+        ],
+        "-1": [
+          {"cmd": "run", "trigger_id": "set_idle"}
+        ]
+      }}
     ]
   },
   {
     "id": "sys_sched_cat_class",
     "action": [
       {"cmd": "set_dialog", "name": "도비", "mug": "dobby_01", "text": "어떤 과목 수업을 들을까요?"},
-      {"cmd": "set_var", "var": "btn_idx", "val": 0},
-      {"cmd": "set_var", "var": "btn_text", "val": "'마법학'"},
-      {"cmd": "set_var", "var": "btn_trig", "val": "'sys_pick_class_magic'"},
-      {"cmd": "run", "trigger_id": "add_sys_button"},
-      {"cmd": "set_var", "var": "btn_idx", "val": 1},
-      {"cmd": "set_var", "var": "btn_text", "val": "'변신술'"},
-      {"cmd": "set_var", "var": "btn_trig", "val": "'sys_pick_class_trans'"},
-      {"cmd": "run", "trigger_id": "add_sys_button"},
-      {"cmd": "set_var", "var": "btn_idx", "val": 2},
-      {"cmd": "set_var", "var": "btn_text", "val": "'마법약'"},
-      {"cmd": "set_var", "var": "btn_trig", "val": "'sys_pick_class_potion'"},
-      {"cmd": "run", "trigger_id": "add_sys_button"},
-      {"cmd": "set_var", "var": "btn_idx", "val": 3},
-      {"cmd": "set_var", "var": "btn_text", "val": "'비행술'"},
-      {"cmd": "set_var", "var": "btn_trig", "val": "'sys_pick_class_flying'"},
-      {"cmd": "run", "trigger_id": "add_sys_button"},
-      {"cmd": "set_var", "var": "btn_idx", "val": 4},
-      {"cmd": "set_var", "var": "btn_text", "val": "'제왕예절'"},
-      {"cmd": "set_var", "var": "btn_trig", "val": "'sys_pick_class_manner'"},
-      {"cmd": "run", "trigger_id": "add_sys_button"},
-      {"cmd": "set_var", "var": "btn_idx", "val": 5},
-      {"cmd": "set_var", "var": "btn_text", "val": "'뒤로'"},
-      {"cmd": "set_var", "var": "btn_trig", "val": "'sys_sched_on_term_click'"},
-      {"cmd": "run", "trigger_id": "add_sys_button"}
+      {"cmd": "add_text_button", "x": 16, "y": 1624, "text": "'마법학'"},
+      {"cmd": "add_text_button", "x": 372, "y": 1624, "text": "'변신술'"},
+      {"cmd": "add_text_button", "x": 728, "y": 1624, "text": "'마법약'"},
+      {"cmd": "add_text_button", "x": 16, "y": 1768, "text": "'비행술'"},
+      {"cmd": "add_text_button", "x": 372, "y": 1768, "text": "'제왕예절'"},
+      {"cmd": "add_text_button", "x": 728, "y": 1768, "text": "'뒤로'"},
+      {"cmd": "wait_for_text_button"},
+      {"cmd": "switch", "var": "idx_pushed_btn", "cases": {
+        "0": [
+          {"cmd": "run", "trigger_id": "sys_pick_class_magic"}
+        ],
+        "1": [
+          {"cmd": "run", "trigger_id": "sys_pick_class_trans"}
+        ],
+        "2": [
+          {"cmd": "run", "trigger_id": "sys_pick_class_potion"}
+        ],
+        "3": [
+          {"cmd": "run", "trigger_id": "sys_pick_class_flying"}
+        ],
+        "4": [
+          {"cmd": "run", "trigger_id": "sys_pick_class_manner"}
+        ],
+        "5": [
+          {"cmd": "run", "trigger_id": "sys_sched_on_term_click"}
+        ],
+        "-1": [
+          {"cmd": "run", "trigger_id": "set_idle"}
+        ]
+      }}
     ]
   },
   {
     "id": "sys_sched_cat_work",
     "action": [
       {"cmd": "set_dialog", "name": "도비", "mug": "dobby_01", "text": "어떤 실무와 근로 활동을 맡길까요?"},
-      {"cmd": "set_var", "var": "btn_idx", "val": 0},
-      {"cmd": "set_var", "var": "btn_text", "val": "'서기실 실무'"},
-      {"cmd": "set_var", "var": "btn_trig", "val": "'sys_pick_work_clerk'"},
-      {"cmd": "run", "trigger_id": "add_sys_button"},
-      {"cmd": "set_var", "var": "btn_idx", "val": 1},
-      {"cmd": "set_var", "var": "btn_text", "val": "'도서관 정리'"},
-      {"cmd": "set_var", "var": "btn_trig", "val": "'sys_pick_work_library'"},
-      {"cmd": "run", "trigger_id": "add_sys_button"},
-      {"cmd": "set_var", "var": "btn_idx", "val": 2},
-      {"cmd": "set_var", "var": "btn_text", "val": "'온실 약초관리'"},
-      {"cmd": "set_var", "var": "btn_trig", "val": "'sys_pick_work_herb'"},
-      {"cmd": "run", "trigger_id": "add_sys_button"},
-      {"cmd": "set_var", "var": "btn_idx", "val": 3},
-      {"cmd": "set_var", "var": "btn_text", "val": "'연금술 조수'"},
-      {"cmd": "set_var", "var": "btn_trig", "val": "'sys_pick_work_potion'"},
-      {"cmd": "run", "trigger_id": "add_sys_button"},
-      {"cmd": "set_var", "var": "btn_idx", "val": 4},
-      {"cmd": "set_var", "var": "btn_text", "val": "'녹턴앨리 술집'"},
-      {"cmd": "set_var", "var": "btn_trig", "val": "'sys_pick_work_bar'"},
-      {"cmd": "run", "trigger_id": "add_sys_button"},
-      {"cmd": "set_var", "var": "btn_idx", "val": 5},
-      {"cmd": "set_var", "var": "btn_text", "val": "'뒤로'"},
-      {"cmd": "set_var", "var": "btn_trig", "val": "'sys_sched_on_term_click'"},
-      {"cmd": "run", "trigger_id": "add_sys_button"}
+      {"cmd": "add_text_button", "x": 16, "y": 1624, "text": "'서기실 실무'"},
+      {"cmd": "add_text_button", "x": 372, "y": 1624, "text": "'도서관 정리'"},
+      {"cmd": "add_text_button", "x": 728, "y": 1624, "text": "'온실 약초관리'"},
+      {"cmd": "add_text_button", "x": 16, "y": 1768, "text": "'연금술 조수'"},
+      {"cmd": "add_text_button", "x": 372, "y": 1768, "text": "'녹턴앨리 술집'"},
+      {"cmd": "add_text_button", "x": 728, "y": 1768, "text": "'뒤로'"},
+      {"cmd": "wait_for_text_button"},
+      {"cmd": "switch", "var": "idx_pushed_btn", "cases": {
+        "0": [
+          {"cmd": "run", "trigger_id": "sys_pick_work_clerk"}
+        ],
+        "1": [
+          {"cmd": "run", "trigger_id": "sys_pick_work_library"}
+        ],
+        "2": [
+          {"cmd": "run", "trigger_id": "sys_pick_work_herb"}
+        ],
+        "3": [
+          {"cmd": "run", "trigger_id": "sys_pick_work_potion"}
+        ],
+        "4": [
+          {"cmd": "run", "trigger_id": "sys_pick_work_bar"}
+        ],
+        "5": [
+          {"cmd": "run", "trigger_id": "sys_sched_on_term_click"}
+        ],
+        "-1": [
+          {"cmd": "run", "trigger_id": "set_idle"}
+        ]
+      }}
     ]
   },
   {
     "id": "sys_sched_cat_adventure",
     "action": [
       {"cmd": "set_dialog", "name": "도비", "mug": "dobby_01", "text": "어느 모험 지역으로 향하시겠어요? 고른 지역은 보스까지 한 번에 돌파하게 돼요!"},
-      {"cmd": "set_var", "var": "btn_idx", "val": 0},
-      {"cmd": "set_var", "var": "btn_text", "val": "'달빛 초원'"},
-      {"cmd": "set_var", "var": "btn_trig", "val": "'sys_pick_adv_south'"},
-      {"cmd": "run", "trigger_id": "add_sys_button"},
-      {"cmd": "set_var", "var": "btn_idx", "val": 1},
-      {"cmd": "set_var", "var": "btn_text", "val": "'금지된 숲'"},
-      {"cmd": "set_var", "var": "btn_trig", "val": "'sys_pick_adv_east'"},
-      {"cmd": "run", "trigger_id": "add_sys_button"},
-      {"cmd": "set_var", "var": "btn_idx", "val": 2},
-      {"cmd": "set_var", "var": "btn_text", "val": "'호그와트 금역'"},
-      {"cmd": "set_var", "var": "btn_trig", "val": "'sys_pick_adv_north'"},
-      {"cmd": "run", "trigger_id": "add_sys_button"},
-      {"cmd": "set_var", "var": "btn_idx", "val": 3},
-      {"cmd": "set_var", "var": "btn_text", "val": "'심연의 폐허'"},
-      {"cmd": "set_var", "var": "btn_trig", "val": "'sys_pick_adv_west'"},
-      {"cmd": "run", "trigger_id": "add_sys_button"},
-      {"cmd": "set_var", "var": "btn_idx", "val": 4},
-      {"cmd": "set_var", "var": "btn_text", "val": "'녹턴앨리 투기장'"},
-      {"cmd": "set_var", "var": "btn_trig", "val": "'sys_pick_adv_arena'"},
-      {"cmd": "run", "trigger_id": "add_sys_button"},
-      {"cmd": "set_var", "var": "btn_idx", "val": 5},
-      {"cmd": "set_var", "var": "btn_text", "val": "'뒤로'"},
-      {"cmd": "set_var", "var": "btn_trig", "val": "'sys_sched_on_term_click'"},
-      {"cmd": "run", "trigger_id": "add_sys_button"}
+      {"cmd": "add_text_button", "x": 16, "y": 1624, "text": "'달빛 초원'"},
+      {"cmd": "add_text_button", "x": 372, "y": 1624, "text": "'금지된 숲'"},
+      {"cmd": "add_text_button", "x": 728, "y": 1624, "text": "'호그와트 금역'"},
+      {"cmd": "add_text_button", "x": 16, "y": 1768, "text": "'심연의 폐허'"},
+      {"cmd": "add_text_button", "x": 372, "y": 1768, "text": "'녹턴앨리 투기장'"},
+      {"cmd": "add_text_button", "x": 728, "y": 1768, "text": "'뒤로'"},
+      {"cmd": "wait_for_text_button"},
+      {"cmd": "switch", "var": "idx_pushed_btn", "cases": {
+        "0": [
+          {"cmd": "run", "trigger_id": "sys_pick_adv_south"}
+        ],
+        "1": [
+          {"cmd": "run", "trigger_id": "sys_pick_adv_east"}
+        ],
+        "2": [
+          {"cmd": "run", "trigger_id": "sys_pick_adv_north"}
+        ],
+        "3": [
+          {"cmd": "run", "trigger_id": "sys_pick_adv_west"}
+        ],
+        "4": [
+          {"cmd": "run", "trigger_id": "sys_pick_adv_arena"}
+        ],
+        "5": [
+          {"cmd": "run", "trigger_id": "sys_sched_on_term_click"}
+        ],
+        "-1": [
+          {"cmd": "run", "trigger_id": "set_idle"}
+        ]
+      }}
     ]
   },
   {
@@ -1560,14 +1512,20 @@
       {"cmd": "set_var", "var": "sel_heavy", "val": 1},
       {"cmd": "set_dialog", "name": "도비", "mug": "dobby_01", "text": "마법학 수업 브리핑이에요. 지능이 높을수록 주문이 안정돼요. 성공하면 마법 +1, 두 번 성공할 때마다 지능이 더 올라요. 실패하면 스트레스가 올라요."},
       {"cmd": "show_dialog"},
-      {"cmd": "set_var", "var": "btn_idx", "val": 2},
-      {"cmd": "set_var", "var": "btn_text", "val": "'이 활동으로'"},
-      {"cmd": "set_var", "var": "btn_trig", "val": "'sys_sched_assign_selected'"},
-      {"cmd": "run", "trigger_id": "add_sys_button"},
-      {"cmd": "set_var", "var": "btn_idx", "val": 5},
-      {"cmd": "set_var", "var": "btn_text", "val": "'뒤로'"},
-      {"cmd": "set_var", "var": "btn_trig", "val": "'sys_sched_cat_class'"},
-      {"cmd": "run", "trigger_id": "add_sys_button"}
+      {"cmd": "add_text_button", "x": 728, "y": 1624, "text": "'이 활동으로'"},
+      {"cmd": "add_text_button", "x": 728, "y": 1768, "text": "'뒤로'"},
+      {"cmd": "wait_for_text_button"},
+      {"cmd": "switch", "var": "idx_pushed_btn", "cases": {
+        "2": [
+          {"cmd": "run", "trigger_id": "sys_sched_assign_selected"}
+        ],
+        "5": [
+          {"cmd": "run", "trigger_id": "sys_sched_cat_class"}
+        ],
+        "-1": [
+          {"cmd": "run", "trigger_id": "set_idle"}
+        ]
+      }}
     ]
   },
   {
@@ -1579,14 +1537,20 @@
       {"cmd": "set_var", "var": "sel_heavy", "val": 1},
       {"cmd": "set_dialog", "name": "도비", "mug": "dobby_01", "text": "변신술 수업 브리핑이에요. 지능이 필요해요. 성공하면 지능 +1, 두 번 성공할 때마다 카리스마가 더 올라요. 실패하면 스트레스가 쌓여요."},
       {"cmd": "show_dialog"},
-      {"cmd": "set_var", "var": "btn_idx", "val": 2},
-      {"cmd": "set_var", "var": "btn_text", "val": "'이 활동으로'"},
-      {"cmd": "set_var", "var": "btn_trig", "val": "'sys_sched_assign_selected'"},
-      {"cmd": "run", "trigger_id": "add_sys_button"},
-      {"cmd": "set_var", "var": "btn_idx", "val": 5},
-      {"cmd": "set_var", "var": "btn_text", "val": "'뒤로'"},
-      {"cmd": "set_var", "var": "btn_trig", "val": "'sys_sched_cat_class'"},
-      {"cmd": "run", "trigger_id": "add_sys_button"}
+      {"cmd": "add_text_button", "x": 728, "y": 1624, "text": "'이 활동으로'"},
+      {"cmd": "add_text_button", "x": 728, "y": 1768, "text": "'뒤로'"},
+      {"cmd": "wait_for_text_button"},
+      {"cmd": "switch", "var": "idx_pushed_btn", "cases": {
+        "2": [
+          {"cmd": "run", "trigger_id": "sys_sched_assign_selected"}
+        ],
+        "5": [
+          {"cmd": "run", "trigger_id": "sys_sched_cat_class"}
+        ],
+        "-1": [
+          {"cmd": "run", "trigger_id": "set_idle"}
+        ]
+      }}
     ]
   },
   {
@@ -1598,14 +1562,20 @@
       {"cmd": "set_var", "var": "sel_heavy", "val": 1},
       {"cmd": "set_dialog", "name": "도비", "mug": "dobby_01", "text": "마법약 수업 브리핑이에요. 마법과 지능이 필요해요. 성공하면 지능 +1, 두 번 성공할 때마다 마법이 더 올라요. 실패하면 스트레스가 올라요."},
       {"cmd": "show_dialog"},
-      {"cmd": "set_var", "var": "btn_idx", "val": 2},
-      {"cmd": "set_var", "var": "btn_text", "val": "'이 활동으로'"},
-      {"cmd": "set_var", "var": "btn_trig", "val": "'sys_sched_assign_selected'"},
-      {"cmd": "run", "trigger_id": "add_sys_button"},
-      {"cmd": "set_var", "var": "btn_idx", "val": 5},
-      {"cmd": "set_var", "var": "btn_text", "val": "'뒤로'"},
-      {"cmd": "set_var", "var": "btn_trig", "val": "'sys_sched_cat_class'"},
-      {"cmd": "run", "trigger_id": "add_sys_button"}
+      {"cmd": "add_text_button", "x": 728, "y": 1624, "text": "'이 활동으로'"},
+      {"cmd": "add_text_button", "x": 728, "y": 1768, "text": "'뒤로'"},
+      {"cmd": "wait_for_text_button"},
+      {"cmd": "switch", "var": "idx_pushed_btn", "cases": {
+        "2": [
+          {"cmd": "run", "trigger_id": "sys_sched_assign_selected"}
+        ],
+        "5": [
+          {"cmd": "run", "trigger_id": "sys_sched_cat_class"}
+        ],
+        "-1": [
+          {"cmd": "run", "trigger_id": "set_idle"}
+        ]
+      }}
     ]
   },
   {
@@ -1617,14 +1587,20 @@
       {"cmd": "set_var", "var": "sel_heavy", "val": 1},
       {"cmd": "set_dialog", "name": "도비", "mug": "dobby_01", "text": "비행술 훈련 브리핑이에요. 체력이 필요해요. 성공하면 체력 +1, 두 번 성공할 때마다 카리스마가 더 올라요. 실패하면 스트레스가 크게 올라요."},
       {"cmd": "show_dialog"},
-      {"cmd": "set_var", "var": "btn_idx", "val": 2},
-      {"cmd": "set_var", "var": "btn_text", "val": "'이 활동으로'"},
-      {"cmd": "set_var", "var": "btn_trig", "val": "'sys_sched_assign_selected'"},
-      {"cmd": "run", "trigger_id": "add_sys_button"},
-      {"cmd": "set_var", "var": "btn_idx", "val": 5},
-      {"cmd": "set_var", "var": "btn_text", "val": "'뒤로'"},
-      {"cmd": "set_var", "var": "btn_trig", "val": "'sys_sched_cat_class'"},
-      {"cmd": "run", "trigger_id": "add_sys_button"}
+      {"cmd": "add_text_button", "x": 728, "y": 1624, "text": "'이 활동으로'"},
+      {"cmd": "add_text_button", "x": 728, "y": 1768, "text": "'뒤로'"},
+      {"cmd": "wait_for_text_button"},
+      {"cmd": "switch", "var": "idx_pushed_btn", "cases": {
+        "2": [
+          {"cmd": "run", "trigger_id": "sys_sched_assign_selected"}
+        ],
+        "5": [
+          {"cmd": "run", "trigger_id": "sys_sched_cat_class"}
+        ],
+        "-1": [
+          {"cmd": "run", "trigger_id": "set_idle"}
+        ]
+      }}
     ]
   },
   {
@@ -1636,14 +1612,20 @@
       {"cmd": "set_var", "var": "sel_heavy", "val": 1},
       {"cmd": "set_dialog", "name": "도비", "mug": "dobby_01", "text": "제왕예절 교육 브리핑이에요. 카리스마가 필요해요. 성공하면 카리스마 +1, 두 번 성공할 때마다 매력이 더 올라요. 실패하면 스트레스가 올라요."},
       {"cmd": "show_dialog"},
-      {"cmd": "set_var", "var": "btn_idx", "val": 2},
-      {"cmd": "set_var", "var": "btn_text", "val": "'이 활동으로'"},
-      {"cmd": "set_var", "var": "btn_trig", "val": "'sys_sched_assign_selected'"},
-      {"cmd": "run", "trigger_id": "add_sys_button"},
-      {"cmd": "set_var", "var": "btn_idx", "val": 5},
-      {"cmd": "set_var", "var": "btn_text", "val": "'뒤로'"},
-      {"cmd": "set_var", "var": "btn_trig", "val": "'sys_sched_cat_class'"},
-      {"cmd": "run", "trigger_id": "add_sys_button"}
+      {"cmd": "add_text_button", "x": 728, "y": 1624, "text": "'이 활동으로'"},
+      {"cmd": "add_text_button", "x": 728, "y": 1768, "text": "'뒤로'"},
+      {"cmd": "wait_for_text_button"},
+      {"cmd": "switch", "var": "idx_pushed_btn", "cases": {
+        "2": [
+          {"cmd": "run", "trigger_id": "sys_sched_assign_selected"}
+        ],
+        "5": [
+          {"cmd": "run", "trigger_id": "sys_sched_cat_class"}
+        ],
+        "-1": [
+          {"cmd": "run", "trigger_id": "set_idle"}
+        ]
+      }}
     ]
   },
   {
@@ -1655,14 +1637,20 @@
       {"cmd": "set_var", "var": "sel_heavy", "val": 1},
       {"cmd": "set_dialog", "name": "도비", "mug": "dobby_01", "text": "서기실 실무 브리핑이에요. 지능이 필요해요. 성공하면 25 G, 실패해도 8 G를 받아요. 세 번 성공할 때마다 지능과 도덕성 보너스가 붙어요."},
       {"cmd": "show_dialog"},
-      {"cmd": "set_var", "var": "btn_idx", "val": 2},
-      {"cmd": "set_var", "var": "btn_text", "val": "'이 활동으로'"},
-      {"cmd": "set_var", "var": "btn_trig", "val": "'sys_sched_assign_selected'"},
-      {"cmd": "run", "trigger_id": "add_sys_button"},
-      {"cmd": "set_var", "var": "btn_idx", "val": 5},
-      {"cmd": "set_var", "var": "btn_text", "val": "'뒤로'"},
-      {"cmd": "set_var", "var": "btn_trig", "val": "'sys_sched_cat_work'"},
-      {"cmd": "run", "trigger_id": "add_sys_button"}
+      {"cmd": "add_text_button", "x": 728, "y": 1624, "text": "'이 활동으로'"},
+      {"cmd": "add_text_button", "x": 728, "y": 1768, "text": "'뒤로'"},
+      {"cmd": "wait_for_text_button"},
+      {"cmd": "switch", "var": "idx_pushed_btn", "cases": {
+        "2": [
+          {"cmd": "run", "trigger_id": "sys_sched_assign_selected"}
+        ],
+        "5": [
+          {"cmd": "run", "trigger_id": "sys_sched_cat_work"}
+        ],
+        "-1": [
+          {"cmd": "run", "trigger_id": "set_idle"}
+        ]
+      }}
     ]
   },
   {
@@ -1674,14 +1662,20 @@
       {"cmd": "set_var", "var": "sel_heavy", "val": 1},
       {"cmd": "set_dialog", "name": "도비", "mug": "dobby_01", "text": "도서관 정리 브리핑이에요. 지능이 필요해요. 성공하면 22 G, 실패하면 5 G를 받아요. 세 번 성공할 때마다 지능 보너스가 붙어요."},
       {"cmd": "show_dialog"},
-      {"cmd": "set_var", "var": "btn_idx", "val": 2},
-      {"cmd": "set_var", "var": "btn_text", "val": "'이 활동으로'"},
-      {"cmd": "set_var", "var": "btn_trig", "val": "'sys_sched_assign_selected'"},
-      {"cmd": "run", "trigger_id": "add_sys_button"},
-      {"cmd": "set_var", "var": "btn_idx", "val": 5},
-      {"cmd": "set_var", "var": "btn_text", "val": "'뒤로'"},
-      {"cmd": "set_var", "var": "btn_trig", "val": "'sys_sched_cat_work'"},
-      {"cmd": "run", "trigger_id": "add_sys_button"}
+      {"cmd": "add_text_button", "x": 728, "y": 1624, "text": "'이 활동으로'"},
+      {"cmd": "add_text_button", "x": 728, "y": 1768, "text": "'뒤로'"},
+      {"cmd": "wait_for_text_button"},
+      {"cmd": "switch", "var": "idx_pushed_btn", "cases": {
+        "2": [
+          {"cmd": "run", "trigger_id": "sys_sched_assign_selected"}
+        ],
+        "5": [
+          {"cmd": "run", "trigger_id": "sys_sched_cat_work"}
+        ],
+        "-1": [
+          {"cmd": "run", "trigger_id": "set_idle"}
+        ]
+      }}
     ]
   },
   {
@@ -1693,14 +1687,20 @@
       {"cmd": "set_var", "var": "sel_heavy", "val": 1},
       {"cmd": "set_dialog", "name": "도비", "mug": "dobby_01", "text": "온실 약초관리 브리핑이에요. 체력이 필요해요. 성공하면 28 G, 실패하면 7 G를 받아요. 세 번 성공할 때마다 체력과 도덕성 보너스가 붙어요."},
       {"cmd": "show_dialog"},
-      {"cmd": "set_var", "var": "btn_idx", "val": 2},
-      {"cmd": "set_var", "var": "btn_text", "val": "'이 활동으로'"},
-      {"cmd": "set_var", "var": "btn_trig", "val": "'sys_sched_assign_selected'"},
-      {"cmd": "run", "trigger_id": "add_sys_button"},
-      {"cmd": "set_var", "var": "btn_idx", "val": 5},
-      {"cmd": "set_var", "var": "btn_text", "val": "'뒤로'"},
-      {"cmd": "set_var", "var": "btn_trig", "val": "'sys_sched_cat_work'"},
-      {"cmd": "run", "trigger_id": "add_sys_button"}
+      {"cmd": "add_text_button", "x": 728, "y": 1624, "text": "'이 활동으로'"},
+      {"cmd": "add_text_button", "x": 728, "y": 1768, "text": "'뒤로'"},
+      {"cmd": "wait_for_text_button"},
+      {"cmd": "switch", "var": "idx_pushed_btn", "cases": {
+        "2": [
+          {"cmd": "run", "trigger_id": "sys_sched_assign_selected"}
+        ],
+        "5": [
+          {"cmd": "run", "trigger_id": "sys_sched_cat_work"}
+        ],
+        "-1": [
+          {"cmd": "run", "trigger_id": "set_idle"}
+        ]
+      }}
     ]
   },
   {
@@ -1712,14 +1712,20 @@
       {"cmd": "set_var", "var": "sel_heavy", "val": 1},
       {"cmd": "set_dialog", "name": "도비", "mug": "dobby_01", "text": "연금술 조수 브리핑이에요. 마법이 필요해요. 성공하면 40 G, 실패하면 5 G를 받아요. 세 번 성공할 때마다 마법 보너스가 붙어요."},
       {"cmd": "show_dialog"},
-      {"cmd": "set_var", "var": "btn_idx", "val": 2},
-      {"cmd": "set_var", "var": "btn_text", "val": "'이 활동으로'"},
-      {"cmd": "set_var", "var": "btn_trig", "val": "'sys_sched_assign_selected'"},
-      {"cmd": "run", "trigger_id": "add_sys_button"},
-      {"cmd": "set_var", "var": "btn_idx", "val": 5},
-      {"cmd": "set_var", "var": "btn_text", "val": "'뒤로'"},
-      {"cmd": "set_var", "var": "btn_trig", "val": "'sys_sched_cat_work'"},
-      {"cmd": "run", "trigger_id": "add_sys_button"}
+      {"cmd": "add_text_button", "x": 728, "y": 1624, "text": "'이 활동으로'"},
+      {"cmd": "add_text_button", "x": 728, "y": 1768, "text": "'뒤로'"},
+      {"cmd": "wait_for_text_button"},
+      {"cmd": "switch", "var": "idx_pushed_btn", "cases": {
+        "2": [
+          {"cmd": "run", "trigger_id": "sys_sched_assign_selected"}
+        ],
+        "5": [
+          {"cmd": "run", "trigger_id": "sys_sched_cat_work"}
+        ],
+        "-1": [
+          {"cmd": "run", "trigger_id": "set_idle"}
+        ]
+      }}
     ]
   },
   {
@@ -1740,14 +1746,20 @@
       {"cmd": "set_var", "var": "sel_heavy", "val": 1},
       {"cmd": "set_dialog", "name": "도비", "mug": "dobby_01", "text": "녹턴앨리 술집 바텐더 브리핑이에요. 매력이 성공을 좌우해요. 성공하면 팁 포함 100 G, 실패해도 20 G를 받아요. 피로는 적게 쌓여도 스트레스가 늘고 도덕성이 깎여요. 세 번 성공할 때마다 매력과 카리스마 보너스가 붙어요."},
       {"cmd": "show_dialog"},
-      {"cmd": "set_var", "var": "btn_idx", "val": 2},
-      {"cmd": "set_var", "var": "btn_text", "val": "'이 활동으로'"},
-      {"cmd": "set_var", "var": "btn_trig", "val": "'sys_sched_assign_selected'"},
-      {"cmd": "run", "trigger_id": "add_sys_button"},
-      {"cmd": "set_var", "var": "btn_idx", "val": 5},
-      {"cmd": "set_var", "var": "btn_text", "val": "'뒤로'"},
-      {"cmd": "set_var", "var": "btn_trig", "val": "'sys_sched_cat_work'"},
-      {"cmd": "run", "trigger_id": "add_sys_button"}
+      {"cmd": "add_text_button", "x": 728, "y": 1624, "text": "'이 활동으로'"},
+      {"cmd": "add_text_button", "x": 728, "y": 1768, "text": "'뒤로'"},
+      {"cmd": "wait_for_text_button"},
+      {"cmd": "switch", "var": "idx_pushed_btn", "cases": {
+        "2": [
+          {"cmd": "run", "trigger_id": "sys_sched_assign_selected"}
+        ],
+        "5": [
+          {"cmd": "run", "trigger_id": "sys_sched_cat_work"}
+        ],
+        "-1": [
+          {"cmd": "run", "trigger_id": "set_idle"}
+        ]
+      }}
     ]
   },
   {
@@ -1758,10 +1770,16 @@
       {"cmd": "wait_for_dialog_touch"},
       {"cmd": "set_dialog", "name": "카리나 말포이", "mug": "karina_angry", "text": "뭐? 어린애 취급이야? …흥, 어른이 되는 약이라도 한 모금 마시면 달라지려나."},
       {"cmd": "wait_for_dialog_touch"},
-      {"cmd": "set_var", "var": "btn_idx", "val": 5},
-      {"cmd": "set_var", "var": "btn_text", "val": "'돌아가기'"},
-      {"cmd": "set_var", "var": "btn_trig", "val": "'sys_sched_cat_work'"},
-      {"cmd": "run", "trigger_id": "add_sys_button"}
+      {"cmd": "add_text_button", "x": 728, "y": 1768, "text": "'돌아가기'"},
+      {"cmd": "wait_for_text_button"},
+      {"cmd": "switch", "var": "idx_pushed_btn", "cases": {
+        "5": [
+          {"cmd": "run", "trigger_id": "sys_sched_cat_work"}
+        ],
+        "-1": [
+          {"cmd": "run", "trigger_id": "set_idle"}
+        ]
+      }}
     ]
   },
   {
@@ -1772,10 +1790,16 @@
       {"cmd": "wait_for_dialog_touch"},
       {"cmd": "set_dialog", "name": "카리나 말포이", "mug": "karina_neutral", "text": "무대의상… 옷장을 한번 뒤져 봐야겠네."},
       {"cmd": "wait_for_dialog_touch"},
-      {"cmd": "set_var", "var": "btn_idx", "val": 5},
-      {"cmd": "set_var", "var": "btn_text", "val": "'돌아가기'"},
-      {"cmd": "set_var", "var": "btn_trig", "val": "'sys_sched_cat_work'"},
-      {"cmd": "run", "trigger_id": "add_sys_button"}
+      {"cmd": "add_text_button", "x": 728, "y": 1768, "text": "'돌아가기'"},
+      {"cmd": "wait_for_text_button"},
+      {"cmd": "switch", "var": "idx_pushed_btn", "cases": {
+        "5": [
+          {"cmd": "run", "trigger_id": "sys_sched_cat_work"}
+        ],
+        "-1": [
+          {"cmd": "run", "trigger_id": "set_idle"}
+        ]
+      }}
     ]
   },
   {
@@ -1786,10 +1810,16 @@
       {"cmd": "wait_for_dialog_touch"},
       {"cmd": "set_dialog", "name": "카리나 말포이", "mug": "karina_angry", "text": "나이도, 옷도 준비가 안 됐다는 거지? …기억해 둘게."},
       {"cmd": "wait_for_dialog_touch"},
-      {"cmd": "set_var", "var": "btn_idx", "val": 5},
-      {"cmd": "set_var", "var": "btn_text", "val": "'돌아가기'"},
-      {"cmd": "set_var", "var": "btn_trig", "val": "'sys_sched_cat_work'"},
-      {"cmd": "run", "trigger_id": "add_sys_button"}
+      {"cmd": "add_text_button", "x": 728, "y": 1768, "text": "'돌아가기'"},
+      {"cmd": "wait_for_text_button"},
+      {"cmd": "switch", "var": "idx_pushed_btn", "cases": {
+        "5": [
+          {"cmd": "run", "trigger_id": "sys_sched_cat_work"}
+        ],
+        "-1": [
+          {"cmd": "run", "trigger_id": "set_idle"}
+        ]
+      }}
     ]
   },
   {
@@ -1801,14 +1831,20 @@
       {"cmd": "set_var", "var": "sel_heavy", "val": 0},
       {"cmd": "set_dialog", "name": "도비", "mug": "dobby_01", "text": "휴식 브리핑이에요. 수영복을 입고 컨디션이 좋으면(피로 60 이하) 해변 바캉스로, 아니면 기숙사에서 푹 쉬어요."},
       {"cmd": "show_dialog"},
-      {"cmd": "set_var", "var": "btn_idx", "val": 2},
-      {"cmd": "set_var", "var": "btn_text", "val": "'이 활동으로'"},
-      {"cmd": "set_var", "var": "btn_trig", "val": "'sys_sched_assign_selected'"},
-      {"cmd": "run", "trigger_id": "add_sys_button"},
-      {"cmd": "set_var", "var": "btn_idx", "val": 5},
-      {"cmd": "set_var", "var": "btn_text", "val": "'뒤로'"},
-      {"cmd": "set_var", "var": "btn_trig", "val": "'sys_sched_cat_etc'"},
-      {"cmd": "run", "trigger_id": "add_sys_button"}
+      {"cmd": "add_text_button", "x": 728, "y": 1624, "text": "'이 활동으로'"},
+      {"cmd": "add_text_button", "x": 728, "y": 1768, "text": "'뒤로'"},
+      {"cmd": "wait_for_text_button"},
+      {"cmd": "switch", "var": "idx_pushed_btn", "cases": {
+        "2": [
+          {"cmd": "run", "trigger_id": "sys_sched_assign_selected"}
+        ],
+        "5": [
+          {"cmd": "run", "trigger_id": "sys_sched_cat_etc"}
+        ],
+        "-1": [
+          {"cmd": "run", "trigger_id": "set_idle"}
+        ]
+      }}
     ]
   },
   {
@@ -1820,14 +1856,20 @@
       {"cmd": "set_var", "var": "sel_heavy", "val": 1},
       {"cmd": "set_dialog", "name": "도비", "mug": "dobby_01", "text": "금지된 숲 외곽 브리핑이에요. 금지된 숲으로 향해요. 위험하지만 성공하면 큰 보상이 따라요."},
       {"cmd": "show_dialog"},
-      {"cmd": "set_var", "var": "btn_idx", "val": 2},
-      {"cmd": "set_var", "var": "btn_text", "val": "'이 활동으로'"},
-      {"cmd": "set_var", "var": "btn_trig", "val": "'sys_sched_assign_selected'"},
-      {"cmd": "run", "trigger_id": "add_sys_button"},
-      {"cmd": "set_var", "var": "btn_idx", "val": 5},
-      {"cmd": "set_var", "var": "btn_text", "val": "'뒤로'"},
-      {"cmd": "set_var", "var": "btn_trig", "val": "'sys_sched_cat_adventure'"},
-      {"cmd": "run", "trigger_id": "add_sys_button"}
+      {"cmd": "add_text_button", "x": 728, "y": 1624, "text": "'이 활동으로'"},
+      {"cmd": "add_text_button", "x": 728, "y": 1768, "text": "'뒤로'"},
+      {"cmd": "wait_for_text_button"},
+      {"cmd": "switch", "var": "idx_pushed_btn", "cases": {
+        "2": [
+          {"cmd": "run", "trigger_id": "sys_sched_assign_selected"}
+        ],
+        "5": [
+          {"cmd": "run", "trigger_id": "sys_sched_cat_adventure"}
+        ],
+        "-1": [
+          {"cmd": "run", "trigger_id": "set_idle"}
+        ]
+      }}
     ]
   },
   {
@@ -1839,14 +1881,20 @@
       {"cmd": "set_var", "var": "sel_heavy", "val": 1},
       {"cmd": "set_dialog", "name": "도비", "mug": "dobby_01", "text": "지하 결투 클럽 브리핑이에요. 결투장에 서요. 상대 실력에 따라 승패가 갈려요."},
       {"cmd": "show_dialog"},
-      {"cmd": "set_var", "var": "btn_idx", "val": 2},
-      {"cmd": "set_var", "var": "btn_text", "val": "'이 활동으로'"},
-      {"cmd": "set_var", "var": "btn_trig", "val": "'sys_sched_assign_selected'"},
-      {"cmd": "run", "trigger_id": "add_sys_button"},
-      {"cmd": "set_var", "var": "btn_idx", "val": 5},
-      {"cmd": "set_var", "var": "btn_text", "val": "'뒤로'"},
-      {"cmd": "set_var", "var": "btn_trig", "val": "'sys_sched_cat_adventure'"},
-      {"cmd": "run", "trigger_id": "add_sys_button"}
+      {"cmd": "add_text_button", "x": 728, "y": 1624, "text": "'이 활동으로'"},
+      {"cmd": "add_text_button", "x": 728, "y": 1768, "text": "'뒤로'"},
+      {"cmd": "wait_for_text_button"},
+      {"cmd": "switch", "var": "idx_pushed_btn", "cases": {
+        "2": [
+          {"cmd": "run", "trigger_id": "sys_sched_assign_selected"}
+        ],
+        "5": [
+          {"cmd": "run", "trigger_id": "sys_sched_cat_adventure"}
+        ],
+        "-1": [
+          {"cmd": "run", "trigger_id": "set_idle"}
+        ]
+      }}
     ]
   },
   {
@@ -1858,14 +1906,20 @@
       {"cmd": "set_var", "var": "sel_heavy", "val": 1},
       {"cmd": "set_dialog", "name": "도비", "mug": "dobby_01", "text": "녹턴앨리 투기장 브리핑이에요. 뒷골목 마법사들과 16강부터 결승까지 4연전이에요. 이기고 중간에 상금을 챙겨 나가거나 우승까지 노릴 수 있어요! 상금은 1승에 150 G, 2승 400 G, 3승 800 G, 우승 1,500 G예요. 다만 스탯이나 카드, 유물 같은 다른 보상은 전혀 없고 오직 골드만 드려요!"},
       {"cmd": "show_dialog"},
-      {"cmd": "set_var", "var": "btn_idx", "val": 2},
-      {"cmd": "set_var", "var": "btn_text", "val": "'이 활동으로'"},
-      {"cmd": "set_var", "var": "btn_trig", "val": "'sys_sched_assign_selected'"},
-      {"cmd": "run", "trigger_id": "add_sys_button"},
-      {"cmd": "set_var", "var": "btn_idx", "val": 5},
-      {"cmd": "set_var", "var": "btn_text", "val": "'뒤로'"},
-      {"cmd": "set_var", "var": "btn_trig", "val": "'sys_sched_cat_adventure'"},
-      {"cmd": "run", "trigger_id": "add_sys_button"}
+      {"cmd": "add_text_button", "x": 728, "y": 1624, "text": "'이 활동으로'"},
+      {"cmd": "add_text_button", "x": 728, "y": 1768, "text": "'뒤로'"},
+      {"cmd": "wait_for_text_button"},
+      {"cmd": "switch", "var": "idx_pushed_btn", "cases": {
+        "2": [
+          {"cmd": "run", "trigger_id": "sys_sched_assign_selected"}
+        ],
+        "5": [
+          {"cmd": "run", "trigger_id": "sys_sched_cat_adventure"}
+        ],
+        "-1": [
+          {"cmd": "run", "trigger_id": "set_idle"}
+        ]
+      }}
     ]
   },
   {
@@ -1877,14 +1931,20 @@
       {"cmd": "set_var", "var": "sel_heavy", "val": 1},
       {"cmd": "set_dialog", "name": "도비", "mug": "dobby_01", "text": "달빛 초원 브리핑이에요. 안개 낮은 습지와 요정의 연회, 달빛 약초가 있는 곳이에요. 위험도 1이라 첫 탐사로 좋아요!"},
       {"cmd": "show_dialog"},
-      {"cmd": "set_var", "var": "btn_idx", "val": 2},
-      {"cmd": "set_var", "var": "btn_text", "val": "'이 활동으로'"},
-      {"cmd": "set_var", "var": "btn_trig", "val": "'sys_sched_assign_selected'"},
-      {"cmd": "run", "trigger_id": "add_sys_button"},
-      {"cmd": "set_var", "var": "btn_idx", "val": 5},
-      {"cmd": "set_var", "var": "btn_text", "val": "'뒤로'"},
-      {"cmd": "set_var", "var": "btn_trig", "val": "'sys_sched_cat_adventure'"},
-      {"cmd": "run", "trigger_id": "add_sys_button"}
+      {"cmd": "add_text_button", "x": 728, "y": 1624, "text": "'이 활동으로'"},
+      {"cmd": "add_text_button", "x": 728, "y": 1768, "text": "'뒤로'"},
+      {"cmd": "wait_for_text_button"},
+      {"cmd": "switch", "var": "idx_pushed_btn", "cases": {
+        "2": [
+          {"cmd": "run", "trigger_id": "sys_sched_assign_selected"}
+        ],
+        "5": [
+          {"cmd": "run", "trigger_id": "sys_sched_cat_adventure"}
+        ],
+        "-1": [
+          {"cmd": "run", "trigger_id": "set_idle"}
+        ]
+      }}
     ]
   },
   {
@@ -1896,14 +1956,20 @@
       {"cmd": "set_var", "var": "sel_heavy", "val": 1},
       {"cmd": "set_dialog", "name": "도비", "mug": "dobby_01", "text": "금지된 숲 브리핑이에요. 유니콘과 거미 떼가 사는 어둡고 깊은 숲이에요. 위험도 2예요!"},
       {"cmd": "show_dialog"},
-      {"cmd": "set_var", "var": "btn_idx", "val": 2},
-      {"cmd": "set_var", "var": "btn_text", "val": "'이 활동으로'"},
-      {"cmd": "set_var", "var": "btn_trig", "val": "'sys_sched_assign_selected'"},
-      {"cmd": "run", "trigger_id": "add_sys_button"},
-      {"cmd": "set_var", "var": "btn_idx", "val": 5},
-      {"cmd": "set_var", "var": "btn_text", "val": "'뒤로'"},
-      {"cmd": "set_var", "var": "btn_trig", "val": "'sys_sched_cat_adventure'"},
-      {"cmd": "run", "trigger_id": "add_sys_button"}
+      {"cmd": "add_text_button", "x": 728, "y": 1624, "text": "'이 활동으로'"},
+      {"cmd": "add_text_button", "x": 728, "y": 1768, "text": "'뒤로'"},
+      {"cmd": "wait_for_text_button"},
+      {"cmd": "switch", "var": "idx_pushed_btn", "cases": {
+        "2": [
+          {"cmd": "run", "trigger_id": "sys_sched_assign_selected"}
+        ],
+        "5": [
+          {"cmd": "run", "trigger_id": "sys_sched_cat_adventure"}
+        ],
+        "-1": [
+          {"cmd": "run", "trigger_id": "set_idle"}
+        ]
+      }}
     ]
   },
   {
@@ -1915,14 +1981,20 @@
       {"cmd": "set_var", "var": "sel_heavy", "val": 1},
       {"cmd": "set_dialog", "name": "도비", "mug": "dobby_01", "text": "호그와트 금역 브리핑이에요. 고대 도서관과 에리즈의 거울이 있는 봉헌 구역이에요. 위험도 3이에요!"},
       {"cmd": "show_dialog"},
-      {"cmd": "set_var", "var": "btn_idx", "val": 2},
-      {"cmd": "set_var", "var": "btn_text", "val": "'이 활동으로'"},
-      {"cmd": "set_var", "var": "btn_trig", "val": "'sys_sched_assign_selected'"},
-      {"cmd": "run", "trigger_id": "add_sys_button"},
-      {"cmd": "set_var", "var": "btn_idx", "val": 5},
-      {"cmd": "set_var", "var": "btn_text", "val": "'뒤로'"},
-      {"cmd": "set_var", "var": "btn_trig", "val": "'sys_sched_cat_adventure'"},
-      {"cmd": "run", "trigger_id": "add_sys_button"}
+      {"cmd": "add_text_button", "x": 728, "y": 1624, "text": "'이 활동으로'"},
+      {"cmd": "add_text_button", "x": 728, "y": 1768, "text": "'뒤로'"},
+      {"cmd": "wait_for_text_button"},
+      {"cmd": "switch", "var": "idx_pushed_btn", "cases": {
+        "2": [
+          {"cmd": "run", "trigger_id": "sys_sched_assign_selected"}
+        ],
+        "5": [
+          {"cmd": "run", "trigger_id": "sys_sched_cat_adventure"}
+        ],
+        "-1": [
+          {"cmd": "run", "trigger_id": "set_idle"}
+        ]
+      }}
     ]
   },
   {
@@ -1934,14 +2006,20 @@
       {"cmd": "set_var", "var": "sel_heavy", "val": 1},
       {"cmd": "set_dialog", "name": "도비", "mug": "dobby_01", "text": "심연의 폐허 브리핑이에요. 봉인된 망령과 바실리스크의 둥지가 잠든 폐허예요. 위험도 4, 가장 험한 곳이에요!"},
       {"cmd": "show_dialog"},
-      {"cmd": "set_var", "var": "btn_idx", "val": 2},
-      {"cmd": "set_var", "var": "btn_text", "val": "'이 활동으로'"},
-      {"cmd": "set_var", "var": "btn_trig", "val": "'sys_sched_assign_selected'"},
-      {"cmd": "run", "trigger_id": "add_sys_button"},
-      {"cmd": "set_var", "var": "btn_idx", "val": 5},
-      {"cmd": "set_var", "var": "btn_text", "val": "'뒤로'"},
-      {"cmd": "set_var", "var": "btn_trig", "val": "'sys_sched_cat_adventure'"},
-      {"cmd": "run", "trigger_id": "add_sys_button"}
+      {"cmd": "add_text_button", "x": 728, "y": 1624, "text": "'이 활동으로'"},
+      {"cmd": "add_text_button", "x": 728, "y": 1768, "text": "'뒤로'"},
+      {"cmd": "wait_for_text_button"},
+      {"cmd": "switch", "var": "idx_pushed_btn", "cases": {
+        "2": [
+          {"cmd": "run", "trigger_id": "sys_sched_assign_selected"}
+        ],
+        "5": [
+          {"cmd": "run", "trigger_id": "sys_sched_cat_adventure"}
+        ],
+        "-1": [
+          {"cmd": "run", "trigger_id": "set_idle"}
+        ]
+      }}
     ]
   },
   {
@@ -2037,14 +2115,22 @@
       {"cmd": "show_dialog"},
       {"cmd": "set_var", "var": "monthly_tuition", "val": "((_term1_act == 'class_magic' || _term1_act == 'class_trans' || _term1_act == 'class_flying') * 180 + (_term1_act == 'class_potion' || _term1_act == 'class_manner') * 225 + (_term2_act == 'class_magic' || _term2_act == 'class_trans' || _term2_act == 'class_flying') * 180 + (_term2_act == 'class_potion' || _term2_act == 'class_manner') * 225 + (_term3_act == 'class_magic' || _term3_act == 'class_trans' || _term3_act == 'class_flying') * 180 + (_term3_act == 'class_potion' || _term3_act == 'class_manner') * 225)"},
       {"cmd": "run_if", "condition": "monthly_tuition > _coin", "trigger_id_true": "sys_sched_warn_tuition", "trigger_id_false": "sys_sched_ow_check"},
-      {"cmd": "set_var", "var": "btn_idx", "val": 1},
-      {"cmd": "set_var", "var": "btn_text", "val": "'아니'"},
-      {"cmd": "set_var", "var": "btn_trig", "val": "'sys_sched_confirm_no'"},
-      {"cmd": "run", "trigger_id": "add_sys_button"},
-      {"cmd": "set_var", "var": "btn_idx", "val": 2},
-      {"cmd": "set_var", "var": "btn_text", "val": "'응'"},
-      {"cmd": "set_var", "var": "btn_trig", "val": "'sys_month_execute'"},
-      {"cmd": "run", "trigger_id": "add_sys_button"}
+      {"cmd": "add_text_button", "x": 372, "y": 1624, "text": "'아니'"},
+      {"cmd": "add_text_button", "x": 728, "y": 1624, "text": "'응'"},
+      {"cmd": "wait_for_text_button"},
+      {"cmd": "switch", "var": "idx_pushed_btn", "cases": {
+        "1": [
+          {"cmd": "set_dialog", "name": "도비", "mug": "dobby_01", "text": "알겠어요! 고치실 텀을 다시 골라 주세요."},
+          {"cmd": "run", "trigger_id": "sys_sched_close_btn_only"},
+          {"cmd": "hide_skip"}
+        ],
+        "2": [
+          {"cmd": "run", "trigger_id": "sys_month_execute"}
+        ],
+        "-1": [
+          {"cmd": "run", "trigger_id": "set_idle"}
+        ]
+      }}
     ]
   },
   {
@@ -2070,14 +2156,6 @@
     "id": "sys_sched_confirm_normal",
     "action": [
       {"cmd": "set_dialog", "name": "도비", "mug": "dobby_01", "text": "서기 나으리의 명쾌한 계획표예요! 이대로 이번 달 스케쥴을 진행할까요?"}
-    ]
-  },
-  {
-    "id": "sys_sched_confirm_no",
-    "action": [
-      {"cmd": "set_dialog", "name": "도비", "mug": "dobby_01", "text": "알겠어요! 고치실 텀을 다시 골라 주세요."},
-      {"cmd": "run", "trigger_id": "sys_sched_close_btn_only"},
-      {"cmd": "hide_skip"}
     ]
   },
   {
@@ -2605,26 +2683,31 @@
       {"cmd": "hide_control"},
       {"cmd": "show_dialog"},
       {"cmd": "set_dialog", "name": "도비", "mug": "dobby_01", "text": "서기실 관리 장부예요. 어떤 항목을 확인할까요?"},
-      {"cmd": "set_var", "var": "btn_idx", "val": 0},
-      {"cmd": "set_var", "var": "btn_text", "val": "'컨디션 점검'"},
-      {"cmd": "set_var", "var": "btn_trig", "val": "'sys_menu_condition'"},
-      {"cmd": "run", "trigger_id": "add_sys_button"},
-      {"cmd": "set_var", "var": "btn_idx", "val": 1},
-      {"cmd": "set_var", "var": "btn_text", "val": "'업무 브리핑'"},
-      {"cmd": "set_var", "var": "btn_trig", "val": "'sys_menu_brief'"},
-      {"cmd": "run", "trigger_id": "add_sys_button"},
-      {"cmd": "set_var", "var": "btn_idx", "val": 2},
-      {"cmd": "set_var", "var": "btn_text", "val": "'메인 메뉴'"},
-      {"cmd": "set_var", "var": "btn_trig", "val": "'sys_open_main_menu'"},
-      {"cmd": "run", "trigger_id": "add_sys_button"},
-      {"cmd": "set_var", "var": "btn_idx", "val": 3},
-      {"cmd": "set_var", "var": "btn_text", "val": "'시간선 초기화 (새 게임)'"},
-      {"cmd": "set_var", "var": "btn_trig", "val": "'sys_confirm_new_game'"},
-      {"cmd": "run", "trigger_id": "add_sys_button"},
-      {"cmd": "set_var", "var": "btn_idx", "val": 5},
-      {"cmd": "set_var", "var": "btn_text", "val": "'돌아가기'"},
-      {"cmd": "set_var", "var": "btn_trig", "val": "'set_idle'"},
-      {"cmd": "run", "trigger_id": "add_sys_button"}
+      {"cmd": "add_text_button", "x": 16, "y": 1624, "text": "'컨디션 점검'"},
+      {"cmd": "add_text_button", "x": 372, "y": 1624, "text": "'업무 브리핑'"},
+      {"cmd": "add_text_button", "x": 728, "y": 1624, "text": "'메인 메뉴'"},
+      {"cmd": "add_text_button", "x": 16, "y": 1768, "text": "'시간선 초기화 (새 게임)'"},
+      {"cmd": "add_text_button", "x": 728, "y": 1768, "text": "'돌아가기'"},
+      {"cmd": "wait_for_text_button"},
+      {"cmd": "switch", "var": "idx_pushed_btn", "cases": {
+        "0": [
+          {"cmd": "run_if", "condition": "_fatigue >= 70 || _stress >= 70", "trigger_id_true": "sys_menu_cond_bad", "trigger_id_false": "sys_menu_cond_good"},
+          {"cmd": "wait_for_dialog_touch"},
+          {"cmd": "run", "trigger_id": "set_idle"}
+        ],
+        "1": [
+          {"cmd": "run", "trigger_id": "sys_menu_brief"}
+        ],
+        "2": [
+          {"cmd": "run", "trigger_id": "sys_open_main_menu"}
+        ],
+        "3": [
+          {"cmd": "run", "trigger_id": "sys_confirm_new_game"}
+        ],
+        "5": [
+          {"cmd": "run", "trigger_id": "set_idle"}
+        ]
+      }}
     ]
   },
   {
@@ -2657,9 +2740,17 @@
     "action": [
       {"cmd": "show_dialog"},
       {"cmd": "set_dialog", "name": "도비", "mug": "dobby_01", "text": "시간선을 초기화하고 처음부터 새로 시작할까요? 진행 중인 세이브는 지워지지만, 클리어 기록과 회차·특전은 보존돼요!"},
-      {"cmd": "add_dialog_button", "text": "초기화하고 새로 시작", "trigger_id": "mainmenu_new_game"},
-      {"cmd": "add_dialog_button", "text": "취소", "trigger_id": "set_idle"},
-      {"cmd": "wait_for_dialog_choice"}
+      {"cmd": "add_dialog_button", "text": "초기화하고 새로 시작"},
+      {"cmd": "add_dialog_button", "text": "취소"},
+      {"cmd": "wait_for_dialog_button"},
+      {"cmd": "switch", "var": "idx_selected", "cases": {
+        "0": [
+          {"cmd": "run", "trigger_id": "mainmenu_new_game"}
+        ],
+        "1": [
+          {"cmd": "run", "trigger_id": "set_idle"}
+        ]
+      }}
     ]
   },
   {
@@ -2697,14 +2788,6 @@
       {"cmd": "dobby_monthly_brief_diag"},
       {"cmd": "wait_for_dialog_touch"},
       {"cmd": "hide_dialog"}
-    ]
-  },
-  {
-    "id": "sys_menu_condition",
-    "action": [
-      {"cmd": "run_if", "condition": "_fatigue >= 70 || _stress >= 70", "trigger_id_true": "sys_menu_cond_bad", "trigger_id_false": "sys_menu_cond_good"},
-      {"cmd": "wait_for_dialog_touch"},
-      {"cmd": "run", "trigger_id": "set_idle"}
     ]
   },
   {
@@ -2953,34 +3036,25 @@
       {"cmd": "set_dialog", "name": "도비", "mug": "dobby_01", "text": "해리 서기님! 오늘부터 서기님은 카리나 아가씨의 전속 서기예요. 도비가 옆에서 도와드릴게요!"},
       {"cmd": "wait_for_dialog_touch"},
       {"cmd": "set_dialog", "name": "도비", "mug": "dobby_01", "text": "해리 서기님, 서기님의 업무를 브리핑 해 드릴까요?"},
-      {"cmd": "set_var", "var": "btn_idx", "val": 1},
-      {"cmd": "set_var", "var": "btn_text", "val": "'예'"},
-      {"cmd": "set_var", "var": "btn_trig", "val": "'tutorial_yes'"},
-      {"cmd": "run", "trigger_id": "add_sys_button"},
-      {"cmd": "set_var", "var": "btn_idx", "val": 2},
-      {"cmd": "set_var", "var": "btn_text", "val": "'아니오'"},
-      {"cmd": "set_var", "var": "btn_trig", "val": "'tutorial_no'"},
-      {"cmd": "run", "trigger_id": "add_sys_button"}
-    ]
-  },
-  {
-    "id": "tutorial_no",
-    "action": [
-      {"cmd": "clear_custom_buttons"},
-      {"cmd": "set_dialog", "name": "도비", "mug": "dobby_01", "text": "아, 알겠어요! 그럼 급할 때 보는 게 좋겠죠? 도비는 언제나 여기 있을게요."},
-      {"cmd": "wait_for_dialog_touch"},
-      {"cmd": "set_dialog", "name": "도비", "mug": "dobby_01", "text": "필요하시면 메뉴에서 요청하시면 언제든지 다시 설명 해 드릴게요!"},
-      {"cmd": "wait_for_dialog_touch"},
-      {"cmd": "set_var", "var": "tutorial_done", "val": 1},
-      {"cmd": "run", "trigger_id": "sys_menu_brief_end"}
-    ]
-  },
-  {
-    "id": "tutorial_yes",
-    "action": [
-      {"cmd": "clear_custom_buttons"},
-      {"cmd": "set_var", "var": "tutorial_done", "val": 1},
-      {"cmd": "run", "trigger_id": "sys_menu_brief"}
+      {"cmd": "add_text_button", "x": 372, "y": 1624, "text": "'예'"},
+      {"cmd": "add_text_button", "x": 728, "y": 1624, "text": "'아니오'"},
+      {"cmd": "wait_for_text_button"},
+      {"cmd": "switch", "var": "idx_pushed_btn", "cases": {
+        "1": [
+          {"cmd": "clear_custom_buttons"},
+          {"cmd": "set_var", "var": "tutorial_done", "val": 1},
+          {"cmd": "run", "trigger_id": "sys_menu_brief"}
+        ],
+        "2": [
+          {"cmd": "clear_custom_buttons"},
+          {"cmd": "set_dialog", "name": "도비", "mug": "dobby_01", "text": "아, 알겠어요! 그럼 급할 때 보는 게 좋겠죠? 도비는 언제나 여기 있을게요."},
+          {"cmd": "wait_for_dialog_touch"},
+          {"cmd": "set_dialog", "name": "도비", "mug": "dobby_01", "text": "필요하시면 메뉴에서 요청하시면 언제든지 다시 설명 해 드릴게요!"},
+          {"cmd": "wait_for_dialog_touch"},
+          {"cmd": "set_var", "var": "tutorial_done", "val": 1},
+          {"cmd": "run", "trigger_id": "sys_menu_brief_end"}
+        ]
+      }}
     ]
   },
   {
@@ -3209,19 +3283,21 @@
       {"cmd": "show_dialog"},
       {"cmd": "set_dialog", "name": "녹턴앨리 투기장 진행자", "mug": "smuggler_01", "text": "(녹턴앨리 지하, 술 냄새와 함성이 뒤섞인 투기장이다.) 규칙은 간단합니다, 아가씨. 뒷골목 마법사들과 4연전, 한 판이라도 지면 끝. 이기실 때마다 상금이 쌓이고, 중간에 챙겨 나가셔도 됩니다. 단, 지면 그때까지의 상금은 몰수입니다."},
       {"cmd": "wait_for_dialog_touch"},
-      {"cmd": "add_dialog_button", "text": "16강 시작", "trigger_id": "arena_start_round"},
-      {"cmd": "add_dialog_button", "text": "나가겠다", "trigger_id": "arena_quit"},
-      {"cmd": "wait_for_dialog_choice"}
-    ]
-  },
-  {
-    "id": "arena_quit",
-    "action": [
-      {"cmd": "set_system_var", "var": "_arena_active", "val": 0},
-      {"cmd": "show_dialog"},
-      {"cmd": "set_dialog", "name": "녹턴앨리 투기장 진행자", "mug": "smuggler_01", "text": "겁이 나셨습니까? 언제든 다시 오시지요."},
-      {"cmd": "wait_for_dialog_touch"},
-      {"cmd": "hide_dialog"}
+      {"cmd": "add_dialog_button", "text": "16강 시작"},
+      {"cmd": "add_dialog_button", "text": "나가겠다"},
+      {"cmd": "wait_for_dialog_button"},
+      {"cmd": "switch", "var": "idx_selected", "cases": {
+        "0": [
+          {"cmd": "run", "trigger_id": "arena_start_round"}
+        ],
+        "1": [
+          {"cmd": "set_system_var", "var": "_arena_active", "val": 0},
+          {"cmd": "show_dialog"},
+          {"cmd": "set_dialog", "name": "녹턴앨리 투기장 진행자", "mug": "smuggler_01", "text": "겁이 나셨습니까? 언제든 다시 오시지요."},
+          {"cmd": "wait_for_dialog_touch"},
+          {"cmd": "hide_dialog"}
+        ]
+      }}
     ]
   },
   {
@@ -3251,8 +3327,13 @@
       {"cmd": "show_dialog"},
       {"cmd": "set_dialog", "name": "녹턴앨리 투기장 진행자", "mug": "smuggler_01", "text": "【16강】 뒷골목을 전전하는 깡패 마법사, '톱니' 그레고. 판돈 150 G짜리 첫 상대입니다."},
       {"cmd": "wait_for_dialog_touch"},
-      {"cmd": "add_dialog_button", "text": "전장으로", "trigger_id": "arena_fight"},
-      {"cmd": "wait_for_dialog_choice"}
+      {"cmd": "add_dialog_button", "text": "전장으로"},
+      {"cmd": "wait_for_dialog_button"},
+      {"cmd": "switch", "var": "idx_selected", "cases": {
+        "0": [
+          {"cmd": "run", "trigger_id": "arena_fight"}
+        ]
+      }}
     ]
   },
   {
@@ -3264,8 +3345,13 @@
       {"cmd": "show_dialog"},
       {"cmd": "set_dialog", "name": "녹턴앨리 투기장 진행자", "mug": "smuggler_01", "text": "【8강】 죽음을 먹는 자 신도 출신의 냉혈한 마법사. 이기면 상금은 400 G입니다."},
       {"cmd": "wait_for_dialog_touch"},
-      {"cmd": "add_dialog_button", "text": "전장으로", "trigger_id": "arena_fight"},
-      {"cmd": "wait_for_dialog_choice"}
+      {"cmd": "add_dialog_button", "text": "전장으로"},
+      {"cmd": "wait_for_dialog_button"},
+      {"cmd": "switch", "var": "idx_selected", "cases": {
+        "0": [
+          {"cmd": "run", "trigger_id": "arena_fight"}
+        ]
+      }}
     ]
   },
   {
@@ -3277,8 +3363,13 @@
       {"cmd": "show_dialog"},
       {"cmd": "set_dialog", "name": "녹턴앨리 투기장 진행자", "mug": "smuggler_01", "text": "【4강】 어둠의 마법을 즐겨 쓰는 광신도 마법사. 여기서 이기면 800 G입니다."},
       {"cmd": "wait_for_dialog_touch"},
-      {"cmd": "add_dialog_button", "text": "전장으로", "trigger_id": "arena_fight"},
-      {"cmd": "wait_for_dialog_choice"}
+      {"cmd": "add_dialog_button", "text": "전장으로"},
+      {"cmd": "wait_for_dialog_button"},
+      {"cmd": "switch", "var": "idx_selected", "cases": {
+        "0": [
+          {"cmd": "run", "trigger_id": "arena_fight"}
+        ]
+      }}
     ]
   },
   {
@@ -3290,8 +3381,13 @@
       {"cmd": "show_dialog"},
       {"cmd": "set_dialog", "name": "녹턴앨리 투기장 진행자", "mug": "smuggler_01", "text": "【결승】 이 투기장의 주인을 여러 번 지켜낸 결투 챔피언. 우승 상금은 1,500 G입니다. 준비되셨습니까?"},
       {"cmd": "wait_for_dialog_touch"},
-      {"cmd": "add_dialog_button", "text": "전장으로", "trigger_id": "arena_fight"},
-      {"cmd": "wait_for_dialog_choice"}
+      {"cmd": "add_dialog_button", "text": "전장으로"},
+      {"cmd": "wait_for_dialog_button"},
+      {"cmd": "switch", "var": "idx_selected", "cases": {
+        "0": [
+          {"cmd": "run", "trigger_id": "arena_fight"}
+        ]
+      }}
     ]
   },
   {
@@ -3338,31 +3434,27 @@
       {"cmd": "show_dialog"},
       {"cmd": "set_dialog", "name": "녹턴앨리 투기장 진행자", "mug": "smuggler_01", "text": "arena_win_line"},
       {"cmd": "wait_for_dialog_touch"},
-      {"cmd": "add_dialog_button", "text": "다음 라운드에 도전한다", "trigger_id": "arena_next_round"},
-      {"cmd": "add_dialog_button", "text": "상금을 챙겨 중단한다", "trigger_id": "arena_cashout"},
-      {"cmd": "wait_for_dialog_choice"}
-    ]
-  },
-  {
-    "id": "arena_next_round",
-    "action": [
-      {"cmd": "set_system_var", "var": "_tourney_round", "val": "_tourney_round + 1"},
-      {"cmd": "run", "trigger_id": "arena_start_round"}
-    ]
-  },
-  {
-    "id": "arena_cashout",
-    "action": [
-      {"cmd": "set_system_var", "var": "_coin", "val": "_coin + arena_prize"},
-      {"cmd": "set_var", "var": "term_income", "val": "term_income + arena_prize"},
-      {"cmd": "set_system_var", "var": "_arena_active", "val": 0},
-      {"cmd": "set_var", "var": "arena_cash_line", "val": "'수고하셨습니다! ' + arena_won + '승, 상금 ' + arena_prize + ' G를 챙겨 드리지요.'"},
-      {"cmd": "show_dialog"},
-      {"cmd": "set_dialog", "name": "녹턴앨리 투기장 진행자", "mug": "smuggler_01", "text": "arena_cash_line"},
-      {"cmd": "wait_for_dialog_touch"},
-      {"cmd": "hide_dialog"},
-      {"cmd": "set_var", "var": "arena_cash_toast", "val": "'녹턴앨리 투기장 상금 +' + arena_prize + ' G'"},
-      {"cmd": "toast", "text": "arena_cash_toast", "duration": 2.4}
+      {"cmd": "add_dialog_button", "text": "다음 라운드에 도전한다"},
+      {"cmd": "add_dialog_button", "text": "상금을 챙겨 중단한다"},
+      {"cmd": "wait_for_dialog_button"},
+      {"cmd": "switch", "var": "idx_selected", "cases": {
+        "0": [
+          {"cmd": "set_system_var", "var": "_tourney_round", "val": "_tourney_round + 1"},
+          {"cmd": "run", "trigger_id": "arena_start_round"}
+        ],
+        "1": [
+          {"cmd": "set_system_var", "var": "_coin", "val": "_coin + arena_prize"},
+          {"cmd": "set_var", "var": "term_income", "val": "term_income + arena_prize"},
+          {"cmd": "set_system_var", "var": "_arena_active", "val": 0},
+          {"cmd": "set_var", "var": "arena_cash_line", "val": "'수고하셨습니다! ' + arena_won + '승, 상금 ' + arena_prize + ' G를 챙겨 드리지요.'"},
+          {"cmd": "show_dialog"},
+          {"cmd": "set_dialog", "name": "녹턴앨리 투기장 진행자", "mug": "smuggler_01", "text": "arena_cash_line"},
+          {"cmd": "wait_for_dialog_touch"},
+          {"cmd": "hide_dialog"},
+          {"cmd": "set_var", "var": "arena_cash_toast", "val": "'녹턴앨리 투기장 상금 +' + arena_prize + ' G'"},
+          {"cmd": "toast", "text": "arena_cash_toast", "duration": 2.4}
+        ]
+      }}
     ]
   },
   {
@@ -3408,16 +3500,18 @@
       {"cmd": "wait_for_dialog_touch"},
       {"cmd": "set_dialog", "name": "결투 클럽 진행요원", "mug": "official_01", "text": "(결투 클럽 무대 뒤, 진행요원이 명단을 톡톡 친다.) 규정은 간단하네. 16강부터 시작해 한 번이라도 지면 끝. 이길 때마다 상품을 하나 고르고, 바로 다음 상대가 올라오지. …준비됐나, 말포이 양?"},
       {"cmd": "wait_for_dialog_touch"},
-      {"cmd": "add_dialog_button", "text": "16강 시작", "trigger_id": "duel_club_start_round"},
-      {"cmd": "add_dialog_button", "text": "나가겠다", "trigger_id": "duel_club_quit"},
-      {"cmd": "wait_for_dialog_choice"}
-    ]
-  },
-  {
-    "id": "duel_club_quit",
-    "action": [
-      {"cmd": "set_system_var", "var": "_tourney_active", "val": 0},
-      {"cmd": "run", "trigger_id": "set_idle"}
+      {"cmd": "add_dialog_button", "text": "16강 시작"},
+      {"cmd": "add_dialog_button", "text": "나가겠다"},
+      {"cmd": "wait_for_dialog_button"},
+      {"cmd": "switch", "var": "idx_selected", "cases": {
+        "0": [
+          {"cmd": "run", "trigger_id": "duel_club_start_round"}
+        ],
+        "1": [
+          {"cmd": "set_system_var", "var": "_tourney_active", "val": 0},
+          {"cmd": "run", "trigger_id": "set_idle"}
+        ]
+      }}
     ]
   },
   {
@@ -3447,8 +3541,13 @@
       {"cmd": "show_dialog"},
       {"cmd": "set_dialog", "name": "결투 클럽 진행요원", "mug": "official_01", "text": "【16강】 웨일스 출신 4학년, 루시안 워렌. …가벼워 보이지만 방심은 금물이야. 시작하지."},
       {"cmd": "wait_for_dialog_touch"},
-      {"cmd": "add_dialog_button", "text": "전장으로", "trigger_id": "duel_club_fight"},
-      {"cmd": "wait_for_dialog_choice"}
+      {"cmd": "add_dialog_button", "text": "전장으로"},
+      {"cmd": "wait_for_dialog_button"},
+      {"cmd": "switch", "var": "idx_selected", "cases": {
+        "0": [
+          {"cmd": "run", "trigger_id": "duel_club_fight"}
+        ]
+      }}
     ]
   },
   {
@@ -3460,8 +3559,13 @@
       {"cmd": "show_dialog"},
       {"cmd": "set_dialog", "name": "결투 클럽 진행요원", "mug": "official_01", "text": "【8강】 슬리데린 6학년, 도리스 카로우. 어둠의 마법을 제법 쓴다는 소문이야. 긴장돼?"},
       {"cmd": "wait_for_dialog_touch"},
-      {"cmd": "add_dialog_button", "text": "전장으로", "trigger_id": "duel_club_fight"},
-      {"cmd": "wait_for_dialog_choice"}
+      {"cmd": "add_dialog_button", "text": "전장으로"},
+      {"cmd": "wait_for_dialog_button"},
+      {"cmd": "switch", "var": "idx_selected", "cases": {
+        "0": [
+          {"cmd": "run", "trigger_id": "duel_club_fight"}
+        ]
+      }}
     ]
   },
   {
@@ -3473,8 +3577,13 @@
       {"cmd": "show_dialog"},
       {"cmd": "set_dialog", "name": "결투 클럽 진행요원", "mug": "official_01", "text": "【4강】 오러 훈련생 출신, 알렉스 로우. 관중석이 꽉 찼어. 여기서 이기면 결승이야."},
       {"cmd": "wait_for_dialog_touch"},
-      {"cmd": "add_dialog_button", "text": "전장으로", "trigger_id": "duel_club_fight"},
-      {"cmd": "wait_for_dialog_choice"}
+      {"cmd": "add_dialog_button", "text": "전장으로"},
+      {"cmd": "wait_for_dialog_button"},
+      {"cmd": "switch", "var": "idx_selected", "cases": {
+        "0": [
+          {"cmd": "run", "trigger_id": "duel_club_fight"}
+        ]
+      }}
     ]
   },
   {
@@ -3486,8 +3595,13 @@
       {"cmd": "show_dialog"},
       {"cmd": "set_dialog", "name": "결투 클럽 진행요원", "mug": "official_01", "text": "【결승】 작년 우승자, 세드릭 디고리. …포터, 이건 진짜 실력으로 붙는 거야. 도망치면 끝이야."},
       {"cmd": "wait_for_dialog_touch"},
-      {"cmd": "add_dialog_button", "text": "전장으로", "trigger_id": "duel_club_fight"},
-      {"cmd": "wait_for_dialog_choice"}
+      {"cmd": "add_dialog_button", "text": "전장으로"},
+      {"cmd": "wait_for_dialog_button"},
+      {"cmd": "switch", "var": "idx_selected", "cases": {
+        "0": [
+          {"cmd": "run", "trigger_id": "duel_club_fight"}
+        ]
+      }}
     ]
   },
   {
@@ -3511,42 +3625,35 @@
       {"cmd": "show_dialog"},
       {"cmd": "set_dialog", "name": "결투 클럽 진행요원", "mug": "official_01", "text": "(상대의 지팡이가 튕겨 나가 바닥을 굴렀다.) 승리다! 숨을 고르게, 말포이 양. 상품을 하나 고를 수 있네."},
       {"cmd": "wait_for_dialog_touch"},
-      {"cmd": "add_dialog_button", "text": "지식 — 지능 +3, 마법 +3", "trigger_id": "duel_club_pick_int"},
-      {"cmd": "add_dialog_button", "text": "유물 — 행운의 물방울", "trigger_id": "duel_club_pick_relic"},
-      {"cmd": "add_dialog_button", "text": "상금 — 금화 +800, 스트레스 -5", "trigger_id": "duel_club_pick_gold"},
-      {"cmd": "wait_for_dialog_choice"}
-    ]
-  },
-  {
-    "id": "duel_club_pick_int",
-    "action": [
-      {"cmd": "set_system_var", "var": "_int", "val": "_int + 3"},
-      {"cmd": "set_system_var", "var": "_mag", "val": "_mag + 3"},
-      {"cmd": "show_dialog"},
-      {"cmd": "set_dialog", "name": "도비", "mug": "dobby_01", "text": "【보상】 지능 +3 · 마법 +3"},
-      {"cmd": "wait_for_dialog_touch"},
-      {"cmd": "run", "trigger_id": "duel_club_next"}
-    ]
-  },
-  {
-    "id": "duel_club_pick_relic",
-    "action": [
-      {"cmd": "add_item", "item": "felix_felicis_drop", "tab": "relic"},
-      {"cmd": "show_dialog"},
-      {"cmd": "set_dialog", "name": "도비", "mug": "dobby_01", "text": "【보상】 「펠릭스 펠리시스 원액」 획득"},
-      {"cmd": "wait_for_dialog_touch"},
-      {"cmd": "run", "trigger_id": "duel_club_next"}
-    ]
-  },
-  {
-    "id": "duel_club_pick_gold",
-    "action": [
-      {"cmd": "set_system_var", "var": "_coin", "val": "_coin + 800"},
-      {"cmd": "set_system_var", "var": "_stress", "val": "_stress - 5"},
-      {"cmd": "show_dialog"},
-      {"cmd": "set_dialog", "name": "도비", "mug": "dobby_01", "text": "【보상】 스트레스 -5 · 소지금 +800 G"},
-      {"cmd": "wait_for_dialog_touch"},
-      {"cmd": "run", "trigger_id": "duel_club_next"}
+      {"cmd": "add_dialog_button", "text": "지식 — 지능 +3, 마법 +3"},
+      {"cmd": "add_dialog_button", "text": "유물 — 행운의 물방울"},
+      {"cmd": "add_dialog_button", "text": "상금 — 금화 +800, 스트레스 -5"},
+      {"cmd": "wait_for_dialog_button"},
+      {"cmd": "switch", "var": "idx_selected", "cases": {
+        "0": [
+          {"cmd": "set_system_var", "var": "_int", "val": "_int + 3"},
+          {"cmd": "set_system_var", "var": "_mag", "val": "_mag + 3"},
+          {"cmd": "show_dialog"},
+          {"cmd": "set_dialog", "name": "도비", "mug": "dobby_01", "text": "【보상】 지능 +3 · 마법 +3"},
+          {"cmd": "wait_for_dialog_touch"},
+          {"cmd": "run", "trigger_id": "duel_club_next"}
+        ],
+        "1": [
+          {"cmd": "add_item", "item": "felix_felicis_drop", "tab": "relic"},
+          {"cmd": "show_dialog"},
+          {"cmd": "set_dialog", "name": "도비", "mug": "dobby_01", "text": "【보상】 「펠릭스 펠리시스 원액」 획득"},
+          {"cmd": "wait_for_dialog_touch"},
+          {"cmd": "run", "trigger_id": "duel_club_next"}
+        ],
+        "2": [
+          {"cmd": "set_system_var", "var": "_coin", "val": "_coin + 800"},
+          {"cmd": "set_system_var", "var": "_stress", "val": "_stress - 5"},
+          {"cmd": "show_dialog"},
+          {"cmd": "set_dialog", "name": "도비", "mug": "dobby_01", "text": "【보상】 스트레스 -5 · 소지금 +800 G"},
+          {"cmd": "wait_for_dialog_touch"},
+          {"cmd": "run", "trigger_id": "duel_club_next"}
+        ]
+      }}
     ]
   },
   {
@@ -3868,10 +3975,16 @@
   {
     "id": "sys_grant_champions_strike",
     "action": [
-      {"cmd": "set_var", "var": "claimed_champions_strike", "val": 1},
-      {"cmd": "add_item", "item": "champions_strike_card", "tab": "magic"},
       {"cmd": "show_dialog"},
       {"cmd": "set_dialog", "name": "도비", "mug": "dobby_01", "text": "주문 「챔피언의 일격」 획득!"},
+      {"cmd": "add_dialog_button", "text": "「챔피언의 일격」을 배운다."},
+      {"cmd": "wait_for_dialog_button"},
+      {"cmd": "switch", "var": "idx_selected", "cases": {
+        "0": [
+          {"cmd": "set_var", "var": "claimed_champions_strike", "val": 1},
+          {"cmd": "add_item", "item": "champions_strike_card", "tab": "magic"}
+        ]
+      }},
       {"cmd": "wait_for_dialog_touch"}
     ]
   },
@@ -4079,22 +4192,28 @@
     "id": "sys_sched_cat_quidditch",
     "action": [
       {"cmd": "set_dialog", "name": "도비", "mug": "dobby_01", "text": "연습 경기를 진행 할게요. 연습을 통해 팀원들의 실력을 키울 수 있어요."},
-      {"cmd": "set_var", "var": "btn_idx", "val": 0},
-      {"cmd": "set_var", "var": "btn_text", "val": "'그리핀도르 연습 경기'"},
-      {"cmd": "set_var", "var": "btn_trig", "val": "'sys_pick_quid_G'"},
-      {"cmd": "run", "trigger_id": "add_sys_button"},
-      {"cmd": "set_var", "var": "btn_idx", "val": 1},
-      {"cmd": "set_var", "var": "btn_text", "val": "'래번클로 연습 경기'"},
-      {"cmd": "set_var", "var": "btn_trig", "val": "'sys_pick_quid_R'"},
-      {"cmd": "run", "trigger_id": "add_sys_button"},
-      {"cmd": "set_var", "var": "btn_idx", "val": 2},
-      {"cmd": "set_var", "var": "btn_text", "val": "'후플푸프 연습 경기'"},
-      {"cmd": "set_var", "var": "btn_trig", "val": "'sys_pick_quid_H'"},
-      {"cmd": "run", "trigger_id": "add_sys_button"},
-      {"cmd": "set_var", "var": "btn_idx", "val": 5},
-      {"cmd": "set_var", "var": "btn_text", "val": "'돌아가기'"},
-      {"cmd": "set_var", "var": "btn_trig", "val": "'sys_sched_on_term_click'"},
-      {"cmd": "run", "trigger_id": "add_sys_button"}
+      {"cmd": "add_text_button", "x": 16, "y": 1624, "text": "'그리핀도르 연습 경기'"},
+      {"cmd": "add_text_button", "x": 372, "y": 1624, "text": "'래번클로 연습 경기'"},
+      {"cmd": "add_text_button", "x": 728, "y": 1624, "text": "'후플푸프 연습 경기'"},
+      {"cmd": "add_text_button", "x": 728, "y": 1768, "text": "'돌아가기'"},
+      {"cmd": "wait_for_text_button"},
+      {"cmd": "switch", "var": "idx_pushed_btn", "cases": {
+        "0": [
+          {"cmd": "run", "trigger_id": "sys_pick_quid_G"}
+        ],
+        "1": [
+          {"cmd": "run", "trigger_id": "sys_pick_quid_R"}
+        ],
+        "2": [
+          {"cmd": "run", "trigger_id": "sys_pick_quid_H"}
+        ],
+        "5": [
+          {"cmd": "run", "trigger_id": "sys_sched_on_term_click"}
+        ],
+        "-1": [
+          {"cmd": "run", "trigger_id": "set_idle"}
+        ]
+      }}
     ]
   },
   {
@@ -4106,14 +4225,20 @@
       {"cmd": "set_var", "var": "sel_heavy", "val": 1},
       {"cmd": "set_dialog", "name": "도비", "mug": "dobby_01", "text": "그리핀도르와 3판 2선승제 연습 경기를 치르게 돼요. 이기면 팀원들의 실력이 크게, 져도 조금 성장해요. 피로는 조금 늘어요."},
       {"cmd": "show_dialog"},
-      {"cmd": "set_var", "var": "btn_idx", "val": 2},
-      {"cmd": "set_var", "var": "btn_text", "val": "'이 활동으로'"},
-      {"cmd": "set_var", "var": "btn_trig", "val": "'sys_sched_assign_selected'"},
-      {"cmd": "run", "trigger_id": "add_sys_button"},
-      {"cmd": "set_var", "var": "btn_idx", "val": 5},
-      {"cmd": "set_var", "var": "btn_text", "val": "'뒤로'"},
-      {"cmd": "set_var", "var": "btn_trig", "val": "'sys_sched_cat_quidditch'"},
-      {"cmd": "run", "trigger_id": "add_sys_button"}
+      {"cmd": "add_text_button", "x": 728, "y": 1624, "text": "'이 활동으로'"},
+      {"cmd": "add_text_button", "x": 728, "y": 1768, "text": "'뒤로'"},
+      {"cmd": "wait_for_text_button"},
+      {"cmd": "switch", "var": "idx_pushed_btn", "cases": {
+        "2": [
+          {"cmd": "run", "trigger_id": "sys_sched_assign_selected"}
+        ],
+        "5": [
+          {"cmd": "run", "trigger_id": "sys_sched_cat_quidditch"}
+        ],
+        "-1": [
+          {"cmd": "run", "trigger_id": "set_idle"}
+        ]
+      }}
     ]
   },
   {
@@ -4125,14 +4250,20 @@
       {"cmd": "set_var", "var": "sel_heavy", "val": 1},
       {"cmd": "set_dialog", "name": "도비", "mug": "dobby_01", "text": "래번클로와 3판 2선승제 연습 경기를 치르게 돼요. 이기면 팀원들의 실력이 크게, 져도 조금 성장해요. 피로는 조금 늘어요."},
       {"cmd": "show_dialog"},
-      {"cmd": "set_var", "var": "btn_idx", "val": 2},
-      {"cmd": "set_var", "var": "btn_text", "val": "'이 활동으로'"},
-      {"cmd": "set_var", "var": "btn_trig", "val": "'sys_sched_assign_selected'"},
-      {"cmd": "run", "trigger_id": "add_sys_button"},
-      {"cmd": "set_var", "var": "btn_idx", "val": 5},
-      {"cmd": "set_var", "var": "btn_text", "val": "'뒤로'"},
-      {"cmd": "set_var", "var": "btn_trig", "val": "'sys_sched_cat_quidditch'"},
-      {"cmd": "run", "trigger_id": "add_sys_button"}
+      {"cmd": "add_text_button", "x": 728, "y": 1624, "text": "'이 활동으로'"},
+      {"cmd": "add_text_button", "x": 728, "y": 1768, "text": "'뒤로'"},
+      {"cmd": "wait_for_text_button"},
+      {"cmd": "switch", "var": "idx_pushed_btn", "cases": {
+        "2": [
+          {"cmd": "run", "trigger_id": "sys_sched_assign_selected"}
+        ],
+        "5": [
+          {"cmd": "run", "trigger_id": "sys_sched_cat_quidditch"}
+        ],
+        "-1": [
+          {"cmd": "run", "trigger_id": "set_idle"}
+        ]
+      }}
     ]
   },
   {
@@ -4144,14 +4275,20 @@
       {"cmd": "set_var", "var": "sel_heavy", "val": 1},
       {"cmd": "set_dialog", "name": "도비", "mug": "dobby_01", "text": "후플푸프와 3판 2선승제 연습 경기를 치르게 돼요. 이기면 팀원들의 실력이 크게, 져도 조금 성장해요. 피로는 조금 늘어요."},
       {"cmd": "show_dialog"},
-      {"cmd": "set_var", "var": "btn_idx", "val": 2},
-      {"cmd": "set_var", "var": "btn_text", "val": "'이 활동으로'"},
-      {"cmd": "set_var", "var": "btn_trig", "val": "'sys_sched_assign_selected'"},
-      {"cmd": "run", "trigger_id": "add_sys_button"},
-      {"cmd": "set_var", "var": "btn_idx", "val": 5},
-      {"cmd": "set_var", "var": "btn_text", "val": "'뒤로'"},
-      {"cmd": "set_var", "var": "btn_trig", "val": "'sys_sched_cat_quidditch'"},
-      {"cmd": "run", "trigger_id": "add_sys_button"}
+      {"cmd": "add_text_button", "x": 728, "y": 1624, "text": "'이 활동으로'"},
+      {"cmd": "add_text_button", "x": 728, "y": 1768, "text": "'뒤로'"},
+      {"cmd": "wait_for_text_button"},
+      {"cmd": "switch", "var": "idx_pushed_btn", "cases": {
+        "2": [
+          {"cmd": "run", "trigger_id": "sys_sched_assign_selected"}
+        ],
+        "5": [
+          {"cmd": "run", "trigger_id": "sys_sched_cat_quidditch"}
+        ],
+        "-1": [
+          {"cmd": "run", "trigger_id": "set_idle"}
+        ]
+      }}
     ]
   },
   {

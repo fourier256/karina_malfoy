@@ -14,9 +14,15 @@
       {"cmd": "wait_for_dialog_touch"},
       {"cmd": "set_dialog", "name": "카리나 말포이", "mug": "karina_smile", "text": "상대 지팡이 힘을 빼놓는 카드네! 포터, 바로 덱 리스트에 올려!"},
       {"cmd": "wait_for_dialog_touch"},
-      {"cmd": "set_system_var", "var": "_mag", "val": "_mag + 5"},
-      {"cmd": "set_system_var", "var": "_sta", "val": "_sta + 5"},
-      {"cmd": "add_item", "item": "expelliarmus_card", "tab": "magic"},
+      {"cmd": "add_dialog_button", "text": "「엑스펠리아르무스」를 배운다."},
+      {"cmd": "wait_for_dialog_button"},
+      {"cmd": "switch", "var": "idx_selected", "cases": {
+        "0": [
+          {"cmd": "set_system_var", "var": "_mag", "val": "_mag + 5"},
+          {"cmd": "set_system_var", "var": "_sta", "val": "_sta + 5"},
+          {"cmd": "add_item", "item": "expelliarmus_card", "tab": "magic"}
+        ]
+      }},
       {"cmd": "show_dialog"},
       {"cmd": "set_dialog", "name": "도비", "mug": "dobby_01", "text": "【방어술 중급 수료】 마법 +5 · 체력 +5 · 신규 주문 「엑스펠리아르무스」"},
       {"cmd": "wait_for_dialog_touch"},
@@ -41,9 +47,15 @@
       {"cmd": "wait_for_dialog_touch"},
       {"cmd": "set_dialog", "name": "카리나 말포이", "mug": "karina_smile", "text": "가장 행복했던 기억을 떠올리라길래… 흥, 무슨 기억을 떠올렸는지는 죽어도 안 알려줄 거야, 포터!"},
       {"cmd": "wait_for_dialog_touch"},
-      {"cmd": "set_system_var", "var": "_mag", "val": "_mag + 10"},
-      {"cmd": "set_system_var", "var": "_madness", "val": "_madness - 10"},
-      {"cmd": "add_item", "item": "expecto_patronum_card", "tab": "magic"},
+      {"cmd": "add_dialog_button", "text": "「익스펙토 패트로눔」을 배운다."},
+      {"cmd": "wait_for_dialog_button"},
+      {"cmd": "switch", "var": "idx_selected", "cases": {
+        "0": [
+          {"cmd": "set_system_var", "var": "_mag", "val": "_mag + 10"},
+          {"cmd": "set_system_var", "var": "_madness", "val": "_madness - 10"},
+          {"cmd": "add_item", "item": "expecto_patronum_card", "tab": "magic"}
+        ]
+      }},
       {"cmd": "show_dialog"},
       {"cmd": "set_dialog", "name": "도비", "mug": "dobby_01", "text": "【방어술 상급 수료】 마법 +10 · 광기 -10 · 신규 주문 「익스펙토 패트로눔」"},
       {"cmd": "wait_for_dialog_touch"},
@@ -60,7 +72,13 @@
     "action": [
       {"cmd": "scene_start", "bg": "classroom", "slide": "ev_promo_charms_mid", "mood": "smile"},
       {"cmd": "say", "name": "플리트윅 교수", "mug": "flitwick_01", "text": "삑삑! 정말 정교한 손목 스냅이에요, 말포이 양! 이제 중급 타격 주문을 배울 자격이 충분합니다!"},
-      {"cmd": "grant_reward", "stats": {"_mag": 5, "_int": 3}, "items": [{"id": "stupefy_card", "tab": "magic"}], "duration": 3},
+      {"cmd": "add_dialog_button", "text": "「스투페파이」를 배운다."},
+      {"cmd": "wait_for_dialog_button"},
+      {"cmd": "switch", "var": "idx_selected", "cases": {
+        "0": [
+          {"cmd": "grant_reward", "stats": {"_mag": 5, "_int": 3}, "items": [{"id": "stupefy_card", "tab": "magic"}], "duration": 3}
+        ]
+      }},
       {"cmd": "show_dialog"},
       {"cmd": "set_dialog", "name": "도비", "mug": "dobby_01", "text": "【보상】 지능 +3 · 마법 +5 · 주문 「스투페파이」 획득"},
       {"cmd": "wait_for_dialog_touch"},
@@ -82,9 +100,15 @@
       {"cmd": "wait_for_dialog_touch"},
       {"cmd": "set_dialog", "name": "카리나 말포이", "mug": "karina_smile", "text": "슬더스식 카드 게임에서 확정 서치 카드가 얼마나 사기인지 너도 잘 알지, 서기?"},
       {"cmd": "wait_for_dialog_touch"},
-      {"cmd": "set_system_var", "var": "_mag", "val": "_mag + 10"},
-      {"cmd": "set_system_var", "var": "_int", "val": "_int + 5"},
-      {"cmd": "add_item", "item": "accio_arcane_card", "tab": "magic"},
+      {"cmd": "add_dialog_button", "text": "「아씨오 아르카넘」을 배운다."},
+      {"cmd": "wait_for_dialog_button"},
+      {"cmd": "switch", "var": "idx_selected", "cases": {
+        "0": [
+          {"cmd": "set_system_var", "var": "_mag", "val": "_mag + 10"},
+          {"cmd": "set_system_var", "var": "_int", "val": "_int + 5"},
+          {"cmd": "add_item", "item": "accio_arcane_card", "tab": "magic"}
+        ]
+      }},
       {"cmd": "show_dialog"},
       {"cmd": "set_dialog", "name": "도비", "mug": "dobby_01", "text": "【마법학 상급 수료】 마법 +10 · 지능 +5 · 신규 주문 「아씨오 아르카넘」"},
       {"cmd": "wait_for_dialog_touch"},
@@ -107,9 +131,15 @@
       {"cmd": "show_dialog"},
       {"cmd": "set_dialog", "name": "맥고나걸 교수", "mug": "mcgonagall_01", "text": "한 치의 군더더기도 없는 변신술이구나, 말포이 양. 중급 과정으로 올려주마. 공방을 자유자재로 뒤바꾸는 응용법을 익히거라."},
       {"cmd": "wait_for_dialog_touch"},
-      {"cmd": "set_system_var", "var": "_int", "val": "_int + 5"},
-      {"cmd": "set_system_var", "var": "_mag", "val": "_mag + 5"},
-      {"cmd": "add_item", "item": "object_transfig_card", "tab": "magic"},
+      {"cmd": "add_dialog_button", "text": "「물체 변환」을 배운다."},
+      {"cmd": "wait_for_dialog_button"},
+      {"cmd": "switch", "var": "idx_selected", "cases": {
+        "0": [
+          {"cmd": "set_system_var", "var": "_int", "val": "_int + 5"},
+          {"cmd": "set_system_var", "var": "_mag", "val": "_mag + 5"},
+          {"cmd": "add_item", "item": "object_transfig_card", "tab": "magic"}
+        ]
+      }},
       {"cmd": "show_dialog"},
       {"cmd": "set_dialog", "name": "도비", "mug": "dobby_01", "text": "【변신술 중급 수료】 지능 +5 · 마법 +5 · 신규 주문 「물체 변환」"},
       {"cmd": "wait_for_dialog_touch"},
@@ -134,9 +164,15 @@
       {"cmd": "wait_for_dialog_touch"},
       {"cmd": "set_dialog", "name": "카리나 말포이", "mug": "karina_smile", "text": "몸놀림까지 고양이처럼 가벼워진 기분이야! 이제 적의 공격쯤은 우아하게 흘려넘겨 주지!"},
       {"cmd": "wait_for_dialog_touch"},
-      {"cmd": "set_system_var", "var": "_int", "val": "_int + 10"},
-      {"cmd": "set_system_var", "var": "_mag", "val": "_mag + 8"},
-      {"cmd": "add_item", "item": "animagus_sense_card", "tab": "magic"},
+      {"cmd": "add_dialog_button", "text": "「애니마구스 감각」을 배운다."},
+      {"cmd": "wait_for_dialog_button"},
+      {"cmd": "switch", "var": "idx_selected", "cases": {
+        "0": [
+          {"cmd": "set_system_var", "var": "_int", "val": "_int + 10"},
+          {"cmd": "set_system_var", "var": "_mag", "val": "_mag + 8"},
+          {"cmd": "add_item", "item": "animagus_sense_card", "tab": "magic"}
+        ]
+      }},
       {"cmd": "show_dialog"},
       {"cmd": "set_dialog", "name": "도비", "mug": "dobby_01", "text": "【변신술 상급 수료】 지능 +10 · 마법 +8 · 신규 주문 「애니마구스 감각」"},
       {"cmd": "wait_for_dialog_touch"},
@@ -291,9 +327,15 @@
       {"cmd": "wait_for_dialog_touch"},
       {"cmd": "set_dialog", "name": "카리나 말포이", "mug": "karina_smile", "text": "손톱 밑에 흙 들어가는 건 질색이지만… 전투에서 적의 발을 꽁꽁 묶어버리는 이 덩굴 주문만큼은 정말 쓸 만하단 말이지!"},
       {"cmd": "wait_for_dialog_touch"},
-      {"cmd": "set_system_var", "var": "_int", "val": "_int + 8"},
-      {"cmd": "set_system_var", "var": "_mor", "val": "_mor + 8"},
-      {"cmd": "add_item", "item": "devils_snare_card", "tab": "magic"},
+      {"cmd": "add_dialog_button", "text": "「악마의 덫」을 배운다."},
+      {"cmd": "wait_for_dialog_button"},
+      {"cmd": "switch", "var": "idx_selected", "cases": {
+        "0": [
+          {"cmd": "set_system_var", "var": "_int", "val": "_int + 8"},
+          {"cmd": "set_system_var", "var": "_mor", "val": "_mor + 8"},
+          {"cmd": "add_item", "item": "devils_snare_card", "tab": "magic"}
+        ]
+      }},
       {"cmd": "show_dialog"},
       {"cmd": "set_dialog", "name": "도비", "mug": "dobby_01", "text": "【약초학 상급 수료】 지능 +8 · 도덕성 +8 · 신규 주문 「악마의 덫」"},
       {"cmd": "wait_for_dialog_touch"},
@@ -343,9 +385,15 @@
       {"cmd": "wait_for_dialog_touch"},
       {"cmd": "set_dialog", "name": "카리나 말포이", "mug": "karina_smile", "text": "흥, 고귀한 짐승일수록 진짜 품위 있는 주인을 알아보는 법이거든요! 위급할 때 부르면 하늘에서 날아와 줄 거래, 포터!"},
       {"cmd": "wait_for_dialog_touch"},
-      {"cmd": "set_system_var", "var": "_mor", "val": "_mor + 10"},
-      {"cmd": "set_system_var", "var": "_cha", "val": "_cha + 8"},
-      {"cmd": "add_item", "item": "hippogriff_strike_card", "tab": "magic"},
+      {"cmd": "add_dialog_button", "text": "「히포그리프 강습」을 배운다."},
+      {"cmd": "wait_for_dialog_button"},
+      {"cmd": "switch", "var": "idx_selected", "cases": {
+        "0": [
+          {"cmd": "set_system_var", "var": "_mor", "val": "_mor + 10"},
+          {"cmd": "set_system_var", "var": "_cha", "val": "_cha + 8"},
+          {"cmd": "add_item", "item": "hippogriff_strike_card", "tab": "magic"}
+        ]
+      }},
       {"cmd": "show_dialog"},
       {"cmd": "set_dialog", "name": "도비", "mug": "dobby_01", "text": "【신비한 동물 상급 수료】 도덕성 +10 · 카리스마 +8 · 신규 주문 「히포그리프 강습」"},
       {"cmd": "wait_for_dialog_touch"},
@@ -394,9 +442,15 @@
       {"cmd": "wait_for_dialog_touch"},
       {"cmd": "set_dialog", "name": "카리나 말포이", "mug": "karina_smile", "text": "슬더스의 '바리케이드' 같은 결계 마법을 드디어 복원했어! 이제 쌓아둔 방어도가 다음 턴에 증발하지 않아, 포터!"},
       {"cmd": "wait_for_dialog_touch"},
-      {"cmd": "set_system_var", "var": "_int", "val": "_int + 12"},
-      {"cmd": "set_system_var", "var": "_mag", "val": "_mag + 5"},
-      {"cmd": "add_item", "item": "ancient_rune_ward_card", "tab": "magic"},
+      {"cmd": "add_dialog_button", "text": "「고대 룬 수호」를 배운다."},
+      {"cmd": "wait_for_dialog_button"},
+      {"cmd": "switch", "var": "idx_selected", "cases": {
+        "0": [
+          {"cmd": "set_system_var", "var": "_int", "val": "_int + 12"},
+          {"cmd": "set_system_var", "var": "_mag", "val": "_mag + 5"},
+          {"cmd": "add_item", "item": "ancient_rune_ward_card", "tab": "magic"}
+        ]
+      }},
       {"cmd": "show_dialog"},
       {"cmd": "set_dialog", "name": "도비", "mug": "dobby_01", "text": "【고대 룬문자 상급 수료】 지능 +12 · 마법 +5 · 신규 주문 「고대 룬 수호」"},
       {"cmd": "wait_for_dialog_touch"},
@@ -531,43 +585,36 @@
       {"cmd": "show_dialog"},
       {"cmd": "set_dialog", "name": "스네이프 교수", "mug": "snape_01", "text": "…한 달 내내 다른 곳엔 눈길도 주지 않고 가마솥 앞만 지키다니, 지독한 집념이로군. 교과서의 낡아빠진 정석 주문으로는 닿을 수 없는 마력의 지름길이 여기 적혀 있다. 오늘 밤 딱 한 가지만 네 머릿속에 새겨가거라."},
       {"cmd": "wait_for_dialog_touch"},
-      {"cmd": "add_dialog_button", "text": "마력의 근원을 깨우는 비법 전수 (마력 +20%)", "trigger_id": "class_acc_snape_night_magic"},
-      {"cmd": "add_dialog_button", "text": "고도의 지성적 마법 이론 전수 (지력 +20%)", "trigger_id": "class_acc_snape_night_int"},
-      {"cmd": "add_dialog_button", "text": "상대를 압도하는 위압감 전수 (카리스마 +20%)", "trigger_id": "class_acc_snape_night_cha"},
-      {"cmd": "wait_for_dialog_choice"}
-    ]
-  },
-  {
-    "id": "class_acc_snape_night_magic",
-    "action": [
-      {"cmd": "set_var", "var": "reward_text", "val": "'마법 +' + (((_mag / 5) * 10 - (_mag / 5) * 10 % 1) / 10)"},
-      {"cmd": "set_system_var", "var": "_mag", "val": "_mag + (_mag / 5)"},
-      {"cmd": "show_dialog"},
-      {"cmd": "set_dialog", "name": "도비", "mug": "dobby_01", "text": "reward_text"},
-      {"cmd": "wait_for_dialog_touch"},
-      {"cmd": "run", "trigger_id": "class_acc_snape_night_end"}
-    ]
-  },
-  {
-    "id": "class_acc_snape_night_int",
-    "action": [
-      {"cmd": "set_var", "var": "reward_text", "val": "'지능 +' + (((_int / 5) * 10 - (_int / 5) * 10 % 1) / 10)"},
-      {"cmd": "set_system_var", "var": "_int", "val": "_int + (_int / 5)"},
-      {"cmd": "show_dialog"},
-      {"cmd": "set_dialog", "name": "도비", "mug": "dobby_01", "text": "reward_text"},
-      {"cmd": "wait_for_dialog_touch"},
-      {"cmd": "run", "trigger_id": "class_acc_snape_night_end"}
-    ]
-  },
-  {
-    "id": "class_acc_snape_night_cha",
-    "action": [
-      {"cmd": "set_var", "var": "reward_text", "val": "'카리스마 +' + (((_cha / 5) * 10 - (_cha / 5) * 10 % 1) / 10)"},
-      {"cmd": "set_system_var", "var": "_cha", "val": "_cha + (_cha / 5)"},
-      {"cmd": "show_dialog"},
-      {"cmd": "set_dialog", "name": "도비", "mug": "dobby_01", "text": "reward_text"},
-      {"cmd": "wait_for_dialog_touch"},
-      {"cmd": "run", "trigger_id": "class_acc_snape_night_end"}
+      {"cmd": "add_dialog_button", "text": "마력의 근원을 깨우는 비법 전수 (마력 +20%)"},
+      {"cmd": "add_dialog_button", "text": "고도의 지성적 마법 이론 전수 (지력 +20%)"},
+      {"cmd": "add_dialog_button", "text": "상대를 압도하는 위압감 전수 (카리스마 +20%)"},
+      {"cmd": "wait_for_dialog_button"},
+      {"cmd": "switch", "var": "idx_selected", "cases": {
+        "0": [
+          {"cmd": "set_var", "var": "reward_text", "val": "'마법 +' + (((_mag / 5) * 10 - (_mag / 5) * 10 % 1) / 10)"},
+          {"cmd": "set_system_var", "var": "_mag", "val": "_mag + (_mag / 5)"},
+          {"cmd": "show_dialog"},
+          {"cmd": "set_dialog", "name": "도비", "mug": "dobby_01", "text": "reward_text"},
+          {"cmd": "wait_for_dialog_touch"},
+          {"cmd": "run", "trigger_id": "class_acc_snape_night_end"}
+        ],
+        "1": [
+          {"cmd": "set_var", "var": "reward_text", "val": "'지능 +' + (((_int / 5) * 10 - (_int / 5) * 10 % 1) / 10)"},
+          {"cmd": "set_system_var", "var": "_int", "val": "_int + (_int / 5)"},
+          {"cmd": "show_dialog"},
+          {"cmd": "set_dialog", "name": "도비", "mug": "dobby_01", "text": "reward_text"},
+          {"cmd": "wait_for_dialog_touch"},
+          {"cmd": "run", "trigger_id": "class_acc_snape_night_end"}
+        ],
+        "2": [
+          {"cmd": "set_var", "var": "reward_text", "val": "'카리스마 +' + (((_cha / 5) * 10 - (_cha / 5) * 10 % 1) / 10)"},
+          {"cmd": "set_system_var", "var": "_cha", "val": "_cha + (_cha / 5)"},
+          {"cmd": "show_dialog"},
+          {"cmd": "set_dialog", "name": "도비", "mug": "dobby_01", "text": "reward_text"},
+          {"cmd": "wait_for_dialog_touch"},
+          {"cmd": "run", "trigger_id": "class_acc_snape_night_end"}
+        ]
+      }}
     ]
   },
   {
@@ -610,15 +657,17 @@
       {"cmd": "wait_for_dialog_touch"},
       {"cmd": "set_dialog", "name": "카리나 말포이", "mug": "karina_angry", "text": "헉…! 아, 아니야… 아버지, 전…!"},
       {"cmd": "wait_for_dialog_touch"},
-      {"cmd": "add_dialog_button", "text": "어깨를 잡아주며 리디큘러스 유도 (매력·도덕)", "trigger_id": "class_acc_boggart_riddikulus"},
-      {"cmd": "add_dialog_button", "text": "순수 마력 일격으로 분쇄 지시 (마력)", "trigger_id": "class_acc_boggart_blast"},
-      {"cmd": "wait_for_dialog_choice"}
-    ]
-  },
-  {
-    "id": "class_acc_boggart_riddikulus",
-    "action": [
-      {"cmd": "run_if", "condition": "_chm + _mor >= 115", "trigger_id_true": "class_acc_boggart_riddikulus_ok", "trigger_id_false": "class_acc_boggart_fail"}
+      {"cmd": "add_dialog_button", "text": "어깨를 잡아주며 리디큘러스 유도 (매력·도덕)"},
+      {"cmd": "add_dialog_button", "text": "순수 마력 일격으로 분쇄 지시 (마력)"},
+      {"cmd": "wait_for_dialog_button"},
+      {"cmd": "switch", "var": "idx_selected", "cases": {
+        "0": [
+          {"cmd": "run_if", "condition": "_chm + _mor >= 115", "trigger_id_true": "class_acc_boggart_riddikulus_ok", "trigger_id_false": "class_acc_boggart_fail"}
+        ],
+        "1": [
+          {"cmd": "run_if", "condition": "_mag >= 75", "trigger_id_true": "class_acc_boggart_blast_ok", "trigger_id_false": "class_acc_boggart_fail"}
+        ]
+      }}
     ]
   },
   {
@@ -637,12 +686,6 @@
       {"cmd": "set_dialog", "name": "도비", "mug": "dobby_01", "text": "reward_text"},
       {"cmd": "wait_for_dialog_touch"},
       {"cmd": "run", "trigger_id": "class_acc_boggart_end"}
-    ]
-  },
-  {
-    "id": "class_acc_boggart_blast",
-    "action": [
-      {"cmd": "run_if", "condition": "_mag >= 75", "trigger_id_true": "class_acc_boggart_blast_ok", "trigger_id_false": "class_acc_boggart_fail"}
     ]
   },
   {
@@ -695,18 +738,30 @@
       {"cmd": "show_dialog"},
       {"cmd": "set_dialog", "name": "도장 깨기 상급생", "mug": "student_bully_01", "text": "야, 요즘 결투 좀 친다고 소문난 말포이 꼬맹이가 여기 있다며? 창고 방에서 서기 놀이 할 시간에 내 지팡이 맛이나 좀 보시지! 도망치면 이 교실 문턱도 못 넘게 해줄 테다!"},
       {"cmd": "wait_for_dialog_touch"},
-      {"cmd": "add_dialog_button", "text": "1:1 슬더스 카드 결투로 응징한다", "trigger_id": "class_acc_dojo_fight"},
-      {"cmd": "add_dialog_button", "text": "수준 낮은 도발은 무시하고 나간다", "trigger_id": "class_acc_dojo_ignore"},
-      {"cmd": "wait_for_dialog_choice"}
-    ]
-  },
-  {
-    "id": "class_acc_dojo_fight",
-    "action": [
-      {"cmd": "close_modal_slide"},
-      {"cmd": "hide_dialog"},
-      {"cmd": "open_full_modal_adventure"},
-      {"cmd": "run_if", "condition": "_adventure_result == 1", "trigger_id_true": "class_acc_dojo_win", "trigger_id_false": "class_acc_dojo_lose"}
+      {"cmd": "add_dialog_button", "text": "1:1 슬더스 카드 결투로 응징한다"},
+      {"cmd": "add_dialog_button", "text": "수준 낮은 도발은 무시하고 나간다"},
+      {"cmd": "wait_for_dialog_button"},
+      {"cmd": "switch", "var": "idx_selected", "cases": {
+        "0": [
+          {"cmd": "close_modal_slide"},
+          {"cmd": "hide_dialog"},
+          {"cmd": "open_full_modal_adventure"},
+          {"cmd": "run_if", "condition": "_adventure_result == 1", "trigger_id_true": "class_acc_dojo_win", "trigger_id_false": "class_acc_dojo_lose"}
+        ],
+        "1": [
+          {"cmd": "show_dialog"},
+          {"cmd": "set_dialog", "name": "카리나 말포이", "mug": "karina_angry", "text": "쳇… 컨디션 관리 때문에 참는 줄 알아! 기분 더러워서 당분간 저 교실 근처엔 얼씬도 안 할 거야!"},
+          {"cmd": "wait_for_dialog_touch"},
+          {"cmd": "set_var", "var": "dada_class_locked", "val": 1},
+          {"cmd": "set_system_var", "var": "_int", "val": "_int + 3"},
+          {"cmd": "set_system_var", "var": "_mor", "val": "_mor + 2"},
+          {"cmd": "set_system_var", "var": "_stress", "val": "_stress + 3"},
+          {"cmd": "show_dialog"},
+          {"cmd": "set_dialog", "name": "도비", "mug": "dobby_01", "text": "【보상】 지능 +3 · 도덕 +2 · 스트레스 +3"},
+          {"cmd": "wait_for_dialog_touch"},
+          {"cmd": "run", "trigger_id": "class_acc_dojo_end"}
+        ]
+      }}
     ]
   },
   {
@@ -742,22 +797,6 @@
       {"cmd": "set_var", "var": "dada_class_locked", "val": 1},
       {"cmd": "show_dialog"},
       {"cmd": "set_dialog", "name": "도비", "mug": "dobby_01", "text": "【변동】 스트레스 +10"},
-      {"cmd": "wait_for_dialog_touch"},
-      {"cmd": "run", "trigger_id": "class_acc_dojo_end"}
-    ]
-  },
-  {
-    "id": "class_acc_dojo_ignore",
-    "action": [
-      {"cmd": "show_dialog"},
-      {"cmd": "set_dialog", "name": "카리나 말포이", "mug": "karina_angry", "text": "쳇… 컨디션 관리 때문에 참는 줄 알아! 기분 더러워서 당분간 저 교실 근처엔 얼씬도 안 할 거야!"},
-      {"cmd": "wait_for_dialog_touch"},
-      {"cmd": "set_var", "var": "dada_class_locked", "val": 1},
-      {"cmd": "set_system_var", "var": "_int", "val": "_int + 3"},
-      {"cmd": "set_system_var", "var": "_mor", "val": "_mor + 2"},
-      {"cmd": "set_system_var", "var": "_stress", "val": "_stress + 3"},
-      {"cmd": "show_dialog"},
-      {"cmd": "set_dialog", "name": "도비", "mug": "dobby_01", "text": "【보상】 지능 +3 · 도덕 +2 · 스트레스 +3"},
       {"cmd": "wait_for_dialog_touch"},
       {"cmd": "run", "trigger_id": "class_acc_dojo_end"}
     ]
@@ -833,39 +872,35 @@
       {"cmd": "show_dialog"},
       {"cmd": "set_dialog", "name": "맥고나걸 교수", "mug": "mcgonagall_01", "text": "말포이 양, 오늘 실습 결과물의 형태미가 아주 뛰어나구나. 혹시 영구 고정 촉매제를 사용해 완벽한 마법 예술품으로 완성해 볼 생각이 있니?"},
       {"cmd": "wait_for_dialog_touch"},
-      {"cmd": "add_dialog_button", "text": "고급 연금 촉매 비용(100G) 지불해 완성", "trigger_id": "class_acc_golden_goblet_buy", "need_coin": 100},
-      {"cmd": "add_dialog_button", "text": "추가 비용 없이 일반 과제로 마무리", "trigger_id": "class_acc_golden_goblet_pass"},
-      {"cmd": "wait_for_dialog_choice"}
-    ]
-  },
-  {
-    "id": "class_acc_golden_goblet_buy",
-    "action": [
-      {"cmd": "set_system_var", "var": "_coin", "val": "_coin - 100"},
-      {"cmd": "set_system_var", "var": "_mood", "val": "'smile'"},
-      {"cmd": "show_dialog"},
-      {"cmd": "set_dialog", "name": "카리나 말포이", "mug": "karina_smile", "text": "어머, 영롱하게 굳어진 세공 무늬 좀 봐! 교내 예술 전시회나 우리 호실 장식장에 두면 모두가 내 감각을 우러러보겠지? 포터, 흠집 안 나게 비단 보자기에 싸서 옮겨!"},
-      {"cmd": "wait_for_dialog_touch"},
-      {"cmd": "set_system_var", "var": "_chm", "val": "_chm + 10"},
-      {"cmd": "set_system_var", "var": "_cha", "val": "_cha + 5"},
-      {"cmd": "add_item", "item": "transfig_golden_goblet", "tab": "relic"},
-      {"cmd": "show_dialog"},
-      {"cmd": "set_dialog", "name": "도비", "mug": "dobby_01", "text": "【보상】 카리스마 +5 · 매력 +10 · 소지금 -100 G · 「변환술 황금 술잔」 획득"},
-      {"cmd": "wait_for_dialog_touch"},
-      {"cmd": "run", "trigger_id": "class_acc_golden_goblet_end"}
-    ]
-  },
-  {
-    "id": "class_acc_golden_goblet_pass",
-    "action": [
-      {"cmd": "show_dialog"},
-      {"cmd": "set_dialog", "name": "카리나 말포이", "mug": "karina_default", "text": "뭐, 굳이 돈 들여 영구 보존할 필요까진 없지. 기본 학점만 깔끔하게 챙기자고."},
-      {"cmd": "wait_for_dialog_touch"},
-      {"cmd": "set_system_var", "var": "_int", "val": "_int + 3"},
-      {"cmd": "show_dialog"},
-      {"cmd": "set_dialog", "name": "도비", "mug": "dobby_01", "text": "【보상】 지능 +3"},
-      {"cmd": "wait_for_dialog_touch"},
-      {"cmd": "run", "trigger_id": "class_acc_golden_goblet_end"}
+      {"cmd": "add_dialog_button", "text": "고급 연금 촉매 비용(100G) 지불해 완성", "need_coin": 100},
+      {"cmd": "add_dialog_button", "text": "추가 비용 없이 일반 과제로 마무리"},
+      {"cmd": "wait_for_dialog_button"},
+      {"cmd": "switch", "var": "idx_selected", "cases": {
+        "0": [
+          {"cmd": "set_system_var", "var": "_coin", "val": "_coin - 100"},
+          {"cmd": "set_system_var", "var": "_mood", "val": "'smile'"},
+          {"cmd": "show_dialog"},
+          {"cmd": "set_dialog", "name": "카리나 말포이", "mug": "karina_smile", "text": "어머, 영롱하게 굳어진 세공 무늬 좀 봐! 교내 예술 전시회나 우리 호실 장식장에 두면 모두가 내 감각을 우러러보겠지? 포터, 흠집 안 나게 비단 보자기에 싸서 옮겨!"},
+          {"cmd": "wait_for_dialog_touch"},
+          {"cmd": "set_system_var", "var": "_chm", "val": "_chm + 10"},
+          {"cmd": "set_system_var", "var": "_cha", "val": "_cha + 5"},
+          {"cmd": "add_item", "item": "transfig_golden_goblet", "tab": "relic"},
+          {"cmd": "show_dialog"},
+          {"cmd": "set_dialog", "name": "도비", "mug": "dobby_01", "text": "【보상】 카리스마 +5 · 매력 +10 · 소지금 -100 G · 「변환술 황금 술잔」 획득"},
+          {"cmd": "wait_for_dialog_touch"},
+          {"cmd": "run", "trigger_id": "class_acc_golden_goblet_end"}
+        ],
+        "1": [
+          {"cmd": "show_dialog"},
+          {"cmd": "set_dialog", "name": "카리나 말포이", "mug": "karina_default", "text": "뭐, 굳이 돈 들여 영구 보존할 필요까진 없지. 기본 학점만 깔끔하게 챙기자고."},
+          {"cmd": "wait_for_dialog_touch"},
+          {"cmd": "set_system_var", "var": "_int", "val": "_int + 3"},
+          {"cmd": "show_dialog"},
+          {"cmd": "set_dialog", "name": "도비", "mug": "dobby_01", "text": "【보상】 지능 +3"},
+          {"cmd": "wait_for_dialog_touch"},
+          {"cmd": "run", "trigger_id": "class_acc_golden_goblet_end"}
+        ]
+      }}
     ]
   },
   {
@@ -891,15 +926,17 @@
       {"cmd": "show_dialog"},
       {"cmd": "set_dialog", "name": "카리나 말포이", "mug": "karina_angry", "text": "이, 이 건방진 빗자루가 감히 누구를 태우고 날뛰는 거야?! 떨어지면 치마 구겨진단 말이야!!"},
       {"cmd": "wait_for_dialog_touch"},
-      {"cmd": "add_dialog_button", "text": "끝까지 버텨 몸으로 길들이라고 신호 (체력)", "trigger_id": "class_acc_wild_broom_stamina"},
-      {"cmd": "add_dialog_button", "text": "정교한 제동 주문으로 길들이라고 지시 (마력)", "trigger_id": "class_acc_wild_broom_magic"},
-      {"cmd": "wait_for_dialog_choice"}
-    ]
-  },
-  {
-    "id": "class_acc_wild_broom_stamina",
-    "action": [
-      {"cmd": "run_if", "condition": "_sta >= 70", "trigger_id_true": "class_acc_wild_broom_stamina_ok", "trigger_id_false": "class_acc_wild_broom_fail"}
+      {"cmd": "add_dialog_button", "text": "끝까지 버텨 몸으로 길들이라고 신호 (체력)"},
+      {"cmd": "add_dialog_button", "text": "정교한 제동 주문으로 길들이라고 지시 (마력)"},
+      {"cmd": "wait_for_dialog_button"},
+      {"cmd": "switch", "var": "idx_selected", "cases": {
+        "0": [
+          {"cmd": "run_if", "condition": "_sta >= 70", "trigger_id_true": "class_acc_wild_broom_stamina_ok", "trigger_id_false": "class_acc_wild_broom_fail"}
+        ],
+        "1": [
+          {"cmd": "run_if", "condition": "_mag >= 70", "trigger_id_true": "class_acc_wild_broom_magic_ok", "trigger_id_false": "class_acc_wild_broom_fail"}
+        ]
+      }}
     ]
   },
   {
@@ -915,12 +952,6 @@
       {"cmd": "set_dialog", "name": "도비", "mug": "dobby_01", "text": "【보상】 체력 +10"},
       {"cmd": "wait_for_dialog_touch"},
       {"cmd": "run", "trigger_id": "class_acc_wild_broom_end"}
-    ]
-  },
-  {
-    "id": "class_acc_wild_broom_magic",
-    "action": [
-      {"cmd": "run_if", "condition": "_mag >= 70", "trigger_id_true": "class_acc_wild_broom_magic_ok", "trigger_id_false": "class_acc_wild_broom_fail"}
     ]
   },
   {
@@ -974,25 +1005,21 @@
       {"cmd": "show_dialog"},
       {"cmd": "set_dialog", "name": "카리나 말포이", "mug": "karina_angry", "text": "거기 서!! 이 조그만 털뭉치 도둑놈아! 그 브로치가 얼마짜린 줄 알고 뱃속에 집어넣는 거야?! 포터, 저쪽 길목 막아!!"},
       {"cmd": "wait_for_dialog_touch"},
-      {"cmd": "add_dialog_button", "text": "재빠르게 포위해 거꾸로 흔든다 (체력)", "trigger_id": "class_acc_niffler_chase"},
-      {"cmd": "add_dialog_button", "text": "금화(50G)를 굴려 은신처로 유인 (지력)", "trigger_id": "class_acc_niffler_lure", "need_coin": 50},
-      {"cmd": "wait_for_dialog_choice"}
-    ]
-  },
-  {
-    "id": "class_acc_niffler_chase",
-    "action": [
-      {"cmd": "run_if", "condition": "_sta >= 65", "trigger_id_true": "class_acc_niffler_ok", "trigger_id_false": "class_acc_niffler_fail"}
-    ]
-  },
-  {
-    "id": "class_acc_niffler_lure",
-    "action": [
-      {"cmd": "set_system_var", "var": "_coin", "val": "_coin - 50"},
-      {"cmd": "show_dialog"},
-      {"cmd": "set_dialog", "name": "도비", "mug": "dobby_01", "text": "【변동】 소지금 -50 G"},
-      {"cmd": "wait_for_dialog_touch"},
-      {"cmd": "run_if", "condition": "_int >= 65", "trigger_id_true": "class_acc_niffler_ok", "trigger_id_false": "class_acc_niffler_fail"}
+      {"cmd": "add_dialog_button", "text": "재빠르게 포위해 거꾸로 흔든다 (체력)"},
+      {"cmd": "add_dialog_button", "text": "금화(50G)를 굴려 은신처로 유인 (지력)", "need_coin": 50},
+      {"cmd": "wait_for_dialog_button"},
+      {"cmd": "switch", "var": "idx_selected", "cases": {
+        "0": [
+          {"cmd": "run_if", "condition": "_sta >= 65", "trigger_id_true": "class_acc_niffler_ok", "trigger_id_false": "class_acc_niffler_fail"}
+        ],
+        "1": [
+          {"cmd": "set_system_var", "var": "_coin", "val": "_coin - 50"},
+          {"cmd": "show_dialog"},
+          {"cmd": "set_dialog", "name": "도비", "mug": "dobby_01", "text": "【변동】 소지금 -50 G"},
+          {"cmd": "wait_for_dialog_touch"},
+          {"cmd": "run_if", "condition": "_int >= 65", "trigger_id_true": "class_acc_niffler_ok", "trigger_id_false": "class_acc_niffler_fail"}
+        ]
+      }}
     ]
   },
   {
@@ -1102,42 +1129,38 @@
       {"cmd": "wait_for_dialog_touch"},
       {"cmd": "set_dialog", "name": "카리나 말포이", "mug": "karina_angry", "text": "흥! 맨날 똑같은 칠판 글씨에 숨 막히는 모범생 노릇, 지겨워서 못 해 먹겠어! 말포이든 뭐든 오늘 하루쯤 내 맘대로 삐뚤어지면 안 돼?!"},
       {"cmd": "wait_for_dialog_touch"},
-      {"cmd": "add_dialog_button", "text": "교과서를 집어 들며 엄격하게 훈계한다", "trigger_id": "class_acc_truancy_scold"},
-      {"cmd": "add_dialog_button", "text": "옆자리에 앉아 오늘 하루만 눈감아준다", "trigger_id": "class_acc_truancy_forgive"},
-      {"cmd": "wait_for_dialog_choice"}
-    ]
-  },
-  {
-    "id": "class_acc_truancy_scold",
-    "action": [
-      {"cmd": "show_dialog"},
-      {"cmd": "set_dialog", "name": "카리나 말포이", "mug": "karina_angry", "text": "…칫! 전속 서기 주제에 아버지처럼 무서운 얼굴 하기는…! 알았어, 들어간다고! 들어가면 될 거 아니야! 흥!"},
-      {"cmd": "wait_for_dialog_touch"},
-      {"cmd": "set_system_var", "var": "_madness", "val": "_madness - 10"},
-      {"cmd": "set_system_var", "var": "_mor", "val": "_mor + 5"},
-      {"cmd": "set_system_var", "var": "_stress", "val": "_stress + 10"},
-      {"cmd": "set_system_var", "var": "_affection", "val": "_affection - 3"},
-      {"cmd": "show_dialog"},
-      {"cmd": "set_dialog", "name": "도비", "mug": "dobby_01", "text": "【보상】 도덕 +5 · 호감도 -3 · 스트레스 +10 · 광기 -10"},
-      {"cmd": "wait_for_dialog_touch"},
-      {"cmd": "run", "trigger_id": "class_acc_truancy_end"}
-    ]
-  },
-  {
-    "id": "class_acc_truancy_forgive",
-    "action": [
-      {"cmd": "set_system_var", "var": "_mood", "val": "'smile'"},
-      {"cmd": "set_slide", "slide": "ev_acc_truancy_candy", "comment": "벤치 옆자리에 앉은 해리가 주머니에서 알사탕을 건네자 날 선 표정이 눈 녹듯 풀리며 해사하게 웃음 짓는 카리나 말포이."},
-      {"cmd": "show_dialog"},
-      {"cmd": "set_dialog", "name": "카리나 말포이", "mug": "karina_smile", "text": "(해리가 혼내는 대신 주머니에서 사탕 하나를 꺼내 내밀자, 잔뜩 날을 세웠던 눈매가 사르르 풀리며 웃음을 터뜨린다.) …푸훗, 뭐야 너. 전속 서기가 주인 탈선을 이렇게 공범처럼 덮어줘도 되는 거야? …고마워, 포터. 딱 한 시간만 여기서 바람 쐬고 들어가자."},
-      {"cmd": "wait_for_dialog_touch"},
-      {"cmd": "set_system_var", "var": "_stress", "val": "_stress - 15"},
-      {"cmd": "set_system_var", "var": "_madness", "val": "_madness + 5"},
-      {"cmd": "set_system_var", "var": "_affection", "val": "_affection + 5"},
-      {"cmd": "show_dialog"},
-      {"cmd": "set_dialog", "name": "도비", "mug": "dobby_01", "text": "【보상】 호감도 +5 · 스트레스 -15 · 광기 +5"},
-      {"cmd": "wait_for_dialog_touch"},
-      {"cmd": "run", "trigger_id": "class_acc_truancy_end"}
+      {"cmd": "add_dialog_button", "text": "교과서를 집어 들며 엄격하게 훈계한다"},
+      {"cmd": "add_dialog_button", "text": "옆자리에 앉아 오늘 하루만 눈감아준다"},
+      {"cmd": "wait_for_dialog_button"},
+      {"cmd": "switch", "var": "idx_selected", "cases": {
+        "0": [
+          {"cmd": "show_dialog"},
+          {"cmd": "set_dialog", "name": "카리나 말포이", "mug": "karina_angry", "text": "…칫! 전속 서기 주제에 아버지처럼 무서운 얼굴 하기는…! 알았어, 들어간다고! 들어가면 될 거 아니야! 흥!"},
+          {"cmd": "wait_for_dialog_touch"},
+          {"cmd": "set_system_var", "var": "_madness", "val": "_madness - 10"},
+          {"cmd": "set_system_var", "var": "_mor", "val": "_mor + 5"},
+          {"cmd": "set_system_var", "var": "_stress", "val": "_stress + 10"},
+          {"cmd": "set_system_var", "var": "_affection", "val": "_affection - 3"},
+          {"cmd": "show_dialog"},
+          {"cmd": "set_dialog", "name": "도비", "mug": "dobby_01", "text": "【보상】 도덕 +5 · 호감도 -3 · 스트레스 +10 · 광기 -10"},
+          {"cmd": "wait_for_dialog_touch"},
+          {"cmd": "run", "trigger_id": "class_acc_truancy_end"}
+        ],
+        "1": [
+          {"cmd": "set_system_var", "var": "_mood", "val": "'smile'"},
+          {"cmd": "set_slide", "slide": "ev_acc_truancy_candy", "comment": "벤치 옆자리에 앉은 해리가 주머니에서 알사탕을 건네자 날 선 표정이 눈 녹듯 풀리며 해사하게 웃음 짓는 카리나 말포이."},
+          {"cmd": "show_dialog"},
+          {"cmd": "set_dialog", "name": "카리나 말포이", "mug": "karina_smile", "text": "(해리가 혼내는 대신 주머니에서 사탕 하나를 꺼내 내밀자, 잔뜩 날을 세웠던 눈매가 사르르 풀리며 웃음을 터뜨린다.) …푸훗, 뭐야 너. 전속 서기가 주인 탈선을 이렇게 공범처럼 덮어줘도 되는 거야? …고마워, 포터. 딱 한 시간만 여기서 바람 쐬고 들어가자."},
+          {"cmd": "wait_for_dialog_touch"},
+          {"cmd": "set_system_var", "var": "_stress", "val": "_stress - 15"},
+          {"cmd": "set_system_var", "var": "_madness", "val": "_madness + 5"},
+          {"cmd": "set_system_var", "var": "_affection", "val": "_affection + 5"},
+          {"cmd": "show_dialog"},
+          {"cmd": "set_dialog", "name": "도비", "mug": "dobby_01", "text": "【보상】 호감도 +5 · 스트레스 -15 · 광기 +5"},
+          {"cmd": "wait_for_dialog_touch"},
+          {"cmd": "run", "trigger_id": "class_acc_truancy_end"}
+        ]
+      }}
     ]
   },
   {

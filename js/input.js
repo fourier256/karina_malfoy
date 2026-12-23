@@ -176,8 +176,12 @@
       case 'custom-btn': {
         const ci = global.DrawCustomButtons.hit(p.x, p.y);
         if(ci === h.idx){
-          const trig = global.DrawCustomButtons.triggerAt(ci);
-          if(I.clickTrigger) I.clickTrigger(trig); else I.chooseButton(trig);
+          if(I.isWaitingTextButton && I.isWaitingTextButton()){
+            I.clickTextButton(ci);
+          } else {
+            const trig = global.DrawCustomButtons.triggerAt(ci);
+            if(I.clickTrigger) I.clickTrigger(trig); else I.chooseButton(trig);
+          }
         }
         break;
       }
@@ -188,8 +192,12 @@
             if(global.DrawToast) global.DrawToast.show('소지금이 부족합니다.', 1.6);
             break;
           }
-          const trig = global.DrawDialog.triggerAt(bi);
-          I.chooseButton(trig);
+          if(I.isWaitingDialogButton && I.isWaitingDialogButton()){
+            I.clickDialogButton(bi);
+          } else {
+            const trig = global.DrawDialog.triggerAt(bi);
+            I.chooseButton(trig);
+          }
         }
         break;
       }
@@ -201,6 +209,11 @@
       }
       case 'modal-close': {
         if(h.mod && h.mod.hitClose && h.mod.hitClose(p.x, p.y)){
+          // 텍스트 버튼 대기 중 X 닫기: idx_pushed_btn = -1 로 취소하고, 닫기/정리는 스크립트 전환(-1 분기)이 한다.
+          if(I.isWaitingTextButton && I.isWaitingTextButton()){
+            I.cancelTextButton();
+            break;
+          }
           if(h.mod.onClose) h.mod.onClose();
           else L.showModal(null);
         }

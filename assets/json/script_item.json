@@ -29,10 +29,16 @@
   {
     "id": "inv_idle_buttons",
     "action": [
-      {"cmd": "set_var", "var": "btn_idx", "val": 5},
-      {"cmd": "set_var", "var": "btn_text", "val": "'닫기'"},
-      {"cmd": "set_var", "var": "btn_trig", "val": "'inv_close'"},
-      {"cmd": "run", "trigger_id": "add_sys_button"}
+      {"cmd": "add_text_button", "x": 728, "y": 1768, "text": "'닫기'"},
+      {"cmd": "wait_for_text_button"},
+      {"cmd": "switch", "var": "idx_pushed_btn", "cases": {
+        "5": [
+          {"cmd": "run", "trigger_id": "inv_close"}
+        ],
+        "-1": [
+          {"cmd": "run", "trigger_id": "inv_close"}
+        ]
+      }}
     ]
   },
   {
@@ -200,15 +206,27 @@
     "action": [
       {"cmd": "set_var", "var": "inv_full_prompt", "val": "inv_item_line + ' 이걸 착용할까?'"},
       {"cmd": "set_dialog", "name": "카리나 말포이", "mug": "karina_neutral", "text": "inv_full_prompt"},
-      {"cmd": "set_var", "var": "btn_idx", "val": 1},
-      {"cmd": "set_var", "var": "btn_text", "val": "'응'"},
-      {"cmd": "set_var", "var": "btn_trig", "val": "'inv_confirm_equip_yes'"},
-      {"cmd": "run", "trigger_id": "add_sys_button"},
-      {"cmd": "set_var", "var": "btn_idx", "val": 2},
-      {"cmd": "set_var", "var": "btn_text", "val": "'아니'"},
-      {"cmd": "set_var", "var": "btn_trig", "val": "'inv_confirm_no'"},
-      {"cmd": "run", "trigger_id": "add_sys_button"},
-      {"cmd": "run", "trigger_id": "inv_idle_buttons"}
+      {"cmd": "add_text_button", "x": 372, "y": 1624, "text": "'응'"},
+      {"cmd": "add_text_button", "x": 728, "y": 1624, "text": "'아니'"},
+      {"cmd": "add_text_button", "x": 728, "y": 1768, "text": "'닫기'"},
+      {"cmd": "wait_for_text_button"},
+      {"cmd": "switch", "var": "idx_pushed_btn", "cases": {
+        "1": [
+          {"cmd": "set_var", "var": "inv_equip_blocked", "val": 0},
+          {"cmd": "run_if", "condition": "_inv_tab == 'cloth'", "trigger_id_true": "inv_do_equip_cloth", "trigger_id_false": "inv_do_equip_chk_magic"},
+          {"cmd": "run_if", "condition": "inv_equip_blocked == 0", "trigger_id_true": "inv_equip_success"}
+        ],
+        "2": [
+          {"cmd": "set_dialog", "name": "카리나 말포이", "mug": "karina_neutral", "text": "그래, 지금 상태 그대로 두자. 다른 물건도 확인해 볼래?"},
+          {"cmd": "run", "trigger_id": "inv_idle_buttons"}
+        ],
+        "5": [
+          {"cmd": "run", "trigger_id": "inv_close"}
+        ],
+        "-1": [
+          {"cmd": "run", "trigger_id": "inv_close"}
+        ]
+      }}
     ]
   },
   {
@@ -216,15 +234,25 @@
     "action": [
       {"cmd": "set_var", "var": "inv_full_prompt", "val": "inv_item_line + ' 지금 이미 착용 중인데, 해제할까?'"},
       {"cmd": "set_dialog", "name": "카리나 말포이", "mug": "karina_neutral", "text": "inv_full_prompt"},
-      {"cmd": "set_var", "var": "btn_idx", "val": 1},
-      {"cmd": "set_var", "var": "btn_text", "val": "'응'"},
-      {"cmd": "set_var", "var": "btn_trig", "val": "'inv_confirm_unequip_yes'"},
-      {"cmd": "run", "trigger_id": "add_sys_button"},
-      {"cmd": "set_var", "var": "btn_idx", "val": 2},
-      {"cmd": "set_var", "var": "btn_text", "val": "'아니'"},
-      {"cmd": "set_var", "var": "btn_trig", "val": "'inv_confirm_no'"},
-      {"cmd": "run", "trigger_id": "add_sys_button"},
-      {"cmd": "run", "trigger_id": "inv_idle_buttons"}
+      {"cmd": "add_text_button", "x": 372, "y": 1624, "text": "'응'"},
+      {"cmd": "add_text_button", "x": 728, "y": 1624, "text": "'아니'"},
+      {"cmd": "add_text_button", "x": 728, "y": 1768, "text": "'닫기'"},
+      {"cmd": "wait_for_text_button"},
+      {"cmd": "switch", "var": "idx_pushed_btn", "cases": {
+        "1": [
+          {"cmd": "run_if", "condition": "_inv_tab == 'cloth'", "trigger_id_true": "inv_cloth_already_equipped", "trigger_id_false": "inv_do_unequip_other"}
+        ],
+        "2": [
+          {"cmd": "set_dialog", "name": "카리나 말포이", "mug": "karina_neutral", "text": "그래, 지금 상태 그대로 두자. 다른 물건도 확인해 볼래?"},
+          {"cmd": "run", "trigger_id": "inv_idle_buttons"}
+        ],
+        "5": [
+          {"cmd": "run", "trigger_id": "inv_close"}
+        ],
+        "-1": [
+          {"cmd": "run", "trigger_id": "inv_close"}
+        ]
+      }}
     ]
   },
   {
@@ -232,15 +260,25 @@
     "action": [
       {"cmd": "set_var", "var": "inv_full_prompt", "val": "inv_item_line + ' 지금 바로 사용할까?'"},
       {"cmd": "set_dialog", "name": "카리나 말포이", "mug": "karina_neutral", "text": "inv_full_prompt"},
-      {"cmd": "set_var", "var": "btn_idx", "val": 1},
-      {"cmd": "set_var", "var": "btn_text", "val": "'응'"},
-      {"cmd": "set_var", "var": "btn_trig", "val": "'inv_confirm_consume_yes'"},
-      {"cmd": "run", "trigger_id": "add_sys_button"},
-      {"cmd": "set_var", "var": "btn_idx", "val": 2},
-      {"cmd": "set_var", "var": "btn_text", "val": "'아니'"},
-      {"cmd": "set_var", "var": "btn_trig", "val": "'inv_confirm_no'"},
-      {"cmd": "run", "trigger_id": "add_sys_button"},
-      {"cmd": "run", "trigger_id": "inv_idle_buttons"}
+      {"cmd": "add_text_button", "x": 372, "y": 1624, "text": "'응'"},
+      {"cmd": "add_text_button", "x": 728, "y": 1624, "text": "'아니'"},
+      {"cmd": "add_text_button", "x": 728, "y": 1768, "text": "'닫기'"},
+      {"cmd": "wait_for_text_button"},
+      {"cmd": "switch", "var": "idx_pushed_btn", "cases": {
+        "1": [
+          {"cmd": "run", "trigger_id": "sys_inv_use_item"}
+        ],
+        "2": [
+          {"cmd": "set_dialog", "name": "카리나 말포이", "mug": "karina_neutral", "text": "그래, 지금 상태 그대로 두자. 다른 물건도 확인해 볼래?"},
+          {"cmd": "run", "trigger_id": "inv_idle_buttons"}
+        ],
+        "5": [
+          {"cmd": "run", "trigger_id": "inv_close"}
+        ],
+        "-1": [
+          {"cmd": "run", "trigger_id": "inv_close"}
+        ]
+      }}
     ]
   },
   {
@@ -248,14 +286,6 @@
     "action": [
       {"cmd": "set_dialog", "name": "카리나 말포이", "mug": "karina_neutral", "text": "inv_item_line"},
       {"cmd": "run", "trigger_id": "inv_idle_buttons"}
-    ]
-  },
-  {
-    "id": "inv_confirm_equip_yes",
-    "action": [
-      {"cmd": "set_var", "var": "inv_equip_blocked", "val": 0},
-      {"cmd": "run_if", "condition": "_inv_tab == 'cloth'", "trigger_id_true": "inv_do_equip_cloth", "trigger_id_false": "inv_do_equip_chk_magic"},
-      {"cmd": "run_if", "condition": "inv_equip_blocked == 0", "trigger_id_true": "inv_equip_success"}
     ]
   },
   {
@@ -289,12 +319,6 @@
     ]
   },
   {
-    "id": "inv_confirm_unequip_yes",
-    "action": [
-      {"cmd": "run_if", "condition": "_inv_tab == 'cloth'", "trigger_id_true": "inv_cloth_already_equipped", "trigger_id_false": "inv_do_unequip_other"}
-    ]
-  },
-  {
     "id": "inv_do_unequip_other",
     "action": [
       {"cmd": "run_if", "condition": "_inv_tab == 'magic'", "trigger_id_true": "inv_do_unequip_magic", "trigger_id_false": "inv_do_unequip_relic"},
@@ -314,19 +338,6 @@
     "id": "inv_do_unequip_relic",
     "action": [
       {"cmd": "set_system_var", "var": "_equip_relic", "val": "null"}
-    ]
-  },
-  {
-    "id": "inv_confirm_consume_yes",
-    "action": [
-      {"cmd": "run", "trigger_id": "sys_inv_use_item"}
-    ]
-  },
-  {
-    "id": "inv_confirm_no",
-    "action": [
-      {"cmd": "set_dialog", "name": "카리나 말포이", "mug": "karina_neutral", "text": "그래, 지금 상태 그대로 두자. 다른 물건도 확인해 볼래?"},
-      {"cmd": "run", "trigger_id": "inv_idle_buttons"}
     ]
   },
   {

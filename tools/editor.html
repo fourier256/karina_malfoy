@@ -259,6 +259,10 @@
       if(Array.isArray(a.then)) walkActions(a.then, fn);
       if(Array.isArray(a.else)) walkActions(a.else, fn);
       if(Array.isArray(a.options)) for(const op of a.options){ if(op && Array.isArray(op.then)) walkActions(op.then, fn); }
+      if(a.cases && typeof a.cases === 'object' && !Array.isArray(a.cases)){
+        for(const k of Object.keys(a.cases)){ if(Array.isArray(a.cases[k])) walkActions(a.cases[k], fn); }
+      }
+      if(Array.isArray(a.default)) walkActions(a.default, fn);
     }
   }
 
@@ -491,11 +495,11 @@
     for(const id of ids){
       const flat = (triggers[id].def.action||[]).filter(a => a && typeof a === 'object');
       if(!flat.some(a => a.cmd==='add_dialog_button')) continue;
-      if(flat.some(a => a.cmd==='wait_for_dialog_choice')){
+      if(flat.some(a => a.cmd==='wait_for_dialog_choice' || a.cmd==='wait_for_dialog_button')){
         const lastAdd = flat.map(a=>a.cmd).lastIndexOf('add_dialog_button');
-        const wIdx = flat.findIndex(a=>a.cmd==='wait_for_dialog_choice');
+        const wIdx = flat.findIndex(a=>a.cmd==='wait_for_dialog_choice' || a.cmd==='wait_for_dialog_button');
         if(wIdx > lastAdd) continue;
-        noWait.push({ id, reason:'wait_for_dialog_choice_before_button' }); continue;
+        noWait.push({ id, reason:'wait_before_button' }); continue;
       }
       const buttonOnly = flat.every(a => a.cmd==='add_dialog_button');
       if(CHOICE_EXEMPT_IDS.indexOf(id)>=0 || buttonOnly) exempt.push(id);
@@ -645,6 +649,10 @@
         }
         if(Array.isArray(a.then)) scanRefs(a.then, 'if');
         if(Array.isArray(a.else)) scanRefs(a.else, 'else');
+        if(a.cases && typeof a.cases === 'object' && !Array.isArray(a.cases)){
+          for(const k of Object.keys(a.cases)){ if(Array.isArray(a.cases[k])) scanRefs(a.cases[k], 'case ' + k); }
+        }
+        if(Array.isArray(a.default)) scanRefs(a.default, 'default');
       }
     }
     function push(t, label){
@@ -777,6 +785,9 @@
     add_dialog_button:{cmd:'add_dialog_button',text:'',trigger_id:''},
     wait_for_dialog_touch:{cmd:'wait_for_dialog_touch'},
     wait_for_dialog_choice:{cmd:'wait_for_dialog_choice'},
+    wait_for_dialog_button:{cmd:'wait_for_dialog_button'},
+    wait_for_text_button:{cmd:'wait_for_text_button'},
+    switch:{cmd:'switch',var:'idx_pushed_btn',cases:{},default:[]},
     wait:{cmd:'wait',time:1},
     toast:{cmd:'toast',text:'',duration:2},
     open_modal_slide:{cmd:'open_modal_slide'}, close_modal_slide:{cmd:'close_modal_slide'},
@@ -899,6 +910,10 @@
       body = textFieldHTML('cond', 'cond', a.cond || a.condition || a.when, p+'.cond', {textarea:true, rows:1}) +
         `<div class="frow"><label>then (JSON)</label><textarea data-json="array" data-path="${esc(p)}.then" rows="2">${esc(JSON.stringify(a.then||[], null, 1))}</textarea></div>` +
         `<div class="frow"><label>else (JSON)</label><textarea data-json="array" data-path="${esc(p)}.else" rows="2">${esc(JSON.stringify(a.else||[], null, 1))}</textarea></div>`;
+    } else if(cmd==='switch'){
+      body = textFieldHTML('var', 'var', a.var||'idx_pushed_btn', p+'.var') +
+        `<div class="frow"><label>cases (JSON)</label><textarea data-json="object" data-path="${esc(p)}.cases" rows="3">${esc(JSON.stringify(a.cases||{}, null, 1))}</textarea></div>` +
+        `<div class="frow"><label>default (JSON)</label><textarea data-json="array" data-path="${esc(p)}.default" rows="2">${esc(JSON.stringify(a.default||[], null, 1))}</textarea></div>`;
     } else {
       // 일반 명령: 나머지 키를 폼으로
       const keys = Object.keys(a).filter(k => k !== 'cmd');

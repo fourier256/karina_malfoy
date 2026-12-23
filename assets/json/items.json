@@ -2149,17 +2149,6 @@
       "modifiers": {},
       "desc": "보스와 엘리트 전투 동안, 매 턴 시작 시 [E] 를 추가로 얻습니다.",
       "icon": "items/SLAVERSCOLLAR.png"
-    },
-    {
-      "id": "POTION_BELT",
-      "name": "포션 벨트",
-      "tab": "relic",
-      "slot": "relic",
-      "sheetIndex": 3,
-      "price": 300,
-      "modifiers": {},
-      "desc": "획득 시 포션 슬롯을 2 개 얻습니다.",
-      "icon": "items/POTION_BELT.png"
     }
   ]
 }

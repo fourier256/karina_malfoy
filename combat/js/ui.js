@@ -282,23 +282,6 @@
     return c;
   };
 
-  UI.potionIcon = function (scene, x, y, id, size) {
-    const c = scene.add.container(x, y);
-    const sz = size || 38;
-    const path = window.POTION_IMG && window.POTION_IMG[id];
-    if (path && scene.textures.exists(path)) {
-      const im = scene.add.image(0, 0, path);
-      im.setScale(Math.min(sz / im.width, sz / im.height));
-      c.add(im);
-    } else {
-      const g = scene.add.graphics();
-      g.fillStyle(0x3a4440, 1); g.fillCircle(0, 0, sz * 0.38);
-      g.fillStyle(0x66c48e, 1); g.fillCircle(0, 0, sz * 0.26);
-      c.add(g);
-    }
-    return c;
-  };
-
   UI.hpBar = function (scene, x, y, w, hp, max, o) {
     o = o || {};
     const c = scene.add.container(x, y);
@@ -394,7 +377,7 @@
     const fl = Math.min(15, Math.max(1, Number(P.floor) || 1));
     c.add(UI.label(scene, 350, 34, fl + '/15', 24, '#e8e6e1', { bold: true }));
 
-    /* (제거) 층 옆 3칸 빈 물약 슬롯 박스(마나 게이지 잔재로 오인) · 우상단 코덱스 버튼 — 사용자 요청으로 제거 */
+    /* (제거) 우상단 코덱스 버튼 — 사용자 요청으로 제거 */
     c.add(UI.relicBar(scene, P.relics, 78));
     return c;
   };

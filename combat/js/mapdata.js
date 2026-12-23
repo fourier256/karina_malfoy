@@ -6,7 +6,6 @@
     EVENT:    { n: '이벤트', col: 0x3d5a80, img: 'assets/image/enemies/normal/EventMapIcon.png' },
     ELITE:    { n: '엘리트', col: 0x6b3a78, img: 'assets/image/enemies/normal/EliteMapIcon.png' },
     REST:     { n: '휴식처', col: 0x2f6b47, img: 'assets/image/enemies/normal/RestMapIcon.png' },
-    SHOP:     { n: '상점',   col: 0x7a6220, img: 'assets/image/enemies/normal/ShopMapIcon.png' },
     TREASURE: { n: '보물',   col: 0x6d5a20, img: 'assets/image/enemies/normal/ChestMapIcon.png' },
     BOSS:     { n: '보스',   col: 0x8e2b23, img: 'assets/image/enemies/normal/BossMapIcon.png' }
   };
@@ -62,10 +61,11 @@
         if (y === 8) { n.type = 'TREASURE'; continue; }     // 중간 보물방
         const r = rng();
         if (y === 14) { n.type = 'REST'; continue; }
-        if (y >= 13) { n.type = r < 0.5 ? 'REST' : 'SHOP'; continue; }
-        if (y >= 11) { n.type = r < 0.45 ? 'ELITE' : r < 0.8 ? 'MONSTER' : 'REST'; continue; }
-        if (y <= 4) { n.type = r < 0.12 ? 'EVENT' : r < 0.16 ? 'SHOP' : 'MONSTER'; continue; }
-        n.type = r < 0.22 ? 'EVENT' : r < 0.30 ? 'ELITE' : r < 0.38 ? 'REST' : r < 0.44 ? 'SHOP' : 'MONSTER';
+        /* 상점 노드 제거 → 상점 비중 전부 이벤트(?)로 전환하고 이벤트 비중 자체도 확대 */
+        if (y >= 13) { n.type = r < 0.5 ? 'REST' : 'EVENT'; continue; }
+        if (y >= 11) { n.type = r < 0.35 ? 'ELITE' : r < 0.50 ? 'REST' : r < 0.78 ? 'EVENT' : 'MONSTER'; continue; }
+        if (y <= 4) { n.type = r < 0.30 ? 'EVENT' : 'MONSTER'; continue; }
+        n.type = r < 0.36 ? 'EVENT' : r < 0.44 ? 'ELITE' : r < 0.52 ? 'REST' : 'MONSTER';
       }
     }
     // 시작 노드 중 링크 없는 곳 정리

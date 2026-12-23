@@ -167,9 +167,9 @@
 /* ══════════════════════════════════════════════════════════════════════
  *  RegionRunScene — 스케줄 모험의 지역 런 (스탠드얼론 7×15 갈림길 맵)
  *   · 스탠드얼론 버전의 7열×15층 갈림길 맵을 그대로 사용한다.
- *   · 노드: 전투 · 정예 · ?(이벤트) · 휴식처(캠프) · 상점(상인) · 보물 · 보스
+ *   · 노드: 전투 · 정예 · ?(이벤트) · 휴식처(캠프) · 보물 · 보스 (상점 없음 — 상점 비중은 이벤트로 전환)
  *   · ? 노드에서만 본편 adv_ 이벤트 트리거를 재생한다.
- *   · 상인/캠프/보물은 내장 Shop/Rest/Chest 씬을 열고 맵으로 돌아온다.
+ *   · 캠프/보물은 내장 Rest/Chest 씬을 열고 맵으로 돌아온다.
  *   · 전투 노드는 같은 앱의 Combat 씬을 바로 띄운다.
  * ══════════════════════════════════════════════════════════════════════ */
 class RegionRunScene extends Phaser.Scene {
@@ -209,7 +209,6 @@ class RegionRunScene extends Phaser.Scene {
     }
 
     const map = window.MAPGEN.build(Math.random);
-    this.ensureType(map, 'SHOP');
     this.ensureType(map, 'REST');
     this.ensureType(map, 'EVENT');
 
@@ -389,7 +388,7 @@ class RegionRunScene extends Phaser.Scene {
       }
     }
 
-    const legend = ['MONSTER', 'ELITE', 'EVENT', 'REST', 'SHOP', 'TREASURE', 'BOSS'];
+    const legend = ['MONSTER', 'ELITE', 'EVENT', 'REST', 'TREASURE', 'BOSS'];
     legend.forEach((k, i) => {
       const lx = 82 + i * 140, ly = GH - 56;
       const t = MAPGEN.TYPES[k];
@@ -434,7 +433,6 @@ class RegionRunScene extends Phaser.Scene {
       return;
     }
     if (n.type === 'REST') { rr.busy = false; this.scene.start('Rest'); return; }
-    if (n.type === 'SHOP') { rr.busy = false; this.scene.start('Shop'); return; }
     if (n.type === 'TREASURE') { rr.busy = false; this.scene.start('Chest'); return; }
     if (n.type === 'EVENT') {
       if (!n.eventId) { rr.busy = false; this.build(); return; }

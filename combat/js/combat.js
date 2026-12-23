@@ -1117,34 +1117,6 @@
       return M('IDLE', '대기', 'UNKNOWN');
     }
 
-    /* ── 물약 ── */
-    usePotion(slot) {
-      if (this.phase !== 'player' || this.over) return;
-      const id = RUN.potions[slot];
-      if (!id) return;
-      const P = this.player;
-      const es = this.aliveEnemies();
-      const tgt = es[0];
-      this.log('물약 사용: ' + id);
-      switch (id) {
-        case 'BLOODPOTION': case 'FRUIT_JUICE': E.heal(Math.ceil(RUN.maxhp * 0.25)); P.hp = RUN.hp; break;
-        case 'FIRE_POTION': if (tgt) this.hurtEnemy(tgt, 20); break;
-        case 'EXPLOSIVE_POTION': es.forEach(e => this.hurtEnemy(e, 10)); break;
-        case 'BLOCK_POTION': this.gainBlock(12); break;
-        case 'SWIFT_POTION': this.gainBlock(13); break;
-        case 'STRENGTH_POTION': P.str += 2; break;
-        case 'DEXTERITY_POTION': P.dex += 2; break;
-        case 'WEAK_POTION': es.forEach(e => { e.weak += 3; }); break;
-        case 'FEAR_POTION': es.forEach(e => { e.vuln += 3; }); break;
-        case 'POISON_POTION': if (tgt) this.hurtEnemy(tgt, 6); break;
-        case 'ENERGY_POTION': case 'DRAW_POTION': case 'SKILLPOTION': case 'SKILL_POTION': this.drawCards(2); break;
-        case 'REGEN_POTION': E.heal(5); P.hp = RUN.hp; break;
-        default: E.heal(10); P.hp = RUN.hp; break;
-      }
-      RUN.potions.splice(slot, 1);
-      this.checkDeaths();
-      this.render();
-    }
   }
 
   window.Combat = Combat;

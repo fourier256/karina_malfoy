@@ -182,7 +182,7 @@
     const ownedSet = {};
     owned.forEach(id => { ownedSet[id] = 1; });
 
-    /* 이번 모험에서 보상·상점·시작 드래프트로 등장 가능한 풀 = 기본 세트 ∪ 습득한 주문 */
+    /* 이번 모험에서 보상·시작 드래프트로 등장 가능한 풀 = 기본 세트 ∪ 습득한 주문 */
     const runPool = starters.slice();
     owned.forEach(id => { if (!starterMap[id]) runPool.push(id); });
 
@@ -346,7 +346,7 @@
 
   /* ── 모험 '?' 이벤트 보상 → 전투 런 반영 ─────────────────────────────
    * 이벤트 스크립트는 set_var 플래그 / add_item / _coin 변경으로 보상을 표현하는데
-   * 전투 앱의 RUN(코덱스·체력·유물·포션)은 iframe 안에 따로 있어 아무도 읽지 않았다.
+   * 전투 앱의 RUN(코덱스·체력·유물)은 iframe 안에 따로 있어 아무도 읽지 않았다.
    * 이벤트 시작 전후의 본편 상태를 비교해 전투 앱이 실행할 수 있는 op 목록으로 바꿔 보낸다. */
   let advSnap = null;
   function advSnapState() {
@@ -389,11 +389,9 @@
     if (rose('remove_all_curse_cards')) ops.push({ type: 'remove_curses' });
     if (rose('adv_heal_30_percent')) ops.push({ type: 'heal_pct', pct: 30 });
     if (rose('adv_heal_full_hp')) ops.push({ type: 'heal_full' });
-    if (rose('gain_two_combat_potions')) ops.push({ type: 'grant_potions', n: 2 });
     if (rose('random_common_relic_gain')) ops.push({ type: 'grant_relic', tier: 'common' });
     if (rose('random_rare_relic_gain')) ops.push({ type: 'grant_relic', tier: 'rare' });
     if (rose('catsith_turn1_draw_passive')) ops.push({ type: 'passive', id: 'catsith' });
-    if (rose('potion_capacity_plus_one')) ops.push({ type: 'potion_slot', n: 1 });
     if (rose('warp_to_pre_boss')) ops.push({ type: 'warp', target: 'pre_boss' });
     if (rose('warp_to_south_elite')) ops.push({ type: 'warp', target: 'elite' });
 
@@ -430,7 +428,7 @@
 
   /* 모험 중 획득한 유물을 본편 인벤토리(relic 탭)에 영구 추가한다(중복 방지).
    *  · 런 시작 시 buildParams().relics 로 본편 유물을 전부 RUN.relics 에 넣고,
-   *  · 모험 보상·상점·보물상자·? 이벤트에서 얻은 유물은 이 메시지로 역류해 저장된다. */
+   *  · 모험 보상·보물상자·? 이벤트에서 얻은 유물은 이 메시지로 역류해 저장된다. */
   global.addEventListener('message', function (e) {
     const d = e.data;
     if (!d || d.type !== 'adv_reward_relic') return;

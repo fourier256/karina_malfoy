@@ -820,7 +820,7 @@ class CombatScene extends Phaser.Scene {
     const blocked = ((plan && plan.blocked) || this.c.lastBlocked || []).filter(Boolean);
     if (blocked.length) {
       UI.tip(this, GW / 2 - 200, B.y + 120, '이동할 수 없습니다',
-        '《' + blocked[0] + '》 심볼은 코덱스에 등록되어 있지 않아 합성되지 않습니다.\n상점·보상에서 해당 조합의 스킬을 등록하면 합칠 수 있습니다.');
+        '《' + blocked[0] + '》 심볼은 코덱스에 등록되어 있지 않아 합성되지 않습니다.\n보상에서 해당 조합의 스킬을 등록하면 합칠 수 있습니다.');
     } else {
       UI.tip(this, GW / 2 - 200, B.y + 120, '이동할 수 없습니다', '이 방향으로는 밀 공간도, 합칠 조합도 없습니다.');
     }
@@ -831,7 +831,7 @@ class CombatScene extends Phaser.Scene {
     if (!blocked.length) return;
     const B = this.boardGeom();
     UI.tip(this, GW / 2 - 200, B.y + 40, '합성 불가',
-      '《' + blocked[0] + '》 심볼은 코덱스에 등록되어 있지 않아 합성되지 않았습니다.\n상점·보상에서 해당 조합의 스킬을 등록하면 합칠 수 있습니다.');
+      '《' + blocked[0] + '》 심볼은 코덱스에 등록되어 있지 않아 합성되지 않았습니다.\n보상에서 해당 조합의 스킬을 등록하면 합칠 수 있습니다.');
   }
 
   /* ── 조합 연출: 펀치 + 파티클(티어별) ── */
@@ -1019,10 +1019,6 @@ class CombatScene extends Phaser.Scene {
       duration: 260, ease: 'Cubic.easeIn', onComplete: () => ghost.destroy()
     });
     C.fire(idx, tgt);
-  }
-
-  onPotionSlotClick(slot) {
-    if (this.c && this.c.phase === 'player' && !this.c.over && !this.busy) this.c.usePotion(slot);
   }
 
   onEndTurn() {

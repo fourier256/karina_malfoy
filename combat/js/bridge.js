@@ -5,7 +5,7 @@
  *  3) 능력치 보정: 계열별 대표 능력치로 카드 수치를 스케일
  *  4) 손패 장수: 지능에 따라 4~8장
  *  5) 이벤트 노드 → 부모에 adv_ 이벤트 요청, adv_resolved 수신 시 맵 복귀
- *  6) 모험 '?' 이벤트 보상(카드 변환·강화·정화·획득 / 회복 / 포션 / 유물 / 골드 / 패시브)을
+ *  6) 모험 '?' 이벤트 보상(카드 변환·강화·정화·획득 / 회복 / 유물 / 골드 / 패시브)을
  *     부모의 adv_rewards 메시지로 받아 현재 런(RUN)의 코덱스·체력·유물에 반영한다.
  */
 (function () {
@@ -127,7 +127,7 @@
 
   /* ── 모험 '?' 이벤트 보상 적용 ─────────────────────────────────────────
    * 부모 fullmodal_adventure.js 가 이벤트 종료 시 보낸 ops 를 현재 런(RUN)에 반영한다.
-   * RUN(코덱스·체력·유물·골드·포션)은 iframe 안에서 전투↔맵 전환에도 유지되므로
+   * RUN(코덱스·체력·유물·골드)은 iframe 안에서 전투↔맵 전환에도 유지되므로
    * 여기서 바꾼 값이 다음 전투에도 그대로 이어진다.
    * ─────────────────────────────────────────────────────────────────── */
   function allSkills() {
@@ -161,10 +161,6 @@
     const ex = ENG.EXTRA_RELICS && ENG.EXTRA_RELICS[id];
     return (ex && ex.tier) || 'Common';
   }
-  function potionName(id) {
-    return (window.STS && window.STS.potions && window.STS.potions[id] && window.STS.potions[id].n) || id;
-  }
-
   function applyAdvOps(ops) {
     const RUN = window.RUN;
     const res = [];
@@ -251,17 +247,6 @@
           res.push('체력 완전 회복: +' + (RUN.hp - before) + ' (' + RUN.hp + '/' + RUN.maxhp + ')');
           break;
         }
-        case 'grant_potions': {
-          const keys = Object.keys(window.POTION_IMG || {});
-          const got = [];
-          for (let i = 0; i < (Number(op.n) || 1) && RUN.potions.length < RUN.potionSlots && keys.length; i++) {
-            const id = keys[Math.floor(RUN.rng() * keys.length)];
-            RUN.potions.push(id);
-            got.push(potionName(id));
-          }
-          res.push(got.length ? ('전투 물약 획득: ' + got.join(', ')) : '물약 슬롯이 가득 찼다');
-          break;
-        }
         case 'grant_relic': {
           const all = Object.keys(ENG.RELIC_EFFECTS || {}).filter(id => RUN.relics.indexOf(id) < 0);
           let pool;
@@ -300,12 +285,6 @@
           }
           break;
         }
-        case 'potion_slot': {
-          const n = Math.max(1, Number(op.n) || 1);
-          RUN.potionSlots = (Number(RUN.potionSlots) || 3) + n;
-          res.push('물약 슬롯 +' + n);
-          break;
-        }
         case 'warp': {
           if (typeof window.__regionWarp === 'function') {
             const msg = window.__regionWarp(op.target);
@@ -319,7 +298,7 @@
   }
   window.__applyAdvRewards = applyAdvOps;
 
-  /* ── 전투 보상·상점·드래프트에서 고른 주문을 이번 런의 RUN.codex 에만 등록 ──
+  /* ── 전투 보상·드래프트에서 고른 주문을 이번 런의 RUN.codex 에만 등록 ──
    * 설계: 본편 inventory.magic 은 '해금된 주문 풀'이고 모험 전투 보상은 이미 배운 주문 중에서만
    * 등장한다. 선택한 카드는 이번 런의 코덱스에만 들어가며 본편 인벤토리로는 역류하지 않는다. */
   window.__grantCardReward = function (id) {

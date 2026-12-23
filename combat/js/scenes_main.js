@@ -1,4 +1,4 @@
-/* ════════ 씬들 (1080x1920 세로 · 보상 택1 · 상점 카드제거 없음) ════════ */
+/* ════════ 씬들 (1080x1920 세로 · 보상 택1 · 상점 없음) ════════ */
 const ENCOUNTERS = {
   easy: [
     [{ id: 'CULTIST' }],
@@ -55,7 +55,7 @@ class TitleScene extends Phaser.Scene {
       if (!_scene.textures.exists(k)) _scene.load.image(k, k);
     };
     if (_q && _q.mode === 'region') {
-      var _mi = ['MonsterMapIcon', 'EventMapIcon', 'EliteMapIcon', 'RestMapIcon', 'ShopMapIcon', 'ChestMapIcon', 'BossMapIcon'];
+      var _mi = ['MonsterMapIcon', 'EventMapIcon', 'EliteMapIcon', 'RestMapIcon', 'ChestMapIcon', 'BossMapIcon'];
       for (var _mj = 0; _mj < _mi.length; _mj++) {
         _one('assets/image/enemies/normal/' + _mi[_mj] + '.png');
       }
@@ -247,7 +247,7 @@ class MapScene extends Phaser.Scene {
       }
     }
 
-    const legend = ['MONSTER', 'ELITE', 'EVENT', 'REST', 'SHOP', 'TREASURE', 'BOSS'];
+    const legend = ['MONSTER', 'ELITE', 'EVENT', 'REST', 'TREASURE', 'BOSS'];
     legend.forEach((k, i) => {
       const lx = 82 + i * 140, ly = GH - 56;
       const t = MAPGEN.TYPES[k];
@@ -299,7 +299,6 @@ class MapScene extends Phaser.Scene {
         break;
       }
       case 'REST': this.scene.start('Rest'); break;
-      case 'SHOP': this.scene.start('Shop'); break;
       case 'TREASURE': this.scene.start('Chest'); break;
       case 'EVENT': this.scene.start('Event'); break;
       default:
@@ -445,102 +444,7 @@ class RewardScene extends Phaser.Scene {
   }
 }
 
-/* ── 상점: 코덱스 스킬 등록 + 유물/물약 (카드 제거 없음) ── */
-class ShopScene extends Phaser.Scene {
-  constructor() { super('Shop'); }
-  create() {
-    const g = this.add.graphics();
-    g.fillGradientStyle(0x14110c, 0x14110c, 0x06070b, 0x06070b, 1);
-    g.fillRect(0, 0, GW, GH);
-
-    const root = this.add.container(0, 0);
-    root.add(UI.topBar(this));
-    root.add(UI.label(this, GW / 2, 166, '상점 · 코덱스 스킬 등록', 36, '#f0d489', { origin: [0.5, 0], bold: true }));
-    root.add(UI.label(this, GW / 2, 216, '같은 심볼의 스킬을 사면 기존 스킬이 교체됩니다', 19, '#98a4b8', { origin: [0.5, 0], bold: true }));
-
-    const skills = ENG.skillPool(3);
-    skills.forEach((sk, i) => {
-      const price = sk.ra === 'R' ? 140 : sk.ra === 'U' ? 95 : 55;
-      const x = 200 + i * 340, y = 520;
-      const card = UI.codexCard(this, sk, { w: 300, h: 400, ds: 18 });
-      card.setPosition(x, y);
-      root.add(card);
-      const b = UI.btn(this, x - 92, y + 226, 184, 54, price + ' G', () => {
-        if (RUN.gold < price) { UI.tip(this, x - 160, y - 200, '골드 부족', '필요 골드: ' + price + ' / 보유: ' + RUN.gold); return; }
-        if (this._confirming) return;
-        const old = RUN.codex[sk.s];
-        const doBuy = () => {
-          ENG.gainGold(-price);
-          if (window.__grantCardReward) window.__grantCardReward(sk.i);
-          else ENG.registerCodex(sk.i);
-          this.scene.start('Shop');
-        };
-        if (old && old.i !== sk.i) {
-          this._confirming = true;
-          confirmCodexReplace(this, sk, doBuy, () => { this._confirming = false; });
-          return;
-        }
-        doBuy();
-      }, { size: 22 });
-      root.add(b);
-    });
-
-    /* 유물 2종 */
-    const relPool = Object.keys(ENG.RELIC_EFFECTS).filter(id => RUN.relics.indexOf(id) < 0 && (window.__REGION_RUN || ((STS.relics[id] || {}).img && this.textures.exists(STS.relics[id].img))));
-    const pickedRelics = [];
-    for (let i = 0; i < 2 && relPool.length > pickedRelics.length; i++) {
-      const avail = relPool.filter(id => pickedRelics.indexOf(id) < 0);
-      if (!avail.length) break;
-      const rid = avail[Math.floor(RUN.rng() * avail.length)];
-      pickedRelics.push(rid);
-      const r = ENG.relicInfo(rid);
-      const price = 150 + Math.floor(RUN.rng() * 60);
-      const x = 300 + i * 300, y = 1100;
-      const cg = this.add.graphics();
-      cg.fillStyle(0x08150f, 1); cg.fillRoundedRect(x - 130, y - 110, 260, 220, 14);
-      cg.lineStyle(2.5, 0xc8a45a, 0.95); cg.strokeRoundedRect(x - 130, y - 110, 260, 220, 14);
-      root.add(cg);
-      if (r.img && this.textures.exists(r.img)) {
-        const im = this.add.image(x, y - 44, r.img);
-        im.setScale(Math.min(80 / im.width, 80 / im.height));
-        root.add(im);
-      }
-      root.add(UI.label(this, x, y + 26, r.n, 22, '#f0d489', { origin: [0.5, 0.5], bold: true }));
-      const b = UI.btn(this, x - 92, y + 50, 184, 50, price + ' G', () => {
-        if (RUN.gold < price) { UI.tip(this, x - 160, y - 170, '골드 부족', '필요 골드: ' + price); return; }
-        ENG.gainGold(-price); RUN.relics.push(rid); ENG.relicOnPickup(rid);
-        if (window.__notifyRelic) window.__notifyRelic(rid);
-        this.scene.start('Shop');
-      }, { size: 20 });
-      root.add(b);
-    }
-
-    /* 물약 */
-    const potKeys = Object.keys(window.POTION_IMG || {});
-    for (let i = 0; i < 2 && potKeys.length; i++) {
-      const pid = potKeys[Math.floor(RUN.rng() * potKeys.length)];
-      const price = 50 + Math.floor(RUN.rng() * 30);
-      const x = 640 + i * 220, y = 1330;
-      const cg = this.add.graphics();
-      cg.fillStyle(0x08150f, 1); cg.fillRoundedRect(x - 100, y - 80, 200, 160, 14);
-      cg.lineStyle(2, 0x8a6a2c, 0.95); cg.strokeRoundedRect(x - 100, y - 80, 200, 160, 14);
-      root.add(cg);
-      root.add(UI.potionIcon(this, x, y - 24, pid, 62));
-      root.add(UI.label(this, x, y + 30, ((STS.potions && STS.potions[pid] && STS.potions[pid].n) || pid).toString().slice(0, 10), 16, '#cfd8e6', { origin: [0.5, 0.5], bold: true }));
-      const b = UI.btn(this, x - 82, y + 44, 164, 44, price + ' G', () => {
-        if (RUN.potions.length >= RUN.potionSlots) { UI.tip(this, x - 160, y - 150, '슬롯 가득', '물약 슬롯이 가득 찼습니다.'); return; }
-        if (RUN.gold < price) { UI.tip(this, x - 160, y - 150, '골드 부족', '필요 골드: ' + price); return; }
-        ENG.gainGold(-price); RUN.potions.push(pid);
-        this.scene.start('Shop');
-      }, { size: 18 });
-      root.add(b);
-    }
-
-    root.add(UI.btn(this, GW / 2 - 150, GH - 130, 300, 72, '나가기', () => this.scene.start(window.__REGION_RUN ? 'RegionRun' : 'Map'), { size: 24 }));
-  }
-}
-
-/* ── 휴식처 ── */
+/* ── 휴식처 (캠프) ── */
 class RestScene extends Phaser.Scene {
   constructor() { super('Rest'); }
   create() {
@@ -548,37 +452,135 @@ class RestScene extends Phaser.Scene {
     g.fillGradientStyle(0x0c1410, 0x0c1410, 0x06070b, 0x06070b, 1);
     g.fillRect(0, 0, GW, GH);
 
+    const backKey = () => window.__REGION_RUN ? 'RegionRun' : 'Map';
+    this.campDone = false;
+    this._selectedSym = null;
+    this.pick = null;
+
     const root = this.add.container(0, 0);
     root.add(UI.topBar(this));
     root.add(UI.label(this, GW / 2, 210, '휴식처', 46, '#f0d489', { origin: [0.5, 0], bold: true, serif: true }));
+    root.add(UI.label(this, GW / 2, 286, '캠프에서 휴식(회복) 또는 단련(코덱스 주문 1개 강화) 중 하나를 고른다', 20, '#98a4b8', { origin: [0.5, 0], bold: true }));
 
     const heal = Math.floor(RUN.maxhp * 0.3);
-    root.add(UI.btn(this, GW / 2 - 250, 400, 500, 150, '휴식\n체력 +' + heal + ' 회복', () => {      ENG.heal(heal); this.scene.start(window.__REGION_RUN ? 'RegionRun' : 'Map');
+    root.add(UI.btn(this, GW / 2 - 250, 400, 500, 150, '휴식\n체력 +' + heal + ' 회복', () => {
+      if (this.campDone) return;
+      this.campDone = true;
+      ENG.heal(heal);
+      this.scene.start(backKey());
     }, { size: 30, variant: 'long' }));
 
-    root.add(UI.btn(this, GW / 2 - 250, 610, 500, 150, '단련\n코덱스 스킬 1개 강화', () => {
+    const upCount = Object.keys(RUN.codex).filter(sym => RUN.codex[sym] && !RUN.codex[sym].up).length;
+    root.add(UI.btn(this, GW / 2 - 250, 610, 500, 150,
+      '단련\n코덱스 주문 1개 강화' + (upCount ? '' : ' (모두 완료)'), () => {
+      if (this.campDone) return;
       this.pickUpgrade();
-    }, { size: 30, variant: 'long' }));
+    }, { size: 30, variant: 'long', color: upCount ? '#f6d98a' : '#9aa08c' }));
 
-    root.add(UI.btn(this, GW / 2 - 150, 860, 300, 72, '떠나기', () => this.scene.start(window.__REGION_RUN ? 'RegionRun' : 'Map'), { size: 24 }));
+    root.add(UI.btn(this, GW / 2 - 150, 860, 300, 72, '떠나기', () => this.scene.start(backKey()), { size: 24 }));
   }
 
+  /* 코덱스 주문 목록에서 아직 강화되지 않은 주문 딱 1개를 골라 강화한다.
+   * 이미 강화된 주문은 '강화 완료 ✓' 로 표시되며 다시 고를 수 없다. */
   pickUpgrade() {
+    if (this.pick) this.pick.destroy(true);
     const c = this.add.container(0, 0).setDepth(8000);
-    c.add(this.add.rectangle(GW / 2, GH / 2, GW, GH, 0x05070b, 0.95).setInteractive());
-    c.add(UI.label(this, GW / 2, 120, '강화할 코덱스 스킬 선택', 34, '#f0d489', { origin: [0.5, 0], bold: true }));
-    const syms = Object.keys(RUN.codex).filter(s => !RUN.codex[s].up);
-    if (!syms.length) c.add(UI.label(this, GW / 2, 300, '강화할 스킬이 없습니다', 24, '#cfd8e6', { origin: [0.5, 0] }));
-    syms.forEach((sym, i) => {
+    this.pick = c;
+    this._selectedSym = null;
+    c.add(this.add.rectangle(GW / 2, GH / 2, GW, GH, 0x05070b, 0.98).setInteractive());
+    c.add(UI.label(this, GW / 2, 70, '단련 · 강화할 코덱스 주문 1개 선택', 36, '#f0d489', { origin: [0.5, 0], bold: true, serif: true }));
+    c.add(UI.label(this, GW / 2, 130, '강화되지 않은 주문 1개만 고를 수 있습니다 · 강화를 마치면 캠프가 끝나고 맵으로 돌아갑니다', 18, '#98a4b8', { origin: [0.5, 0] }));
+
+    const keys = Object.keys(RUN.codex).filter(sym => RUN.codex[sym]);
+    /* 아직 강화할 수 있는 주문을 위로, 이미 강화된 주문을 아래로 */
+    keys.sort((a, b) => (RUN.codex[a].up ? 1 : 0) - (RUN.codex[b].up ? 1 : 0));
+    const upCount = keys.filter(sym => !RUN.codex[sym].up).length;
+
+    const top = 186, bottomLimit = GH - 300;
+    const cols = keys.length > 9 ? 2 : 1;
+    const rows = Math.max(1, Math.ceil(keys.length / cols));
+    const rowH = Math.min(122, Math.floor((bottomLimit - top) / rows));
+    const boxH = Math.max(66, rowH - 8);
+    const gap = 20;
+    const X0 = cols === 1 ? 60 : 40;
+    const colW = cols === 1 ? GW - 120 : (GW - 80 - gap) / 2;
+
+    const rowsLayer = this.add.container(0, 0);
+    c.add(rowsLayer);
+
+    if (!upCount) {
+      c.add(UI.label(this, GW / 2, top + 60, '모든 코덱스 주문이 이미 강화 완료 상태입니다', 24, '#a8f0a8', { origin: [0.5, 0], bold: true }));
+    }
+
+    const confirm = UI.btn(this, GW / 2 - 230, GH - 230, 460, 96, '주문을 먼저 고르세요', () => {
+      if (this.campDone) return;
+      if (!this._selectedSym) { UI.tip(this, GW / 2 - 300, GH - 320, '선택 필요', '강화할 주문 1개를 고르세요'); return; }
+      const sym = this._selectedSym;
       const sk = RUN.codex[sym];
-      const symLabel = sk.inf ? (sk.base + ' ∞') : sym;
-      const b = UI.btn(this, 90, 210 + i * 96, GW - 180, 82, '[' + symLabel + '] ' + (sk.sh || sk.n) + ' → ' + (sk.txu || sk.tx), () => {
-        ENG.upgradeCodexSkill(sym);
-        this.scene.start(window.__REGION_RUN ? 'RegionRun' : 'Map');
-      }, { size: 19 });
-      c.add(b);
-    });
-    c.add(UI.btn(this, GW / 2 - 120, GH - 130, 240, 68, '취소', () => c.destroy(), { size: 22 }));
+      if (!sk || sk.up) return;
+      this.campDone = true;
+      ENG.upgradeCodexSkill(sym);
+      this.scene.start(window.__REGION_RUN ? 'RegionRun' : 'Map');
+    }, { size: 26, variant: 'long' });
+    c.add(confirm);
+
+    c.add(UI.btn(this, GW / 2 - 160, GH - 112, 320, 72, '취소', () => {
+      if (this.campDone) return;
+      if (this.pick) { this.pick.destroy(true); this.pick = null; }
+    }, { size: 22 }));
+
+    const updateConfirm = () => {
+      if (this._selectedSym) {
+        const sk = RUN.codex[this._selectedSym];
+        confirm.label.setText('강화하기 — ' + (sk.sh || sk.n));
+      } else {
+        confirm.label.setText('주문을 먼저 고르세요');
+      }
+    };
+
+    const redraw = () => {
+      rowsLayer.removeAll(true);
+      keys.forEach((sym, i) => {
+        const sk = RUN.codex[sym];
+        const row = Math.floor(i / cols), col = i % cols;
+        const x = X0 + col * (colW + gap), y = top + row * rowH, w = colW, h = boxH;
+        const isSel = this._selectedSym === sym;
+        const done = !!sk.up;
+        const SC = ENG.schoolOf(sk.sc);
+        const g = this.add.graphics();
+        if (done) {
+          g.fillStyle(0x0d120f, 0.95); g.fillRoundedRect(x, y, w, h, 14);
+          g.lineStyle(2, 0x4b5e50, 0.9); g.strokeRoundedRect(x, y, w, h, 14);
+        } else if (isSel) {
+          g.fillStyle(0x1f1908, 0.98); g.fillRoundedRect(x, y, w, h, 14);
+          g.lineStyle(3.5, 0xf0d489, 1); g.strokeRoundedRect(x, y, w, h, 14);
+        } else {
+          g.fillStyle(0x0b1a12, 0.97); g.fillRoundedRect(x, y, w, h, 14);
+          g.lineStyle(2.5, 0xc8a45a, 0.9); g.strokeRoundedRect(x, y, w, h, 14);
+        }
+        UI.drawRune(g, sk.s, x + 46, y + h / 2, Math.min(52, h - 20), SC);
+        rowsLayer.add(g);
+        const symLabel = sk.inf ? (sk.base + ' ∞') : sym;
+        const title = (done ? '✓ ' : (isSel ? '● ' : '')) + (sk.sh || sk.n) + (done ? '+' : '') + ' [' + symLabel + ']';
+        rowsLayer.add(UI.label(this, x + 90, y + 12, title, cols === 1 ? 24 : 19, done ? '#a8f0a8' : (isSel ? '#ffe6a8' : '#f0d489'), { origin: [0, 0], bold: true }));
+        const status = done ? '강화 완료 ✓' : (isSel ? '선택됨' : '선택 가능');
+        rowsLayer.add(UI.label(this, x + w - 18, y + 14, status, cols === 1 ? 20 : 15, done ? '#6fb58a' : (isSel ? '#ffe6a8' : '#98a4b8'), { origin: [1, 0], bold: true }));
+        const desc = done ? ENG.skillDesc(sk) : (ENG.skillDesc(sk) + '\n→ ' + (sk.txu || sk.tx || ''));
+        rowsLayer.add(UI.label(this, x + 90, y + (cols === 1 ? 46 : 40), desc, cols === 1 ? 15 : 12, done ? '#7f9c8a' : '#cfd8e6', { origin: [0, 0], wrap: w - 110, ls: cols === 1 ? 2 : 0 }));
+        if (!done) {
+          const z = this.add.zone(x, y, w, h).setOrigin(0, 0).setInteractive({ useHandCursor: true });
+          z.on('pointerdown', () => {
+            if (this.campDone) return;
+            this._selectedSym = sym;
+            redraw();
+            updateConfirm();
+          });
+          rowsLayer.add(z);
+        }
+      });
+    };
+    redraw();
+    updateConfirm();
   }
 }
 
@@ -605,11 +607,10 @@ class EventScene extends Phaser.Scene {
       this.scene.start('Map');
     }, { size: 32, variant: 'dialog' }));
 
-    root.add(UI.btn(this, 16, 770, GW - 32, 96, '룬을 파고든다 — 물약 1개 획득, HP -5', () => {
+    root.add(UI.btn(this, 16, 770, GW - 32, 96, '룬을 파고든다 — HP -5, 골드 +90', () => {
       ENG.hurt(5);
       if (RUN.hp <= 0) { this.scene.start('GameOver'); return; }
-      const keys = Object.keys(window.POTION_IMG || {});
-      if (keys.length && RUN.potions.length < RUN.potionSlots) RUN.potions.push(keys[Math.floor(RUN.rng() * keys.length)]);
+      ENG.gainGold(90);
       this.scene.start('Map');
     }, { size: 32, variant: 'dialog' }));
 

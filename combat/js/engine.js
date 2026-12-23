@@ -110,8 +110,7 @@
     SUNDIAL: { k: 'draw', v: 1, t: '전투 시작 시 1장 추가 드로우' },
     ART_OF_WAR: { k: 'block', v: 8, t: '전투 시작 시 방어도 8' },
     HAPPY_FLOWER: { k: 'block', v: 6, t: '전투 시작 시 방어도 6' },
-    SLAVERSCOLLAR: { k: 'block', v: 6, t: '전투 시작 시 방어도 6' },
-    POTION_BELT: { k: 'slot', v: 1, t: '물약 슬롯 +1' }
+    SLAVERSCOLLAR: { k: 'block', v: 6, t: '전투 시작 시 방어도 6' }
   };
 
   /* ── 모험 '?' 이벤트 유물(본편 items.json relic) → 전투 유물 효과 ──
@@ -192,7 +191,6 @@
       deck: E.makeSymbolDeck(),
       codex: codex,
       relics: ['BURNING_BLOOD'],
-      potions: [], potionSlots: 3,
       seenEvents: [], map: null, node: null, cleared: [],
       stats: { kills: 0, dmgDealt: 0, slides: 0, merges: 0 }, combats: 0
     };
@@ -263,7 +261,7 @@
     return sk.up ? (sk.txu || sk.tx || '') : (sk.tx || '');
   };
 
-  /* 상점/보상용 스킬 풀 — 본편에서 이미 배운 주문(POOL/ENG.SKILLS) 중 이번 런 코덱스에 없는 것만.
+  /* 보상용 스킬 풀 — 본편에서 이미 배운 주문(POOL/ENG.SKILLS) 중 이번 런 코덱스에 없는 것만.
    * 아직 배우지 않은 주문은 보상으로 절대 등장하지 않는다(본편 인벤토리 = 해금 풀). */
   E.skillPool = function (count) {
     const ownedIds = {};
@@ -307,7 +305,6 @@
       else if (f.k === 'vuln') cs.enemies.forEach(e => { e.vuln += f.v; });
       else if (f.k === 'draw') cs.bonusDraw += f.v;
       else if (f.k === 'healstart') { E.heal(f.v); P.hp = RUN.hp; }
-      else if (f.k === 'slot') RUN.potionSlots += 0;
     });
   };
 
@@ -316,7 +313,6 @@
     if (!f) return;
     if (f.k === 'maxhp') { RUN.maxhp += f.v; E.heal(f.v); }
     if (f.k === 'gold') E.gainGold(f.v);
-    if (f.k === 'slot') RUN.potionSlots += f.v;
   };
 
   E.relicEndCombat = function () {

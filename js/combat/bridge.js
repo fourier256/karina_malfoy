@@ -328,6 +328,13 @@
           res.push('체력 완전 회복: +' + (RUN.hp - before) + ' (' + RUN.hp + '/' + RUN.maxhp + ')');
           break;
         }
+        case 'lose_hp': {
+          const amt = Math.max(1, Number(op.amt) || 0);
+          const before = RUN.hp;
+          RUN.hp = Math.max(1, RUN.hp - amt);
+          res.push('체력 감소: -' + (before - RUN.hp) + ' (' + RUN.hp + '/' + RUN.maxhp + ')');
+          break;
+        }
         case 'grant_relic': {
           const all = Object.keys(ENG.RELIC_EFFECTS || {}).filter(id => RUN.relics.indexOf(id) < 0);
           let pool;

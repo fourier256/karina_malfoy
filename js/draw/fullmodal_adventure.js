@@ -418,6 +418,7 @@
     if (rose('remove_all_curse_cards')) ops.push({ type: 'remove_curses' });
     if (rose('adv_heal_30_percent')) ops.push({ type: 'heal_pct', pct: 30 });
     if (rose('adv_heal_full_hp')) ops.push({ type: 'heal_full' });
+    if (rose('adv_lose_hp_15')) ops.push({ type: 'lose_hp', amt: 15 });
     if (rose('random_common_relic_gain')) ops.push({ type: 'grant_relic', tier: 'common' });
     if (rose('random_rare_relic_gain')) ops.push({ type: 'grant_relic', tier: 'rare' });
     if (rose('catsith_turn1_draw_passive')) ops.push({ type: 'passive', id: 'catsith' });
@@ -440,7 +441,7 @@
   const ADV_REWARD_FLAGS = [
     'deck_transform_one_higher', 'transform_basic_strike_to_starlight',
     'upgrade_all_basic_cards', 'remove_all_curse_cards',
-    'adv_heal_30_percent', 'adv_heal_full_hp',
+    'adv_heal_30_percent', 'adv_heal_full_hp', 'adv_lose_hp_15',
     'random_common_relic_gain', 'random_rare_relic_gain',
     'catsith_turn1_draw_passive',
     'warp_to_pre_boss', 'warp_to_south_elite'

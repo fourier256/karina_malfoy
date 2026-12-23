@@ -33,6 +33,8 @@
       {"cmd": "add_item", "item": "hallucination_curse_card", "tab": "magic"},
       {"cmd": "run_if", "condition": "claimed_sang_ruptus != 1", "trigger_id_true": "sys_grant_sang_ruptus"},
       {"cmd": "run_if", "condition": "claimed_morsmod != 1", "trigger_id_true": "sys_grant_morsmod"},
+      {"cmd": "set_dialog", "name": "도비", "mug": "dobby_01", "text": "마법 +10 · 광기 +10 · 주문 「심연의 영창」·「환각의 저주」 획득!"},
+      {"cmd": "wait_for_dialog_touch"},
       {"cmd": "run", "trigger_id": "job_library_whisper_end"}
     ]
   },
@@ -46,6 +48,8 @@
       {"cmd": "set_system_var", "var": "_mor", "val": "_mor + 10"},
       {"cmd": "set_var", "var": "net_school", "val": "net_school + 5"},
       {"cmd": "set_system_var", "var": "_madness", "val": "_madness - 5"},
+      {"cmd": "set_dialog", "name": "도비", "mug": "dobby_01", "text": "도덕 +10 · 학교 인맥 +5 · 광기 -5"},
+      {"cmd": "wait_for_dialog_touch"},
       {"cmd": "run", "trigger_id": "job_library_whisper_end"}
     ]
   },

@@ -460,6 +460,13 @@
       {"cmd": "reset_shop_item"},
       {"cmd": "add_shop_item", "item": "wand_polish_kit"},
       {"cmd": "add_shop_item", "item": "silver_focus_ring"},
+      {"cmd": "add_shop_item", "item": "ollivander_ward_charm"},
+      {"cmd": "add_shop_item", "item": "apprentice_wrist_guard"},
+      {"cmd": "add_shop_item", "item": "wand_core_tuner"},
+      {"cmd": "add_shop_item", "item": "healing_salve_tin"},
+      {"cmd": "add_shop_item", "item": "spell_practice_scroll"},
+      {"cmd": "add_shop_item", "item": "greenhouse_ivy_charm"},
+      {"cmd": "add_shop_item", "item": "sturdy_oak_core"},
       {"cmd": "open_modal_shop"},
       {"cmd": "show_dialog"},
       {"cmd": "all_fade_in", "color": "black"},
@@ -797,7 +804,14 @@
       {"cmd": "run_if", "condition": "_shop_selected_item == 'animo_fulgur'", "trigger_id_true": "sys_shop_line_buy_animo_fulgur"},
       {"cmd": "run_if", "condition": "_shop_selected_item == 'limitus'", "trigger_id_true": "sys_shop_line_buy_limitus"},
       {"cmd": "run_if", "condition": "_shop_selected_item == 'ventus_magnus'", "trigger_id_true": "sys_shop_line_buy_ventus_magnus"},
-      {"cmd": "run_if", "condition": "_shop_selected_item == 'friendfire_magnus'", "trigger_id_true": "sys_shop_line_buy_friendfire_magnus"}
+      {"cmd": "run_if", "condition": "_shop_selected_item == 'friendfire_magnus'", "trigger_id_true": "sys_shop_line_buy_friendfire_magnus"},
+      {"cmd": "run_if", "condition": "_shop_selected_item == 'ollivander_ward_charm'", "trigger_id_true": "sys_shop_line_buy_ollivander_ward_charm"},
+      {"cmd": "run_if", "condition": "_shop_selected_item == 'apprentice_wrist_guard'", "trigger_id_true": "sys_shop_line_buy_apprentice_wrist_guard"},
+      {"cmd": "run_if", "condition": "_shop_selected_item == 'wand_core_tuner'", "trigger_id_true": "sys_shop_line_buy_wand_core_tuner"},
+      {"cmd": "run_if", "condition": "_shop_selected_item == 'healing_salve_tin'", "trigger_id_true": "sys_shop_line_buy_healing_salve_tin"},
+      {"cmd": "run_if", "condition": "_shop_selected_item == 'spell_practice_scroll'", "trigger_id_true": "sys_shop_line_buy_spell_practice_scroll"},
+      {"cmd": "run_if", "condition": "_shop_selected_item == 'greenhouse_ivy_charm'", "trigger_id_true": "sys_shop_line_buy_greenhouse_ivy_charm"},
+      {"cmd": "run_if", "condition": "_shop_selected_item == 'sturdy_oak_core'", "trigger_id_true": "sys_shop_line_buy_sturdy_oak_core"}
     ]
   },
   {
@@ -4291,6 +4305,55 @@
     "action": [
       {"cmd": "wait", "time": 0.12},
       {"cmd": "run", "trigger_id": "sys_pass_one_day"}
+    ]
+  },
+  {
+    "id": "sys_shop_line_buy_ollivander_ward_charm",
+    "action": [
+      {"cmd": "set_var", "var": "shop_line", "val": "'방호 부적이라… 지팡이에 차고 다니면 첫 주문부터 제법 든든하겠네. 포터, 자네 지갑도 좀 단단해졌으면 좋겠군.'"},
+      {"cmd": "set_var", "var": "shop_mug", "val": "'karina_neutral'"}
+    ]
+  },
+  {
+    "id": "sys_shop_line_buy_apprentice_wrist_guard",
+    "action": [
+      {"cmd": "set_var", "var": "shop_line", "val": "'견습생 손목 보호대? 손목만 단단히 잡아 두면 방어 주문도 훨씬 안정되겠지. 흥, 나한테는 좀 촌스럽지만 쓸 만하겠어.'"},
+      {"cmd": "set_var", "var": "shop_mug", "val": "'karina_smile'"}
+    ]
+  },
+  {
+    "id": "sys_shop_line_buy_wand_core_tuner",
+    "action": [
+      {"cmd": "set_var", "var": "shop_line", "val": "'지팡이 심 조율기라니, 이걸로 심을 고르면 마력이 한결 곧게 뻗는다고? 지팡이 공방의 물건다운 선택이네.'"},
+      {"cmd": "set_var", "var": "shop_mug", "val": "'karina_smile'"}
+    ]
+  },
+  {
+    "id": "sys_shop_line_buy_healing_salve_tin",
+    "action": [
+      {"cmd": "set_var", "var": "shop_line", "val": "'상처 치유 연고네. 전투가 시작될 때마다 상처가 조금씩 아물어 준다니, 포터 같은 녀석에게는 필수품이겠어.'"},
+      {"cmd": "set_var", "var": "shop_mug", "val": "'karina_neutral'"}
+    ]
+  },
+  {
+    "id": "sys_shop_line_buy_spell_practice_scroll",
+    "action": [
+      {"cmd": "set_var", "var": "shop_line", "val": "'주문 연습 두루마리? 첫 턴에 주문을 한 장 더 펼쳐 볼 수 있다니, 시작부터 흐름을 잡기 딱 좋겠는데.'"},
+      {"cmd": "set_var", "var": "shop_mug", "val": "'karina_smile'"}
+    ]
+  },
+  {
+    "id": "sys_shop_line_buy_greenhouse_ivy_charm",
+    "action": [
+      {"cmd": "set_var", "var": "shop_line", "val": "'온실 담쟁이 부적이네. 가시가 돋는다니, 다가오는 녀석들은 손등을 긁히겠어. 나쁘지 않아.'"},
+      {"cmd": "set_var", "var": "shop_mug", "val": "'karina_neutral'"}
+    ]
+  },
+  {
+    "id": "sys_shop_line_buy_sturdy_oak_core",
+    "action": [
+      {"cmd": "set_var", "var": "shop_line", "val": "'단단한 참나무 심이라… 지팡이 골격을 다져 방어가 조금 오른다니, 소박하지만 괜찮은 선택이야.'"},
+      {"cmd": "set_var", "var": "shop_mug", "val": "'karina_neutral'"}
     ]
   }
 ]

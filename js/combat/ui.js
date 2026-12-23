@@ -257,7 +257,7 @@
 
     g.fillStyle(0x000000, 0.45); g.fillRoundedRect(L + 4, T + 6, w, h, 16);
     c.add(g);
-    const frameKey = 'assets/image/ui/card_frame.png';
+    const frameKey = '../assets/image/combat/ui/card_frame.png';
     if (scene.textures.exists(frameKey)) {
       c.add(scene.add.image(0, 0, frameKey).setDisplaySize(w, h));
     } else {

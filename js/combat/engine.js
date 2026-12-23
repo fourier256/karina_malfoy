@@ -8,7 +8,7 @@
     return String(a + b).split('').sort((x, y) => E.ORD[x] - E.ORD[y]).join('');
   };
 
-  /* ── 카드 데이터는 data/cards.json 에서 읽는다 (effects 배열 + tooltip) ── */
+  /* ── 카드 데이터는 assets/json/combat/cards.json 에서 읽는다 (effects 배열 + tooltip) ── */
   E.SCHOOLS = {};
   E.SKILLS = [];
   E.CARD_VERSION = 4;
@@ -21,7 +21,7 @@
     });
   };
 
-  /* data = data/cards.json, tips = data/tooltips.json (둘 다 선택) */
+  /* data = assets/json/combat/cards.json, tips = assets/json/combat/tooltips.json (둘 다 선택) */
   E.initCards = function (data, tips) {
     if (E._cardsLoaded) return;
     E._cardsLoaded = true;
@@ -89,42 +89,49 @@
 
   /* ── 유물: A 에셋 유지 + B 코어 효과 매핑 ── */
   const RELIC_CURATED = {
-    BURNING_BLOOD: { k: 'endheal', v: 6, t: '전투 종료 시 체력 6 회복' },
-    BLACK_BLOOD: { k: 'endheal', v: 12, t: '전투 종료 시 체력 12 회복' },
-    MEAT_ON_THE_BONE: { k: 'endheal_low', v: 12, t: '전투 종료 시 체력 12 회복 (HP 50% 이하)' },
-    VAJRA: { k: 'str', v: 1, t: '전투 시작 시 힘 +1' },
-    ANCHOR: { k: 'block', v: 10, t: '전투 시작 시 방어도 10' },
-    BRONZE_SCALES: { k: 'thorns', v: 3, t: '전투 시작 시 가시 3' },
-    BAG_OF_MARBLES: { k: 'vuln', v: 1, t: '전투 시작 시 적 전체 취약 1' },
-    BAG_OF_PREPARATION: { k: 'draw', v: 2, t: '전투 시작 시 2장 추가 드로우' },
-    LANTERN: { k: 'draw', v: 1, t: '첫 턴 1장 추가 드로우' },
-    BLOOD_VIAL: { k: 'healstart', v: 2, t: '전투 시작 시 체력 2 회복' },
-    ODDLY_SMOOTH_STONE: { k: 'dex', v: 1, t: '전투 시작 시 민첩 +1' },
-    STRAWBERRY: { k: 'maxhp', v: 7, t: '최대 체력 +7' },
-    MANGO: { k: 'maxhp', v: 14, t: '최대 체력 +14' },
-    OLD_COIN: { k: 'gold', v: 300, t: '즉시 골드 +300' },
-    AKABEKO: { k: 'draw', v: 1, t: '전투 시작 시 1장 추가 드로우' },
-    ORICHALCUM: { k: 'orichalcum', v: 6, t: '턴 종료 시 방어도가 0이면 방어도 6' },
-    PEN_NIB: { k: 'str', v: 1, t: '전투 시작 시 힘 +1' },
-    JUZU_BRACELET: { k: 'draw', v: 1, t: '전투 시작 시 1장 추가 드로우' },
-    SUNDIAL: { k: 'draw', v: 1, t: '전투 시작 시 1장 추가 드로우' },
-    ART_OF_WAR: { k: 'block', v: 8, t: '전투 시작 시 방어도 8' },
-    HAPPY_FLOWER: { k: 'block', v: 6, t: '전투 시작 시 방어도 6' },
-    SLAVERSCOLLAR: { k: 'block', v: 6, t: '전투 시작 시 방어도 6' }
+    BURNING_BLOOD: { k: 'endheal', v: 6, t: '전투 종료 시 체력을 6 회복합니다.' },
+    BLACK_BLOOD: { k: 'endheal', v: 12, t: '불사조의 눈물을 대체합니다. 전투 종료 시 체력을 12 회복합니다.' },
+    MEAT_ON_THE_BONE: { k: 'endheal_low', v: 12, t: '전투 종료 시 체력이 50% 이하라면 체력을 12 회복합니다.' },
+    VAJRA: { k: 'str', v: 1, t: '전투 시작 시 힘을 1 얻습니다.' },
+    ANCHOR: { k: 'block', v: 10, t: '전투 시작 시 방어도를 10 얻습니다.' },
+    BRONZE_SCALES: { k: 'thorns', v: 3, t: '전투 시작 시 가시를 3 얻습니다.' },
+    BAG_OF_MARBLES: { k: 'vuln', v: 1, t: '전투 시작 시 적 전체에게 취약을 1 부여합니다.' },
+    BAG_OF_PREPARATION: { k: 'draw', v: 2, t: '첫 턴에 카드를 2장 추가로 뽑습니다.' },
+    LANTERN: { k: 'draw', v: 1, t: '첫 턴에 카드를 1장 추가로 뽑습니다.' },
+    BLOOD_VIAL: { k: 'healstart', v: 2, t: '전투 시작 시 체력을 2 회복합니다.' },
+    ODDLY_SMOOTH_STONE: { k: 'dex', v: 1, t: '전투 시작 시 민첩을 1 얻습니다.' },
+    STRAWBERRY: { k: 'maxhp', v: 7, t: '획득 시 최대 체력이 7 증가합니다.' },
+    MANGO: { k: 'maxhp', v: 14, t: '획득 시 최대 체력이 14 증가합니다.' },
+    OLD_COIN: { k: 'gold', v: 300, t: '획득 시 골드를 300 얻습니다.' },
+    AKABEKO: { k: 'draw', v: 1, t: '전투 시작 시 카드를 1장 추가로 뽑습니다.' },
+    ORICHALCUM: { k: 'orichalcum', v: 6, t: '턴 종료 시 방어도가 없다면 방어도를 6 얻습니다.' },
+    PEN_NIB: { k: 'str', v: 1, t: '전투 시작 시 힘을 1 얻습니다.' },
+    JUZU_BRACELET: { k: 'draw', v: 1, t: '전투 시작 시 카드를 1장 추가로 뽑습니다.' },
+    SUNDIAL: { k: 'draw', v: 1, t: '전투 시작 시 카드를 1장 추가로 뽑습니다.' },
+    ART_OF_WAR: { k: 'block', v: 8, t: '전투 시작 시 방어도를 8 얻습니다.' },
+    HAPPY_FLOWER: { k: 'block', v: 6, t: '전투 시작 시 방어도를 6 얻습니다.' },
+    SLAVERSCOLLAR: { k: 'block', v: 6, t: '전투 시작 시 방어도를 6 얻습니다.' }
   };
 
   /* ── 모험 '?' 이벤트 유물(본편 items.json relic) → 전투 유물 효과 ──
    * 모험 이벤트가 add_item(relic) 로 주는 유물 8종은 STS 유물 목록에 없어
    * 전투에서 아무 효과가 없었다. 런 안에서 쓸 수 있는 최소 효과를 매핑한다. */
   const RELIC_EXTRA = {
-    acromantula_venom_gland: { k: 'str', v: 1, t: '전투 시작 시 힘 +1', n: '아크로만툴라 독샘', tier: 'Uncommon' },
-    basilisk_fang: { k: 'thorns', v: 4, t: '전투 시작 시 가시 4', n: '바실리스크 송곳니', tier: 'Rare' },
-    bowtruckle_twig: { k: 'block', v: 6, t: '전투 시작 시 방어도 6', n: '보우트러클 가지', tier: 'Common' },
-    enchanted_plate_shard: { k: 'block', v: 8, t: '전투 시작 시 방어도 8', n: '마법 갑주 파편', tier: 'Common' },
-    redcap_iron_stud: { k: 'str', v: 1, t: '전투 시작 시 힘 +1', n: '레드캡 철못', tier: 'Common' },
-    silver_patronus_crystal: { k: 'dex', v: 1, t: '전투 시작 시 민첩 +1', n: '은빛 수호신 수정', tier: 'Uncommon' },
-    troll_lord_totem: { k: 'maxhp', v: 10, t: '최대 체력 +10', n: '트롤 군주 토템', tier: 'Rare' },
-    unicorn_silver_hair: { k: 'healstart', v: 4, t: '전투 시작 시 체력 4 회복', n: '유니콘 은빛 갈기', tier: 'Rare' }
+    acromantula_venom_gland: { k: 'str', v: 1, t: '전투 시작 시 힘을 1 얻습니다.', n: '아크로만툴라 독샘', tier: 'Uncommon' },
+    basilisk_fang: { k: 'thorns', v: 4, t: '전투 시작 시 가시를 4 얻습니다.', n: '바실리스크 송곳니', tier: 'Rare' },
+    bowtruckle_twig: { k: 'block', v: 6, t: '전투 시작 시 방어도를 6 얻습니다.', n: '보우트러클 가지', tier: 'Common' },
+    enchanted_plate_shard: { k: 'block', v: 8, t: '전투 시작 시 방어도를 8 얻습니다.', n: '마법 갑주 파편', tier: 'Common' },
+    redcap_iron_stud: { k: 'str', v: 1, t: '전투 시작 시 힘을 1 얻습니다.', n: '레드캡 철못', tier: 'Common' },
+    silver_patronus_crystal: { k: 'dex', v: 1, t: '전투 시작 시 민첩을 1 얻습니다.', n: '은빛 수호신 수정', tier: 'Uncommon' },
+    troll_lord_totem: { k: 'maxhp', v: 10, t: '획득 시 최대 체력이 10 증가합니다.', n: '트롤 군주 토템', tier: 'Rare' },
+    unicorn_silver_hair: { k: 'healstart', v: 4, t: '전투 시작 시 체력을 4 회복합니다.', n: '유니콘 은빛 갈기', tier: 'Rare' },
+    ollivander_ward_charm: { k: 'block', v: 5, t: '전투 시작 시 방어도를 5 얻습니다.', n: '올리밴더의 방호 부적', tier: 'Common' },
+    apprentice_wrist_guard: { k: 'dex', v: 1, t: '전투 시작 시 민첩을 1 얻습니다.', n: '견습생의 손목 보호대', tier: 'Common' },
+    wand_core_tuner: { k: 'str', v: 1, t: '전투 시작 시 힘을 1 얻습니다.', n: '지팡이 심 조율기', tier: 'Common' },
+    healing_salve_tin: { k: 'healstart', v: 3, t: '전투 시작 시 체력을 3 회복합니다.', n: '상처 치유 연고', tier: 'Common' },
+    spell_practice_scroll: { k: 'draw', v: 1, t: '첫 턴에 카드를 1장 추가로 뽑습니다.', n: '주문 연습 두루마리', tier: 'Common' },
+    greenhouse_ivy_charm: { k: 'thorns', v: 2, t: '전투 시작 시 가시를 2 얻습니다.', n: '온실 담쟁이 부적', tier: 'Common' },
+    sturdy_oak_core: { k: 'block', v: 3, t: '전투 시작 시 방어도를 3 얻습니다.', n: '단단한 참나무 심', tier: 'Common' }
   };
   E.EXTRA_RELICS = {};
   Object.keys(RELIC_EXTRA).forEach(id => {

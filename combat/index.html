@@ -50,18 +50,18 @@ window.onerror = function (m, src, l) {
 })();
 </script>
 
-<script src="vendor/phaser.min.js"></script>
-<script src="js/engine.js?v=20261223d"></script>
-<script src="js/data.js?v=20261223d"></script>
-<script src="js/ui.js?v=20261223d"></script>
-<script src="js/effects.js?v=20261223d"></script>
-<script src="js/relicimg.js?v=20261223d"></script>
-<script src="js/mapdata.js?v=20261223d"></script>
-<script src="js/filelist.js?v=20261223d"></script>
-<script src="js/scenes_main.js?v=20261223d"></script>
-<script src="js/combat.js?v=20261223d"></script>
-<script src="js/combatui.js?v=20261223d"></script>
-<script src="js/region.js?v=20261223d"></script>
+<script src="../js/combat/vendor/phaser.min.js"></script>
+<script src="../js/combat/engine.js?v=20261223e"></script>
+<script src="../js/combat/data.js?v=20261223e"></script>
+<script src="../js/combat/ui.js?v=20261223e"></script>
+<script src="../js/combat/effects.js?v=20261223e"></script>
+<script src="../js/combat/relicimg.js?v=20261223e"></script>
+<script src="../js/combat/mapdata.js?v=20261223e"></script>
+<script src="../js/combat/filelist.js?v=20261223e"></script>
+<script src="../js/combat/scenes_main.js?v=20261223e"></script>
+<script src="../js/combat/combat.js?v=20261223e"></script>
+<script src="../js/combat/combatui.js?v=20261223e"></script>
+<script src="../js/combat/region.js?v=20261223e"></script>
 <script>
 /* 임시 진단 트레이서 (?trace=1) */
 (function(){
@@ -100,7 +100,7 @@ window.onerror = function (m, src, l) {
   setInterval(function(){ try { var g=window.GAME; if(g&&g.scene){ var a=g.scene.getScenes(true).map(function(s){return s.sys.settings.key;}); __log('active:'+a.join(',')); } } catch(e){} }, 1500);
 })();
 </script>
-<script src="js/bridge.js?v=20261223d"></script>
+<script src="../js/combat/bridge.js?v=20261223e"></script>
 
 <script>
 if (/[?&]fast=1/.test(location.search)) window.ASSETS = [];   // 캡처/검증용: 아트 로드 생략

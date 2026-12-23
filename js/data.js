@@ -110,7 +110,7 @@
   const masters = {
     config:{}, stats:{}, items:{}, shops:{}, slideshows:{}, backgrounds:{},
     triggers:{},
-    cards:{}, cardTips:{},   // combat/data/cards.json · tooltips.json (마법 탭 전체 주문 카탈로그)
+    cards:{}, cardTips:{},   // assets/json/combat/cards.json · tooltips.json (마법 탭 전체 주문 카탈로그)
   };
 
   const JSON_ROOT = 'assets/json/';
@@ -154,8 +154,8 @@
     }
     // 전투 카드 정의(전체 주문 목록·티어·계열·툴팁). 미니앱에서는 data_bundle 이 대신 응답한다.
     const [cards, cardTips] = await Promise.all([
-      fetchJsonRel('combat/data/cards.json'),
-      fetchJsonRel('combat/data/tooltips.json'),
+      fetchJsonRel('assets/json/combat/cards.json'),
+      fetchJsonRel('assets/json/combat/tooltips.json'),
     ]);
     masters.cards = cards || {};
     masters.cardTips = cardTips || {};

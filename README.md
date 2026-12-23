@@ -10,9 +10,9 @@
 | 경로 | 내용 |
 |---|---|
 | `malfoy.html` | 게임 진입점 (루트 `index.html`은 여기로 리다이렉트) |
-| `js/` | 본편 스크립트 |
-| `assets/` | 이미지(`image/`), JSON 데이터(`json/`), 캐릭터 WebM(`webm/`) |
-| `combat/` | 결투·모험 미니게임 (Phaser 3) 및 전투 에셋 |
+| `js/` | 본편 스크립트 · `js/combat/` 결투·모험 미니게임 (Phaser 3) 스크립트 |
+| `assets/` | 이미지(`image/`, `image/combat/`), JSON 데이터(`json/`, `json/combat/`), 캐릭터 WebM(`webm/`) |
+| `combat/` | 결투·모험 미니게임 진입점 (`combat/index.html`) |
 | `tools/` | 개발용 테스트·유틸 스크립트 |
 | `PATCH_NOTES.md` | 패치 노트 |
 

@@ -15,12 +15,12 @@
     const fm = D.masters.config && D.masters.config.fullmodal;
     return (fm && (fm.adventure || fm.duel)) || {};
   }
-  /* ── 슬더스1 4막 인카운터 표 (combat/data/encounters.json) ──
+  /* ── 슬더스1 4막 인카운터 표 (assets/json/combat/encounters.json) ──
    *  위험도(config/region.js danger: south 1, east 2, north 3, west 4)와 1:1 대응 */
   const ACT_OF = { south: 1, east: 2, north: 3, west: 4 };
   let ENC = null;
   let curRegion = null, curRoot = null;
-  fetch('combat/data/encounters.json', { cache: 'no-cache' })
+  fetch('assets/json/combat/encounters.json', { cache: 'no-cache' })
     .then(r => r.json()).then(j => { ENC = j; }).catch(() => {});
 
   function randInt(a, b) { return a + Math.floor(Math.random() * (b - a + 1)); }
@@ -44,7 +44,7 @@
     const list = Array.isArray(it) ? it : (it.items || []);
     return list.filter(x => x && x.tab === 'magic').map(x => x.id);
   }
-  /* 전투에서 실제로 쓸 수 있는 주문 id만: items.json 마법 탭 ∩ combat/data/cards.json.
+  /* 전투에서 실제로 쓸 수 있는 주문 id만: items.json 마법 탭 ∩ assets/json/combat/cards.json.
    * 마법서('2')와 전투 미지원 이벤트 카드(*_card)는 제외된다. */
   function combatSpells() {
     const all = magicItems();

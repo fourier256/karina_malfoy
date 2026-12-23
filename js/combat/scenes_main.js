@@ -57,7 +57,7 @@ class TitleScene extends Phaser.Scene {
     if (_q && _q.mode === 'region') {
       var _mi = ['MonsterMapIcon', 'EventMapIcon', 'EliteMapIcon', 'RestMapIcon', 'ChestMapIcon', 'BossMapIcon'];
       for (var _mj = 0; _mj < _mi.length; _mj++) {
-        _one('assets/image/enemies/normal/' + _mi[_mj] + '.png');
+        _one('../assets/image/combat/enemies/normal/' + _mi[_mj] + '.png');
       }
     }
     var _list = (window.ASSETS || []);
@@ -68,16 +68,16 @@ class TitleScene extends Phaser.Scene {
     for (var _i = 0; _i < _cap; _i++) { _one(_list[_i]); }
     /* ── 모험모드 비주얼 업그레이드 에셋: 본게임 UI 버튼 · 4지역 아레나 · 보드+손패 통짜 프레임 · 타일 ── */
     var _uiNew = [
-      'assets/image/ui/board_hand_frame.png',
-      'assets/image/ui/card_frame.png', 'assets/image/ui/deck_popup.png',
-      'assets/image/ui/tile_R.png', 'assets/image/ui/tile_T.png', 'assets/image/ui/tile_C.png',
-      'assets/image/ui/tile_X.png', 'assets/image/ui/tile_O.png', 'assets/image/ui/tile_frame_gold.png',
-      'assets/image/ui/btn_long.png', 'assets/image/ui/btn_long_push.png',
-      'assets/image/ui/btn_text.png', 'assets/image/ui/btn_text_push.png',
-      'assets/image/ui/btn_dialog.png', 'assets/image/ui/btn_dialog_push.png',
-      'assets/image/ui/btn_circle.png', 'assets/image/ui/btn_circle_pushed.png',
-      'assets/image/arena/arena_south.png', 'assets/image/arena/arena_east.png',
-      'assets/image/arena/arena_north.png', 'assets/image/arena/arena_west.png'
+      '../assets/image/combat/ui/board_hand_frame.png',
+      '../assets/image/combat/ui/card_frame.png', '../assets/image/combat/ui/deck_popup.png',
+      '../assets/image/combat/ui/tile_R.png', '../assets/image/combat/ui/tile_T.png', '../assets/image/combat/ui/tile_C.png',
+      '../assets/image/combat/ui/tile_X.png', '../assets/image/combat/ui/tile_O.png', '../assets/image/combat/ui/tile_frame_gold.png',
+      '../assets/image/combat/ui/btn_long.png', '../assets/image/combat/ui/btn_long_push.png',
+      '../assets/image/combat/ui/btn_text.png', '../assets/image/combat/ui/btn_text_push.png',
+      '../assets/image/combat/ui/btn_dialog.png', '../assets/image/combat/ui/btn_dialog_push.png',
+      '../assets/image/combat/ui/btn_circle.png', '../assets/image/combat/ui/btn_circle_pushed.png',
+      '../assets/image/combat/arena/arena_south.png', '../assets/image/combat/arena/arena_east.png',
+      '../assets/image/combat/arena/arena_north.png', '../assets/image/combat/arena/arena_west.png'
     ];
     for (var _ui = 0; _ui < _uiNew.length; _ui++) { _one(_uiNew[_ui]); }
     /* ── 유물 아이콘: 본편 items.json 의 유물 원본 PNG(../assets/image/items/*.png)를
@@ -98,23 +98,23 @@ class TitleScene extends Phaser.Scene {
     }
     /* 버튼 3-슬라이스용 원본 텍스처 키(ui_btn_*)는 UI._ensureSlice 가 파일에서 직접 읽는다 */
     var _uiKeys = {
-      ui_btn_long: 'assets/image/ui/btn_long.png', ui_btn_long_push: 'assets/image/ui/btn_long_push.png',
-      ui_btn_text: 'assets/image/ui/btn_text.png', ui_btn_text_push: 'assets/image/ui/btn_text_push.png',
-      ui_btn_dialog: 'assets/image/ui/btn_dialog.png', ui_btn_dialog_push: 'assets/image/ui/btn_dialog_push.png',
-      ui_btn_circle: 'assets/image/ui/btn_circle.png', ui_btn_circle_push: 'assets/image/ui/btn_circle_pushed.png'
+      ui_btn_long: '../assets/image/combat/ui/btn_long.png', ui_btn_long_push: '../assets/image/combat/ui/btn_long_push.png',
+      ui_btn_text: '../assets/image/combat/ui/btn_text.png', ui_btn_text_push: '../assets/image/combat/ui/btn_text_push.png',
+      ui_btn_dialog: '../assets/image/combat/ui/btn_dialog.png', ui_btn_dialog_push: '../assets/image/combat/ui/btn_dialog_push.png',
+      ui_btn_circle: '../assets/image/combat/ui/btn_circle.png', ui_btn_circle_push: '../assets/image/combat/ui/btn_circle_pushed.png'
     };
     for (var _bk in _uiKeys) {
       if (!this.textures.exists(_bk)) this.load.image(_bk, _uiKeys[_bk]);
     }
     /* 카드 효과·툴팁 JSON */
-    this.load.json('cardsdata', 'data/cards.json');
-    this.load.json('tipsdata', 'data/tooltips.json');
+    this.load.json('cardsdata', '../assets/json/combat/cards.json');
+    this.load.json('tipsdata', '../assets/json/combat/tooltips.json');
   }
   create() {
     const cd = this.cache.json.get('cardsdata');
     const td = this.cache.json.get('tipsdata');
     if (cd) ENG.initCards(cd, td);
-    else console.error('[cards] data/cards.json 로드 실패');
+    else console.error('[cards] ../assets/json/combat/cards.json 로드 실패');
     /* ── 임베드 모드: 타이틀을 건너뛰고 요청된 전투로 바로 진입 ── */
 /* scenes_main.js 수정 1: TitleScene.prototype.create 안의 if (window.COMBAT_PARAMS) 블록 교체 */
     if (window.COMBAT_PARAMS) {
@@ -155,7 +155,7 @@ class TitleScene extends Phaser.Scene {
     g.fillGradientStyle(0x1a0e0c, 0x1a0e0c, 0x06070b, 0x06070b, 1);
     g.fillRect(0, 0, GW, GH);
 
-    const k = 'assets/image/characters/illustration/karina_malfoy.png';
+    const k = '../assets/image/combat/characters/illustration/karina_malfoy.png';
     if (this.textures.exists(k)) {
       const im = this.add.image(GW / 2, 900, k);
       im.setScale(Math.min(560 / im.width, 600 / im.height));

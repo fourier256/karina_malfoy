@@ -8,7 +8,7 @@
 /* ── 위저딩월드 적 아트 매핑 (encounters.json 실제 등장 키 57종 전부 포함) ──
  *  img: 좌측을 바라보는 512x512 투명 RGBA 스프라이트
  *  s  : 표시 크기 배율 (1.0 = 박스에 꽉 참, 원작 슬더스 스프라이트의 상대 크기감을 유지) */
-const WORLD_ART = 'assets/image/enemies/world/';
+const WORLD_ART = '../assets/image/combat/enemies/world/';
 const ENEMY_ART = {
   /* 1막 — 엑소디움 */
   CULTIST:             { img: WORLD_ART + 'death_eater_acolyte.png', s: 0.95 },
@@ -81,7 +81,7 @@ const ENEMY_ART = {
   CORRUPT_HEART:       { img: WORLD_ART + 'corrupt_heart.png',      s: 1.00 }
 };
 
-const PLAYER_ART = 'assets/image/characters/illustration/karina_malfoy.png';
+const PLAYER_ART = '../assets/image/combat/characters/illustration/karina_malfoy.png';
 const PLAYER_SCALE = 0.86;
 const TIER_COL = { 1: 0x6b6096, 2: 0x7dd3fc, 3: 0xc084fc, 4: 0xffd166, 5: 0xfff3c4 };
 
@@ -134,7 +134,7 @@ class CombatScene extends Phaser.Scene {
     /* 4개 지역(남/동/북/서) 전용 가로형 아레나 배경 — 3행(대치 화면) 비율 1080×560 */
     const q = window.COMBAT_PARAMS || {};
     const reg = window.__ARENA_REGION || q.region || 'south';
-    const key = 'assets/image/arena/arena_' + reg + '.png';
+    const key = '../assets/image/combat/arena/arena_' + reg + '.png';
     this.regionKey = reg;
     if (this.textures.exists(key)) {
       const im = this.add.image(0, 240, key).setOrigin(0, 0).setDisplaySize(GW, 560);
@@ -206,10 +206,10 @@ class CombatScene extends Phaser.Scene {
 
   /* ── 타일 비주얼 — 본게임 UI 디자인 언어(금장 테두리 + 짙은 에메랄드 바탕 + 룬 심볼) ── */
   tileTextureFor(key) {
-    if (key === 'R' || key === 'T' || key === 'C') return 'assets/image/ui/tile_' + key + '.png';
-    if (key === 'X') return 'assets/image/ui/tile_X.png';
-    if (key === 'O') return 'assets/image/ui/tile_O.png';
-    return 'assets/image/ui/tile_frame_gold.png';
+    if (key === 'R' || key === 'T' || key === 'C') return '../assets/image/combat/ui/tile_' + key + '.png';
+    if (key === 'X') return '../assets/image/combat/ui/tile_X.png';
+    if (key === 'O') return '../assets/image/combat/ui/tile_O.png';
+    return '../assets/image/combat/ui/tile_frame_gold.png';
   }
 
   makeTile(key, size) {
@@ -454,8 +454,8 @@ class CombatScene extends Phaser.Scene {
     const P = this.pileGeom();
 
     /* 통짜 보드+손패 프레임 (1080×1128 = 논리 y 792..1920, 4×4 셀·6손패 슬롯 좌표 정확히 일치) */
-    if (this.textures.exists('assets/image/ui/board_hand_frame.png')) {
-      this.uiRoot.add(this.add.image(0, 792, 'assets/image/ui/board_hand_frame.png').setOrigin(0, 0));
+    if (this.textures.exists('../assets/image/combat/ui/board_hand_frame.png')) {
+      this.uiRoot.add(this.add.image(0, 792, '../assets/image/combat/ui/board_hand_frame.png').setOrigin(0, 0));
     } else {
       const bg = this.add.graphics();
       bg.fillStyle(0x131024, 0.96); bg.fillRoundedRect(B.x, B.y, B.size, B.size, 22);
@@ -463,7 +463,7 @@ class CombatScene extends Phaser.Scene {
       this.uiRoot.add(bg);
     }
 
-    const frameKey = 'assets/image/ui/card_frame.png';
+    const frameKey = '../assets/image/combat/ui/card_frame.png';
     const pile = (cx, cy, cards, title, col, kind) => {
       const cnt = { R: 0, T: 0, C: 0, X: 0 };
       (cards || []).forEach(cd => { const s = cd && cd.s != null ? String(cd.s) : 'R'; cnt[s] = (cnt[s] || 0) + 1; });
@@ -543,7 +543,7 @@ class CombatScene extends Phaser.Scene {
 
     const px = GW / 2, py = 1130;
     const PW = 800, PH = 700;
-    const popKey = 'assets/image/ui/deck_popup.png';
+    const popKey = '../assets/image/combat/ui/deck_popup.png';
     if (this.textures.exists(popKey)) {
       root.add(this.add.image(px, py, popKey).setDisplaySize(PW + 60, PH + 60));
     } else {
@@ -621,7 +621,7 @@ class CombatScene extends Phaser.Scene {
     const ch = 182;
     const totalW = n * cw + (n - 1) * 10;
     const startX = (GW - totalW) / 2 + cw / 2;
-    const frameKey = 'assets/image/ui/card_frame.png';
+    const frameKey = '../assets/image/combat/ui/card_frame.png';
 
     hand.forEach((h, i) => {
       const x = startX + i * (cw + 10);

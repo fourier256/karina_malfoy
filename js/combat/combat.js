@@ -359,7 +359,7 @@
       this.turn++;
       this.phase = 'player';
       const P = this.player;
-      if (!P.barricade) P.block = 0;
+      if (!P.barricade && !isFirst) P.block = 0;   /* 첫 턴은 '전투 시작 시 방어도' 유물 효과를 유지한다 */
       P.flamebarrier = 0;
       P.rage = 0;
       P.doubletap = 0;
@@ -633,7 +633,7 @@
       return true;
     }
 
-    /* ── 스킬 발동: sk.e = 효과 배열을 순서대로 전부 처리 (data/cards.json) ── */
+    /* ── 스킬 발동: sk.e = 효과 배열을 순서대로 전부 처리 (assets/json/combat/cards.json) ── */
     castSkill(sk, tgt) {
       const P = this.player;
       const fx = Array.isArray(sk.e) ? sk.e : (sk.e ? [sk.e] : []);

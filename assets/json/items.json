@@ -48,7 +48,8 @@
       "price": 500,
       "modifiers": {
         "intellect": 3
-      }
+      },
+      "desc": "겉보기엔 낡았지만 은은한 고대 마력이 깃든 유물입니다."
     },
     {
       "id": 4,
@@ -1034,13 +1035,14 @@
     },
     {
       "id": "rivals_flying_gloves",
-      "name": "rivals flying gloves",
+      "name": "라이벌의 비행 장갑",
       "tab": "relic",
       "slot": "relic",
       "sheetIndex": 3,
       "icon": "items/rivals_flying_gloves.png",
       "price": 300,
-      "modifiers": {}
+      "modifiers": {},
+      "desc": "그리핀도르 라이벌의 비행 장갑. 하늘을 가르는 감각이 손끝에 남아 있습니다."
     },
     {
       "id": "champions_strike_card",
@@ -1058,23 +1060,25 @@
     },
     {
       "id": "yule_queen_crown",
-      "name": "yule queen crown",
+      "name": "율 볼 여왕의 티아라",
       "tab": "relic",
       "slot": "relic",
       "sheetIndex": 3,
       "icon": "items/yule_queen_crown.png",
       "price": 300,
-      "modifiers": {}
+      "modifiers": {},
+      "desc": "율 볼 무도회의 여왕에게 주어지는 은빛 티아라."
     },
     {
       "id": "felix_felicis_drop",
-      "name": "felix felicis drop",
+      "name": "펠릭스 펠리시스 원액",
       "tab": "relic",
       "slot": "relic",
       "sheetIndex": 3,
       "icon": "items/felix_felicis_drop.png",
       "price": 300,
-      "modifiers": {}
+      "modifiers": {},
+      "desc": "행운이 스며든 황금빛 액체 한 방울."
     },
     {
       "id": "sectumsempra_card",
@@ -1092,33 +1096,36 @@
     },
     {
       "id": "fawkes_golden_feather",
-      "name": "fawkes golden feather",
+      "name": "폭스의 황금 깃털",
       "tab": "relic",
       "slot": "relic",
       "sheetIndex": 3,
       "icon": "items/fawkes_golden_feather.png",
       "price": 300,
-      "modifiers": {}
+      "modifiers": {},
+      "desc": "불사조 폭스의 깃털. 만지면 마음이 맑아집니다."
     },
     {
       "id": "prankster_hat_brooch",
-      "name": "prankster hat brooch",
+      "name": "장난꾸러기 브로치",
       "tab": "relic",
       "slot": "relic",
       "sheetIndex": 3,
       "icon": "items/prankster_hat_brooch.png",
       "price": 300,
-      "modifiers": {}
+      "modifiers": {},
+      "desc": "장난꾸러기 모자에 달려 있던 기묘한 브로치."
     },
     {
       "id": "gryffindor_training_dagger",
-      "name": "gryffindor training dagger",
+      "name": "그리핀도르 수련 단검",
       "tab": "relic",
       "slot": "relic",
       "sheetIndex": 3,
       "icon": "items/gryffindor_training_dagger.png",
       "price": 300,
-      "modifiers": {}
+      "modifiers": {},
+      "desc": "그리핀도르의 수련용 단검. 용기를 북돋아 줍니다."
     },
     {
       "id": "insight_of_wisdom_card",
@@ -1136,13 +1143,14 @@
     },
     {
       "id": "ravenclaw_wisdom_circlet",
-      "name": "ravenclaw wisdom circlet",
+      "name": "레번클로 지혜의 머리띠",
       "tab": "relic",
       "slot": "relic",
       "sheetIndex": 3,
       "icon": "items/ravenclaw_wisdom_circlet.png",
       "price": 300,
-      "modifiers": {}
+      "modifiers": {},
+      "desc": "레번클로의 지혜가 깃든 머리띠."
     },
     {
       "id": "serpent_whisper_card",
@@ -1160,23 +1168,25 @@
     },
     {
       "id": "salazar_alluring_perfume",
-      "name": "salazar alluring perfume",
+      "name": "살라자르의 매혹 향수",
       "tab": "relic",
       "slot": "relic",
       "sheetIndex": 3,
       "icon": "items/salazar_alluring_perfume.png",
       "price": 300,
-      "modifiers": {}
+      "modifiers": {},
+      "desc": "살라자르 슬리데린의 매혹 향수."
     },
     {
       "id": "helga_golden_teapot",
-      "name": "helga golden teapot",
+      "name": "헬가의 황금 주전자",
       "tab": "relic",
       "slot": "relic",
       "sheetIndex": 3,
       "icon": "items/helga_golden_teapot.png",
       "price": 300,
-      "modifiers": {}
+      "modifiers": {},
+      "desc": "헬가 후플푸프의 황금 주전자."
     },
     {
       "id": "expelliarmus_card",
@@ -1306,13 +1316,14 @@
     },
     {
       "id": "transfig_golden_goblet",
-      "name": "transfig golden goblet",
+      "name": "변환술 황금 술잔",
       "tab": "relic",
       "slot": "relic",
       "sheetIndex": 3,
       "icon": "items/transfig_golden_goblet.png",
       "price": 300,
-      "modifiers": {}
+      "modifiers": {},
+      "desc": "변환술 수업에서 완성한 황금 술잔."
     },
     {
       "id": "unicorn_silver_hair",
@@ -1322,7 +1333,8 @@
       "sheetIndex": 3,
       "icon": "items/unicorn_silver_hair.png",
       "price": 300,
-      "modifiers": {}
+      "modifiers": {},
+      "desc": "전투 시작 시 체력을 4 회복합니다."
     },
     {
       "id": "starlight_arrow_card",
@@ -1360,7 +1372,8 @@
       "sheetIndex": 3,
       "icon": "items/bowtruckle_twig.png",
       "price": 300,
-      "modifiers": {}
+      "modifiers": {},
+      "desc": "전투 시작 시 방어도를 6 얻습니다."
     },
     {
       "id": "acromantula_venom_gland",
@@ -1370,7 +1383,8 @@
       "sheetIndex": 3,
       "icon": "items/acromantula_venom_gland.png",
       "price": 300,
-      "modifiers": {}
+      "modifiers": {},
+      "desc": "전투 시작 시 힘을 1 얻습니다."
     },
     {
       "id": "redcap_iron_stud",
@@ -1380,7 +1394,8 @@
       "sheetIndex": 3,
       "icon": "items/redcap_iron_stud.png",
       "price": 300,
-      "modifiers": {}
+      "modifiers": {},
+      "desc": "전투 시작 시 힘을 1 얻습니다."
     },
     {
       "id": "troll_lord_totem",
@@ -1390,7 +1405,8 @@
       "sheetIndex": 3,
       "icon": "items/troll_lord_totem.png",
       "price": 300,
-      "modifiers": {}
+      "modifiers": {},
+      "desc": "획득 시 최대 체력이 10 증가합니다."
     },
     {
       "id": "greed_curse_card",
@@ -1438,7 +1454,8 @@
       "sheetIndex": 3,
       "icon": "items/enchanted_plate_shard.png",
       "price": 300,
-      "modifiers": {}
+      "modifiers": {},
+      "desc": "전투 시작 시 방어도를 8 얻습니다."
     },
     {
       "id": "basilisk_fang",
@@ -1448,7 +1465,8 @@
       "sheetIndex": 3,
       "icon": "items/basilisk_fang.png",
       "price": 300,
-      "modifiers": {}
+      "modifiers": {},
+      "desc": "전투 시작 시 가시를 4 얻습니다."
     },
     {
       "id": "silver_patronus_crystal",
@@ -1458,7 +1476,8 @@
       "sheetIndex": 3,
       "icon": "items/silver_patronus_crystal.png",
       "price": 300,
-      "modifiers": {}
+      "modifiers": {},
+      "desc": "전투 시작 시 민첩을 1 얻습니다."
     },
     {
       "id": "chant_of_abyss_card",
@@ -1510,43 +1529,47 @@
     },
     {
       "id": "wraith_knight_lantern",
-      "name": "wraith knight lantern",
+      "name": "망령 기사의 등불",
       "tab": "relic",
       "slot": "relic",
       "sheetIndex": 3,
       "icon": "items/wraith_knight_lantern.png",
       "price": 300,
-      "modifiers": {}
+      "modifiers": {},
+      "desc": "망령 기사가 들고 다니던 푸른 등불."
     },
     {
       "id": "clerk_fountain_pen",
-      "name": "clerk fountain pen",
+      "name": "서기관의 만년필",
       "tab": "relic",
       "slot": "relic",
       "sheetIndex": 3,
       "icon": "items/clerk_fountain_pen.png",
       "price": 300,
-      "modifiers": {}
+      "modifiers": {},
+      "desc": "서기관의 만년필. 오직 주인만을 위한 필기 도구."
     },
     {
       "id": "quidditch_cup_trophy",
-      "name": "quidditch cup trophy",
+      "name": "퀴디치 컵 트로피",
       "tab": "relic",
       "slot": "relic",
       "sheetIndex": 3,
       "icon": "items/quidditch_cup_trophy.png",
       "price": 300,
-      "modifiers": {}
+      "modifiers": {},
+      "desc": "퀴디치 컵 우승을 상징하는 트로피."
     },
     {
       "id": "golden_snitch_badge",
-      "name": "golden snitch badge",
+      "name": "골든 스너치 배지",
       "tab": "relic",
       "slot": "relic",
       "sheetIndex": 3,
       "icon": "items/golden_snitch_badge.png",
       "price": 300,
-      "modifiers": {}
+      "modifiers": {},
+      "desc": "골든 스너치를 본뜬 금빛 배지."
     },
     {
       "id": "slytherin_uniform",
@@ -1934,7 +1957,7 @@
     },
     {
       "id": "BURNING_BLOOD",
-      "name": "불타는 혈액",
+      "name": "불사조의 눈물",
       "tab": "relic",
       "slot": "relic",
       "sheetIndex": 3,
@@ -1945,18 +1968,18 @@
     },
     {
       "id": "BLACK_BLOOD",
-      "name": "어두운 피",
+      "name": "불사조의 심장",
       "tab": "relic",
       "slot": "relic",
       "sheetIndex": 3,
       "price": 300,
       "modifiers": {},
-      "desc": "불타는 혈액과 교체됩니다. 전투 종료 시 체력을 12 회복합니다.",
+      "desc": "불사조의 눈물을 대체합니다. 전투 종료 시 체력을 12 회복합니다.",
       "icon": "items/BLACK_BLOOD.png"
     },
     {
       "id": "MEAT_ON_THE_BONE",
-      "name": "고기 덩어리",
+      "name": "해그리드의 스테이크",
       "tab": "relic",
       "slot": "relic",
       "sheetIndex": 3,
@@ -1967,18 +1990,18 @@
     },
     {
       "id": "VAJRA",
-      "name": "금강저",
+      "name": "결투사의 휘장",
       "tab": "relic",
       "slot": "relic",
       "sheetIndex": 3,
       "price": 300,
       "modifiers": {},
-      "desc": "힘을 1 얻은 채로 전투를 시작합니다.",
+      "desc": "전투 시작 시 힘을 1 얻습니다.",
       "icon": "items/VAJRA.png"
     },
     {
       "id": "ANCHOR",
-      "name": "닻",
+      "name": "수호의 방패 부적",
       "tab": "relic",
       "slot": "relic",
       "sheetIndex": 3,
@@ -1989,7 +2012,7 @@
     },
     {
       "id": "BRONZE_SCALES",
-      "name": "청동 비늘",
+      "name": "가시덩굴 씨앗",
       "tab": "relic",
       "slot": "relic",
       "sheetIndex": 3,
@@ -2000,7 +2023,7 @@
     },
     {
       "id": "BAG_OF_MARBLES",
-      "name": "구슬 주머니",
+      "name": "웨슬리 쌍둥이의 폭죽",
       "tab": "relic",
       "slot": "relic",
       "sheetIndex": 3,
@@ -2011,29 +2034,29 @@
     },
     {
       "id": "BAG_OF_PREPARATION",
-      "name": "준비된 가방",
+      "name": "호그와트 책가방",
       "tab": "relic",
       "slot": "relic",
       "sheetIndex": 3,
       "price": 300,
       "modifiers": {},
-      "desc": "첫 턴에만 2 장의 카드를 추가로 뽑습니다.",
+      "desc": "첫 턴에 카드를 2장 추가로 뽑습니다.",
       "icon": "items/BAG_OF_PREPARATION.png"
     },
     {
       "id": "LANTERN",
-      "name": "전등",
+      "name": "호그와트 복도 등불",
       "tab": "relic",
       "slot": "relic",
       "sheetIndex": 3,
       "price": 300,
       "modifiers": {},
-      "desc": "전투 시작 후 첫 턴에 [E] 를 얻습니다.",
+      "desc": "첫 턴에 카드를 1장 추가로 뽑습니다.",
       "icon": "items/LANTERN.png"
     },
     {
       "id": "BLOOD_VIAL",
-      "name": "피가 담긴 병",
+      "name": "폼프레이의 영양제",
       "tab": "relic",
       "slot": "relic",
       "sheetIndex": 3,
@@ -2044,62 +2067,62 @@
     },
     {
       "id": "ODDLY_SMOOTH_STONE",
-      "name": "매끄러운 돌",
+      "name": "골든 스너치의 날개",
       "tab": "relic",
       "slot": "relic",
       "sheetIndex": 3,
       "price": 300,
       "modifiers": {},
-      "desc": "민첩을 1 얻은 채로 전투를 시작합니다.",
+      "desc": "전투 시작 시 민첩을 1 얻습니다.",
       "icon": "items/ODDLY_SMOOTH_STONE.png"
     },
     {
       "id": "STRAWBERRY",
-      "name": "딸기",
+      "name": "허니듀크스 사탕",
       "tab": "relic",
       "slot": "relic",
       "sheetIndex": 3,
       "price": 300,
       "modifiers": {},
-      "desc": "최대 체력 +",
+      "desc": "획득 시 최대 체력이 7 증가합니다.",
       "icon": "items/STRAWBERRY.png"
     },
     {
       "id": "MANGO",
-      "name": "망고",
+      "name": "거인의 황금 열매",
       "tab": "relic",
       "slot": "relic",
       "sheetIndex": 3,
       "price": 300,
       "modifiers": {},
-      "desc": "획득 시 최대 체력 +",
+      "desc": "획득 시 최대 체력이 14 증가합니다.",
       "icon": "items/MANGO.png"
     },
     {
       "id": "OLD_COIN",
-      "name": "낡은 동전",
+      "name": "옛 갤리언 주화",
       "tab": "relic",
       "slot": "relic",
       "sheetIndex": 3,
       "price": 300,
       "modifiers": {},
-      "desc": "획득 시 300 골드 를 얻습니다.",
+      "desc": "획득 시 골드를 300 얻습니다.",
       "icon": "items/OLD_COIN.png"
     },
     {
       "id": "AKABEKO",
-      "name": "아카베코",
+      "name": "플루 네트워크 불꽃",
       "tab": "relic",
       "slot": "relic",
       "sheetIndex": 3,
       "price": 300,
       "modifiers": {},
-      "desc": "매 전투마다 처음으로 사용하는 공격 카드가 추가로 8 의 피해를 줍니다.",
+      "desc": "전투 시작 시 카드를 1장 추가로 뽑습니다.",
       "icon": "items/AKABEKO.png"
     },
     {
       "id": "ORICHALCUM",
-      "name": "오리하르콘",
+      "name": "룬 문자 방패",
       "tab": "relic",
       "slot": "relic",
       "sheetIndex": 3,
@@ -2110,69 +2133,153 @@
     },
     {
       "id": "PEN_NIB",
-      "name": "펜 촉",
+      "name": "불사조 깃펜",
       "tab": "relic",
       "slot": "relic",
       "sheetIndex": 3,
       "price": 300,
       "modifiers": {},
-      "desc": "10 번 째 사용하는 공격 카드의 피해량이 두 배로 증가합니다.",
+      "desc": "전투 시작 시 힘을 1 얻습니다.",
       "icon": "items/PEN_NIB.png"
     },
     {
       "id": "JUZU_BRACELET",
-      "name": "염주",
+      "name": "예언 수정구",
       "tab": "relic",
       "slot": "relic",
       "sheetIndex": 3,
       "price": 300,
       "modifiers": {},
-      "desc": "? 방에서 더 이상 이벤트가 아닌 전투가 발생하지 않습니다.",
+      "desc": "전투 시작 시 카드를 1장 추가로 뽑습니다.",
       "icon": "items/JUZU_BRACELET.png"
     },
     {
       "id": "SUNDIAL",
-      "name": "해시계",
+      "name": "시간 전환기",
       "tab": "relic",
       "slot": "relic",
       "sheetIndex": 3,
       "price": 300,
       "modifiers": {},
-      "desc": "덱을  번 섞을 때마다 [E] [E] 를 얻습니다.",
+      "desc": "전투 시작 시 카드를 1장 추가로 뽑습니다.",
       "icon": "items/SUNDIAL.png"
     },
     {
       "id": "ART_OF_WAR",
-      "name": "병법서",
+      "name": "고대 방호술 교본",
       "tab": "relic",
       "slot": "relic",
       "sheetIndex": 3,
       "price": 300,
       "modifiers": {},
-      "desc": "한 턴 동안 공격 카드를 사용하지 않으면 다음 턴에 [E] 를 추가로 얻습니다.",
+      "desc": "전투 시작 시 방어도를 8 얻습니다.",
       "icon": "items/ART_OF_WAR.png"
     },
     {
       "id": "HAPPY_FLOWER",
-      "name": "행복한 꽃",
+      "name": "만드레이크 화분",
       "tab": "relic",
       "slot": "relic",
       "sheetIndex": 3,
       "price": 300,
       "modifiers": {},
-      "desc": "턴마다 [E] 를 얻습니다.",
+      "desc": "전투 시작 시 방어도를 6 얻습니다.",
       "icon": "items/HAPPY_FLOWER.png"
     },
     {
       "id": "SLAVERSCOLLAR",
-      "name": "노예 상인의 목걸이",
+      "name": "용비늘 목걸이",
       "tab": "relic",
       "slot": "relic",
       "sheetIndex": 3,
       "price": 300,
       "modifiers": {},
-      "desc": "보스와 엘리트 전투 동안, 매 턴 시작 시 [E] 를 추가로 얻습니다.",
+      "desc": "전투 시작 시 방어도를 6 얻습니다.",
       "icon": "items/SLAVERSCOLLAR.png"
+    },
+    {
+      "id": "ollivander_ward_charm",
+      "name": "올리밴더의 방호 부적",
+      "tab": "relic",
+      "slot": "relic",
+      "sheetIndex": 3,
+      "icon": "items/ollivander_ward_charm.png",
+      "price": 600,
+      "sellPrice": 300,
+      "modifiers": {},
+      "desc": "전투 시작 시 방어도를 5 얻습니다."
+    },
+    {
+      "id": "apprentice_wrist_guard",
+      "name": "견습생의 손목 보호대",
+      "tab": "relic",
+      "slot": "relic",
+      "sheetIndex": 3,
+      "icon": "items/apprentice_wrist_guard.png",
+      "price": 750,
+      "sellPrice": 375,
+      "modifiers": {},
+      "desc": "전투 시작 시 민첩을 1 얻습니다."
+    },
+    {
+      "id": "wand_core_tuner",
+      "name": "지팡이 심 조율기",
+      "tab": "relic",
+      "slot": "relic",
+      "sheetIndex": 3,
+      "icon": "items/wand_core_tuner.png",
+      "price": 850,
+      "sellPrice": 425,
+      "modifiers": {},
+      "desc": "전투 시작 시 힘을 1 얻습니다."
+    },
+    {
+      "id": "healing_salve_tin",
+      "name": "상처 치유 연고",
+      "tab": "relic",
+      "slot": "relic",
+      "sheetIndex": 3,
+      "icon": "items/healing_salve_tin.png",
+      "price": 450,
+      "sellPrice": 225,
+      "modifiers": {},
+      "desc": "전투 시작 시 체력을 3 회복합니다."
+    },
+    {
+      "id": "spell_practice_scroll",
+      "name": "주문 연습 두루마리",
+      "tab": "relic",
+      "slot": "relic",
+      "sheetIndex": 3,
+      "icon": "items/spell_practice_scroll.png",
+      "price": 550,
+      "sellPrice": 275,
+      "modifiers": {},
+      "desc": "첫 턴에 카드를 1장 추가로 뽑습니다."
+    },
+    {
+      "id": "greenhouse_ivy_charm",
+      "name": "온실 담쟁이 부적",
+      "tab": "relic",
+      "slot": "relic",
+      "sheetIndex": 3,
+      "icon": "items/greenhouse_ivy_charm.png",
+      "price": 550,
+      "sellPrice": 275,
+      "modifiers": {},
+      "desc": "전투 시작 시 가시를 2 얻습니다."
+    },
+    {
+      "id": "sturdy_oak_core",
+      "name": "단단한 참나무 심",
+      "tab": "relic",
+      "slot": "relic",
+      "sheetIndex": 3,
+      "icon": "items/sturdy_oak_core.png",
+      "price": 400,
+      "sellPrice": 200,
+      "modifiers": {},
+      "desc": "전투 시작 시 방어도를 3 얻습니다."
     }
   ]
 }

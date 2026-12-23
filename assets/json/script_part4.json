@@ -33,7 +33,7 @@
       {"cmd": "add_item", "item": "hallucination_curse_card", "tab": "magic"},
       {"cmd": "run_if", "condition": "claimed_sang_ruptus != 1", "trigger_id_true": "sys_grant_sang_ruptus"},
       {"cmd": "run_if", "condition": "claimed_morsmod != 1", "trigger_id_true": "sys_grant_morsmod"},
-      {"cmd": "set_dialog", "name": "도비", "mug": "dobby_01", "text": "마법 +10 · 광기 +10 · 주문 「심연의 영창」·「환각의 저주」 획득!"},
+      {"cmd": "set_dialog", "name": "도비", "mug": "dobby_01", "text": "마법 +10 · 광기 +10 · 주문 「심연의 성가」·「환각의 저주」·「상귀니오 루프투스」·「모르스모르드」 획득!"},
       {"cmd": "wait_for_dialog_touch"},
       {"cmd": "run", "trigger_id": "job_library_whisper_end"}
     ]

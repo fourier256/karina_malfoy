@@ -1956,7 +1956,6 @@
   {
     "id": "sys_sched_on_start",
     "action": [
-      {"cmd": "show_skip"},
       {"cmd": "show_dialog"},
       {"cmd": "set_var", "var": "monthly_tuition", "val": "((_term1_act == 'class_magic' || _term1_act == 'class_trans' || _term1_act == 'class_flying') * 180 + (_term1_act == 'class_potion' || _term1_act == 'class_manner') * 225 + (_term2_act == 'class_magic' || _term2_act == 'class_trans' || _term2_act == 'class_flying') * 180 + (_term2_act == 'class_potion' || _term2_act == 'class_manner') * 225 + (_term3_act == 'class_magic' || _term3_act == 'class_trans' || _term3_act == 'class_flying') * 180 + (_term3_act == 'class_potion' || _term3_act == 'class_manner') * 225)"},
       {"cmd": "run_if", "condition": "monthly_tuition > _coin", "trigger_id_true": "sys_sched_warn_tuition", "trigger_id_false": "sys_sched_ow_check"},
@@ -2117,10 +2116,8 @@
       {"cmd": "set_var", "var": "_fast", "val": 0},
       {"cmd": "term_snapshot"},
       {"cmd": "clear_custom_buttons"},
-      {"cmd": "set_var", "var": "btn_idx", "val": 5},
-      {"cmd": "set_var", "var": "btn_text", "val": "'건너뛰기 ▶▶'"},
-      {"cmd": "set_var", "var": "btn_trig", "val": "'sys_skip_term'"},
-      {"cmd": "run", "trigger_id": "add_sys_button"},
+      {"cmd": "hide_skip"},
+      {"cmd": "run_if", "condition": "cur_term_act != 'adv_forest' && cur_term_act != 'adv_duel' && cur_term_act != 'adv_south' && cur_term_act != 'adv_east' && cur_term_act != 'adv_north' && cur_term_act != 'adv_west' && cur_term_act != 'adv_arena' && cur_term_act != 'quid_prac_G' && cur_term_act != 'quid_prac_R' && cur_term_act != 'quid_prac_H'", "trigger_id_true": "sys_enable_term_skip"},
       {"cmd": "set_var", "var": "term_succ_count", "val": 0},
       {"cmd": "set_var", "var": "term_summary_line", "val": "'열흘간의 일정이 마무리되었습니다.'"},
       {"cmd": "run_if", "condition": "cur_term_act == 'class_magic'", "trigger_id_true": "sys_exec_class_magic"},
@@ -2315,9 +2312,20 @@
     ]
   },
   {
+    "id": "sys_enable_term_skip",
+    "action": [
+      {"cmd": "show_skip"},
+      {"cmd": "set_var", "var": "btn_idx", "val": 5},
+      {"cmd": "set_var", "var": "btn_text", "val": "'건너뛰기 ▶▶'"},
+      {"cmd": "set_var", "var": "btn_trig", "val": "'sys_skip_term'"},
+      {"cmd": "run", "trigger_id": "add_sys_button"}
+    ]
+  },
+  {
     "id": "sys_term_settlement",
     "action": [
       {"cmd": "clear_custom_buttons"},
+      {"cmd": "hide_skip"},
       {"cmd": "set_var", "var": "_fast", "val": 0},
       {"cmd": "show_dialog"},
       {"cmd": "run", "trigger_id": "sys_settle_brief_gold"},

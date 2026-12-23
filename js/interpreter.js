@@ -515,7 +515,7 @@
       const map = D.masters.slideshows && D.masters.slideshows.map;
       const sheet = global.DrawSlideshow && global.DrawSlideshow.sheet;
       if(map && (!sheet || !map[sheet])) return;
-      L.showModal('slideshow'); if(global.SkipButton) global.SkipButton.show();
+      L.showModal('slideshow');
     },
     close_modal_slide(){ L.closeModalKind('slideshow'); if(global.SkipButton) global.SkipButton.hide(); },
     open_modal_schedule(){ L.showModal('schedule'); },

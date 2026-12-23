@@ -19,3 +19,8 @@
 ## 호스팅
 
 GitHub Pages (`main` 브랜치 루트) — `.nojekyll` 포함.
+
+## 퀴디치 미니게임
+
+- 경기 결과 화면에는 `재경기` 버튼이 없다 (`#againBtn` 제거).
+- 선수 배치 화면 `#exitSelBtn` 과 경기 결과 화면 `#seriesQuitBtn` 의 `기권` 버튼은 **현재 3판 2선승제 매치업 1회만 기권(패배)으로 종료**한다 — 이번 `series.wins/losses` 를 2패 기권 패배로 마무리하고 `series = null`, `_quididch_result = 0`(패배)으로 본편에 돌려보낸다. 컵 시즌의 다른 라운드 경기나 시즌 승점은 강제로 전패 처리하지 않는다.

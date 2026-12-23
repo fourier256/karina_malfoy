@@ -142,11 +142,11 @@
 .rbtns{display:flex;flex-direction:column;align-items:center;gap:9px;margin-top:10px;width:100%}
 .rbtns button{width:min(330px,84vw);height:46px;font-size:15.5px;letter-spacing:.5px}
 #backBtn{order:1}
-#againBtn{order:2}
-#seriesQuitBtn{order:3}
+#seriesQuitBtn{order:2}
 
 /* ---------- 하단 버튼 ---------- */
-.ks-exit{flex:0 0 auto;width:92px;height:42px;font-size:12.5px;letter-spacing:0}
+/* 선수 배치 화면의 기권 버튼도 경기 시작 버튼과 높이 60px 로 동일하게 맞춘다 */
+.ks-exit{flex:0 0 auto;width:92px;height:60px;font-size:12.5px;letter-spacing:0}
 
 /* ---------- 전투불능(다운) 상태 카드: 어둡게 + 회복 게이지가 천천히 차오름 ---------- */
 .mc.down img{opacity:.3;filter:grayscale(1)}
@@ -181,7 +181,7 @@
           <button class="gbtn btn-text btn-s" id="autoBtn"><span class="lbl">자동 배치</span></button>
         </div>
         <div id="cards"></div>
-        <div class="sel-foot"><button class="gbtn btn-text ks-exit" id="exitSelBtn"><span class="lbl">나가기</span></button><button class="gbtn btn-long" id="startBtn" disabled><span class="lbl">경기 시작 ▶</span></button></div>
+        <div class="sel-foot"><button class="gbtn btn-text ks-exit" id="exitSelBtn"><span class="lbl">기권</span></button><button class="gbtn btn-long" id="startBtn" disabled><span class="lbl">경기 시작 ▶</span></button></div>
       </div>
       <div id="toast"></div>
     </div>
@@ -200,7 +200,7 @@
           <div id="resTitle">승리!</div>
           <div id="resScore">0 : 0</div>
           <div id="resSub"></div>
-          <div class="rbtns"><button class="gbtn btn-dialog rbtn" id="againBtn"><span class="lbl">재경기</span></button><button class="gbtn btn-dialog rbtn" id="backBtn"><span class="lbl">본편으로</span></button><button class="gbtn btn-dialog rbtn alt" id="seriesQuitBtn" style="display:none"><span class="lbl">시리즈 그만두기</span></button></div>
+          <div class="rbtns"><button class="gbtn btn-dialog rbtn" id="backBtn"><span class="lbl">본편으로</span></button><button class="gbtn btn-dialog rbtn alt" id="seriesQuitBtn" style="display:none"><span class="lbl">기권</span></button></div>
         </div>
       </div>
       <div id="myCards" class="cardrow"></div>
@@ -245,12 +245,12 @@
     const $ = s => rootEl.querySelector(s);
     const root = rootEl;
     const mkc = t => document.createElement(t);
-    /* win === null → 중도 포기(포기 시점까지의 시리즈 전적으로 판정) */
+    /* win === 'forfeit' → 현재 3판 2선승제 매치업 기권(패배) 신호를 그대로 넘긴다 — 시리즈 기권 패배 처리와 _quididch_result=0 은 fullmodal 이 맡는다 */
     const finish = win => {
       busy = false;
       const cb = finishCb;
       close();
-      if (cb) cb(win === null ? null : !!win);
+      if (cb) cb(win === 'forfeit' ? 'forfeit' : win === null ? null : !!win);
     };
 
   const QD = global.GAME_QD;
@@ -530,12 +530,12 @@
   }
 
   $('#exitBtn').onclick = () => fadeTo(() => { running = false; cancelAnimationFrame(rafId); showScreen('select'); });
-  $('#againBtn').onclick = () => fadeTo(startMatch);
   /* 실제 경기 결과를 넘긴다 — 시리즈 기록/다음 경기 진행은 fullmodal 이 판단한다 */
   $('#backBtn').onclick = () => { running = false; cancelAnimationFrame(rafId); finish(lastResult ? lastResult.win > 0 : null); };
-  /* 시리즈 중도 포기: 방금 끝난 경기까지는 전적에 남기고 시리즈를 접는다 */
-  $('#seriesQuitBtn').onclick = () => { running = false; cancelAnimationFrame(rafId); finish(null); };
-  $('#exitSelBtn').onclick = () => fadeTo(() => { running = false; cancelAnimationFrame(rafId); finish(null); });
+  /* 기권(패배): 현재 3판 2선승제 매치업 1회만 기권 패배로 종료한다 — 이미 이긴 판이 있어도 매치업 최종 결과는 패배 */
+  $('#seriesQuitBtn').onclick = () => { running = false; cancelAnimationFrame(rafId); finish('forfeit'); };
+  /* 선수 배치 화면의 기권도 현재 3판 2선승제 매치업 기권(패배): 본편에는 _quididch_result=0(패)으로 돌려보낸다 */
+  $('#exitSelBtn').onclick = () => fadeTo(() => { running = false; cancelAnimationFrame(rafId); finish('forfeit'); });
 
   syncKarinaPool();
   buildSelect();

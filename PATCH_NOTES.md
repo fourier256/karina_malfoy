@@ -451,3 +451,12 @@ Boss: 청동 자동인형 300 / 수집가 282 / 챔피언 420 / 깨어난 자 30
 8) 가문 인맥 문턱 모순(초기 100인데 `<30` 요구) → 7월 `vacation_order`를 캘린더에 연결(선택 시 -5)하고 `ej_norm_2` 문턱을 `<100`으로 보정.
 - 검증(Playwright, 로컬+라이브 `20261223-0216`): 엔딩 53종 전부 `ending_judge` 실화면 완주(career_ending_id·game_cleared·일러스트 슬라이드·대사·FIN) PASS, `console.error`/`pageerror`/4xx **0**. 자연 획득 루트 4종(퀴디치 3경기→컵 우승 `quididch_cup_wins=1` / 결투 클럽 챔피언 `dual_cup_wins=1` / 율무도회 `flag_clocktower=1`·`yule_queen_won=1` / 피브스 21회·덤블도어 15→60→90·지팡이 손질 구매)도 라이브에서 확인.
 - 범위 밖 남은 고아 트리거 251종: `class_acc_*`(75), `job_*`(54), 구 `dual_*`(25), 퀴디치 동반 이벤트(18), rival 지니·팬시(12) 등.
+
+
+## 2026-12-23 11:06 퀴디치 재경기 제거 · 기권(현재 3판 2선승제 패배) 처리
+1) 결과 화면 `재경기`(`#againBtn`) 버튼·핸들러 완전 제거 — 결과 화면 버튼은 `본편으로`/`다음 경기 ▶` 와 (시리즈 진행 중) `기권` 두 개뿐.
+2) 선수 배치 화면 `나가기`(`#exitSelBtn`) → `기권`, 경기 결과 화면 `시리즈 그만두기`(`#seriesQuitBtn`) → `기권`.
+   - 두 버튼 모두 `finish('forfeit')` → `fullmodal_quidditch.onMatch('forfeit')`: **현재 진행 중인 3판 2선승제 매치업 1회만 기권 패배로 종료**한다. 이번 `series.losses` 를 2패(need)까지 채우고 `series = null`, `_quididch_result = 0`(패배)·`finish(false)`로 본편에 패배 1건만 돌려준다. 이미 이긴 판이 있어도 매치업 최종 결과는 패배(예: 1승 후 기권 → 1승 2패). 컵 시즌의 다른 라운드나 시즌 승점(`league_points`·`_qdcup_diff` 등)은 강제로 전패 처리하지 않는다.
+   - 선수 배치 화면 `기권` 버튼 높이를 `경기 시작` 버튼과 동일한 60px 로 맞춤(`.ks-exit` 42px → 60px, 렌더 높이 둘 다 60px).
+3) `malfoy.html` BUILD_TAG 20261223-1106, README 에 기권 동작 메모 추가.
+- 검증(Playwright, 로컬): 결과 화면 재경기 없음, 배치 화면/결과 화면 `기권` → `_quididch_result=0`·시리즈 2패 종료(0-2·1-2 모두)·다음 경기 미오픈·본편 패배 분기 정상 진행, 정상 시리즈 2-0 승리·단판 승리 유지, 두 버튼 렌더 높이 60px 동일. console.error/pageerror/4xx 0.

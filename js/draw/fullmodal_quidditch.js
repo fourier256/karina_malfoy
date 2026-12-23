@@ -472,18 +472,19 @@
     D.setSystemVar('_prac_losses', series.losses);
     return series.wins >= series.need || series.losses >= series.need || series.played >= series.best;
   }
-  function tryLastResult() {
-    const lr = global.QuidditchGame && global.QuidditchGame.lastResult;
-    if (!lr || !series || series.counted) return false;
-    return countMatch(lr.win > 0);
-  }
-
   function onMatch(win) {
-    /* null = 시리즈 중도 포기(또는 라인업 이탈). 방금 끝난 경기 결과는 먼저 전적에 반영한다 */
-    if (win === null) {
-      tryLastResult();
-      const s = series; series = null;
-      finish(!!(s && s.wins > s.losses));
+    /* 'forfeit' = 현재 3판 2선승제 매치업 기권(패배).
+     * 이번 매치업의 남은 판을 패배로 채워 series 패배로 종료하고, _quididch_result=0(패)을
+     * 본편에 한 번 돌려준다. 컵 시즌의 다른 라운드·승점은 건드리지 않는다. (구 null 신호도 같은 기권 처리) */
+    if (win === 'forfeit' || win === null) {
+      if (series) {
+        const s = series;
+        while (s.losses < s.need) { s.losses++; s.played++; }
+        D.setSystemVar('_prac_wins', s.wins);
+        D.setSystemVar('_prac_losses', s.losses);
+        series = null;
+      }
+      finish(false);
       return;
     }
     if (!series) { finish(win); return; }

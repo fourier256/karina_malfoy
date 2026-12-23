@@ -567,6 +567,32 @@
     save();
   }
 
+  /* ── 좌상단 상시 넛지: 지금 달 기준 가장 가까운 연간 행사 ──
+   *  config.events + 5·7학년 5월 국가시험 + 6월 카리나 생일.
+   *  반환: { monthsAway, ev: { label, month, day } } | null */
+  function upcomingSeasonal(maxMonths){
+    const s = state.sys || {};
+    const curM = Number(s._month) || 1;
+    const curD = Number(s._day) || 1;
+    const grade = Number(s._grade) || 1;
+    const lim = (maxMonths == null) ? 6 : Number(maxMonths);
+    const evs = [];
+    const cfg = (masters.config && Array.isArray(masters.config.events)) ? masters.config.events : [];
+    cfg.forEach(e => { if(e && e.month) evs.push({ label: String(e.label || ''), month: Number(e.month), day: Number(e.day) || 1 }); });
+    if(grade === 5 || grade === 7) evs.push({ label: grade === 5 ? 'O.W.L. 국가시험' : 'N.E.W.T. 국가시험', month: 5, day: 15 });
+    evs.push({ label: '카리나 생일', month: 6, day: 1 });
+    let best = null;
+    evs.forEach(e => {
+      const diff = (e.month - curM + 12) % 12;
+      if(diff === 0 && e.day < curD) return;   /* 이번 달에 이미 지난 행사는 제외 */
+      if(diff > lim) return;
+      if(!best || diff < best.monthsAway || (diff === best.monthsAway && e.day < best.ev.day)){
+        best = { monthsAway: diff, ev: { label: e.label, month: e.month, day: e.day } };
+      }
+    });
+    return best;
+  }
+
   function hasFired(id){ return state.firedTriggers.includes(id); }
   function markFired(id){ if(id && !hasFired(id)){ state.firedTriggers.push(id); save(); } }
 
@@ -584,6 +610,7 @@
     loadMasters, save, load, reset, flushSave,
     getMeta, recordEnding, hasClearedEnding, hasProgressSave, startNgPlus, ngPlusCarrySummary, endingTitle,
     trigger, triggerDef, triggerSource, applyDraft, background, itemById,
+    upcomingSeasonal,
     equipModifiers, finalStat, finalHexArray,
     hasSystemVar, getSystemVar, setSystemVar,
     hasVar, getVar, setVar, resolveStringOrVar,

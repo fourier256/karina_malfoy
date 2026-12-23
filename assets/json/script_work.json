@@ -295,5 +295,78 @@
       {"cmd": "run", "trigger_id": "sys_pass_one_day"},
       {"cmd": "run", "trigger_id": "sys_pass_one_day"}
     ]
+  },
+  {
+    "id": "work_bar",
+    "action": [
+      {"cmd": "set_background", "background": "knockturn_alley"},
+      {"cmd": "set_slide", "slide": "work_bar_progress"},
+      {"cmd": "open_modal_slide"},
+      {"cmd": "show_dialog"},
+      {"cmd": "all_fade_in", "color": "black"},
+      {"cmd": "set_var", "var": "work_mult", "val": "5 + (_chm - _fatigue * 0.3 - _stress * 0.25) / 15"},
+      {"cmd": "run", "trigger_id": "work_roll_10days"},
+      {"cmd": "run_foreach", "var": "result", "list": "results", "trigger_id": "work_bar_day"},
+      {"cmd": "run", "trigger_id": "sys_term_holiday"},
+      {"cmd": "toast", "text": "녹턴앨리 술집 바텐더 10일 근무 완료!", "duration": 2}
+    ]
+  },
+  {
+    "id": "work_bar_day",
+    "action": [
+      {"cmd": "run_if", "condition": "rest_mode == 1", "trigger_id_true": "sys_rest_day_pass3", "trigger_id_false": "work_bar_day_norm"}
+    ]
+  },
+  {
+    "id": "work_bar_day_succ",
+    "action": [
+      {"cmd": "set_slide", "slide": "work_bar_progress"},
+      {"cmd": "set_dialog", "name": "카리나 말포이", "mug": "karina_neutral", "text": "오늘 무대의 주인공은 나야. 잔을 비워 주지."},
+      {"cmd": "wait", "time": 3},
+      {"cmd": "set_dialog", "name": "녹턴앨리 주점 주인", "mug": "smuggler_01", "text": "어서 오시죠, 말포이 아가씨. 오늘 밤 손님들은 목이 바짝 마르셨답니다."},
+      {"cmd": "wait", "time": 3},
+      {"cmd": "set_slide", "slide": "work_bar_success"},
+      {"cmd": "set_dialog", "name": "카리나 말포이", "mug": "karina_smile", "text": "완벽해. 팁은 두둑한 걸로 챙겨 두도록."},
+      {"cmd": "wait", "time": 3},
+      {"cmd": "set_dialog", "name": "녹턴앨리 주점 주인", "mug": "smuggler_01", "text": "허허! 아가씨가 한 잔 따르니 마법이 따로 없군요. 팁까지 얹어 드리지요."},
+      {"cmd": "wait", "time": 3},
+      {"cmd": "set_var", "var": "term_succ_count", "val": "term_succ_count + 1"},
+      {"cmd": "run", "trigger_id": "work_bonus_chm_cha_2"}
+    ]
+  },
+  {
+    "id": "work_bar_day_fail",
+    "action": [
+      {"cmd": "set_slide", "slide": "work_bar_progress"},
+      {"cmd": "set_dialog", "name": "카리나 말포이", "mug": "karina_neutral", "text": "이번 손님, 내 눈에 차지 않네. 오늘은 좀 벌어 보자고."},
+      {"cmd": "wait", "time": 3},
+      {"cmd": "set_dialog", "name": "녹턴앨리 주점 주인", "mug": "smuggler_01", "text": "어서 오시죠, 말포이 아가씨. 오늘 밤 손님들은 목이 바짝 마르셨답니다."},
+      {"cmd": "wait", "time": 3},
+      {"cmd": "set_slide", "slide": "work_bar_fail"},
+      {"cmd": "set_dialog", "name": "카리나 말포이", "mug": "karina_blush", "text": "…작은 실수가 있었어."},
+      {"cmd": "wait", "time": 3},
+      {"cmd": "set_dialog", "name": "녹턴앨리 주점 주인", "mug": "smuggler_01", "text": "이런, 잔을 엎질러 홀까지 젖었군요. 오늘 팁은 글렀습니다."},
+      {"cmd": "wait", "time": 3},
+      {"cmd": "set_system_var", "var": "_stress", "val": "_stress + 3"}
+    ]
+  },
+  {
+    "id": "work_bar_day_norm",
+    "action": [
+      {"cmd": "run_if", "condition": "result == 1", "trigger_id_true": "work_bar_day_succ", "trigger_id_false": "work_bar_day_fail"},
+      {"cmd": "set_system_var", "var": "_fatigue", "val": "_fatigue + 3"},
+      {"cmd": "set_system_var", "var": "_stress", "val": "_stress + 6"},
+      {"cmd": "set_system_var", "var": "_mor", "val": "_mor - 3"},
+      {"cmd": "run", "trigger_id": "sys_pass_one_day"},
+      {"cmd": "run", "trigger_id": "sys_pass_one_day"},
+      {"cmd": "run", "trigger_id": "sys_pass_one_day"}
+    ]
+  },
+  {
+    "id": "work_bonus_chm_cha_2",
+    "action": [
+      {"cmd": "set_system_var", "var": "_chm", "val": "_chm + 1"},
+      {"cmd": "set_system_var", "var": "_cha", "val": "_cha + 1"}
+    ]
   }
 ]

@@ -31,7 +31,7 @@
   const BAR_X = PAD + 152;                           // 220
   const BAR_RIGHT_MARGIN = 194;                      // 바 오른끝 = W - 194 = 854
   const BAR_VAL_GAP = 44;                            // 우측 수치 중심 = 898
-  const EV_HEAD_Y = 845, EV_ROW_H = 30, EV_FIRST_Y = 884;
+  const EV_HEAD_Y = 828, EV_ROW_H = 26, EV_FIRST_Y = 866;   /* 하단 금장 테두리와 겹치지 않게 5개 일정(최대 970)이 안에 들어오도록 조정 */
   const EV_DATE_X = 356, EV_DDAY_X = 440;
 
   // ── 스크롤바 (modal_inventory.js 와 같은 값. SRC 값은 원본 이미지 픽셀 기준) ──

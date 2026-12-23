@@ -719,5 +719,58 @@
     "partner_07": "인연 07: 심연의 공범자",
     "partner_08": "인연 08: 고고한 독신 귀족",
     "hidden_true_end": "TRUE END: 시간과 차원을 넘어"
+  },
+  "arena": {
+    "name": "녹턴앨리 투기장",
+    "rounds": [
+      {
+        "label": "16강",
+        "kind": "normal",
+        "prize": 150,
+        "enemies": [
+          {
+            "id": "MUGGER",
+            "hp": 52,
+            "dmgMul": 1.0
+          }
+        ]
+      },
+      {
+        "label": "8강",
+        "kind": "elite",
+        "prize": 400,
+        "enemies": [
+          {
+            "id": "CULTIST",
+            "hp": 68,
+            "dmgMul": 1.1
+          }
+        ]
+      },
+      {
+        "label": "4강",
+        "kind": "elite",
+        "prize": 800,
+        "enemies": [
+          {
+            "id": "CHOSEN",
+            "hp": 88,
+            "dmgMul": 1.15
+          }
+        ]
+      },
+      {
+        "label": "결승",
+        "kind": "boss",
+        "prize": 1500,
+        "enemies": [
+          {
+            "id": "CHAMP",
+            "hp": 112,
+            "dmgMul": 1.2
+          }
+        ]
+      }
+    ]
   }
 }

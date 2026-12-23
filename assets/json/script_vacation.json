@@ -2,6 +2,13 @@
   {
     "id": "vac_rest",
     "action": [
+      {"cmd": "run_if", "condition": "(_cloth == 'sports_swimsuit' || _cloth == 'bikini') && _fatigue <= 60", "trigger_id_true": "vac_beach"},
+      {"cmd": "run_if", "condition": "!((_cloth == 'sports_swimsuit' || _cloth == 'bikini') && _fatigue <= 60)", "trigger_id_true": "vac_rest_dorm"}
+    ]
+  },
+  {
+    "id": "vac_rest_dorm",
+    "action": [
       {"cmd": "set_background", "background": "dorm"},
       {"cmd": "set_slide", "slide": "vac_rest_slide"},
       {"cmd": "open_modal_slide"},
@@ -235,6 +242,66 @@
       {"cmd": "run", "trigger_id": "sys_pass_one_day"},
       {"cmd": "run", "trigger_id": "sys_pass_one_day"},
       {"cmd": "run", "trigger_id": "sys_pass_one_day"}
+    ]
+  },
+  {
+    "id": "vac_beach",
+    "action": [
+      {"cmd": "set_background", "background": "beach"},
+      {"cmd": "set_system_var", "var": "_mood", "val": "'smile'"},
+      {"cmd": "show_stand"},
+      {"cmd": "show_hub"},
+      {"cmd": "show_dialog"},
+      {"cmd": "all_fade_in", "color": "black"},
+      {"cmd": "hide_control"},
+      {"cmd": "set_dialog", "name": "카리나 말포이", "mug": "karina_smile", "text": "수영복까지 챙겼는데 이런 날 방에만 처박혀 있기엔 아깝잖아. 포터, 해변으로 가자!"},
+      {"cmd": "wait_for_dialog_touch"},
+      {"cmd": "run", "trigger_id": "vac_beach_days"}
+    ]
+  },
+  {
+    "id": "vac_beach_day",
+    "action": [
+      {"cmd": "run_if", "condition": "d_idx % 2 == 1", "trigger_id_true": "vac_beach_day_odd", "trigger_id_false": "vac_beach_day_even"},
+      {"cmd": "set_system_var", "var": "_fatigue", "val": "_fatigue - 22"},
+      {"cmd": "set_system_var", "var": "_stress", "val": "_stress - 16"},
+      {"cmd": "run", "trigger_id": "sys_pass_one_day"},
+      {"cmd": "run", "trigger_id": "sys_pass_one_day"},
+      {"cmd": "run", "trigger_id": "sys_pass_one_day"}
+    ]
+  },
+  {
+    "id": "vac_beach_day_odd",
+    "action": [
+      {"cmd": "set_dialog", "name": "카리나 말포이", "mug": "karina_smile", "text": "바다 냄새…! 파도에 발을 담그고 있으니 머릿속이 싹 비워지네. 이런 날은 다 잊고 놀아도 되겠지?"},
+      {"cmd": "wait", "time": 3},
+      {"cmd": "set_dialog", "name": "도비", "mug": "dobby_01", "text": "햇살 아래 아가씨가 정말 눈부셔요, 서기 나으리! 파라솔 그늘 자리도 이미 잡아 뒀어요."},
+      {"cmd": "wait", "time": 3}
+    ]
+  },
+  {
+    "id": "vac_beach_day_even",
+    "action": [
+      {"cmd": "set_dialog", "name": "카리나 말포이", "mug": "karina_smile", "text": "포터, 거기 파라솔 그늘에 자리 맡아 뒀어. 차가운 주스라도 한 잔 가져와. …오늘은 내가 좀 너그러워질 테니까."},
+      {"cmd": "wait", "time": 3},
+      {"cmd": "set_dialog", "name": "도비", "mug": "dobby_01", "text": "바닷바람 덕분에 아가씨 피로와 스트레스가 눈 녹듯 씻겨 내려가고 있어요!"},
+      {"cmd": "wait", "time": 3}
+    ]
+  },
+  {
+    "id": "vac_beach_days",
+    "action": [
+      {"cmd": "set_var", "var": "vac_days", "val": "[1, 2, 3]"},
+      {"cmd": "set_var", "var": "term_succ_count", "val": 8},
+      {"cmd": "run_foreach", "var": "d_idx", "list": "vac_days", "trigger_id": "vac_beach_day"},
+      {"cmd": "set_system_var", "var": "_fatigue", "val": "_fatigue - 8"},
+      {"cmd": "set_system_var", "var": "_stress", "val": "_stress - 6"},
+      {"cmd": "set_system_var", "var": "_day", "val": "_day + 1"},
+      {"cmd": "set_system_var", "var": "_chm", "val": "_chm + 2"},
+      {"cmd": "set_system_var", "var": "_sta", "val": "_sta + 2"},
+      {"cmd": "set_system_var", "var": "_affection", "val": "_affection + 3"},
+      {"cmd": "toast", "text": "해변 바캉스 완료! 피로·스트레스 대폭 회복 · 매력 +2 · 체력 +2 · 호감도 +3", "duration": 2.6},
+      {"cmd": "show_control"}
     ]
   }
 ]

@@ -179,6 +179,12 @@
   {
     "id": "harry_forced_rest_care",
     "action": [
+      {"cmd": "run_if", "condition": "fired_harry_nursing_once != 1", "trigger_id_true": "harry_forced_rest_care_full", "trigger_id_false": "harry_forced_rest_care_short"}
+    ]
+  },
+  {
+    "id": "harry_forced_rest_care_full",
+    "action": [
       {"cmd": "hide_control"},
       {"cmd": "set_background", "background": "dorm"},
       {"cmd": "set_system_var", "var": "_mood", "val": "'neutral'"},
@@ -195,7 +201,8 @@
       {"cmd": "set_dialog", "name": "카리나 말포이", "mug": "karina_smile", "text": "전속 서기가 고용주 명령을 처음으로 거역했으니까… 벌로 내 열 다 내릴 때까지 침대 옆에서 손 놓지 말고 지켜보고 있어… 알았지?"},
       {"cmd": "wait_for_dialog_touch"},
       {"cmd": "set_var", "var": "forced_nursing_schedule", "val": 1},
-      {"cmd": "set_system_var", "var": "_sta", "val": "_sta + 25"},
+      {"cmd": "set_system_var", "var": "_sta", "val": "_sta + 3"},
+      {"cmd": "set_var", "var": "fired_harry_nursing_once", "val": 1},
       {"cmd": "set_system_var", "var": "_fatigue", "val": "_fatigue - 50"},
       {"cmd": "set_system_var", "var": "_stress", "val": "_stress - 20"},
       {"cmd": "set_system_var", "var": "_affection", "val": "_affection + 5"},
@@ -205,6 +212,30 @@
       {"cmd": "close_modal_slide"},
       {"cmd": "hide_dialog"},
       {"cmd": "run", "trigger_id": "set_idle"}
+    ]
+  },
+  {
+    "id": "harry_forced_rest_care_short",
+    "action": [
+      {"cmd": "hide_control"},
+      {"cmd": "set_background", "background": "dorm"},
+      {"cmd": "set_system_var", "var": "_mood", "val": "'neutral'"},
+      {"cmd": "show_stand"},
+      {"cmd": "show_hub"},
+      {"cmd": "open_modal_slide"},
+      {"cmd": "show_dialog"},
+      {"cmd": "set_dialog", "name": "카리나 말포이", "mug": "karina_default", "text": "쿨럭… 또 무리했나 봐. 포터, 이번에도 내 일정표를 다 지울 셈이야…?"},
+      {"cmd": "wait_for_dialog_touch"},
+      {"cmd": "set_system_var", "var": "_mood", "val": "'smile'"},
+      {"cmd": "set_dialog", "name": "도비", "mug": "dobby_01", "text": "해리가 아가씨 이마에 물수건을 얹어 주고 이불을 꼭 여며 줬어요! 남은 일정은 기숙사 휴식으로 바꿨어요."},
+      {"cmd": "wait_for_dialog_touch"},
+      {"cmd": "set_system_var", "var": "_fatigue", "val": "_fatigue - 40"},
+      {"cmd": "set_system_var", "var": "_stress", "val": "_stress - 15"},
+      {"cmd": "run", "trigger_id": "sys_force_rest_terms"},
+      {"cmd": "set_var", "var": "rest_toast_text", "val": "'과로로 쓰러진 아가씨를 위해 남은 일정이 기숙사 휴식으로 바뀌었어요.'"},
+      {"cmd": "toast", "text": "rest_toast_text", "duration": 3},
+      {"cmd": "close_modal_slide"},
+      {"cmd": "hide_dialog"}
     ]
   },
   {

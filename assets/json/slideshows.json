@@ -652,6 +652,18 @@
   },
   "ev_visit_dumbledore_4thwall": {
    "file": "ev_visit_dumbledore_4thwall.png"
+  },
+  "work_bar_progress": {
+   "file": "work_bar_progress.png",
+   "kb": true
+  },
+  "work_bar_success": {
+   "file": "work_bar_success.png",
+   "kb": true
+  },
+  "work_bar_fail": {
+   "file": "work_bar_fail.png",
+   "kb": true
   }
  }
 }

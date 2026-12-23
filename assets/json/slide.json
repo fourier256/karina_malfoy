@@ -918,5 +918,17 @@
   "work_potion_progress": {
     "image": "slideshow/work_potion_progress.png",
     "comment": "연금술 공방에서 증류관을 세우며 작업을 준비하는 카리나."
+  },
+  "work_bar_progress": {
+    "image": "slideshow/work_bar_progress.png",
+    "comment": "녹턴앨리 어둠 속 주점 카운터에서 무대의상을 갖춰 입고 보랏빛·에메랄드빛 마법 칵테일을 잔에 따르는 카리나."
+  },
+  "work_bar_success": {
+    "image": "slideshow/work_bar_success.png",
+    "comment": "불꽃이 일렁이는 마법 칵테일을 내밀며 금화가 쏟아진 팁 주머니 앞에서 도도하게 미소 짓는 카리나."
+  },
+  "work_bar_fail": {
+    "image": "slideshow/work_bar_fail.png",
+    "comment": "흔든 칵테일이 거품과 함께 넘쳐 카운터를 적시자 얼굴이 붉어져 당황하는 카리나."
   }
 }

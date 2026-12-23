@@ -95,11 +95,33 @@
   function regionRoots(reg) {
     return (advCfg().roots || []).filter(r => r.indexOf('adv_' + reg + '_') === 0);
   }
+  /* ── 지역 `?` 이벤트 진입 가능 여부 ──
+   *  선행 아이템(has_*)/능력치 조건이 모자라자마자 adv_node_skip 으로 끝나는 이벤트는
+   *  노드 배정·랜덤 선택 풀에서 제외해 다른 이벤트로 대체한다(검은 화면 방지). */
+  function advRootRunnable(id) {
+    if (!id) return false;
+    let acts = null;
+    try { acts = D.trigger(id); } catch (e) { acts = null; }
+    if (!Array.isArray(acts)) return true;
+    for (let i = 0; i < Math.min(acts.length, 3); i++) {
+      const a = acts[i];
+      if (!a || a.cmd !== 'run_if' || a.condition == null) continue;
+      let ok = true;
+      try { ok = D.testCond(a.condition); } catch (e) { ok = true; }
+      const chosen = ok ? a.trigger_id_true : a.trigger_id_false;
+      if (chosen === 'adv_node_skip') return false;
+    }
+    return true;
+  }
+  function advRegionRoots(region) {
+    return regionRoots(region).filter(r => advRootRunnable(r));
+  }
+
   function regionParam() {
     const meta = advCfg().regions || {};
     const out = {};
     REGIONS.forEach(k => {
-      const roots = regionRoots(k);
+      const roots = advRegionRoots(k);
       const fresh = roots.filter(r => Number(D.getVar('fired_' + r)) !== 1);
       const m = meta[k] || {};
       out[k] = { label: m.label || k, desc: m.desc || '', danger: m.danger || 1,
@@ -107,8 +129,12 @@
     });
     return out;
   }
-  function inTourney() { return Number(D.getSystemVar('_tourney_active')) === 1; }  function tourneyRound() {
-    const t = (D.masters.config && D.masters.config.tourney) || {};
+  function inTourney() { return Number(D.getSystemVar('_tourney_active')) === 1; }
+  /* 녹턴앨리 투기장: 결투 클럽 토너먼트와 같은 전투 로직을 쓰되 상태 플래그를 완전히 분리한다. */
+  function inArena() { return Number(D.getSystemVar('_arena_active')) === 1; }
+  function tourneyRound() {
+    const arena = inArena();
+    const t = (D.masters.config && (arena ? D.masters.config.arena : D.masters.config.tourney)) || {};
     const rs = t.rounds || [];
     const n = Math.max(0, Math.min(rs.length - 1, Number(D.getSystemVar('_tourney_round')) || 0));
     return { idx: n, cfg: rs[n] || null, total: rs.length };
@@ -140,7 +166,7 @@
 
   /* ── 지역 런 노드 목록: 일반 이벤트(섞음) → 정예 → 보스 ── */
   function regionNodes(region) {
-    const roots = regionRoots(region);
+    const roots = advRegionRoots(region);
     const isBoss = id => /boss/i.test(id), isElite = id => /elite/i.test(id);
     const ev = roots.filter(id => !isBoss(id) && !isElite(id));
     const el = roots.filter(isElite), bs = roots.filter(isBoss);
@@ -190,7 +216,8 @@
 
     const regionMode = Number(D.getSystemVar('_adv_region_mode')) === 1;
     if (regionMode) D.setSystemVar('_adv_region_mode', 0);
-    const tourney = inTourney() && !regionMode && !runRegion;
+    const tourney = (inTourney() || inArena()) && !regionMode && !runRegion;
+    const arenaMode = inArena() && !regionMode && !runRegion;
     const tr = tourney ? tourneyRound() : null;
     const encRun = (tourney && tr.cfg && tr.cfg.enemies)
       ? { enemies: tr.cfg.enemies, kind: tr.cfg.kind || 'normal' }
@@ -199,7 +226,7 @@
 
     return {
       base: cfg.app || 'combat/index.html',
-      mode: runRegion ? 'region' : (regionMode ? 'adventure' : 'duel'),
+      mode: runRegion ? 'region' : (regionMode ? 'adventure' : (arenaMode ? 'arena' : 'duel')),
       region: runRegion || null,
       nodes: runRegion ? regionNodes(runRegion) : null,
       regions: (runRegion || regionMode) ? regionParam() : null,
@@ -207,10 +234,11 @@
       hp: tourney ? Math.max(1, carried > 0 ? carried : startHp()) : startHp(),
       gold: Math.max(0, Number(D.getSystemVar('_coin')) || 0),
       handSize: handSize(),
-      draft: draftCount(),          // 지능 기반 시작 추가 마법 선택 횟수 (0~4)
+      /* 투기장은 오직 골드 보상만 — 시작 드래프트·보상 풀·유물 드랍을 모두 비운다 */
+      draft: arenaMode ? 0 : draftCount(),          // 지능 기반 시작 추가 마법 선택 횟수 (0~4)
       enc: encRun,
       codex: [],                    // 시작 코덱스는 항상 starterCodex 고정!
-      pool: runPool,                // 본편에서 배운 주문만 모험 보상 후보로 등장 가능
+      pool: arenaMode ? [] : runPool,                // 본편에서 배운 주문만 모험 보상 후보로 등장 가능
       relics: ownedRelics(),        // 본편 인벤토리의 유물을 전부 들고 시작 (유물 양방향 영구 연동)
       relicNames: relicNameMap(ownedRelics()),
       statMods: {
@@ -255,7 +283,7 @@
 
   /* ── 이벤트 노드: 아직 안 본 adv_ 루트를 하나 골라 재생 ── */
   function pickRoot(region) {
-    const roots = region ? regionRoots(region) : (advCfg().roots || []);
+    const roots = region ? advRegionRoots(region) : (advCfg().roots || []).filter(r => advRootRunnable(r));
     const fresh = roots.filter(r => Number(D.getVar('fired_' + r)) !== 1);
     const pick = (fresh.length ? fresh : roots);
     if (!pick.length) return null;
@@ -464,7 +492,12 @@
     if (d && d.region === 'tourney') { startTournament(); return true; }
     /* 모험 중 이벤트씬: 전투 iframe 을 숨기고 본게임 캔버스(배경 black · 스탠드/HUD 숨김)에서 재생한다 */
     const region = d && d.region ? d.region : null;
-    const root = (nodeId && D.trigger(nodeId)) ? nodeId : pickRoot(region);
+    let root = (nodeId && D.trigger(nodeId)) ? nodeId : pickRoot(region);
+    /* 지정된 이벤트가 조건 미달(adv_node_skip 직행)이면 같은 지역의 조건 맞는 다른 이벤트로 대체 */
+    if (root && !advRootRunnable(root)) {
+      const alt = pickRoot(region);
+      if (alt && alt !== root && advRootRunnable(alt)) root = alt;
+    }
     curRegion = region; curRoot = root;
     if (!root) { if (global.CombatGame) global.CombatGame.notifyAdvResolved(); return false; }
     advBusy = true;

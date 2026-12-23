@@ -52,7 +52,7 @@
   {
     "id": "class_promo_charms_mid",
     "once": true,
-    "when": "cur_term_act == 'class_magic' && cnt_class_magic == 4",
+    "when": "cur_term_act == 'class_magic' && cnt_class_magic >= 4",
     "action": [
       {"cmd": "scene_start", "bg": "classroom", "slide": "ev_promo_charms_mid", "mood": "smile"},
       {"cmd": "say", "name": "플리트윅 교수", "mug": "flitwick_01", "text": "삑삑! 정말 정교한 손목 스냅이에요, 말포이 양! 이제 중급 타격 주문을 배울 자격이 충분합니다!"},

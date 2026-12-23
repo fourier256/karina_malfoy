@@ -110,14 +110,18 @@
   function formatSettleGold(){
     const succ = fmtEvNum('term_succ_count');
     const act = D.getVar('cur_term_act');
-    const THREE = { class_magic:1, class_trans:1, class_potion:1, class_flying:1, class_manner:1, work_clerk:1, work_library:1, work_herb:1, work_potion:1 };
-    const line1 = THREE[act]
-      ? ('이번 열흘 정산이에요. 세 번의 판정 중 성공 ' + succ + '회 · 실패 ' + (3 - succ) + '회.')
-      : ('이번 열흘 정산이에요. 성공 ' + succ + '회 · 실패 ' + (10 - succ) + '회.');
+    const THREE = { class_magic:1, class_trans:1, class_potion:1, class_flying:1, class_manner:1, work_clerk:1, work_library:1, work_herb:1, work_potion:1, work_bar:1 };
+    let line1;
+    if(THREE[act]) line1 = '이번 열흘 정산이에요. 세 번의 판정 중 성공 ' + succ + '회 · 실패 ' + (3 - succ) + '회.';
+    else if(act === 'vac_rest' || act === 'vac_beach') line1 = '이번 열흘 휴식 정산이에요.';
+    else if(act === 'adv_arena') line1 = '이번 열흘 투기장 정산이에요.';
+    else if(typeof act === 'string' && act.indexOf('adv_') === 0) line1 = '이번 열흘 모험 정산이에요.';
+    else if(typeof act === 'string' && act.indexOf('quid_') === 0) line1 = '이번 열흘 퀴디치 정산이에요.';
+    else line1 = '이번 열흘 정산이에요. 성공 ' + succ + '회 · 실패 ' + (10 - succ) + '회.';
     let line2 = '이번 열흘은 따로 드나든 돈이 없어요.';
     const income = fmtEvNum('term_income');
     const cost = fmtEvNum('term_cost');
-    if(income > 0) line2 = '아르바이트로 총 ' + income + ' G를 벌었어요.';
+    if(income > 0) line2 = (act === 'adv_arena' ? '투기장 상금으로 총 ' : '아르바이트로 총 ') + income + ' G를 벌었어요.';
     if(cost > 0) line2 = '수업비로 총 ' + cost + ' G를 썼어요. 하루 ' + (cost / 10) + ' G씩 열흘이에요.';
     const dcoin = fmtEvNum('_coin - term_t0_coin');
     const delta = dcoin >= 0 ? ('+' + dcoin) : ('-' + (0 - dcoin));
@@ -133,6 +137,41 @@
       D.setVar('prac_done', 0);
     }
     return text;
+  }
+
+  /* 월초 도비 브리핑: ① 이번 달 일정/사전 예고 + 공략 팁 ② 현재 컨디션 진단 */
+  function formatMonthlyBrief(){
+    const month = Math.round(fmtBaseNum('_month')) || 1;
+    const grade = Math.round(fmtBaseNum('_grade')) || 1;
+    const coin = Math.round(fmtBaseNum('_coin'));
+    const fat = fmtBaseNum('_fatigue'), stress = fmtBaseNum('_stress'), mad = fmtBaseNum('_madness');
+    let swim = false;
+    try { const c = String(D.getSystemVar('_cloth') || ''); swim = (c === 'sports_swimsuit' || c === 'bikini'); } catch(e){}
+    const examGrade = (grade === 5 || grade === 7);
+    let tip;
+    switch(month){
+      case 9:  tip = '새 학기가 시작됐어요! 이번 달은 개강이고, 다음 달 10월 15일에는 결투 클럽 토너먼트가 열려요.'; break;
+      case 10: tip = '이번 달 15일은 결투 클럽 토너먼트예요! 이길 때마다 보상을 고르는 4연전 — 다음 달 11월 20일에는 퀴디치컵 1차전이 기다려요.'; break;
+      case 11: tip = '이번 달 20일은 퀴디치컵 1차전이에요! 다음 달 12월 24일 크리스마스 무도회도 있으니 300 G쯤은 남겨 두시면 좋아요.'; break;
+      case 12: tip = '이번 달은 한파가 몰아쳐요! 24일에는 크리스마스 무도회가 있으니 감기 들지 않게 체력과 피로를 잘 살피세요.'; break;
+      case 1:  tip = '새해가 밝았어요! 다음 달 2월 20일에는 퀴디치컵 2차전이 기다리고 있어요.'; break;
+      case 2:  tip = '이번 달 20일은 퀴디치컵 2차전이에요! 2월은 28일까지만 있으니 일정 관리에 주의하세요.'; break;
+      case 3:  tip = examGrade ? '이번 달은 다음 달 5월 국가시험을 앞둔 마지막 정비 기간이에요! 지능과 마법을 갈고닦아 두세요.' : '이번 달은 한가한 봄이에요. 사교나 부업으로 실력을 쌓기 좋은 달이에요.'; break;
+      case 4:  tip = examGrade ? '다음 달 5월에는 5·7학년 국가시험이 있어요! 지능과 마법 총합이 합격을 가르니 지금부터 준비하세요.' : '다음 달은 생일이 있는 6월을 앞둔 달이에요. 이번 달에 실력을 차곡차곡 쌓아 두세요.'; break;
+      case 5:  tip = examGrade ? '이번 달은 5·7학년 국가시험의 달이에요! 이번 달 말에 결과가 갈리니 마지막까지 지능과 마법을 챙기세요.' : '이번 달은 국가시험이 있는 달이에요. 다음 달 6월에는 카리나 생일과 퀴디치컵 결승이 기다려요.'; break;
+      case 6:  tip = '이번 달에는 카리나 생일이 있어요! 선물로 100 G를 준비해 두시면 아가씨가 정말 기뻐할 거예요. 20일에는 퀴디치컵 결승도 있어요!'; break;
+      case 7:  tip = (grade >= 7) ? '여름방학이에요. 7학년 마지막 해, 졸업이 점점 다가와요!' : '여름방학이 시작됐어요! 푹 쉬면서 9월 새 학년을 준비해요.'; break;
+      case 8:  tip = (grade >= 7) ? '8월이에요. 7학년 졸업이 코앞이에요! 남은 한 달을 알차게 보내요.' : '8월이에요. 여름방학 마지막 달, 곧 9월 새 학년이 시작돼요!'; break;
+      default: tip = '이번 달도 카리나 아가씨의 일정을 잘 챙겨 주세요!';
+    }
+    const warns = [];
+    if(fat >= 75) warns.push('피로도가 ' + fat + '까지 쌓였어요! 이번 달엔 꼭 휴식을 넣어 주세요.');
+    if(stress >= 70) warns.push('스트레스가 ' + stress + '이나 돼요! [대화]나 [약방 진정제], [휴식]으로 풀어 주세요.');
+    if(mad >= 50) warns.push('광기가 ' + mad + '까지 올랐어요! 정신을 다스리는 마법과 휴식이 필요해요.');
+    if(coin < 150) warns.push('소지금이 ' + coin + ' G뿐이에요! 수업비도 빠듯하니 알바나 녹턴앨리 투기장으로 벌어 두세요.');
+    let diag = warns.length ? warns.join(' ') : '컨디션은 아주 좋아요! 지금 같은 흐름이면 어떤 일정이든 잘 해낼 수 있어요.';
+    if(swim) diag += ' 지금 수영복 차림이니 피로가 60 이하라면 이번 달 [휴식]에서 해변 바캉스를 즐길 수 있어요!';
+    return tip + '\n' + diag;
   }
 
   /* ── set_idle 안전 가드 ────────────────────────────────────────────────
@@ -200,6 +239,7 @@
     if(QG && QG.isOpen) return 'quidditch_open';
     if(heldDepth >= 0) return 'adv_held';
     try { if(Number(D.getSystemVar('_tourney_active')) === 1) return 'tourney'; } catch(e){}
+    try { if(Number(D.getSystemVar('_arena_active')) === 1) return 'arena'; } catch(e){}
     if(L.modalKind === 'slideshow') return 'slideshow';
     for(let i = stack.length - 1; i >= 0; i--){
       const id = stack[i] && stack[i].id;
@@ -312,6 +352,7 @@
     if(!actions){ console.warn('트리거 없음:', triggerId); return; }
     markOnceFire(triggerId);
     D.clearScopes();
+    inlineTriggers.clear();   // 새 루트 실행마다 이전 인라인(choice.then / if.then·else) 프레임 정리
     stack = [ frame(actions, false, isInlineId(triggerId) ? null : triggerId) ];
     waiting = null;
     heldDepth = -1;
@@ -387,8 +428,9 @@
       }
       if(fr.pc >= fr.actions.length){
         /* 안전장치: 프레임이 선택지 버튼을 남긴 채 끝났는데 대기가 없다면 자동으로 선택지 대기를 건다.
-         * (스크립트에서 wait_for_dialog_choice 를 빼먹어도 부모가 버튼을 덮어쓰지 않는다) */
-        if(!waiting && fr.id && !AUTO_CHOICE_EXEMPT[fr.id]
+         * (스크립트에서 wait_for_dialog_choice 를 빼먹어도 부모가 버튼을 덮어쓰지 않는다)
+         * fr.id 가 null 인 인라인(if.then 등) 프레임도 보호하도록 AUTO_CHOICE_EXEMPT 만 예외로 둔다. */
+        if(!waiting && !(fr.id && AUTO_CHOICE_EXEMPT[fr.id])
            && global.DrawDialog && global.DrawDialog.buttons.length){
           global.DrawDialog.setNudge(false);
           waiting = isFast() ? { kind:'choice', auto:true } : { kind:'choice' };
@@ -401,6 +443,7 @@
     }
     running = false;
     D.clearScopes();
+    inlineTriggers.clear();   // 유휴(onIdle) 시점에 인라인 프레임 정리
     if(onIdle) onIdle();
   }
 
@@ -874,8 +917,14 @@
           const delta = Number(stats[k]);
           if(!Number.isFinite(delta)) continue;
           const key = D.normSysKey(k);
-          const cur = Number(D.getSystemVar(key, true)) || 0;
-          D.setSystemVar(key, cur + delta);
+          /* 시스템 변수(_int 등)가 아니면 일반 전역 변수(state.vars)에 증감한다 */
+          if(D.hasSystemVar(key) || String(k).charAt(0) === '_'){
+            const cur = Number(D.getSystemVar(key, true)) || 0;
+            D.setSystemVar(key, cur + delta);
+          } else {
+            const cur = Number(D.getVar(key)) || 0;
+            D.setVar(key, cur + delta);
+          }
         }
       }
       if(Array.isArray(act.items)){
@@ -959,6 +1008,11 @@
     settle_brief_stats(){
       const text = formatSettleStats();
       D.setVar('sb_text', text);
+      global.DrawDialog.setDialog(text, { name:'도비', mug:'dobby_01' });
+    },
+    dobby_monthly_brief(){
+      const text = formatMonthlyBrief();
+      D.setVar('mb_text', text);
       global.DrawDialog.setDialog(text, { name:'도비', mug:'dobby_01' });
     },
   };

@@ -3,6 +3,12 @@
     "id": "adv_node_skip",
     "action": [
       {"cmd": "close_modal_slide"},
+      {"cmd": "hide_dialog"},
+      {"cmd": "show_stand"},
+      {"cmd": "show_hub"},
+      {"cmd": "show_dialog"},
+      {"cmd": "set_dialog", "name": "카리나 말포이", "mug": "karina_neutral", "text": "특별한 일은 없었다. 앞길로 발걸음을 옮겼다."},
+      {"cmd": "wait_for_dialog_touch"},
       {"cmd": "hide_dialog"}
     ]
   },

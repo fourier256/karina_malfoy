@@ -1260,8 +1260,8 @@
       {"cmd": "hide_dialog"},
       {"cmd": "set_var", "var": "fired_visit_minister_2", "val": 1},
       {"cmd": "set_var", "var": "fav_minister", "val": "fav_minister + 45"},
-      {"cmd": "run", "trigger_id": "set_idle"},
-      {"cmd": "set_var", "var": "net_ministry", "val": "net_ministry + 15"}
+      {"cmd": "set_var", "var": "net_ministry", "val": "net_ministry + 15"},
+      {"cmd": "run", "trigger_id": "set_idle"}
     ]
   },
   {
@@ -1292,14 +1292,14 @@
       {"cmd": "hide_dialog"},
       {"cmd": "set_var", "var": "fired_visit_minister_3", "val": 1},
       {"cmd": "set_var", "var": "fav_minister", "val": "fav_minister + 30"},
-      {"cmd": "run", "trigger_id": "set_idle"},
-      {"cmd": "set_var", "var": "net_ministry", "val": "net_ministry + 15"}
+      {"cmd": "set_var", "var": "net_ministry", "val": "net_ministry + 15"},
+      {"cmd": "run", "trigger_id": "set_idle"}
     ]
   },
   {
     "id": "visit_peeves_1",
     "action": [
-      {"cmd": "run_if", "condition": "peeves_meet_count < 7", "trigger_id_true": "visit_peeves_locked", "trigger_id_false": "visit_peeves_1_main"}
+      {"cmd": "run_if", "condition": "peeves_meet_count < 3", "trigger_id_true": "visit_peeves_locked", "trigger_id_false": "visit_peeves_1_main"}
     ]
   },
   {
@@ -1335,7 +1335,7 @@
   {
     "id": "visit_peeves_2",
     "action": [
-      {"cmd": "run_if", "condition": "peeves_meet_count < 14", "trigger_id_true": "visit_peeves_locked", "trigger_id_false": "visit_peeves_2_main"}
+      {"cmd": "run_if", "condition": "peeves_meet_count < 6", "trigger_id_true": "visit_peeves_locked", "trigger_id_false": "visit_peeves_2_main"}
     ]
   },
   {
@@ -1365,7 +1365,7 @@
   {
     "id": "visit_peeves_3",
     "action": [
-      {"cmd": "run_if", "condition": "peeves_meet_count < 21", "trigger_id_true": "visit_peeves_locked", "trigger_id_false": "visit_peeves_3_main"}
+      {"cmd": "run_if", "condition": "peeves_meet_count < 10", "trigger_id_true": "visit_peeves_locked", "trigger_id_false": "visit_peeves_3_main"}
     ]
   },
   {
@@ -2080,10 +2080,14 @@
     "action": [
       {"cmd": "hide_control"},
       {"cmd": "hide_stand"},
+      {"cmd": "set_background", "background": "corridor"},
+      {"cmd": "set_system_var", "var": "_mood", "val": "'angry'"},
       {"cmd": "show_hub"},
       {"cmd": "show_dialog"},
-      {"cmd": "set_dialog", "name": "도비", "mug": "dobby_01", "text": "서기님, 피브스는 아직 아가씨랑 정이 덜 들었나 봐요! 장난기 많은 녀석이니까 다음 달에도 계속 놀아주면 언젠가 마음을 열 거예요."},
-      {"cmd": "wait_for_dialog_touch"},
+      {"cmd": "set_dialog", "name": "피브스", "mug": "peeves_01", "text": "낄낄낄! 오늘은 이 정도만 놀아 주지! 다음에 또 보자, 슬리데린 꼬맹이들아!"},
+      {"cmd": "wait", "time": 2},
+      {"cmd": "set_dialog", "name": "카리나 말포이", "mug": "karina_angry", "text": "…또 도망쳤어. 저 폴터가이스트, 정말 꼴 보기 싫게 구네."},
+      {"cmd": "wait", "time": 2},
       {"cmd": "hide_dialog"},
       {"cmd": "run", "trigger_id": "set_idle"}
     ]

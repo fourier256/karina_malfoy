@@ -10,6 +10,9 @@
   const { strokeBox } = C;
 
   const Frame = () => global.ChipModalFrame;
+  /* modal_frame.png 원본(1044×1044)의 테두리 두께 46px 을 그리는 크기(W×H=1048)에 비례 매핑.
+   *  슬라이드 버퍼(960×960)를 테두리 안쪽에 정확히 맞춰 그린다. */
+  const FRAME_SRC = 1044, FRAME_BORDER_SRC = 46;
 
   global.ModalSlideshow = {
     color:'rgba(180,220,255,0.9)',
@@ -17,10 +20,13 @@
       const o = Frame().origin();
       Frame().draw(ctx, o.x, o.y, false, false);   // 슬라이드쇼는 보통 닫기 버튼 없이 연출 흐름
       const buf = global.DrawSlideshow.render();
-      // 프레임 안 중앙 정렬
-      const dx = o.x + (Frame().W - buf.width)/2;
-      const dy = o.y + (Frame().H - buf.height)/2 - 1;
-      ctx.drawImage(buf, dx, dy);
+      const img = C.IMG && C.IMG.modal_frame;
+      const srcW = (img && (img.naturalWidth || img.width)) || FRAME_SRC;
+      const k = Frame().W / srcW;                  // 1048 / 1044
+      const inset = FRAME_BORDER_SRC * k;          // ≈ 46.18px
+      const dw = Frame().W - inset * 2, dh = Frame().H - inset * 2;
+      const dx = o.x + inset, dy = o.y + inset;
+      ctx.drawImage(buf, dx, dy, dw, dh);
       strokeBox(ctx, o.x, o.y, Frame().W, Frame().H, this.color);
     },
     // 슬라이드쇼는 연출 흐름이 제어하므로 입력 히트는 기본적으로 없음.

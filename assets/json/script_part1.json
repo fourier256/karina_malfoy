@@ -103,7 +103,8 @@
   },
   {
     "id": "new_year_1991",
-    "action": []
+    "action": [
+    ]
   },
   {
     "id": "ev1_term_start_settlement",
@@ -400,7 +401,9 @@
       {"cmd": "set_system_var", "var": "_mag", "val": "_mag + 5"},
       {"cmd": "set_system_var", "var": "_cha", "val": "_cha + 15"},
       {"cmd": "set_system_var", "var": "_coin", "val": "_coin + 1000"},
-      {"cmd": "toast", "text": "【N.E.W.T. 우수 통과】 마력 +5 · 지력 +5 · 금화 +1000", "duration": 3.2},
+      {"cmd": "show_dialog"},
+      {"cmd": "set_dialog", "name": "도비", "mug": "dobby_01", "text": "【N.E.W.T. 우수 통과】 마력 +5 · 지력 +5 · 금화 +1000"},
+      {"cmd": "wait_for_dialog_touch"},
       {"cmd": "set_var", "var": "top_career_unlocked", "val": 1},
       {"cmd": "run", "trigger_id": "national_exam_end"}
     ]

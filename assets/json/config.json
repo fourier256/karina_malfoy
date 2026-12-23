@@ -578,6 +578,7 @@
       "adv_north_elite_dementor",
       "adv_north_holy_font",
       "adv_north_mirror_erised",
+      "adv_north_peeves",
       "adv_south_boss_troll_lord",
       "adv_south_bounty_banista",
       "adv_south_elite_redcap",
@@ -598,22 +599,22 @@
     ],
     "regions": {
       "east": {
-        "label": "동부 · 금지된 숲",
+        "label": "금지된 숲",
         "desc": "유니콘과 켄타우로스, 거미 떼가 사는 어둡고 깊은 숲. 사냥꾼들의 옛 길이 남아 있다.",
         "danger": 2
       },
       "south": {
-        "label": "남부 · 달빛 초원",
+        "label": "달빛 초원",
         "desc": "요정들의 연회와 켈피가 도사리는 안개 낮은 습지. 달이 뜨면 마법 약초가 피어난다.",
         "danger": 1
       },
       "west": {
-        "label": "서부 · 심연의 폐허",
+        "label": "심연의 폐허",
         "desc": "봉인된 망령과 바실리스크의 둥지가 잠든 폐허. 어둠의 마법 흔적이 짙게 배어 있다.",
         "danger": 4
       },
       "north": {
-        "label": "북부 · 고대 성소",
+        "label": "호그와트 금역",
         "desc": "고대 도서관과 성수 분천, 에리즈의 거울이 있는 봉헌 구역. 지식과 광기가 함께 깃든다.",
         "danger": 3
       }

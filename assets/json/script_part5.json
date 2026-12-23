@@ -1775,5 +1775,46 @@
     "action": [
       {"cmd": "run_if", "condition": "_chm >= 65", "trigger_id_true": "adv_harry_rescue_common", "trigger_id_false": "set_idle"}
     ]
+  },
+  {
+    "id": "adv_north_peeves",
+    "action": [
+      {"cmd": "set_var", "var": "peeves_meet_count", "val": "peeves_meet_count + 1"},
+      {"cmd": "show_dialog"},
+      {"cmd": "set_dialog", "name": "피브스", "mug": "peeves_01", "text": "낄낄낄! 출입 금지 구역에 또 얼쩡거리는 말포이랑 포터 발견! 나랑 장난 한 판 안 칠래?"},
+      {"cmd": "wait_for_dialog_touch"},
+      {"cmd": "add_dialog_button", "text": "장단에 맞춰 놀아 준다 (매력↑ · 스트레스↓)", "trigger_id": "adv_north_peeves_play"},
+      {"cmd": "add_dialog_button", "text": "조용히 무시하고 지나간다 (지능↑)", "trigger_id": "adv_north_peeves_ignore"},
+      {"cmd": "wait_for_dialog_choice"}
+    ]
+  },
+  {
+    "id": "adv_north_peeves_play",
+    "action": [
+      {"cmd": "set_dialog", "name": "피브스", "mug": "peeves_01", "text": "우하하하! 아가씨 꽤 재치 있잖아? 이 정도면 다음에도 길 좀 비켜 주지!"},
+      {"cmd": "wait_for_dialog_touch"},
+      {"cmd": "set_system_var", "var": "_chm", "val": "_chm + 2"},
+      {"cmd": "set_system_var", "var": "_stress", "val": "_stress - 5"},
+      {"cmd": "run_if", "condition": "peeves_meet_count == 10 && peeves_heir_unlocked != 1", "trigger_id_true": "adv_north_peeves_relic"},
+      {"cmd": "hide_dialog"}
+    ]
+  },
+  {
+    "id": "adv_north_peeves_relic",
+    "action": [
+      {"cmd": "set_var", "var": "peeves_heir_unlocked", "val": 1},
+      {"cmd": "add_item", "item": "peeves_brooch", "tab": "relic"},
+      {"cmd": "set_dialog", "name": "도비", "mug": "dobby_01", "text": "【피브스의 선물】 「장난꾸러기 브로치」 획득! 피브스가 아가씨를 완전히 인정했어요!"},
+      {"cmd": "wait_for_dialog_touch"}
+    ]
+  },
+  {
+    "id": "adv_north_peeves_ignore",
+    "action": [
+      {"cmd": "set_dialog", "name": "카리나 말포이", "mug": "karina_default", "text": "상대해 줄 시간 없어, 폴터가이스트. 포터, 금역 안쪽으로 서둘러 가자."},
+      {"cmd": "wait_for_dialog_touch"},
+      {"cmd": "set_system_var", "var": "_int", "val": "_int + 1"},
+      {"cmd": "hide_dialog"}
+    ]
   }
 ]

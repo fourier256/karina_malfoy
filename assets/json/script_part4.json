@@ -381,7 +381,9 @@
     "action": [
       {"cmd": "set_system_var", "var": "_mood", "val": "'smile'"},
       {"cmd": "show_dialog"},
-      {"cmd": "set_dialog", "name": "카리나 말포이", "mug": "karina_smile", "text": "선생님, 지금 제 옷소매에 손끝이라도 닿는 순간 마법부 위젠가모트 법정에서 저희 아버지 루시우스 말포이의 변호인단과 독대하게 되실 텐데, 버터맥주 한 잔 값으로 인생을 거시겠어요? …어머, 계산서에 팁까지 넉넉히 놓고 도망가시네!"},
+      {"cmd": "set_dialog", "name": "카리나 말포이", "mug": "karina_smile", "text": "선생님, 지금 제 옷소매에 손끝이라도 닿는 순간 마법부 위젠가모트 법정에서 저희 아버지 루시우스 말포이의 변호인단과 독대하게 되실 텐데, 버터맥주 한 잔 값으로 인생을 거시겠어요?"},
+      {"cmd": "wait_for_dialog_touch"},
+      {"cmd": "set_dialog", "name": "카리나 말포이", "mug": "karina_smile", "text": "…어머, 계산서에 팁까지 넉넉히 놓고 도망가시네!"},
       {"cmd": "wait_for_dialog_touch"},
       {"cmd": "set_system_var", "var": "_cha", "val": "_cha + 10"},
       {"cmd": "set_var", "var": "eval_social", "val": "eval_social + 10"},

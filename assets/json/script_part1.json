@@ -159,7 +159,9 @@
   {
     "id": "ev1_branch_good",
     "action": [
-      {"cmd": "set_dialog", "name": "카리나 말포이", "mug": "karina_default", "text": "흥, 아버지도 내 완벽한 행실 앞에서는 딱히 잔소리할 구석을 못 찾으신 모양이네. 뭐… 네가 옆에서 학사 일정과 가계부를 그럭저럭 맞춘 공로도 아주 손톱만큼은 있으니까, 올 한 해도 내 명성에 티끌 하나 묻지 않도록 똑바로 보좌하도록 해, 포터."},
+      {"cmd": "set_dialog", "name": "카리나 말포이", "mug": "karina_default", "text": "흥, 아버지도 내 완벽한 행실 앞에서는 딱히 잔소리할 구석을 못 찾으신 모양이네."},
+      {"cmd": "wait_for_dialog_touch"},
+      {"cmd": "set_dialog", "name": "카리나 말포이", "mug": "karina_default", "text": "뭐… 네가 옆에서 학사 일정과 가계부를 그럭저럭 맞춘 공로도 아주 손톱만큼은 있으니까, 올 한 해도 내 명성에 티끌 하나 묻지 않도록 똑바로 보좌하도록 해, 포터."},
       {"cmd": "wait_for_dialog_touch"},
       {"cmd": "set_system_var", "var": "_stress", "val": "_stress - 5"},
       {"cmd": "set_system_var", "var": "_affection", "val": "_affection + 3"},
@@ -382,7 +384,9 @@
     "action": [
       {"cmd": "set_var", "var": "flag_harry_bday_pen", "val": 1},
       {"cmd": "set_system_var", "var": "_mood", "val": "'smile'"},
-      {"cmd": "set_dialog", "name": "카리나 말포이", "mug": "karina_smile", "text": "(은빛 뱀 세공 만년필 케이스를 꺼내 해리의 손바닥 위에 올려놓고 두 손으로 꼭 감싸 쥔다.) …그리고 이건, 본계약 외의 특별 연장 수당이야. 이 펜으로는 앞으로도 오직 내 일정과 내 이름만 적어야 해. 다른 여자애 이름을 적었다간… 그땐 정말 용서 안 해."},
+      {"cmd": "set_dialog", "name": "카리나 말포이", "mug": "karina_smile", "text": "(은빛 뱀 세공 만년필 케이스를 꺼내 해리의 손바닥 위에 올려놓고 두 손으로 꼭 감싸 쥔다.)"},
+      {"cmd": "wait_for_dialog_touch"},
+      {"cmd": "set_dialog", "name": "카리나 말포이", "mug": "karina_smile", "text": "…그리고 이건, 본계약 외의 특별 연장 수당이야. 이 펜으로는 앞으로도 오직 내 일정과 내 이름만 적어야 해. 다른 여자애 이름을 적었다간… 그땐 정말 용서 안 해."},
       {"cmd": "wait_for_dialog_touch"},
       {"cmd": "add_dialog_button", "text": "「서기관의 만년필」을 받는다."},
       {"cmd": "wait_for_dialog_button"},
@@ -745,7 +749,9 @@
     "id": "quididch_r2_win_high",
     "action": [
       {"cmd": "show_dialog"},
-      {"cmd": "set_dialog", "name": "카리나 말포이", "mug": "karina_default", "text": "(착지한 카리나가 가죽 장갑을 벗더니 얼음장처럼 시린 두 손을 해리의 외투 주머니 속으로 불쑥 밀어 넣으며 손을 찾아 꼭 쥔다.) …손이 얼어서 지팡이도 못 쥐겠으니까 호실 갈 때까지만 네 손으로 녹여줘. 팀 에이스 부상 방지 관리도 매니저 업무잖아, 잔말 말고 가만히 있어."},
+      {"cmd": "set_dialog", "name": "카리나 말포이", "mug": "karina_default", "text": "(착지한 카리나가 가죽 장갑을 벗더니 얼음장처럼 시린 두 손을 해리의 외투 주머니 속으로 불쑥 밀어 넣으며 손을 찾아 꼭 쥔다.)"},
+      {"cmd": "wait_for_dialog_touch"},
+      {"cmd": "set_dialog", "name": "카리나 말포이", "mug": "karina_default", "text": "…손이 얼어서 지팡이도 못 쥐겠으니까 호실 갈 때까지만 네 손으로 녹여줘. 팀 에이스 부상 방지 관리도 매니저 업무잖아, 잔말 말고 가만히 있어."},
       {"cmd": "wait_for_dialog_touch"},
       {"cmd": "run", "trigger_id": "quididch_r2_reward"}
     ]
@@ -987,7 +993,9 @@
     "id": "dual_prepare_rest_high",
     "action": [
       {"cmd": "show_dialog"},
-      {"cmd": "set_dialog", "name": "카리나 말포이", "mug": "karina_default", "text": "(순순히 눈을 감은 채 해리가 뺨에 연고를 바르는 손길을 받아들이더니, 손을 떼려는 손목을 살며시 붙잡아 자기 뺨에 잠시 더 대고 있는다.) …아직 가지 마. 네 손이 시원해서 열기가 가라앉는단 말이야. …준결승 호명될 때까지만 이대로 있어."},
+      {"cmd": "set_dialog", "name": "카리나 말포이", "mug": "karina_default", "text": "(순순히 눈을 감은 채 해리가 뺨에 연고를 바르는 손길을 받아들이더니, 손을 떼려는 손목을 살며시 붙잡아 자기 뺨에 잠시 더 대고 있는다.)"},
+      {"cmd": "wait_for_dialog_touch"},
+      {"cmd": "set_dialog", "name": "카리나 말포이", "mug": "karina_default", "text": "…아직 가지 마. 네 손이 시원해서 열기가 가라앉는단 말이야. …준결승 호명될 때까지만 이대로 있어."},
       {"cmd": "wait_for_dialog_touch"},
       {"cmd": "set_var", "var": "dual_rest_heal", "val": 60},
       {"cmd": "set_system_var", "var": "_affection", "val": "_affection + 3"},
@@ -1105,7 +1113,9 @@
         "1": [
           {"cmd": "set_system_var", "var": "_mood", "val": "'neutral'"},
           {"cmd": "show_dialog"},
-          {"cmd": "set_dialog", "name": "카리나 말포이", "mug": "karina_default", "text": "(해리의 절박한 눈빛과 마주친 카리나가 입술을 꾹 깨물더니, 손안에 생성되려던 검붉은 카드를 스스로 산산조각 내어 흩어버린다.) …흥! 저런 치사하고 불길한 카드 따위에 의존하지 않아도, 내가 직접 쌓아 올린 정통 마력만으로 역전해 보이겠어!"},
+          {"cmd": "set_dialog", "name": "카리나 말포이", "mug": "karina_default", "text": "(해리의 절박한 눈빛과 마주친 카리나가 입술을 꾹 깨물더니, 손안에 생성되려던 검붉은 카드를 스스로 산산조각 내어 흩어버린다.)"},
+          {"cmd": "wait_for_dialog_touch"},
+          {"cmd": "set_dialog", "name": "카리나 말포이", "mug": "karina_default", "text": "…흥! 저런 치사하고 불길한 카드 따위에 의존하지 않아도, 내가 직접 쌓아 올린 정통 마력만으로 역전해 보이겠어!"},
           {"cmd": "wait_for_dialog_touch"},
           {"cmd": "set_system_var", "var": "_mag", "val": "_mag + 5"},
           {"cmd": "set_system_var", "var": "_mor", "val": "_mor + 10"},

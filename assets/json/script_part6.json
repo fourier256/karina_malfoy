@@ -403,7 +403,9 @@
     "action": [
       {"cmd": "set_system_var", "var": "_mood", "val": "'smile'"},
       {"cmd": "show_dialog"},
-      {"cmd": "set_dialog", "name": "카리나 말포이", "mug": "karina_smile", "text": "(해리가 망설임 없이 보석함을 덮어 밀쳐내고 카리나의 손목을 강하게 쥐어 데리고 나온다.) …포터, 손목 아파… 그렇게 무섭게 화낸 얼굴 처음 봐. …걱정 마, 아무리 돈이 급해도 내 자존심 파는 짓 따위 절대 안 해. 네가 이렇게 옆에서 화내주니까… 조금 기분 좋네."},
+      {"cmd": "set_dialog", "name": "카리나 말포이", "mug": "karina_smile", "text": "(해리가 망설임 없이 보석함을 덮어 밀쳐내고 카리나의 손목을 강하게 쥐어 데리고 나온다.) …포터, 손목 아파… 그렇게 무섭게 화낸 얼굴 처음 봐."},
+      {"cmd": "wait_for_dialog_touch"},
+      {"cmd": "set_dialog", "name": "카리나 말포이", "mug": "karina_smile", "text": "…걱정 마, 아무리 돈이 급해도 내 자존심 파는 짓 따위 절대 안 해. 네가 이렇게 옆에서 화내주니까… 조금 기분 좋네."},
       {"cmd": "wait_for_dialog_touch"},
       {"cmd": "set_system_var", "var": "_affection", "val": "_affection + 10"},
       {"cmd": "set_system_var", "var": "_mor", "val": "_mor + 5"},

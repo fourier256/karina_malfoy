@@ -227,7 +227,7 @@
 
     return {
       base: cfg.app || 'combat/index.html',
-      mode: runRegion ? 'region' : (regionMode ? 'adventure' : (arenaMode ? 'arena' : 'duel')),
+      mode: runRegion ? 'region' : (regionMode ? 'adventure' : (arenaMode ? 'arena' : (tourney ? 'duel_tourney' : 'duel'))),
       region: runRegion || null,
       nodes: runRegion ? regionNodes(runRegion) : null,
       regions: (runRegion || regionMode) ? regionParam() : null,

@@ -375,9 +375,13 @@
     c.add(UI.label(scene, 256, 12, '골드', 15, '#8f9bb0'));
     c.add(UI.label(scene, 256, 34, String(P.gold), 24, '#f0d489', { bold: true }));
 
-    c.add(UI.label(scene, 350, 12, '층', 15, '#8f9bb0'));
-    const fl = Math.min(15, Math.max(1, Number(P.floor) || 1));
-    c.add(UI.label(scene, 350, 34, fl + '/15', 24, '#e8e6e1', { bold: true }));
+    /* 층 표시는 지역 런(7×15 갈림길) 전용 — 투기장·결투 클럽 토너먼트는 층 개념이 없어 숨긴다 */
+    const qmode = (window.COMBAT_PARAMS && window.COMBAT_PARAMS.mode) || '';
+    if (qmode !== 'arena' && qmode !== 'duel_tourney') {
+      c.add(UI.label(scene, 350, 12, '층', 15, '#8f9bb0'));
+      const fl = Math.min(15, Math.max(1, Number(P.floor) || 1));
+      c.add(UI.label(scene, 350, 34, fl + '/15', 24, '#e8e6e1', { bold: true }));
+    }
 
     /* (제거) 우상단 코덱스 버튼 — 사용자 요청으로 제거 */
     c.add(UI.relicBar(scene, P.relics, 78));

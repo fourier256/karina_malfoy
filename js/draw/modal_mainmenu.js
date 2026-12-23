@@ -40,12 +40,13 @@
     { key: 'cancel',      label: '취소',                 y: 650, x: 540, w: 424, h: 112 },
   ];
   const BONUS_BTNS = [
-    { key: 'ngplus',     label: '2회차 인계로 시작', y: 782, x: 124, w: 800, h: 100 },
+    { key: 'ngplus',     label: '2회차 인계로 시작', y: 746, x: 124, w: 800, h: 92 },
     { key: 'bonus_back', label: '메인으로',          y: 898, x: 324, w: 400, h: 86 },
   ];
 
   // 특전 목록 뷰포트 (모달 로컬)
-  const LIST_X = 56, LIST_Y = 180, LIST_W = 936, LIST_H = 416;
+  const LIST_X = 56, LIST_Y = 176, LIST_W = 936, LIST_H = 396; // 176~572
+  const BONUS_NOTICE_Y = 864; // 잠금 안내문(18px) — 버튼(838 끝)과 메인으로(898 시작) 사이 여백 확보
   const COL_W = 452, COL_GAP = 32, ROW_H = 34;
 
   // ── 에셋: 엔딩 도감 목록 (config.endingTitles 순서) ────────────────────
@@ -274,7 +275,7 @@
     }
 
     // ── 2회차 인계 (New Game+) 패널 ──
-    const px = 56, py = 610, pw = W() - 112, ph = 154;
+    const px = 56, py = 578, pw = W() - 112, ph = 150;
     ctx.save();
     roundRect(ctx, px, py, pw, ph, 14);
     ctx.fillStyle = 'rgba(16,52,36,0.55)'; ctx.fill();
@@ -294,7 +295,7 @@
       const dis = (b.key === 'ngplus' && ngDis);
       drawLongButton(ctx, b, dis, pressed === b.key);
     }
-    if (ngDis) smallCenter(ctx, '엔딩을 한 번 이상 클리어하면 2회차 인계가 열립니다', W() / 2, 892, 18, 'rgba(150,160,150,0.78)', 500);
+    if (ngDis) smallCenter(ctx, '엔딩을 한 번 이상 클리어하면 2회차 인계가 열립니다', W() / 2, BONUS_NOTICE_Y, 18, 'rgba(150,160,150,0.78)', 500);
   }
 
   function currentButtons() {

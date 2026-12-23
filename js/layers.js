@@ -501,7 +501,11 @@
     hit(px, py){
       for(let i = customBtns.length - 1; i >= 0; i--){
         const b = customBtns[i];
-        if(b.kind === 'text' && global.ChipButtonText.hit(px, py, b.x, b.y)) return i;
+        if(b.kind === 'text') {
+          const isBot = (b.y >= 1600);
+          const bw = isBot ? 336 : undefined, bh = isBot ? 128 : undefined;
+          if(global.ChipButtonText.hit(px, py, b.x, b.y, bw, bh)) return i;
+        }
         if(b.kind === 'circle' && global.ChipButtonCircle.hit(px, py, b.x, b.y, DEF_CIRCLE_SIZE)) return i;
         if(b.kind === 'long' && global.ChipButtonLong.hit(px, py, b.x, b.y)) return i;
       }
@@ -510,7 +514,10 @@
     draw(ctx){
       for(let i = 0; i < customBtns.length; i++){
         const b = customBtns[i], pushed = (pressedCustom === i);
-        if(b.kind === 'text') global.ChipButtonText.draw(ctx, b.x, b.y, b.text, pushed);
+        if(b.kind === 'text') {
+          const isBot = (b.y >= 1600);
+          global.ChipButtonText.draw(ctx, b.x, b.y, b.text, pushed, isBot ? 336 : undefined, isBot ? 128 : undefined, isBot ? 'button_bottom' : undefined);
+        }
         else if(b.kind === 'circle') global.ChipButtonCircle.draw(ctx, b.x, b.y, DEF_CIRCLE_SIZE, b.icon, pushed);
         else if(b.kind === 'long') global.ChipButtonLong.draw(ctx, b.x, b.y, b.text, pushed);
       }

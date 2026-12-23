@@ -32,6 +32,8 @@
     btn_circle_push:   'ui/btn_circle_pushed.png',
     btn_text:          'ui/btn_text.png',
     btn_text_push:     'ui/btn_text_push.png',
+    button_bottom:      'ui/button_bottom.png',
+    button_bottom_push: 'ui/button_bottom_push.png',
     btn_long:          'ui/btn_long.png',
     btn_long_push:     'ui/btn_long_push.png',
     btn_dialog:        'ui/btn_dialog.png',

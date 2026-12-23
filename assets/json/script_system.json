@@ -56,7 +56,7 @@
     "action": [
       {"cmd": "set_var", "var": "sys_btn_col", "val": "btn_idx % 3"},
       {"cmd": "set_var", "var": "sys_btn_row", "val": "(btn_idx - sys_btn_col) / 3"},
-      {"cmd": "set_var", "var": "sys_btn_x", "val": "87 + sys_btn_col * 322"},
+      {"cmd": "set_var", "var": "sys_btn_x", "val": "16 + sys_btn_col * 356"},
       {"cmd": "set_var", "var": "sys_btn_y", "val": "1624 + sys_btn_row * 144"},
       {"cmd": "add_text_button", "x": "sys_btn_x", "y": "sys_btn_y", "text": "btn_text", "trigger_id": "btn_trig"}
     ]

@@ -10,9 +10,11 @@
 
   global.ChipButtonText = {
     DEF_W, DEF_H,
-    draw(ctx, x, y, text, pushed, w, h){
+    draw(ctx, x, y, text, pushed, w, h, imgKey){
       w = w || DEF_W; h = h || DEF_H;
-      const base = pushed ? (IMG.btn_text_push || IMG.btn_text) : IMG.btn_text;
+      const base = imgKey === 'button_bottom'
+        ? (pushed ? (IMG.button_bottom_push || IMG.button_bottom || IMG.btn_text) : (IMG.button_bottom || IMG.btn_text))
+        : (pushed ? (IMG.btn_text_push || IMG.btn_text) : IMG.btn_text);
       ctx.drawImage(base, x, y, w, h);
       let fs = Math.min(40, h*0.34);
       ctx.save(); ctx.font = `700 ${fs}px ${TITLE_FONT}`;

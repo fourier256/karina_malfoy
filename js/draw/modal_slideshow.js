@@ -19,7 +19,7 @@
       const buf = global.DrawSlideshow.render();
       // 프레임 안 중앙 정렬
       const dx = o.x + (Frame().W - buf.width)/2;
-      const dy = o.y + (Frame().H - buf.height)/2;
+      const dy = o.y + (Frame().H - buf.height)/2 - 1;
       ctx.drawImage(buf, dx, dy);
       strokeBox(ctx, o.x, o.y, Frame().W, Frame().H, this.color);
     },

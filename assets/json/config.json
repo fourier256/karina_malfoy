@@ -641,8 +641,8 @@
         "kind": "normal",
         "enemies": [
           {
-            "id": "CULTIST",
-            "hp": 48
+            "id": "DUEL_LUCIAN_WARREN",
+            "hp": 50
           }
         ]
       },
@@ -651,12 +651,8 @@
         "kind": "elite",
         "enemies": [
           {
-            "id": "JAWWORM",
-            "hp": 42
-          },
-          {
-            "id": "FUZZYLOUSENORMAL",
-            "dmg": 9
+            "id": "DUEL_DORIS_CARROW",
+            "hp": 60
           }
         ]
       },
@@ -665,12 +661,8 @@
         "kind": "elite",
         "enemies": [
           {
-            "id": "SLAVERBLUE",
-            "hp": 40
-          },
-          {
-            "id": "GREMLINWARRIOR",
-            "hp": 20
+            "id": "DUEL_ALEX_ROWLE",
+            "hp": 72
           }
         ]
       },
@@ -679,12 +671,8 @@
         "kind": "boss",
         "enemies": [
           {
-            "id": "SLAVERRED",
-            "hp": 42
-          },
-          {
-            "id": "JAWWORM",
-            "hp": 36
+            "id": "DUEL_CEDRIC_DIGGORY",
+            "hp": 90
           }
         ]
       }

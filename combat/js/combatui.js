@@ -52,6 +52,11 @@ const ENEMY_ART = {
   BRONZE_AUTOMATON:    { img: WORLD_ART + 'armored_colossus.png',   s: 1.00 },
   THE_COLLECTOR:       { img: WORLD_ART + 'dark_collector.png',     s: 0.96 },
   CHAMP:               { img: WORLD_ART + 'dueling_champion.png',   s: 0.98 },
+  /* 결투 클럽 토너먼트 4명 전용 듀얼리스트 */
+  DUEL_LUCIAN_WARREN:  { img: WORLD_ART + 'duel_lucian_warren.png',  s: 0.98 },
+  DUEL_DORIS_CARROW:   { img: WORLD_ART + 'duel_doris_carrow.png',   s: 0.98 },
+  DUEL_ALEX_ROWLE:     { img: WORLD_ART + 'duel_alex_rowle.png',     s: 0.98 },
+  DUEL_CEDRIC_DIGGORY: { img: WORLD_ART + 'duel_cedric_diggory.png', s: 0.98 },
   /* 3막 — 더 비욘드 */
   DARKLING:            { img: WORLD_ART + 'inferius.png',           s: 0.76 },
   ORB_WALKER:          { img: WORLD_ART + 'dementor.png',           s: 0.90 },
@@ -362,7 +367,8 @@ class CombatScene extends Phaser.Scene {
         this.uiRoot.add(UI.label(this, ex - 76, ey + 112, String(e.block), 17, '#fff', { origin: [0.5, 0.5], bold: true }));
       }
       this.uiRoot.add(UI.hpBar(this, ex - 78, ey + 146, 156, e.hp, e.maxhp, { h: 22, ts: 14 }));
-      this.drawStatusRow(ex - 78, ey + 176, e);
+      if (e.name) this.uiRoot.add(UI.label(this, ex, ey + 172, e.name, 16, '#e8d7b0', { origin: [0.5, 0], bold: true, stroke: '#000', strokeW: 3 }));
+      this.drawStatusRow(ex - 78, ey + 196, e);
 
       const z = this.add.zone(ex, ey + 20, 200, 320).setInteractive({ useHandCursor: true });
       z.on('pointerdown', () => { this.targetEnemy = e; this.draw(); });

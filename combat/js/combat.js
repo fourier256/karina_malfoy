@@ -27,7 +27,12 @@
     FUNGIBEAST:          { n: '동충하초',         hp: [15, 20], t: 'normal' },
     THEGUARDIAN:         { n: '수호자',           hp: [168, 168], t: 'boss' },
     HEXAGHOST:           { n: '육각령',           hp: [175, 175], t: 'boss' },
-    SLIMEBOSS:           { n: '대왕 슬라임',      hp: [98, 98],   t: 'boss' }
+    SLIMEBOSS:           { n: '대왕 슬라임',      hp: [98, 98],   t: 'boss' },
+    /* 결투 클럽 토너먼트 4명 전용 듀얼리스트 (전용 스프라이트 1:1 대응) */
+    DUEL_LUCIAN_WARREN:  { n: '루시안 워렌',      hp: [50, 50],   t: 'normal' },
+    DUEL_DORIS_CARROW:   { n: '도리스 카로우',    hp: [60, 60],   t: 'elite' },
+    DUEL_ALEX_ROWLE:     { n: '알렉스 로우',      hp: [72, 72],   t: 'elite' },
+    DUEL_CEDRIC_DIGGORY: { n: '세드릭 디고리',    hp: [90, 90],   t: 'boss' }
   };
 
 
@@ -160,6 +165,31 @@
       { id:'TAUNT', name:'도발', intent:'DEFEND_BUFF', block:15, str:2 },
       { id:'HEAVY', name:'강타', intent:'ATTACK', dmg:30 },
     ],
+    /* ── 결투 클럽 토너먼트 4명 전용 패턴 ── */
+    DUEL_LUCIAN_WARREN: [
+      { id:'FOOTWORK', name:'날렵한 발놀림', intent:'BUFF', str:2 },
+      { id:'QUICKHEX', name:'경쾌한 저주', intent:'ATTACK', dmg:8 },
+      { id:'SPARK', name:'갈라진 섬광', intent:'ATTACK_DEFEND', dmg:7, block:6 },
+      { id:'FLURRY', name:'연속 참격', intent:'ATTACK', dmg:5, hits:2 },
+    ],
+    DUEL_DORIS_CARROW: [
+      { id:'WHISPER', name:'어둠의 속삭임', intent:'DEBUFF', weakP:2 },
+      { id:'DARKWHIP', name:'저주의 채찍', intent:'ATTACK_DEBUFF', dmg:11, vulnP:1 },
+      { id:'SHADOWFIRE', name:'그림자 화염', intent:'ATTACK', dmg:13 },
+      { id:'CURTAIN', name:'마력의 장막', intent:'DEFEND_BUFF', block:8, str:2 },
+    ],
+    DUEL_ALEX_ROWLE: [
+      { id:'STANCE', name:'오러의 방어 태세', intent:'DEFEND_BUFF', block:10, str:2 },
+      { id:'DISARMHEX', name:'해제의 일격', intent:'ATTACK', dmg:14 },
+      { id:'RUPTURE', name:'파열 저주', intent:'ATTACK_DEBUFF', dmg:9, vulnP:2 },
+      { id:'SUPPRESS', name:'연속 제압', intent:'ATTACK', dmg:6, hits:2 },
+    ],
+    DUEL_CEDRIC_DIGGORY: [
+      { id:'POISE', name:'챔피언의 여유', intent:'DEFEND_BUFF', block:12, str:2 },
+      { id:'BOLTHEX', name:'번개 같은 저주', intent:'ATTACK', dmg:16 },
+      { id:'RADIANCE', name:'찬란한 섬광', intent:'ATTACK_DEBUFF', dmg:10, frailP:2 },
+      { id:'FINALE', name:'최후의 일격', intent:'ATTACK', dmg:20 },
+    ],
     AWAKENED_ONE: [
       { id:'CHOMP', name:'물어뜯기', intent:'ATTACK', dmg:12, hits:2 },
       { id:'SOUL', name:'영혼 흡수', intent:'ATTACK', dmg:20 },
@@ -218,6 +248,8 @@
     WRITHING_MASS: '거대 독성 촉수', GIANT_HEAD: '거인 석상 머리',
     NEMESIS: '디멘터 군주', REPTOMANCER: '뱀술사', DAGGER: '저주받은 단검',
     BRONZE_AUTOMATON: '마법 갑옷 거상', THE_COLLECTOR: '어둠의 수집가', CHAMP: '결투 챔피언',
+    DUEL_LUCIAN_WARREN: '루시안 워렌', DUEL_DORIS_CARROW: '도리스 카로우',
+    DUEL_ALEX_ROWLE: '알렉스 로우', DUEL_CEDRIC_DIGGORY: '세드릭 디고리',
     AWAKENED_ONE: '어둠의 군주', TIME_EATER: '시간 마법사 유령',
     DONU: '죽음을 먹는 자 쌍둥이 · 형', DECA: '죽음을 먹는 자 쌍둥이 · 누이',
     SPIRE_SHIELD: '철갑 방패 기사', SPIRE_SPEAR: '철갑 창 기사',

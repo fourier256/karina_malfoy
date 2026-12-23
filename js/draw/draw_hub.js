@@ -17,8 +17,8 @@
   // ════════════════════════════════════════════════════════════════
   //  좌상단 info — 연차 / 날짜 / 소지금 / 시즌 이벤트 넛지
   // ════════════════════════════════════════════════════════════════
-  const INFO_W = 12 * U, INFO_H = 6 * U;
-  const infoBuf = new C.Buffer(INFO_W, INFO_H);
+  const INFO_W = 12 * U, INFO_H = 6 * U, INFO_EXTRA_H = 38;
+  const infoBuf = new C.Buffer(INFO_W, INFO_H + INFO_EXTRA_H);
 
   let shownCoin = null, lastCoinTick = 0;
   const COIN_STEP_MS = 16, COIN_MIN_STEP = 1, COIN_SPAN_FRAMES = 40;
@@ -43,7 +43,7 @@
     : String(full).slice(2);
 
   function paintInfo() {
-    const ctx = infoBuf.begin(INFO_W, INFO_H);
+    const ctx = infoBuf.begin(INFO_W, INFO_H + INFO_EXTRA_H);
     ctx.drawImage(IMG.year, 0, 0);
     goldText(ctx, String(D.yearNo), 256, 70, 48, TITLE_FONT, { align: 'left', baseline: 'middle', weight: 700 });
     goldText(ctx, fmtDate(D.date), 104, 140, 32, TITLE_FONT, { align: 'center', baseline: 'middle', weight: 700 });
@@ -54,7 +54,13 @@
       const txt = up.monthsAway === 0
         ? `${up.ev.label} · 이번 달`
         : `${up.ev.label}까지 ${up.monthsAway}개월`;
-      goldText(ctx, txt, 20, 200, 22, TITLE_FONT, { align: 'left', baseline: 'middle', weight: 700 });
+      ctx.save();
+      ctx.font = `700 20px ${TITLE_FONT}`;
+      const tw = ctx.measureText(txt).width;
+      ctx.fillStyle = 'rgba(8,18,14,0.72)';
+      ctx.fillRect(8, INFO_H + 5, tw + 20, 28);
+      ctx.restore();
+      goldText(ctx, txt, 18, INFO_H + 19, 20, TITLE_FONT, { align: 'left', baseline: 'middle', weight: 700 });
     }
 
     strokeBox(ctx, 0, 0, INFO_W, INFO_H, 'rgba(255,220,120,0.9)');

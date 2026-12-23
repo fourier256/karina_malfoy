@@ -7,11 +7,9 @@
       {"cmd": "open_modal_slide"},
       {"cmd": "show_dialog"},
       {"cmd": "all_fade_in", "color": "black"},
-      {"cmd": "set_dialog", "name": "도비", "mug": "dobby_01", "text": "기숙사에서 열흘을 보내게 되었어요! 푹 쉬어도 되고, 퀴디치 연습 경기로 몸을 풀어도 좋아요. 어떻게 할까요?"},
+      {"cmd": "set_dialog", "name": "도비", "mug": "dobby_01", "text": "기숙사에서 푹 쉬며 열흘을 보내게 되었어요!"},
       {"cmd": "wait_for_dialog_touch"},
-      {"cmd": "add_dialog_button", "text": "퀴디치 연습 경기", "trigger_id": "vac_rest_prac_pick"},
-      {"cmd": "add_dialog_button", "text": "그냥 푹 쉬기", "trigger_id": "vac_rest_days"},
-      {"cmd": "wait_for_dialog_choice"}
+      {"cmd": "run", "trigger_id": "vac_rest_days"}
     ]
   },
   {
@@ -211,108 +209,6 @@
       {"cmd": "set_system_var", "var": "_stress", "val": "_stress - 4"},
       {"cmd": "set_system_var", "var": "_day", "val": "_day + 1"},
       {"cmd": "toast", "text": "기숙사에서 충분한 휴식을 취했습니다!", "duration": 2}
-    ]
-  },
-  {
-    "id": "vac_rest_prac_pick",
-    "action": [
-      {"cmd": "hide_dialog"},
-      {"cmd": "show_dialog"},
-      {"cmd": "set_dialog", "name": "도비", "mug": "dobby_01", "text": "어느 기숙사와 붙어 볼까요? 3판 2선승제예요. 이긴 기숙사는 다음에 붙을 때 더 강해져 있으니, 세 기숙사를 돌아가며 쓰는 게 슬리데린에겐 유리해요!"},
-      {"cmd": "wait_for_dialog_touch"},
-      {"cmd": "add_dialog_button", "text": "그리핀도르", "trigger_id": "vac_rest_prac_G"},
-      {"cmd": "add_dialog_button", "text": "래번클로", "trigger_id": "vac_rest_prac_R"},
-      {"cmd": "add_dialog_button", "text": "후플푸프", "trigger_id": "vac_rest_prac_H"},
-      {"cmd": "wait_for_dialog_choice"}
-    ]
-  },
-  {
-    "id": "vac_rest_prac_G",
-    "action": [
-      {"cmd": "set_system_var", "var": "_qd_prac_opp", "val": "'G'"},
-      {"cmd": "run", "trigger_id": "vac_rest_prac_go"}
-    ]
-  },
-  {
-    "id": "vac_rest_prac_R",
-    "action": [
-      {"cmd": "set_system_var", "var": "_qd_prac_opp", "val": "'R'"},
-      {"cmd": "run", "trigger_id": "vac_rest_prac_go"}
-    ]
-  },
-  {
-    "id": "vac_rest_prac_H",
-    "action": [
-      {"cmd": "set_system_var", "var": "_qd_prac_opp", "val": "'H'"},
-      {"cmd": "run", "trigger_id": "vac_rest_prac_go"}
-    ]
-  },
-  {
-    "id": "vac_rest_prac_go",
-    "action": [
-      {"cmd": "hide_dialog"},
-      {"cmd": "set_system_var", "var": "_qd_series_opp", "val": "_qd_prac_opp"},
-      {"cmd": "open_full_modal_quididch"},
-      {"cmd": "run_if", "condition": "_quididch_result == 1", "trigger_id_true": "vac_rest_prac_win", "trigger_id_false": "vac_rest_prac_lose"}
-    ]
-  },
-  {
-    "id": "vac_rest_prac_win",
-    "action": [
-      {"cmd": "run", "trigger_id": "vac_rest_prac_apply"}
-    ]
-  },
-  {
-    "id": "vac_rest_prac_lose",
-    "action": [
-      {"cmd": "run", "trigger_id": "vac_rest_prac_apply"}
-    ]
-  },
-  {
-    "id": "vac_rest_prac_apply",
-    "action": [
-      {"cmd": "run_if", "condition": "_qd_prac_opp == 'G'", "trigger_id_true": "vac_rest_prac_apply_G", "trigger_id_false": "vac_rest_prac_apply_chk2"}
-    ]
-  },
-  {
-    "id": "vac_rest_prac_apply_chk2",
-    "action": [
-      {"cmd": "run_if", "condition": "_qd_prac_opp == 'R'", "trigger_id_true": "vac_rest_prac_apply_R", "trigger_id_false": "vac_rest_prac_apply_H"}
-    ]
-  },
-  {
-    "id": "vac_rest_prac_apply_G",
-    "action": [
-      {"cmd": "set_var", "var": "qd_house_G", "val": "qd_house_G + 1"},
-      {"cmd": "run", "trigger_id": "vac_rest_prac_done"}
-    ]
-  },
-  {
-    "id": "vac_rest_prac_apply_R",
-    "action": [
-      {"cmd": "set_var", "var": "qd_house_R", "val": "qd_house_R + 1"},
-      {"cmd": "run", "trigger_id": "vac_rest_prac_done"}
-    ]
-  },
-  {
-    "id": "vac_rest_prac_apply_H",
-    "action": [
-      {"cmd": "set_var", "var": "qd_house_H", "val": "qd_house_H + 1"},
-      {"cmd": "run", "trigger_id": "vac_rest_prac_done"}
-    ]
-  },
-  {
-    "id": "vac_rest_prac_done",
-    "action": [
-      {"cmd": "set_var", "var": "prac_done", "val": 1},
-      {"cmd": "set_var", "var": "prac_month", "val": "_month"},
-      {"cmd": "set_var", "var": "qd_trained", "val": "qd_trained + 1"},
-      {"cmd": "set_system_var", "var": "_stress", "val": "_stress - 12"},
-      {"cmd": "set_system_var", "var": "_fatigue", "val": "_fatigue + 18"},
-      {"cmd": "set_system_var", "var": "_int", "val": "_int + 1"},
-      {"cmd": "set_system_var", "var": "_sta", "val": "_sta + 1"},
-      {"cmd": "toast", "text": "연습 경기 종료 — 전원의 속도·안정·기술이 조금 올랐어요!", "duration": 2.6},
-      {"cmd": "run", "trigger_id": "vac_rest_days"}
     ]
   }
 ]

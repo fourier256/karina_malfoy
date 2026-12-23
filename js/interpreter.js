@@ -210,7 +210,15 @@
     adv_west_altar_add_smart: 1,
   };
   /* 달력 루프(sys_check_calendar_events) 본체가 직접 부르는 set_idle 은 서브 호출 깊이에서도 진짜 idle 복귀다. */
-  const IDLE_REAL_CALLERS = { sys_check_calendar_events: 1, sys_month_end_events: 1, sys_month_end_events_go: 1 };
+  const IDLE_REAL_CALLERS = {
+    sys_check_calendar_events: 1, sys_month_end_events: 1, sys_month_end_events_go: 1,
+    sys_inv_use_item: 1,
+    sys_use_calming_draught: 1, sys_use_pepperup_potion: 1,
+    sys_use_sanity_potion: 1, sys_use_love_potion: 1,
+    sys_use_potion_aging: 1, sys_use_potion_shrinking: 1,
+    sys_use_potion_laughing: 1, sys_use_potion_sickly: 1,
+    sys_use_potion_rage: 1, sys_use_potion_calm: 1
+  };
   const COSMETIC_CMDS = { all_fade_in:1, all_fade_out:1, bg_fade_in:1, bg_fade_out:1, fg_fade_in:1, fg_fade_out:1 };
 
   // 상위 프레임 중 아직 실행할(의미 있는) 액션이 남아 있는가 — 페이드 인/아웃 같은 마무리 연출은 무시.

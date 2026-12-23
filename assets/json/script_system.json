@@ -4056,7 +4056,7 @@
       {"cmd": "set_system_var", "var": "_potion_mood", "val": "'angry'"},
       {"cmd": "set_system_var", "var": "_potion_month", "val": "_month"},
       {"cmd": "wait", "time": 1},
-      {"cmd": "all_fade_out", "color": "white"},
+      {"cmd": "all_fade_in", "color": "white"},
       {"cmd": "show_dialog"},
       {"cmd": "set_dialog", "name": "카리나 말포이", "mug": "karina_angry", "text": "하아… 관자놀이에 열이 오르고 눈매가 절로 사나워지네. 오늘 내 앞길을 막는 녀석은 각오하는 게 좋을 거야."},
       {"cmd": "toast", "text": "분노의 약 효과로 이번 달 동안 매서운 표정이 유지됩니다.", "duration": 2},

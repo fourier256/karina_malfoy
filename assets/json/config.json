@@ -536,14 +536,14 @@
         "key": "_stress",
         "label": "스트레스",
         "low": true,
-        "hole": 7,
+        "hole": 10,
         "alert": true
       },
       {
         "key": "_fatigue",
         "label": "피로도",
         "low": true,
-        "hole": 10,
+        "hole": 7,
         "alert": true
       },
       {

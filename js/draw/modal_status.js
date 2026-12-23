@@ -48,7 +48,7 @@
   };
   const DEFAULT_HOLE = {
     _int: 1, _mor: 3, _sta: 4, _mag: 6, _chm: 5, _cha: 2,
-    _affection: 8, _stress: 7, _fatigue: 10, _madness: 9,
+    _affection: 8, _stress: 10, _fatigue: 7, _madness: 9,
   };
 
   // 능력치 메타의 단일 진실 원천은 config.statsMeta 다. 없을 때만 아래 기본값을 쓴다.
@@ -61,8 +61,8 @@
     ],
     aux: [
       { key: '_affection', label: '호감도',   low: false, hole: 8,  alert: true },
-      { key: '_stress',    label: '스트레스', low: true,  hole: 7,  alert: true },
-      { key: '_fatigue',   label: '피로도',   low: true,  hole: 10, alert: true },
+      { key: '_stress',    label: '스트레스', low: true,  hole: 10, alert: true },
+      { key: '_fatigue',   label: '피로도',   low: true,  hole: 7,  alert: true },
       { key: '_madness',   label: '광기',     low: true,  hole: 9,  alert: true },
     ],
   };

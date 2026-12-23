@@ -121,8 +121,8 @@
       { key: '_int', hole: 1, icon: 0 }, { key: '_mor', hole: 3, icon: 1 }, { key: '_sta', hole: 4, icon: 2 },
       { key: '_mag', hole: 6, icon: 3 }, { key: '_chm', hole: 5, icon: 4 }, { key: '_cha', hole: 2, icon: 5 },
     ],
-    aux: [ { key: '_affection', hole: 8, alert: true }, { key: '_stress', hole: 7, alert: true },
-           { key: '_fatigue',   hole: 10, alert: true }, { key: '_madness', hole: 9, alert: true } ],
+    aux: [ { key: '_affection', hole: 8, alert: true }, { key: '_stress', hole: 10, alert: true },
+           { key: '_fatigue',   hole: 7, alert: true }, { key: '_madness', hole: 9, alert: true } ],
   };
   let HEX_META = DEFAULT_HOLES.hex.slice();
   let HEX_IDX = HEX_META.map(h => h.hole);

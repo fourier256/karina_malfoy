@@ -155,7 +155,10 @@
     switch(h.kind){
       case 'hub-status':
       case 'hub-date': {
-        L.showModal('status');
+        /* 능력치 모달 열기는 ui_status 트리거가 단일 진실 원천 */
+        const D = global.GAME_DATA;
+        if(D && D.trigger('ui_status')) I.run('ui_status');
+        else L.showModal('status');
         break;
       }
       case 'fullmodal': {

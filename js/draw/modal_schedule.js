@@ -88,7 +88,8 @@
     ctx.stroke();
 
     // 하단 설명
-    const descStr = info.desc || (info.filled ? '' : '터치하여 이 기간의 일정을 배정하세요.');
+    /* 빈 기간 안내 문구는 ui_schedule 트리거가 세팅하는 _sched_hint 를 쓴다 */
+    const descStr = info.desc || (info.filled ? '' : (D.getSystemVar('_sched_hint') || ''));
     bodyText(ctx, descStr, r.x + 42, r.y + 142, 26, BODY_FONT, r.w - 84, 8, true);
     ctx.restore();
   }

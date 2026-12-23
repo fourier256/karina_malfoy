@@ -106,6 +106,7 @@
       {"cmd": "close_modal_shop"},
       {"cmd": "close_modal_slide"},
       {"cmd": "close_modal_schedule"},
+      {"cmd": "close_modal_status"},
       {"cmd": "hide_text_crawl"},
       {"cmd": "hide_dialog"},
       {"cmd": "set_system_var", "var": "_mood", "val": "'auto'"},
@@ -1436,6 +1437,7 @@
     "action": [
       {"cmd": "hide_control"},
       {"cmd": "run", "trigger_id": "sys_sched_clear_vars"},
+      {"cmd": "set_system_var", "var": "_sched_hint", "val": "'터치하여 이 기간의 일정을 배정하세요.'"},
       {"cmd": "open_modal_schedule"},
       {"cmd": "show_dialog"},
       {"cmd": "set_dialog", "name": "도비", "mug": "dobby_01", "text": "서기 나으리, 카리나 아가씨의 이번 달 계획을 부탁드려요! 위쪽 텀 칸을 눌러서 일정을 배정해 주세요."},
@@ -4354,6 +4356,40 @@
     "action": [
       {"cmd": "set_var", "var": "shop_line", "val": "'단단한 참나무 심이라… 지팡이 골격을 다져 방어가 조금 오른다니, 소박하지만 괜찮은 선택이야.'"},
       {"cmd": "set_var", "var": "shop_mug", "val": "'karina_neutral'"}
+    ]
+  },
+  {
+    "id": "ui_status",
+    "action": [
+      {"cmd": "open_modal_status"}
+    ]
+  },
+  {
+    "id": "ui_status_close",
+    "action": [
+      {"cmd": "close_modal_status"}
+    ]
+  },
+  {
+    "id": "sys_shop_sold_out",
+    "action": [
+      {"cmd": "toast", "text": "품절된 상품입니다.", "duration": 1.8},
+      {"cmd": "run", "trigger_id": "sys_shop_idle_buttons"}
+    ]
+  },
+  {
+    "id": "adv_rewards_toast",
+    "action": [
+      {"cmd": "set_var", "var": "adv_rewards_msg", "val": "'이벤트 보상 — ' + adv_rewards_text"},
+      {"cmd": "toast", "text": "adv_rewards_msg", "duration": 4}
+    ]
+  },
+  {
+    "id": "adv_reward_relic_saved",
+    "action": [
+      {"cmd": "add_item", "item": "adv_relic_id", "tab": "relic"},
+      {"cmd": "set_var", "var": "adv_relic_msg", "val": "'모험 유물 — ' + adv_relic_name + ' 획득! 마법 인벤토리에 영구 추가됐다'"},
+      {"cmd": "toast", "text": "adv_relic_msg", "duration": 4}
     ]
   }
 ]

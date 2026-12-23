@@ -268,9 +268,7 @@
     launched = false;
     advBusy = false;
     if (global.CombatGame) global.CombatGame.close();
-    D.setSystemVar('_tourney_active', 1);
-    D.setSystemVar('_tourney_round', 0);
-    D.setSystemVar('_hp_left', 0);
+    /* _tourney_active/_tourney_round/_hp_left 초기화는 duel_club_tourney 트리거가 한다 */
     global.GAME_LAYERS.showFullModal(null);
     global.GAME_INTERP.run('duel_club_tourney');
   }
@@ -432,9 +430,11 @@
     if (!d || d.type !== 'adv_rewards_ack') return;
     const res = Array.isArray(d.results) ? d.results.filter(Boolean) : [];
     if (!res.length) return;
-    if (global.DrawToast && global.DrawToast.show) {
-      global.DrawToast.show('이벤트 보상 — ' + res.join(' · '), 4);
-    }
+    /* 토스트 문구·표시는 adv_rewards_toast 트리거가 맡는다 */
+    D.setVar('adv_rewards_text', res.join(' · '));
+    const I = global.GAME_INTERP;
+    if (I && D.trigger('adv_rewards_toast')) I.jump('adv_rewards_toast');
+    else if (global.DrawToast && global.DrawToast.show) global.DrawToast.show(res.join(' · '), 4);
   });
 
   /* 모험 중 획득한 유물을 본편 인벤토리(relic 탭)에 영구 추가한다(중복 방지).
@@ -449,13 +449,14 @@
     if (!it || (it.tab && it.tab !== 'relic')) return;
     const inv = (D.state.inventory && D.state.inventory.relic) || [];
     if (inv.some(v => v != null && String(v) === id)) return;   /* 이미 보유 중 — 중복 방지 */
-    const slot = D.addItem(id, 'relic');
-    if (slot >= 0) {
-      if (global.DrawToast && global.DrawToast.show) {
-        global.DrawToast.show('모험 유물 — ' + (it.name || id) + ' 획득! 마법 인벤토리에 영구 추가됐다', 4);
-      }
-      try { global.dispatchEvent(new Event('adv_reward_relic_saved')); } catch (err) {}
-    }
+    if (D.firstEmptySlot('relic') < 0) return;                  /* 유물 칸이 꽉 찼으면 추가하지 않는다 */
+    D.setVar('adv_relic_id', id);
+    D.setVar('adv_relic_name', it.name || id);
+    /* 아이템 추가·획득 토스트는 adv_reward_relic_saved 트리거가 맡는다 */
+    const I = global.GAME_INTERP;
+    if (I && D.trigger('adv_reward_relic_saved')) I.jump('adv_reward_relic_saved');
+    else D.addItem(id, 'relic');
+    try { global.dispatchEvent(new Event('adv_reward_relic_saved')); } catch (err) {}
   });
 
   function playAdv(nodeId, d, runner) {

@@ -286,6 +286,8 @@
     close_modal_slide(){ L.closeModalKind('slideshow'); if(global.SkipButton) global.SkipButton.hide(); },
     open_modal_schedule(){ L.showModal('schedule'); },
     close_modal_schedule(){ L.closeModalKind('schedule'); },
+    open_modal_status(){ L.showModal('status'); if(global.ModalStatus && global.ModalStatus.open) global.ModalStatus.open(); },
+    close_modal_status(){ L.closeModalKind('status'); },
     /* 지역 모험 풀 런: 고른 지역의 노드 맵(전투 앱)에서 보스를 잡거나 게임오버될 때까지 붙잡아 둔다 */
     open_adv_region(act){
       const region = strResolve(act, ['region']) || null;

@@ -317,7 +317,8 @@
       const e = list[i];
       if(!e) return;
       if(tab === 'buy' && e.qty != null && e.qty <= 0){
-        global.DrawToast.show('품절된 상품입니다.', 1.8);
+        /* 품절 안내는 sys_shop_sold_out 트리거가 담당 */
+        if(D.trigger('sys_shop_sold_out')) global.GAME_INTERP.chooseButton('sys_shop_sold_out');
         return;
       }
       selected = i;

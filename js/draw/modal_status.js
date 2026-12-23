@@ -514,7 +514,11 @@
     },
 
     hitClose(px, py) { return Frame().hitClose(px, py); },
-    onClose() { tab = 'stat'; scrollY = 0; global.GAME_LAYERS.showModal(null); },
+    onClose() {
+      tab = 'stat'; scrollY = 0;
+      if (D.trigger('ui_status_close')) global.GAME_INTERP.chooseButton('ui_status_close');
+      else global.GAME_LAYERS.showModal(null);
+    },
     hitTab(px, py) {
       const o = Frame().origin();
       for (let i = 0; i < 2; i++) {

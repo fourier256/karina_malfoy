@@ -673,7 +673,6 @@
         if(!isLearned(e, learnedSet())){
           syncLockedVars(e);
           if(D.trigger('inv_locked_spell_click')) global.GAME_INTERP.chooseButton('inv_locked_spell_click');
-          else if(global.DrawToast && global.DrawToast.show) global.DrawToast.show('아직 습득하지 못한 주문이야.', 1.8);
           return;
         }
         syncSpellVars(e);

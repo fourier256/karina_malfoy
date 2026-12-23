@@ -446,6 +446,8 @@
     }
     launched = false;
     D.setSystemVar('_quididch_result', win ? 1 : 0);
+    try { if (L && L.filters && L.filters.all) L.filters.all.alpha = 0; } catch (e) {}
+    try { if (domFadeEl) { domFadeEl.style.display = 'none'; domFadeEl.style.transition = 'none'; domFadeEl.style.opacity = '0'; } } catch (e) {}
     global.GAME_LAYERS.showFullModal(null);
     const I = global.GAME_INTERP;
     I.resumeFromFullModal();
@@ -471,7 +473,7 @@
       df.style.transition = 'none';
       df.style.opacity = '1';
       df.style.display = 'block';
-      try { if (global.DrawFilter && global.DrawFilter.set) global.DrawFilter.set('all', { color: 'black', alpha: 0 }); } catch (e) {}
+      try { if (L && L.filters && L.filters.all) L.filters.all.alpha = 0; } catch (e) {}
       requestAnimationFrame(() => requestAnimationFrame(() => {
         df.style.transition = 'opacity 420ms ease-out';
         df.style.opacity = '0';

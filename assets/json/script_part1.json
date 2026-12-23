@@ -549,11 +549,10 @@
       {"cmd": "show_dialog"},
       {"cmd": "set_dialog", "name": "카리나 말포이", "mug": "karina_default", "text": "포터, 문 밖에 누가 온 것 같은데? 아! 오늘 퀴디치컵 1차전이 있었지. 얼른 나가 보자!"},
       {"cmd": "wait_for_dialog_touch"},
-      {"cmd": "set_dialog", "name": "도비", "mug": "dobby_01", "text": "올해 퀴디치 리그의 향방을 가를 11월 개막전이에요! 서기님, 총괄 매니저로서 오늘 선발 로스터랑 전술 기조를 정해 주세요!"},
+      {"cmd": "set_dialog", "name": "도비", "mug": "dobby_01", "text": "올해 퀴디치 리그의 향방을 가를 11월 개막전이에요! 서기님, 출전하실까요?"},
       {"cmd": "wait_for_dialog_touch"},
-      {"cmd": "add_dialog_button", "text": "베스트11 풀가동 & 전방 압박", "trigger_id": "quididch_r1_full"},
-      {"cmd": "add_dialog_button", "text": "로테이션 & 체력 안배형", "trigger_id": "quididch_r1_rotate"},
-      {"cmd": "add_dialog_button", "text": "수비 고정 + 카리나 원맨 캐리", "trigger_id": "quididch_r1_ace"},
+      {"cmd": "add_dialog_button", "text": "출전한다", "trigger_id": "quididch_r1_play"},
+      {"cmd": "add_dialog_button", "text": "기권한다", "trigger_id": "quididch_r1_forfeit"},
       {"cmd": "wait_for_dialog_choice"}
     ]
   },
@@ -604,7 +603,7 @@
     "action": [
       {"cmd": "set_system_var", "var": "_mood", "val": "'smile'"},
       {"cmd": "show_dialog"},
-      {"cmd": "set_dialog", "name": "카리나 말포이", "mug": "karina_smile", "text": "봤지, 포터?! 네가 짜준 압박 간격 덕분에 상대 시커 시야가 완전히 묶였어! 개막전 승점 3점, 깔끔하게 접수 완료야!"},
+      {"cmd": "set_dialog", "name": "카리나 말포이", "mug": "karina_smile", "text": "봤지, 포터?! 네가 짜 준 포지션 배치가 완벽하게 먹혔어! 개막전 승점 3점, 깔끔하게 접수 완료야!"},
       {"cmd": "wait_for_dialog_touch"},
       {"cmd": "set_var", "var": "league_points", "val": "league_points + 3"},
       {"cmd": "set_system_var", "var": "_coin", "val": "_coin + 150"},
@@ -629,7 +628,18 @@
     "action": [
       {"cmd": "hide_dialog"},
       {"cmd": "set_var", "var": "season_qd_r1", "val": 1},
-      {"cmd": "run_if", "condition": "quid_injury_risk >= 20", "trigger_id_true": "quididch_injure", "trigger_id_false": "set_idle"}
+      {"cmd": "run", "trigger_id": "set_idle"}
+    ]
+  },
+  {
+    "id": "quididch_r1_forfeit",
+    "action": [
+      {"cmd": "set_system_var", "var": "_mood", "val": "'angry'"},
+      {"cmd": "show_dialog"},
+      {"cmd": "set_dialog", "name": "카리나 말포이", "mug": "karina_angry", "text": "…개막전을 기권하겠다고? 말포이 이름이 걸린 경기를 그냥 넘기다니, 정말 분하네…"},
+      {"cmd": "wait_for_dialog_touch"},
+      {"cmd": "set_system_var", "var": "_stress", "val": "_stress + 10"},
+      {"cmd": "run", "trigger_id": "quididch_r1_end"}
     ]
   },
   {
@@ -644,10 +654,10 @@
       {"cmd": "show_dialog"},
       {"cmd": "set_dialog", "name": "도비", "mug": "dobby_01", "text": "서기님! 퀴디치컵 2차전 날인데, 창밖을 보니 폭설이 몰아치고 있어요!"},
       {"cmd": "wait_for_dialog_touch"},
-      {"cmd": "set_dialog", "name": "도비", "mug": "dobby_01", "text": "으아아, 폭설 때문에 패스 성공률이랑 시야가 확 떨어졌어요! 이대로면 후반전에 부상자가 쏟아질지도 몰라요, 서기님! 긴급 전술 수정을 지시할까요?!"},
+      {"cmd": "set_dialog", "name": "도비", "mug": "dobby_01", "text": "시야가 꽤 나쁘긴 하지만 선수들이 준비됐어요. 오늘 경기에 출전하실까요?"},
       {"cmd": "wait_for_dialog_touch"},
-      {"cmd": "add_dialog_button", "text": "폭설 역이용 하드 태클", "trigger_id": "quididch_r2_hard"},
-      {"cmd": "add_dialog_button", "text": "짧은 패스 & 기류 탐색", "trigger_id": "quididch_r2_safe"},
+      {"cmd": "add_dialog_button", "text": "출전한다", "trigger_id": "quididch_r2_play"},
+      {"cmd": "add_dialog_button", "text": "기권한다", "trigger_id": "quididch_r2_forfeit"},
       {"cmd": "wait_for_dialog_choice"}
     ]
   },
@@ -730,7 +740,18 @@
     "action": [
       {"cmd": "hide_dialog"},
       {"cmd": "set_var", "var": "season_qd_r2", "val": 1},
-      {"cmd": "run_if", "condition": "quid_injury_risk >= 15", "trigger_id_true": "quididch_injure", "trigger_id_false": "set_idle"}
+      {"cmd": "run", "trigger_id": "set_idle"}
+    ]
+  },
+  {
+    "id": "quididch_r2_forfeit",
+    "action": [
+      {"cmd": "set_system_var", "var": "_mood", "val": "'angry'"},
+      {"cmd": "show_dialog"},
+      {"cmd": "set_dialog", "name": "카리나 말포이", "mug": "karina_angry", "text": "2차전을 기권 처리한다고…? 다음 결승에서는 절대 물러서지 않을 거야!"},
+      {"cmd": "wait_for_dialog_touch"},
+      {"cmd": "set_system_var", "var": "_stress", "val": "_stress + 10"},
+      {"cmd": "run", "trigger_id": "quididch_r2_end"}
     ]
   },
   {
@@ -745,12 +766,31 @@
       {"cmd": "show_dialog"},
       {"cmd": "set_dialog", "name": "카리나 말포이", "mug": "karina_smile", "text": "드디어 오늘이 퀴디치컵 결승이야. 여기까지 왔는데 컵은 당연히 슬리데린 거지, 포터!"},
       {"cmd": "wait_for_dialog_touch"},
-      {"cmd": "set_dialog", "name": "도비", "mug": "dobby_01", "text": "1·2차전 승점이랑 로스터 컨디션을 모두 모은 최종전이에요! 호그와트 퀴디치 컵의 주인이 오늘 정해져요!"},
+      {"cmd": "set_dialog", "name": "도비", "mug": "dobby_01", "text": "1·2차전 승점이 모인 최종전이에요! 호그와트 퀴디치 컵 결승에 출전하실까요?"},
       {"cmd": "wait_for_dialog_touch"},
+      {"cmd": "add_dialog_button", "text": "출전한다", "trigger_id": "quididch_r3_play"},
+      {"cmd": "add_dialog_button", "text": "기권한다", "trigger_id": "quididch_r3_forfeit"},
+      {"cmd": "wait_for_dialog_choice"}
+    ]
+  },
+  {
+    "id": "quididch_r3_play",
+    "action": [
       {"cmd": "hide_dialog"},
       {"cmd": "open_full_modal_quididch"},
       {"cmd": "run", "trigger_id": "quididch_pts_add"},
       {"cmd": "run_if", "condition": "_quididch_result == 1", "trigger_id_true": "quididch_cup_judge", "trigger_id_false": "quididch_r3_lose"}
+    ]
+  },
+  {
+    "id": "quididch_r3_forfeit",
+    "action": [
+      {"cmd": "set_system_var", "var": "_mood", "val": "'angry'"},
+      {"cmd": "show_dialog"},
+      {"cmd": "set_dialog", "name": "카리나 말포이", "mug": "karina_angry", "text": "결승전을… 기권한다고? 다들 기다리고 있는데 정말 아쉽네…"},
+      {"cmd": "wait_for_dialog_touch"},
+      {"cmd": "set_system_var", "var": "_stress", "val": "_stress + 15"},
+      {"cmd": "run", "trigger_id": "quididch_r3_end"}
     ]
   },
   {

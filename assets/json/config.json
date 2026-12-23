@@ -557,8 +557,8 @@
   },
   "hubIconStats": {
     "8": "_affection",
-    "10": "_fatigue",
-    "7": "_stress",
+    "10": "_stress",
+    "7": "_fatigue",
     "9": "_madness"
   },
   "adv": {

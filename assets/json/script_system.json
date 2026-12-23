@@ -487,11 +487,11 @@
   {
     "id": "sys_outing_ask_yes_no",
     "action": [
-      {"cmd": "set_var", "var": "btn_idx", "val": 0},
+      {"cmd": "set_var", "var": "btn_idx", "val": 1},
       {"cmd": "set_var", "var": "btn_text", "val": "'응'"},
       {"cmd": "set_var", "var": "btn_trig", "val": "pending_shop_trig"},
       {"cmd": "run", "trigger_id": "add_sys_button"},
-      {"cmd": "set_var", "var": "btn_idx", "val": 1},
+      {"cmd": "set_var", "var": "btn_idx", "val": 2},
       {"cmd": "set_var", "var": "btn_text", "val": "'아니'"},
       {"cmd": "set_var", "var": "btn_trig", "val": "'sys_outing_select_again'"},
       {"cmd": "run", "trigger_id": "add_sys_button"}
@@ -668,11 +668,11 @@
       {"cmd": "item_comment", "kind": "buy"},
       {"cmd": "set_var", "var": "shop_line", "val": "shop_line + '\n' + _shop_selected_spec"},
       {"cmd": "set_dialog", "name": "카리나 말포이", "mug": "shop_mug", "text": "shop_line"},
-      {"cmd": "set_var", "var": "btn_idx", "val": 0},
+      {"cmd": "set_var", "var": "btn_idx", "val": 1},
       {"cmd": "set_var", "var": "btn_text", "val": "'응'"},
       {"cmd": "set_var", "var": "btn_trig", "val": "'sys_shop_buy_yes'"},
       {"cmd": "run", "trigger_id": "add_sys_button"},
-      {"cmd": "set_var", "var": "btn_idx", "val": 1},
+      {"cmd": "set_var", "var": "btn_idx", "val": 2},
       {"cmd": "set_var", "var": "btn_text", "val": "'아니'"},
       {"cmd": "set_var", "var": "btn_trig", "val": "'sys_shop_buy_no'"},
       {"cmd": "run", "trigger_id": "add_sys_button"}
@@ -733,11 +733,11 @@
       {"cmd": "item_comment", "kind": "sell"},
       {"cmd": "set_var", "var": "shop_line", "val": "shop_line + '\n' + _shop_selected_spec"},
       {"cmd": "set_dialog", "name": "카리나 말포이", "mug": "shop_mug", "text": "shop_line"},
-      {"cmd": "set_var", "var": "btn_idx", "val": 0},
+      {"cmd": "set_var", "var": "btn_idx", "val": 1},
       {"cmd": "set_var", "var": "btn_text", "val": "'응'"},
       {"cmd": "set_var", "var": "btn_trig", "val": "'sys_shop_sell_yes'"},
       {"cmd": "run", "trigger_id": "add_sys_button"},
-      {"cmd": "set_var", "var": "btn_idx", "val": 1},
+      {"cmd": "set_var", "var": "btn_idx", "val": 2},
       {"cmd": "set_var", "var": "btn_text", "val": "'아니'"},
       {"cmd": "set_var", "var": "btn_trig", "val": "'sys_shop_buy_no'"},
       {"cmd": "run", "trigger_id": "add_sys_button"}
@@ -1959,11 +1959,11 @@
       {"cmd": "show_dialog"},
       {"cmd": "set_var", "var": "monthly_tuition", "val": "((_term1_act == 'class_magic' || _term1_act == 'class_trans' || _term1_act == 'class_flying') * 180 + (_term1_act == 'class_potion' || _term1_act == 'class_manner') * 225 + (_term2_act == 'class_magic' || _term2_act == 'class_trans' || _term2_act == 'class_flying') * 180 + (_term2_act == 'class_potion' || _term2_act == 'class_manner') * 225 + (_term3_act == 'class_magic' || _term3_act == 'class_trans' || _term3_act == 'class_flying') * 180 + (_term3_act == 'class_potion' || _term3_act == 'class_manner') * 225)"},
       {"cmd": "run_if", "condition": "monthly_tuition > _coin", "trigger_id_true": "sys_sched_warn_tuition", "trigger_id_false": "sys_sched_ow_check"},
-      {"cmd": "set_var", "var": "btn_idx", "val": 0},
+      {"cmd": "set_var", "var": "btn_idx", "val": 1},
       {"cmd": "set_var", "var": "btn_text", "val": "'아니'"},
       {"cmd": "set_var", "var": "btn_trig", "val": "'sys_sched_confirm_no'"},
       {"cmd": "run", "trigger_id": "add_sys_button"},
-      {"cmd": "set_var", "var": "btn_idx", "val": 1},
+      {"cmd": "set_var", "var": "btn_idx", "val": 2},
       {"cmd": "set_var", "var": "btn_text", "val": "'응'"},
       {"cmd": "set_var", "var": "btn_trig", "val": "'sys_month_execute'"},
       {"cmd": "run", "trigger_id": "add_sys_button"}
@@ -2349,15 +2349,18 @@
   },
   {
     "id": "sys_settle_great",
-    "action": []
+    "action": [
+    ]
   },
   {
     "id": "sys_settle_normal",
-    "action": []
+    "action": [
+    ]
   },
   {
     "id": "sys_settle_poor",
-    "action": []
+    "action": [
+    ]
   },
   {
     "id": "sys_post_term_sub_events",
@@ -2842,11 +2845,11 @@
       {"cmd": "set_dialog", "name": "도비", "mug": "dobby_01", "text": "해리 서기님! 오늘부터 서기님은 카리나 아가씨의 전속 서기예요. 도비가 옆에서 도와드릴게요!"},
       {"cmd": "wait_for_dialog_touch"},
       {"cmd": "set_dialog", "name": "도비", "mug": "dobby_01", "text": "해리 서기님, 서기님의 업무를 브리핑 해 드릴까요?"},
-      {"cmd": "set_var", "var": "btn_idx", "val": 0},
+      {"cmd": "set_var", "var": "btn_idx", "val": 1},
       {"cmd": "set_var", "var": "btn_text", "val": "'예'"},
       {"cmd": "set_var", "var": "btn_trig", "val": "'tutorial_yes'"},
       {"cmd": "run", "trigger_id": "add_sys_button"},
-      {"cmd": "set_var", "var": "btn_idx", "val": 1},
+      {"cmd": "set_var", "var": "btn_idx", "val": 2},
       {"cmd": "set_var", "var": "btn_text", "val": "'아니오'"},
       {"cmd": "set_var", "var": "btn_trig", "val": "'tutorial_no'"},
       {"cmd": "run", "trigger_id": "add_sys_button"},

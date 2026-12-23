@@ -20,7 +20,8 @@
       {"cmd": "run", "trigger_id": "work_roll_10days"},
       {"cmd": "run_foreach", "var": "result", "list": "results", "trigger_id": "work_clerk_day"},
       {"cmd": "run", "trigger_id": "sys_term_holiday"},
-      {"cmd": "toast", "text": "서기실 실무 10일 완료!", "duration": 2}
+      {"cmd": "toast", "text": "서기실 실무 10일 완료!", "duration": 2},
+      {"cmd": "wait", "time": 1.2}
     ]
   },
   {
@@ -74,7 +75,8 @@
       {"cmd": "run", "trigger_id": "work_roll_10days"},
       {"cmd": "run_foreach", "var": "result", "list": "results", "trigger_id": "work_library_day"},
       {"cmd": "run", "trigger_id": "sys_term_holiday"},
-      {"cmd": "toast", "text": "도서관 정리 근로 10일 완료!", "duration": 2}
+      {"cmd": "toast", "text": "도서관 정리 근로 10일 완료!", "duration": 2},
+      {"cmd": "wait", "time": 1.2}
     ]
   },
   {
@@ -128,7 +130,8 @@
       {"cmd": "run", "trigger_id": "work_roll_10days"},
       {"cmd": "run_foreach", "var": "result", "list": "results", "trigger_id": "work_herb_day"},
       {"cmd": "run", "trigger_id": "sys_term_holiday"},
-      {"cmd": "toast", "text": "온실 약초관리 10일 완료!", "duration": 2}
+      {"cmd": "toast", "text": "온실 약초관리 10일 완료!", "duration": 2},
+      {"cmd": "wait", "time": 1.2}
     ]
   },
   {
@@ -182,7 +185,8 @@
       {"cmd": "run", "trigger_id": "work_roll_10days"},
       {"cmd": "run_foreach", "var": "result", "list": "results", "trigger_id": "work_potion_day"},
       {"cmd": "run", "trigger_id": "sys_term_holiday"},
-      {"cmd": "toast", "text": "연금술 조수 10일 근무 완료!", "duration": 2}
+      {"cmd": "toast", "text": "연금술 조수 10일 근무 완료!", "duration": 2},
+      {"cmd": "wait", "time": 1.2}
     ]
   },
   {

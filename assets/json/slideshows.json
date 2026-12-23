@@ -116,18 +116,6 @@
   "ev_visit_snape_acknowledge": {
    "file": "ev_visit_snape_acknowledge.png"
   },
-  "ev_visit_mcgonagall_tea": {
-   "file": "ev_visit_mcgonagall_tea.png"
-  },
-  "ev_visit_mcgonagall_question": {
-   "file": "ev_visit_mcgonagall_question.png"
-  },
-  "ev_visit_mcgonagall_passcode": {
-   "file": "ev_visit_mcgonagall_passcode.png"
-  },
-  "ev_visit_ministry_official": {
-   "file": "ev_visit_ministry_official.png"
-  },
   "ev_visit_official_consulting": {
    "file": "ev_visit_mcgonagall_tea.png"
   },
@@ -175,9 +163,6 @@
   },
   "ev_visit_fail_slammed": {
    "file": "ev_visit_fail_slammed.png"
-  },
-  "ev_visit_fail_madness": {
-   "file": "ev_visit_fail_madness.png"
   },
   "ev_bless_gryffindor": {
    "file": "ev_bless_gryffindor.png"
@@ -254,26 +239,11 @@
   "ev_promo_astronomy_mid": {
    "file": "ev_visit_locked_door.png"
   },
-  "ev_promo_astronomy_master": {
-   "file": "ev_promo_astronomy_master.png"
-  },
   "ev_promo_etiquette_mid": {
    "file": "ev_adv_holy_font.png"
   },
-  "ev_promo_etiquette_master": {
-   "file": "ev_promo_etiquette_master.png"
-  },
-  "ev_acc_cauldron_unstable": {
-   "file": "ev_acc_cauldron_unstable.png"
-  },
   "ev_acc_cauldron_harry_hug": {
    "file": "ev_acc_cauldron_harry_hug.png"
-  },
-  "ev_acc_cauldron_protego_ok": {
-   "file": "ev_acc_cauldron_protego_ok.png"
-  },
-  "ev_acc_cauldron_boom_soot": {
-   "file": "ev_acc_cauldron_boom_soot.png"
   },
   "ev_acc_snape_night_lesson": {
    "file": "ev_acc_snape_night_lesson.png"
@@ -314,32 +284,14 @@
   "ev_acc_truancy_candy": {
    "file": "ev_acc_cauldron_unstable.png"
   },
-  "ev_job_whisper_book": {
-   "file": "ev_job_whisper_book.png"
-  },
   "ev_job_infirmary_ward": {
    "file": "ev_acc_cauldron_protego_ok.png"
   },
   "ev_job_rare_herb": {
    "file": "ev_acc_cauldron_boom_soot.png"
   },
-  "ev_job_kitchen_elves": {
-   "file": "ev_job_kitchen_elves.png"
-  },
-  "ev_job_dorm_stash": {
-   "file": "ev_job_dorm_stash.png"
-  },
-  "ev_job_tentacula_attack": {
-   "file": "ev_job_tentacula_attack.png"
-  },
-  "ev_job_owlery_tame": {
-   "file": "ev_job_owlery_tame.png"
-  },
   "ev_job_owlery_peck": {
    "file": "ev_job_owlery_peck.png"
-  },
-  "ev_job_pub_drunkard": {
-   "file": "ev_job_pub_drunkard.png"
   },
   "ev_job_pub_harry_guard": {
    "file": "ev_job_pub_harry_guard.png"
@@ -347,17 +299,8 @@
   "ev_job_honeydukes_candy": {
    "file": "ev_job_honeydukes_candy.png"
   },
-  "ev_job_zonko_fireworks": {
-   "file": "ev_job_zonko_fireworks.png"
-  },
-  "ev_job_wraith_knight": {
-   "file": "ev_job_wraith_knight.png"
-  },
   "ev_job_wraith_lantern": {
    "file": "end_career_life_general.png"
-  },
-  "ev_job_borgin_necklace": {
-   "file": "ev_job_borgin_necklace.png"
   },
   "ev_job_knockturn_auror": {
    "file": "ev_acc_niffler_chase.png"
@@ -374,14 +317,8 @@
   "ev_adv_firenze_stars": {
    "file": "ev_rival_hermione_thesis.png"
   },
-  "ev_adv_pixie_chest": {
-   "file": "ev_adv_pixie_chest.png"
-  },
   "ev_adv_thestral_touch": {
    "file": "ev_adv_thestral_touch.png"
-  },
-  "ev_adv_bowtruckle": {
-   "file": "ev_adv_bowtruckle.png"
   },
   "ev_adv_lost_firstyear": {
    "file": "ev_acc_truancy_candy.png"
@@ -407,17 +344,8 @@
   "ev_adv_kelpie_swamp": {
    "file": "ev_adv_kelpie_swamp.png"
   },
-  "ev_adv_moonherb_hill": {
-   "file": "ev_adv_moonherb_hill.png"
-  },
   "ev_adv_fairy_portal": {
    "file": "ev_adv_fairy_dance.png"
-  },
-  "ev_adv_redcap_stud": {
-   "file": "ev_adv_redcap_stud.png"
-  },
-  "ev_adv_bounty_banista": {
-   "file": "ev_adv_bounty_banista.png"
   },
   "ev_adv_boss_troll_lord": {
    "file": "ev_adv_moonherb_hill.png"
@@ -461,9 +389,6 @@
   "ev_adv_mirror_erised": {
    "file": "ev_adv_smuggler.png"
   },
-  "ev_adv_erised_blush": {
-   "file": "ev_adv_erised_blush.png"
-  },
   "ev_adv_holy_font": {
    "file": "ev_adv_boss_basilisk.png"
   },
@@ -495,9 +420,6 @@
   },
   "ev_season_frozen_gag": {
    "file": "ev_adv_erised_blush.png"
-  },
-  "ev_season_heatwave": {
-   "file": "ev_season_heatwave.png"
   },
   "ev_visit_trelawney": {
    "file": "ev_visit_trelawney.png"

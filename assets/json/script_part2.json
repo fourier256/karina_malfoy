@@ -61,7 +61,7 @@
     "action": [
       {"cmd": "hide_control"},
       {"cmd": "set_background", "background": "dining"},
-      {"cmd": "set_system_var", "var": "_cloth", "val": "'uniform'"},
+      {"cmd": "set_system_var", "var": "_temp_cloth", "val": "'uniform'"},
       {"cmd": "set_system_var", "var": "_mood", "val": "'neutral'"},
       {"cmd": "show_stand"},
       {"cmd": "show_hub"},
@@ -150,7 +150,7 @@
       {"cmd": "set_slide", "slide": "ev_yule_ball_dance", "comment": "별빛 마법 천장과 은빛 샹들리에 아래 무도회장 중앙에서 우아하게 왈츠 턴을 선보이며 모든 심사위원과 학생들의 시선을 독차지하는 카리나 말포이."},
       {"cmd": "open_modal_slide"},
       {"cmd": "show_dialog"},
-      {"cmd": "set_var", "var": "yule_score", "val": "_chm + _cha + (_int / 2) + yule_dress_bonus"},
+      {"cmd": "set_var", "var": "yule_score", "val": "_chm + _cha + (_int / 2) + yule_dress_bonus + (etiquette_yule_bonus || 0)"},
       {"cmd": "run_if", "condition": "net_slughorn >= 40 || net_ministry >= 20", "trigger_id_true": "yule_queen_slughorn_whisper"},
       {"cmd": "run_if", "condition": "yule_score >= 160", "trigger_id_true": "yule_champ", "trigger_id_false": "yule_lose"}
     ]
@@ -319,6 +319,7 @@
       {"cmd": "set_var", "var": "net_dorm", "val": "net_dorm + 5"},
       {"cmd": "set_var", "var": "fav_prefect", "val": "fav_prefect + 10"},
       {"cmd": "set_system_var", "var": "_cha", "val": "_cha + 3"},
+      {"cmd": "toast", "text": "【방문 보상】 카리스마 +3", "duration": 3},
       {"cmd": "run", "trigger_id": "visit_prefect_1_end"}
     ]
   },
@@ -333,6 +334,7 @@
       {"cmd": "set_var", "var": "net_dorm", "val": "net_dorm + 5"},
       {"cmd": "set_var", "var": "fav_prefect", "val": "fav_prefect + 10"},
       {"cmd": "set_system_var", "var": "_int", "val": "_int + 3"},
+      {"cmd": "toast", "text": "【방문 보상】 지능 +3", "duration": 3},
       {"cmd": "run", "trigger_id": "visit_prefect_1_end"}
     ]
   },
@@ -379,6 +381,7 @@
       {"cmd": "set_system_var", "var": "_mor", "val": "_mor + 5"},
       {"cmd": "set_var", "var": "net_school", "val": "net_school + 8"},
       {"cmd": "set_system_var", "var": "_madness", "val": "_madness - 5"},
+      {"cmd": "toast", "text": "【방문 보상】 피로도 +5 · 도덕성 +5 · 광기 -5", "duration": 3},
       {"cmd": "run", "trigger_id": "visit_prefect_2_end"}
     ]
   },
@@ -467,6 +470,7 @@
       {"cmd": "set_var", "var": "eval_duel", "val": "eval_duel + 5"},
       {"cmd": "set_var", "var": "fav_captain", "val": "fav_captain + 10"},
       {"cmd": "set_system_var", "var": "_cha", "val": "_cha + 3"},
+      {"cmd": "toast", "text": "【방문 보상】 카리스마 +3", "duration": 3},
       {"cmd": "run", "trigger_id": "visit_captain_1_end"}
     ]
   },
@@ -481,6 +485,7 @@
       {"cmd": "set_var", "var": "eval_duel", "val": "eval_duel + 5"},
       {"cmd": "set_var", "var": "fav_captain", "val": "fav_captain + 10"},
       {"cmd": "set_system_var", "var": "_int", "val": "_int + 3"},
+      {"cmd": "toast", "text": "【방문 보상】 지능 +3", "duration": 3},
       {"cmd": "run", "trigger_id": "visit_captain_1_end"}
     ]
   },
@@ -546,6 +551,7 @@
       {"cmd": "set_var", "var": "eval_duel", "val": "eval_duel + 15"},
       {"cmd": "set_var", "var": "net_dorm", "val": "net_dorm + 15"},
       {"cmd": "set_system_var", "var": "_cha", "val": "_cha + 5"},
+      {"cmd": "toast", "text": "【방문 보상】 카리스마 +5", "duration": 3},
       {"cmd": "set_var", "var": "visit_mcgonagall_unlocked", "val": 1},
       {"cmd": "close_modal_slide"},
       {"cmd": "hide_dialog"},
@@ -589,6 +595,7 @@
       {"cmd": "set_var", "var": "eval_social", "val": "eval_social + 10"},
       {"cmd": "set_var", "var": "net_slughorn", "val": "net_slughorn + 15"},
       {"cmd": "set_system_var", "var": "_cha", "val": "_cha + 5"},
+      {"cmd": "toast", "text": "【방문 보상】 카리스마 +5", "duration": 3},
       {"cmd": "run", "trigger_id": "visit_slughorn_1_end"}
     ]
   },
@@ -603,6 +610,7 @@
       {"cmd": "set_var", "var": "eval_social", "val": "eval_social + 10"},
       {"cmd": "set_var", "var": "net_slughorn", "val": "net_slughorn + 15"},
       {"cmd": "set_system_var", "var": "_int", "val": "_int + 5"},
+      {"cmd": "toast", "text": "【방문 보상】 지능 +5", "duration": 3},
       {"cmd": "run", "trigger_id": "visit_slughorn_1_end"}
     ]
   },
@@ -637,6 +645,7 @@
       {"cmd": "set_dialog", "name": "카리나 말포이", "mug": "karina_smile", "text": "어머, 펠릭스 펠리시스 원액이잖아요! 고맙게 쓰겠어요, 교수님. 포터, 다음 토너먼트나 보스전 갈 때 잊지 말고 챙겨!"},
       {"cmd": "wait_for_dialog_touch"},
       {"cmd": "add_item", "item": "felix_felicis_drop", "tab": "relic"},
+      {"cmd": "toast", "text": "【방문 보상】 「펠릭스 펠리시스 원액」 획득", "duration": 3},
       {"cmd": "close_modal_slide"},
       {"cmd": "hide_dialog"},
       {"cmd": "set_var", "var": "fired_visit_slughorn_2", "val": 1},
@@ -724,6 +733,7 @@
       {"cmd": "set_var", "var": "fav_snape", "val": "fav_snape + 15"},
       {"cmd": "set_var", "var": "eval_magic", "val": "eval_magic + 5"},
       {"cmd": "set_system_var", "var": "_mag", "val": "_mag + 5"},
+      {"cmd": "toast", "text": "【방문 보상】 마법 +5", "duration": 3},
       {"cmd": "run", "trigger_id": "visit_snape_1_end"}
     ]
   },
@@ -759,6 +769,7 @@
       {"cmd": "set_dialog", "name": "카리나 말포이", "mug": "karina_smile", "text": "이 날카로운 마력의 결은… 시중 마법서에선 본 적 없는 귀한 카드잖아요! 소중히 제 덱에 넣을게요, 교수님!"},
       {"cmd": "wait_for_dialog_touch"},
       {"cmd": "add_item", "item": "sectumsempra_card", "tab": "magic"},
+      {"cmd": "toast", "text": "【방문 보상】 「섹툼셈프라」 획득", "duration": 3},
       {"cmd": "set_var", "var": "snape_spell_card", "val": 1},
       {"cmd": "close_modal_slide"},
       {"cmd": "hide_dialog"},
@@ -792,6 +803,7 @@
       {"cmd": "set_dialog", "name": "카리나 말포이", "mug": "karina_smile", "text": "스네이프 교수님 입에서 저런 극찬이 나오다니… 포터, 우리 방금 호그와트 최대 난관을 넘은 거 맞지?"},
       {"cmd": "wait_for_dialog_touch"},
       {"cmd": "set_system_var", "var": "_mag", "val": "_mag + 15"},
+      {"cmd": "toast", "text": "【방문 보상】 마법 +15", "duration": 3},
       {"cmd": "set_var", "var": "eval_magic", "val": "eval_magic + 20"},
       {"cmd": "set_var", "var": "visit_dumbledore_unlocked", "val": 1},
       {"cmd": "close_modal_slide"},
@@ -812,7 +824,7 @@
       {"cmd": "hide_control"},
       {"cmd": "set_background", "background": "office"},
       {"cmd": "set_system_var", "var": "_mood", "val": "'neutral'"},
-      {"cmd": "hide_stand"},
+      {"cmd": "show_stand"},
       {"cmd": "show_hub"},
       {"cmd": "set_slide", "slide": "ev_visit_mcgonagall_tea", "comment": "벽난로가 타오르는 부교장 집무실. 체크무늬 비스킷 틴케이스와 홍차 세트를 내어주며 온화하게 미소 짓는 맥고나걸 교수와 바른 자세로 앉은 카리나와 해리."},
       {"cmd": "open_modal_slide"},
@@ -824,6 +836,7 @@
       {"cmd": "set_system_var", "var": "_int", "val": "_int + 5"},
       {"cmd": "set_system_var", "var": "_mag", "val": "_mag + 5"},
       {"cmd": "set_system_var", "var": "_mor", "val": "_mor + 5"},
+      {"cmd": "toast", "text": "【방문 보상】 지능 +5 · 마법 +5 · 도덕성 +5", "duration": 3},
       {"cmd": "set_var", "var": "fav_mcgonagall", "val": "fav_mcgonagall + 10"},
       {"cmd": "close_modal_slide"},
       {"cmd": "hide_dialog"},
@@ -843,7 +856,7 @@
       {"cmd": "hide_control"},
       {"cmd": "set_background", "background": "office"},
       {"cmd": "set_system_var", "var": "_mood", "val": "'neutral'"},
-      {"cmd": "hide_stand"},
+      {"cmd": "show_stand"},
       {"cmd": "show_hub"},
       {"cmd": "set_slide", "slide": "ev_visit_mcgonagall_question", "comment": "맥고나걸 교수의 책상 앞에서 눈을 가늘게 뜨고 중립구역 창고 배정의 진실을 따져 묻는 카리나와, 찻잔 뒤로 살짝 시선을 피하며 미소 짓는 맥고나걸 교수."},
       {"cmd": "open_modal_slide"},
@@ -862,6 +875,7 @@
       {"cmd": "set_dialog", "name": "맥고나걸 교수", "mug": "mcgonagall_01", "text": "어허, 교장 선생님의 깊은 뜻과 성의 오래된 마법의 이치를 학부생이 다 알 필요는 없단다! 자, 비스킷이나 한 개 더 먹으렴."},
       {"cmd": "wait_for_dialog_touch"},
       {"cmd": "set_system_var", "var": "_int", "val": "_int + 5"},
+      {"cmd": "toast", "text": "【방문 보상】 지능 +5", "duration": 3},
       {"cmd": "set_var", "var": "fav_mcgonagall", "val": "fav_mcgonagall + 5"},
       {"cmd": "run", "trigger_id": "visit_mcgonagall_2_end"}
     ]
@@ -877,6 +891,7 @@
       {"cmd": "wait_for_dialog_touch"},
       {"cmd": "set_system_var", "var": "_cha", "val": "_cha + 10"},
       {"cmd": "set_system_var", "var": "_affection", "val": "_affection + 5"},
+      {"cmd": "toast", "text": "【방문 보상】 카리스마 +10 · 호감도 +5", "duration": 3},
       {"cmd": "set_var", "var": "dorm_warm_upgrade", "val": 1},
       {"cmd": "run", "trigger_id": "visit_mcgonagall_2_end"}
     ]
@@ -902,7 +917,7 @@
       {"cmd": "hide_control"},
       {"cmd": "set_background", "background": "office"},
       {"cmd": "set_system_var", "var": "_mood", "val": "'smile'"},
-      {"cmd": "hide_stand"},
+      {"cmd": "show_stand"},
       {"cmd": "show_hub"},
       {"cmd": "set_slide", "slide": "ev_visit_mcgonagall_passcode", "comment": "창가로 햇살이 스며드는 부교장실에서 맥고나걸 교수가 대견한 눈빛으로 카리나의 어깨를 다독이며 교장실 가고일 암호를 알려주는 따뜻한 장면."},
       {"cmd": "open_modal_slide"},
@@ -910,6 +925,7 @@
       {"cmd": "set_dialog", "name": "맥고나걸 교수", "mug": "mcgonagall_01", "text": "말포이 양, 네 안에 깃든 그 올곧은 용기와 책임감은 기숙사 색깔을 떠나 호그와트의 귀감이 되기에 충분하구나. 덤블도어 교장 선생님께서도 언제든 다과에 초대하고 싶다 하셨단다. 암호는 '레몬 셔벗'이란다."},
       {"cmd": "wait_for_dialog_touch"},
       {"cmd": "set_system_var", "var": "_mor", "val": "_mor + 10"},
+      {"cmd": "toast", "text": "【방문 보상】 도덕성 +10", "duration": 3},
       {"cmd": "set_var", "var": "eval_social", "val": "eval_social + 10"},
       {"cmd": "set_var", "var": "visit_dumbledore_unlocked", "val": 1},
       {"cmd": "close_modal_slide"},
@@ -930,7 +946,7 @@
       {"cmd": "hide_control"},
       {"cmd": "set_background", "background": "office"},
       {"cmd": "set_system_var", "var": "_mood", "val": "'neutral'"},
-      {"cmd": "hide_stand"},
+      {"cmd": "show_stand"},
       {"cmd": "show_hub"},
       {"cmd": "set_slide", "slide": "ev_visit_ministry_official", "comment": "종이비행기 메모들이 천장을 날아다니는 마법부 고위 관료의 중후한 집무실. 외알 안경을 쓴 고위 관료가 카리나의 정치 철학을 시험하듯 날카롭게 질문하는 모습."},
       {"cmd": "open_modal_slide"},
@@ -952,6 +968,7 @@
       {"cmd": "wait_for_dialog_touch"},
       {"cmd": "set_system_var", "var": "_cha", "val": "_cha + 8"},
       {"cmd": "set_system_var", "var": "_mor", "val": "_mor + 5"},
+      {"cmd": "toast", "text": "【방문 보상】 카리스마 +8 · 도덕성 +5", "duration": 3},
       {"cmd": "set_var", "var": "net_ministry", "val": "net_ministry + 10"},
       {"cmd": "set_var", "var": "fav_official", "val": "fav_official + 15"},
       {"cmd": "run", "trigger_id": "visit_official_1_end"}
@@ -966,6 +983,7 @@
       {"cmd": "set_dialog", "name": "마법부 고위 관료", "mug": "official_01", "text": "과연 말포이 가문의 후계자답군. 지금 당장 차관보 자리에 앉혀도 손색없겠어!"},
       {"cmd": "wait_for_dialog_touch"},
       {"cmd": "set_system_var", "var": "_cha", "val": "_cha + 10"},
+      {"cmd": "toast", "text": "【방문 보상】 카리스마 +10", "duration": 3},
       {"cmd": "set_var", "var": "net_ministry", "val": "net_ministry + 10"},
       {"cmd": "set_var", "var": "fav_official", "val": "fav_official + 15"},
       {"cmd": "run", "trigger_id": "visit_official_1_end"}
@@ -1004,6 +1022,7 @@
       {"cmd": "set_system_var", "var": "_coin", "val": "_coin + 300"},
       {"cmd": "set_var", "var": "eval_social", "val": "eval_social + 15"},
       {"cmd": "set_system_var", "var": "_int", "val": "_int + 5"},
+      {"cmd": "toast", "text": "【방문 보상】 금화 +300 · 지능 +5", "duration": 3},
       {"cmd": "close_modal_slide"},
       {"cmd": "hide_dialog"},
       {"cmd": "set_var", "var": "fired_visit_official_2", "val": 1},
@@ -1031,6 +1050,7 @@
       {"cmd": "set_dialog", "name": "마법부 고위 관료", "mug": "official_01", "text": "말포이 양, 장관 각하께서도 최근 학계와 사교계를 동시에 뒤흔들고 있는 그대의 명성을 익히 듣고 계시오. 다음 외출 때는 장관 집무실로 곧장 올라오시오. 내가 일정을 비워두겠소."},
       {"cmd": "wait_for_dialog_touch"},
       {"cmd": "set_system_var", "var": "_cha", "val": "_cha + 10"},
+      {"cmd": "toast", "text": "【방문 보상】 카리스마 +10", "duration": 3},
       {"cmd": "set_var", "var": "visit_minister_unlocked", "val": 1},
       {"cmd": "close_modal_slide"},
       {"cmd": "hide_dialog"},
@@ -1077,6 +1097,7 @@
       {"cmd": "set_var", "var": "net_dumbledore", "val": "net_dumbledore + 15"},
       {"cmd": "set_var", "var": "fav_dumbledore", "val": "fav_dumbledore + 15"},
       {"cmd": "set_system_var", "var": "_stress", "val": "_stress - 10"},
+      {"cmd": "toast", "text": "【방문 보상】 지능 +10 · 도덕성 +5 · 스트레스 -10", "duration": 3},
       {"cmd": "run", "trigger_id": "visit_dumbledore_1_end"}
     ]
   },
@@ -1090,6 +1111,7 @@
       {"cmd": "wait_for_dialog_touch"},
       {"cmd": "set_system_var", "var": "_int", "val": "_int + 10"},
       {"cmd": "set_system_var", "var": "_cha", "val": "_cha + 5"},
+      {"cmd": "toast", "text": "【방문 보상】 지능 +10 · 카리스마 +5", "duration": 3},
       {"cmd": "set_var", "var": "net_dumbledore", "val": "net_dumbledore + 15"},
       {"cmd": "set_var", "var": "fav_dumbledore", "val": "fav_dumbledore + 15"},
       {"cmd": "run", "trigger_id": "visit_dumbledore_1_end"}
@@ -1126,6 +1148,7 @@
       {"cmd": "set_dialog", "name": "카리나 말포이", "mug": "karina_smile", "text": "불사조의 깃털이 이렇게 따뜻하다니… 가슴속까지 맑아지는 기분이에요. 포터, 이 기운 느껴져?"},
       {"cmd": "wait_for_dialog_touch"},
       {"cmd": "add_item", "item": "fawkes_golden_feather", "tab": "relic"},
+      {"cmd": "toast", "text": "【방문 보상】 「폭스의 황금 깃털」 획득", "duration": 3},
       {"cmd": "close_modal_slide"},
       {"cmd": "hide_dialog"},
       {"cmd": "set_var", "var": "fired_visit_dumbledore_2", "val": 1},
@@ -1162,6 +1185,7 @@
       {"cmd": "set_system_var", "var": "_chm", "val": "_chm + 15"},
       {"cmd": "set_system_var", "var": "_mor", "val": "_mor + 10"},
       {"cmd": "set_system_var", "var": "_affection", "val": "_affection + 10"},
+      {"cmd": "toast", "text": "【방문 보상】 매력 +15 · 도덕성 +10 · 호감도 +10", "duration": 3},
       {"cmd": "set_var", "var": "flag_guidance_of_time", "val": 1},
       {"cmd": "close_modal_slide"},
       {"cmd": "hide_dialog"},
@@ -1196,6 +1220,7 @@
       {"cmd": "set_var", "var": "net_ministry", "val": "net_ministry + 20"},
       {"cmd": "set_var", "var": "fav_minister", "val": "fav_minister + 15"},
       {"cmd": "set_system_var", "var": "_cha", "val": "_cha + 5"},
+      {"cmd": "toast", "text": "【방문 보상】 카리스마 +5", "duration": 3},
       {"cmd": "close_modal_slide"},
       {"cmd": "hide_dialog"},
       {"cmd": "set_var", "var": "fired_visit_minister_1", "val": 1},
@@ -1225,6 +1250,7 @@
       {"cmd": "wait_for_dialog_touch"},
       {"cmd": "set_system_var", "var": "_cha", "val": "_cha + 15"},
       {"cmd": "set_system_var", "var": "_chm", "val": "_chm + 10"},
+      {"cmd": "toast", "text": "【방문 보상】 카리스마 +15 · 매력 +10", "duration": 3},
       {"cmd": "set_var", "var": "eval_social", "val": "eval_social + 25"},
       {"cmd": "set_var", "var": "minister_career_unlocked", "val": 1},
       {"cmd": "close_modal_slide"},
@@ -1256,6 +1282,7 @@
       {"cmd": "set_dialog", "name": "카리나 말포이", "mug": "karina_smile", "text": "포터, 들었지? 내 이름값만으로 가문 지원금이 껑충 뛰었어! 장부 앞자리가 달라지겠네!"},
       {"cmd": "wait_for_dialog_touch"},
       {"cmd": "set_system_var", "var": "_cha", "val": "_cha + 20"},
+      {"cmd": "toast", "text": "【방문 보상】 카리스마 +20", "duration": 3},
       {"cmd": "set_var", "var": "minister_stipend_bonus", "val": 300},
       {"cmd": "close_modal_slide"},
       {"cmd": "hide_dialog"},
@@ -1292,6 +1319,7 @@
       {"cmd": "set_system_var", "var": "_cha", "val": "_cha + 5"},
       {"cmd": "set_system_var", "var": "_chm", "val": "_chm + 5"},
       {"cmd": "set_system_var", "var": "_stress", "val": "_stress - 5"},
+      {"cmd": "toast", "text": "【방문 보상】 카리스마 +5 · 매력 +5 · 스트레스 -5", "duration": 3},
       {"cmd": "set_var", "var": "eval_social", "val": "eval_social + 5"},
       {"cmd": "close_modal_slide"},
       {"cmd": "hide_dialog"},
@@ -1322,6 +1350,7 @@
       {"cmd": "wait_for_dialog_touch"},
       {"cmd": "add_item", "item": "prankster_hat_brooch", "tab": "relic"},
       {"cmd": "set_system_var", "var": "_chm", "val": "_chm + 20"},
+      {"cmd": "toast", "text": "【방문 보상】 「장난꾸러기 브로치」 획득 · 매력 +20", "duration": 3},
       {"cmd": "close_modal_slide"},
       {"cmd": "hide_dialog"},
       {"cmd": "set_var", "var": "fired_visit_peeves_2", "val": 1},
@@ -1351,6 +1380,7 @@
       {"cmd": "wait_for_dialog_touch"},
       {"cmd": "set_system_var", "var": "_chm", "val": "_chm + 15"},
       {"cmd": "set_system_var", "var": "_mor", "val": "_mor + 10"},
+      {"cmd": "toast", "text": "【방문 보상】 매력 +15 · 도덕성 +10", "duration": 3},
       {"cmd": "set_system_var", "var": "_stress", "val": 0},
       {"cmd": "set_var", "var": "peeves_heir_unlocked", "val": 1},
       {"cmd": "close_modal_slide"},
@@ -1387,6 +1417,7 @@
       {"cmd": "wait_for_dialog_touch"},
       {"cmd": "set_var", "var": "net_house_family", "val": "net_house_family + 15"},
       {"cmd": "set_system_var", "var": "_cha", "val": "_cha + 10"},
+      {"cmd": "toast", "text": "【방문 보상】 카리스마 +10", "duration": 3},
       {"cmd": "run", "trigger_id": "visit_lucius_end"}
     ]
   },
@@ -1405,6 +1436,7 @@
       {"cmd": "set_system_var", "var": "_affection", "val": "_affection + 10"},
       {"cmd": "set_var", "var": "net_house_family", "val": "net_house_family + 5"},
       {"cmd": "set_system_var", "var": "_cha", "val": "_cha + 5"},
+      {"cmd": "toast", "text": "【방문 보상】 호감도 +10 · 카리스마 +5", "duration": 3},
       {"cmd": "run", "trigger_id": "visit_lucius_end"}
     ]
   },
@@ -1457,6 +1489,7 @@
       {"cmd": "set_dialog", "name": "드레이코 말포이", "mug": "draco_01", "text": "크, 크윽…! 두고 보자고!!"},
       {"cmd": "wait_for_dialog_touch"},
       {"cmd": "set_system_var", "var": "_cha", "val": "_cha + 10"},
+      {"cmd": "toast", "text": "【방문 보상】 카리스마 +10", "duration": 3},
       {"cmd": "set_var", "var": "eval_social", "val": "eval_social + 5"},
       {"cmd": "run", "trigger_id": "visit_draco_end"}
     ]
@@ -1482,6 +1515,7 @@
       {"cmd": "set_var", "var": "eval_duel", "val": "eval_duel + 10"},
       {"cmd": "set_system_var", "var": "_coin", "val": "_coin + 200"},
       {"cmd": "set_system_var", "var": "_affection", "val": "_affection + 5"},
+      {"cmd": "toast", "text": "【방문 보상】 카리스마 +15 · 금화 +200 · 호감도 +5", "duration": 3},
       {"cmd": "run", "trigger_id": "visit_draco_end"}
     ]
   },
@@ -1560,6 +1594,7 @@
       {"cmd": "set_system_var", "var": "_sta", "val": "_sta + 5"},
       {"cmd": "set_system_var", "var": "_cha", "val": "_cha + 3"},
       {"cmd": "set_var", "var": "bless_gryffindor_1", "val": 1},
+      {"cmd": "toast", "text": "【그리핀도르의 축복 1】 체력 +5 · 카리스마 +3", "duration": 3},
       {"cmd": "close_modal_slide"},
       {"cmd": "hide_dialog"},
       {"cmd": "set_var", "var": "fired_bress_of_g_r1", "val": 1},
@@ -1584,6 +1619,7 @@
       {"cmd": "set_system_var", "var": "_sta", "val": "_sta + 5"},
       {"cmd": "set_system_var", "var": "_mag", "val": "_mag + 5"},
       {"cmd": "set_var", "var": "bless_gryffindor_2", "val": 1},
+      {"cmd": "toast", "text": "【그리핀도르의 축복 2】 체력 +5 · 마법 +5", "duration": 3},
       {"cmd": "close_modal_slide"},
       {"cmd": "hide_dialog"},
       {"cmd": "set_var", "var": "fired_bress_of_g_r2", "val": 1},
@@ -1609,6 +1645,7 @@
       {"cmd": "set_system_var", "var": "_sta", "val": "_sta + 8"},
       {"cmd": "set_system_var", "var": "_mor", "val": "_mor + 5"},
       {"cmd": "set_var", "var": "bless_gryffindor_3", "val": 1},
+      {"cmd": "toast", "text": "【그리핀도르의 축복 3】 체력 +8 · 도덕성 +5", "duration": 3},
       {"cmd": "close_modal_slide"},
       {"cmd": "hide_dialog"},
       {"cmd": "set_var", "var": "fired_bress_of_g_r3", "val": 1},
@@ -1634,6 +1671,7 @@
       {"cmd": "set_system_var", "var": "_cha", "val": "_cha + 10"},
       {"cmd": "add_item", "item": "gryffindor_training_dagger", "tab": "relic"},
       {"cmd": "set_var", "var": "bless_gryffindor_4", "val": 1},
+      {"cmd": "toast", "text": "【그리핀도르의 축복 4】 체력 +10 · 카리스마 +10 · 성물 「그리핀도르 수련 단검」", "duration": 3},
       {"cmd": "close_modal_slide"},
       {"cmd": "hide_dialog"},
       {"cmd": "set_var", "var": "fired_bress_of_g_r4", "val": 1},
@@ -1660,6 +1698,7 @@
       {"cmd": "set_system_var", "var": "_mag", "val": "_mag + 3"},
       {"cmd": "add_item", "item": "insight_of_wisdom_card", "tab": "magic"},
       {"cmd": "set_var", "var": "bless_ravenclaw_1", "val": 1},
+      {"cmd": "toast", "text": "【래번클로의 축복 1】 지능 +5 · 마법 +3 · 신규 주문 「지혜의 통찰」", "duration": 3},
       {"cmd": "close_modal_slide"},
       {"cmd": "hide_dialog"},
       {"cmd": "set_var", "var": "fired_bress_of_r_r1", "val": 1},
@@ -1684,6 +1723,7 @@
       {"cmd": "set_system_var", "var": "_int", "val": "_int + 5"},
       {"cmd": "set_system_var", "var": "_mag", "val": "_mag + 5"},
       {"cmd": "set_var", "var": "bless_ravenclaw_2", "val": 1},
+      {"cmd": "toast", "text": "【래번클로의 축복 2】 지능 +5 · 마법 +5", "duration": 3},
       {"cmd": "close_modal_slide"},
       {"cmd": "hide_dialog"},
       {"cmd": "set_var", "var": "fired_bress_of_r_r2", "val": 1},
@@ -1709,6 +1749,7 @@
       {"cmd": "set_system_var", "var": "_int", "val": "_int + 8"},
       {"cmd": "set_system_var", "var": "_mag", "val": "_mag + 8"},
       {"cmd": "set_var", "var": "bless_ravenclaw_3", "val": 1},
+      {"cmd": "toast", "text": "【래번클로의 축복 3】 지능 +8 · 마법 +8", "duration": 3},
       {"cmd": "close_modal_slide"},
       {"cmd": "hide_dialog"},
       {"cmd": "set_var", "var": "fired_bress_of_r_r3", "val": 1},
@@ -1734,6 +1775,7 @@
       {"cmd": "set_system_var", "var": "_mag", "val": "_mag + 10"},
       {"cmd": "add_item", "item": "ravenclaw_wisdom_circlet", "tab": "relic"},
       {"cmd": "set_var", "var": "bless_ravenclaw_4", "val": 1},
+      {"cmd": "toast", "text": "【래번클로의 축복 4】 지능 +10 · 마법 +10 · 성물 「레번클로 지혜의 머리띠」", "duration": 3},
       {"cmd": "close_modal_slide"},
       {"cmd": "hide_dialog"},
       {"cmd": "set_var", "var": "fired_bress_of_r_r4", "val": 1},
@@ -1759,6 +1801,7 @@
       {"cmd": "set_system_var", "var": "_cha", "val": "_cha + 5"},
       {"cmd": "set_system_var", "var": "_coin", "val": "_coin + 50"},
       {"cmd": "set_var", "var": "bless_slytherin_1", "val": 1},
+      {"cmd": "toast", "text": "【슬리데린의 축복 1】 카리스마 +5 · 금화 +50", "duration": 3},
       {"cmd": "close_modal_slide"},
       {"cmd": "hide_dialog"},
       {"cmd": "set_var", "var": "fired_bress_of_s_r1", "val": 1},
@@ -1783,6 +1826,7 @@
       {"cmd": "set_system_var", "var": "_cha", "val": "_cha + 5"},
       {"cmd": "set_system_var", "var": "_chm", "val": "_chm + 5"},
       {"cmd": "set_var", "var": "bless_slytherin_2", "val": 1},
+      {"cmd": "toast", "text": "【슬리데린의 축복 2】 카리스마 +5 · 매력 +5", "duration": 3},
       {"cmd": "close_modal_slide"},
       {"cmd": "hide_dialog"},
       {"cmd": "set_var", "var": "fired_bress_of_s_r2", "val": 1},
@@ -1808,6 +1852,7 @@
       {"cmd": "set_system_var", "var": "_int", "val": "_int + 5"},
       {"cmd": "add_item", "item": "serpent_whisper_card", "tab": "magic"},
       {"cmd": "set_var", "var": "bless_slytherin_3", "val": 1},
+      {"cmd": "toast", "text": "【슬리데린의 축복 3】 카리스마 +8 · 지능 +5 · 신규 주문 「뱀의 속삭임」", "duration": 3},
       {"cmd": "close_modal_slide"},
       {"cmd": "hide_dialog"},
       {"cmd": "set_var", "var": "fired_bress_of_s_r3", "val": 1},
@@ -1833,6 +1878,7 @@
       {"cmd": "set_system_var", "var": "_chm", "val": "_chm + 15"},
       {"cmd": "add_item", "item": "salazar_alluring_perfume", "tab": "relic"},
       {"cmd": "set_var", "var": "bless_slytherin_4", "val": 1},
+      {"cmd": "toast", "text": "【슬리데린의 축복 4】 카리스마 +10 · 매력 +15 · 성물 「살라자르의 매혹 향수」", "duration": 3},
       {"cmd": "close_modal_slide"},
       {"cmd": "hide_dialog"},
       {"cmd": "set_var", "var": "fired_bress_of_s_r4", "val": 1},
@@ -1857,6 +1903,7 @@
       {"cmd": "set_system_var", "var": "_mor", "val": "_mor + 5"},
       {"cmd": "set_system_var", "var": "_sta", "val": "_sta + 3"},
       {"cmd": "set_var", "var": "bless_hufflepuff_1", "val": 1},
+      {"cmd": "toast", "text": "【후플푸프의 축복 1】 도덕성 +5 · 체력 +3", "duration": 3},
       {"cmd": "close_modal_slide"},
       {"cmd": "hide_dialog"},
       {"cmd": "set_var", "var": "fired_bress_of_h_r1", "val": 1},
@@ -1881,6 +1928,7 @@
       {"cmd": "set_system_var", "var": "_mor", "val": "_mor + 5"},
       {"cmd": "set_system_var", "var": "_fatigue", "val": "_fatigue - 10"},
       {"cmd": "set_var", "var": "bless_hufflepuff_2", "val": 1},
+      {"cmd": "toast", "text": "【후플푸프의 축복 2】 도덕성 +5 · 피로도 -10", "duration": 3},
       {"cmd": "close_modal_slide"},
       {"cmd": "hide_dialog"},
       {"cmd": "set_var", "var": "fired_bress_of_h_r2", "val": 1},
@@ -1905,6 +1953,7 @@
       {"cmd": "set_system_var", "var": "_mor", "val": "_mor + 8"},
       {"cmd": "set_system_var", "var": "_chm", "val": "_chm + 5"},
       {"cmd": "set_var", "var": "bless_hufflepuff_3", "val": 1},
+      {"cmd": "toast", "text": "【후플푸프의 축복 3】 도덕성 +8 · 매력 +5", "duration": 3},
       {"cmd": "close_modal_slide"},
       {"cmd": "hide_dialog"},
       {"cmd": "set_var", "var": "fired_bress_of_h_r3", "val": 1},
@@ -1930,6 +1979,7 @@
       {"cmd": "set_system_var", "var": "_sta", "val": "_sta + 10"},
       {"cmd": "add_item", "item": "helga_golden_teapot", "tab": "relic"},
       {"cmd": "set_var", "var": "bless_hufflepuff_4", "val": 1},
+      {"cmd": "toast", "text": "【후플푸프의 축복 4】 도덕성 +10 · 체력 +10 · 성물 「헬가의 황금 주전자」", "duration": 3},
       {"cmd": "close_modal_slide"},
       {"cmd": "hide_dialog"},
       {"cmd": "set_var", "var": "fired_bress_of_h_r4", "val": 1},

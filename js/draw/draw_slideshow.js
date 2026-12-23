@@ -181,6 +181,8 @@
     VW, VH,
     setSheet,
     get sheet(){ return sheetKey; },
+    /* 현재 슬라이드 장면 이미지가 로드되었는가 (장면 없음도 true) */
+    isReady(){ return !sheetKey || !!(sheetImg && sheetImg.complete && sheetImg.naturalWidth); },
 
     // (0,0) 기준 출력 버퍼 반환. modal_slideshow가 위치에 blit.
     render(){

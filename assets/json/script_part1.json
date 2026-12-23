@@ -472,7 +472,7 @@
     "action": [
       {"cmd": "hide_control"},
       {"cmd": "set_background", "background": "school_front"},
-      {"cmd": "set_system_var", "var": "_cloth", "val": "'uniform'"},
+      {"cmd": "set_system_var", "var": "_temp_cloth", "val": "'uniform'"},
       {"cmd": "set_system_var", "var": "_mood", "val": "'smile'"},
       {"cmd": "show_stand"},
       {"cmd": "show_dialog"},
@@ -496,7 +496,7 @@
       {"cmd": "set_system_var", "var": "_qdcup_diff", "val": 0},
       {"cmd": "hide_control"},
       {"cmd": "set_background", "background": "classroom"},
-      {"cmd": "set_system_var", "var": "_cloth", "val": "'uniform'"},
+      {"cmd": "set_system_var", "var": "_temp_cloth", "val": "'uniform'"},
       {"cmd": "set_system_var", "var": "_mood", "val": "'neutral'"},
       {"cmd": "show_stand"},
       {"cmd": "show_hub"},
@@ -589,7 +589,7 @@
     "action": [
       {"cmd": "hide_control"},
       {"cmd": "set_background", "background": "classroom"},
-      {"cmd": "set_system_var", "var": "_cloth", "val": "'uniform'"},
+      {"cmd": "set_system_var", "var": "_temp_cloth", "val": "'uniform'"},
       {"cmd": "set_system_var", "var": "_mood", "val": "'neutral'"},
       {"cmd": "show_stand"},
       {"cmd": "show_hub"},
@@ -688,7 +688,7 @@
     "action": [
       {"cmd": "hide_control"},
       {"cmd": "set_background", "background": "classroom"},
-      {"cmd": "set_system_var", "var": "_cloth", "val": "'uniform'"},
+      {"cmd": "set_system_var", "var": "_temp_cloth", "val": "'uniform'"},
       {"cmd": "set_system_var", "var": "_mood", "val": "'neutral'"},
       {"cmd": "show_stand"},
       {"cmd": "show_hub"},

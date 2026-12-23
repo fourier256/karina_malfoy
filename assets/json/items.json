@@ -1026,7 +1026,9 @@
       "slot": "magic",
       "sheetIndex": 2,
       "price": 300,
-      "modifiers": {},
+      "modifiers": {
+        "magic": 3
+      },
       "tier": 3,
       "school": "dark",
       "desc": "암상인에게서 건져낸 금지된 주문. 무언가를 팔아먹은 대가로 힘을 준다.",
@@ -1051,7 +1053,9 @@
       "slot": "magic",
       "sheetIndex": 2,
       "price": 300,
-      "modifiers": {},
+      "modifiers": {
+        "magic": 4
+      },
       "tier": 4,
       "school": "trans",
       "desc": "세드릭이 연구하던 비전 주문. 호그와트 최강의 결투사가 인정한 일격이다.",
@@ -1087,7 +1091,9 @@
       "slot": "magic",
       "sheetIndex": 2,
       "price": 300,
-      "modifiers": {},
+      "modifiers": {
+        "magic": 3
+      },
       "tier": 3,
       "school": "dark",
       "desc": "스네이프 교수가 전수한 비전 주문. 날카로운 보이지 않는 칼날로 적을 베어 출혈을 입힌다.",
@@ -1134,7 +1140,9 @@
       "slot": "magic",
       "sheetIndex": 2,
       "price": 300,
-      "modifiers": {},
+      "modifiers": {
+        "magic": 3
+      },
       "tier": 3,
       "school": "mind",
       "desc": "빛의 존재가 내린 작은 통찰. 막힌 사고를 뚫고 주문을 한 장 더 불러들인다.",
@@ -1159,7 +1167,9 @@
       "slot": "magic",
       "sheetIndex": 2,
       "price": 300,
-      "modifiers": {},
+      "modifiers": {
+        "magic": 3
+      },
       "tier": 3,
       "school": "mind",
       "desc": "싸우기 전부터 적의 전의를 꺾어 공격력을 반토막 낸다.",
@@ -1195,7 +1205,9 @@
       "slot": "magic",
       "sheetIndex": 2,
       "price": 300,
-      "modifiers": {},
+      "modifiers": {
+        "magic": 2
+      },
       "tier": 2,
       "school": "charm",
       "desc": "상대의 지팡이를 날려 버리는 무장해제 주문. 적의 힘을 빼앗는다.",
@@ -1209,7 +1221,9 @@
       "slot": "magic",
       "sheetIndex": 2,
       "price": 300,
-      "modifiers": {},
+      "modifiers": {
+        "magic": 4
+      },
       "tier": 4,
       "school": "charm",
       "desc": "가장 행복했던 기억으로 은빛 수호령을 불러내 어둠과 광기를 쫓는다.",
@@ -1223,7 +1237,9 @@
       "slot": "magic",
       "sheetIndex": 2,
       "price": 300,
-      "modifiers": {},
+      "modifiers": {
+        "magic": 2
+      },
       "tier": 2,
       "school": "trans",
       "desc": "중급 타격 주문. 정교한 손목 스냅으로 적을 기절시킨다.",
@@ -1237,7 +1253,9 @@
       "slot": "magic",
       "sheetIndex": 2,
       "price": 300,
-      "modifiers": {},
+      "modifiers": {
+        "magic": 4
+      },
       "tier": 4,
       "school": "trans",
       "desc": "소환 마법의 극의. 원하는 주문을 손안으로 확정적으로 불러들인다.",
@@ -1251,7 +1269,9 @@
       "slot": "magic",
       "sheetIndex": 2,
       "price": 300,
-      "modifiers": {},
+      "modifiers": {
+        "magic": 2
+      },
       "tier": 2,
       "school": "trans",
       "desc": "공방을 자유자재로 뒤바꾸는 중급 변환술. 방어와 공격을 맞바꾼다.",
@@ -1265,7 +1285,9 @@
       "slot": "magic",
       "sheetIndex": 2,
       "price": 300,
-      "modifiers": {},
+      "modifiers": {
+        "magic": 4
+      },
       "tier": 4,
       "school": "trans",
       "desc": "야수처럼 가벼워진 몸놀림으로 적의 공격을 우아하게 흘려넘긴다.",
@@ -1279,7 +1301,9 @@
       "slot": "magic",
       "sheetIndex": 2,
       "price": 300,
-      "modifiers": {},
+      "modifiers": {
+        "magic": 4
+      },
       "tier": 4,
       "school": "nature",
       "desc": "덩굴을 불러 적의 발을 꽁꽁 묶어 움직임을 봉쇄한다.",
@@ -1293,7 +1317,9 @@
       "slot": "magic",
       "sheetIndex": 2,
       "price": 300,
-      "modifiers": {},
+      "modifiers": {
+        "magic": 4
+      },
       "tier": 4,
       "school": "nature",
       "desc": "위급할 때 하늘에서 날아온 히포그리프가 내리꽂는다.",
@@ -1307,7 +1333,9 @@
       "slot": "magic",
       "sheetIndex": 2,
       "price": 300,
-      "modifiers": {},
+      "modifiers": {
+        "magic": 4
+      },
       "tier": 4,
       "school": "charm",
       "desc": "고대 수호 결계의 진언. 쌓아 둔 방어도가 다음 턴에도 사라지지 않는다.",
@@ -1343,7 +1371,9 @@
       "slot": "magic",
       "sheetIndex": 2,
       "price": 300,
-      "modifiers": {},
+      "modifiers": {
+        "magic": 1
+      },
       "tier": 1,
       "school": "trans",
       "desc": "켄타우로스가 전한 별자리 궤도. 기초 타격 주문이 영롱한 별빛 주문으로 다시 태어난다.",
@@ -1357,7 +1387,9 @@
       "slot": "magic",
       "sheetIndex": 2,
       "price": 300,
-      "modifiers": {},
+      "modifiers": {
+        "magic": 4
+      },
       "tier": 4,
       "school": "dark",
       "desc": "죽음을 본 자만이 닿을 수 있는 세스트랄의 숨결이 깃든 주문.",
@@ -1415,7 +1447,9 @@
       "slot": "magic",
       "sheetIndex": 2,
       "price": 300,
-      "modifiers": {},
+      "modifiers": {
+        "magic": 3
+      },
       "tier": 3,
       "school": "dark",
       "desc": "제단에 바친 대가로 얻은 저주. 가진 것을 대가로 더 큰 힘을 부른다.",
@@ -1439,7 +1473,9 @@
       "slot": "magic",
       "sheetIndex": 2,
       "price": 300,
-      "modifiers": {},
+      "modifiers": {
+        "magic": 4
+      },
       "tier": 4,
       "school": "dark",
       "desc": "살라자르 슬리데린의 보물고에 잠들어 있던 비전 카드. 뱀의 언어로 깨어난다.",
@@ -1486,7 +1522,9 @@
       "slot": "magic",
       "sheetIndex": 2,
       "price": 300,
-      "modifiers": {},
+      "modifiers": {
+        "magic": 3
+      },
       "tier": 3,
       "school": "dark",
       "desc": "금서에서 흘러나온 강렬한 마력. 위력은 크지만 손패에 불길한 잔상이 남는다.",
@@ -1500,7 +1538,9 @@
       "slot": "magic",
       "sheetIndex": 2,
       "price": 300,
-      "modifiers": {},
+      "modifiers": {
+        "magic": 3
+      },
       "tier": 3,
       "school": "mind",
       "desc": "금서의 저주. 적의 눈앞에 현실이 아닌 것을 보여 준다.",
@@ -1509,7 +1549,7 @@
     },
     {
       "id": "venom_flask",
-      "name": "venom flask",
+      "name": "맹독 플라스크",
       "tab": "valuable",
       "slot": "valuable",
       "sheetIndex": 3,
@@ -1519,7 +1559,7 @@
     },
     {
       "id": "weasley_swamp_firework",
-      "name": "weasley swamp firework",
+      "name": "위즐리 늪지 폭죽",
       "tab": "valuable",
       "slot": "valuable",
       "sheetIndex": 3,

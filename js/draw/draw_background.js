@@ -33,6 +33,14 @@
     color:'rgba(120,200,255,0.9)',
     setKey(key){ curKey = key || 'black'; imageFor(curKey); },
     get key(){ return curKey; },
+    /* 지금 배경이 화면에 그릴 수 있을 만큼 로드되었는가 (단색·파일 없음은 즉시 true) */
+    isLoaded(key){
+      const k = (key == null) ? curKey : key;
+      if(k === 'black' || k === 'white') return true;
+      if(!resolveFile(k)) return true;
+      const im = imageFor(k);
+      return !!(im && im.complete && im.naturalWidth);
+    },
 
     draw(ctx){
       // 단색 배경 처리

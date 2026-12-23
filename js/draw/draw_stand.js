@@ -133,6 +133,9 @@
   const MOOD_CODE = { neutral: 'n', calm: 'n', angry: 'a', smile: 's', sick: 'k', tired: 'k', mad: 'a' };
 
   function currentCloth() {
+    /* 이벤트 연출용 임시 복장 오버라이드 (_temp_cloth) — set_idle 시 자동 해제되어 원래 옷이 유지된다 */
+    const t = D.getSystemVar('_temp_cloth');
+    if(t) return String(t);
     const c = D.getSystemVar('_cloth');
     return c ? String(c) : 'default';
   }

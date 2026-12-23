@@ -199,6 +199,9 @@
       {"cmd": "set_system_var", "var": "_fatigue", "val": "_fatigue - 50"},
       {"cmd": "set_system_var", "var": "_stress", "val": "_stress - 20"},
       {"cmd": "set_system_var", "var": "_affection", "val": "_affection + 5"},
+      {"cmd": "run", "trigger_id": "sys_force_rest_terms"},
+      {"cmd": "set_var", "var": "rest_toast_text", "val": "'과로로 쓰러진 아가씨를 위해 남은 일정이 기숙사 휴식으로 바뀌었어요.'"},
+      {"cmd": "toast", "text": "rest_toast_text", "duration": 3},
       {"cmd": "close_modal_slide"},
       {"cmd": "hide_dialog"},
       {"cmd": "run", "trigger_id": "set_idle"}
@@ -748,7 +751,7 @@
     "id": "fatigue_hospitalization",
     "action": [
       {"cmd": "hide_control"},
-      {"cmd": "set_background", "background": "classroom"},
+      {"cmd": "set_background", "background": "infirmary"},
       {"cmd": "set_system_var", "var": "_mood", "val": "'neutral'"},
       {"cmd": "show_stand"},
       {"cmd": "show_hub"},
@@ -760,8 +763,14 @@
       {"cmd": "set_dialog", "name": "카리나 말포이", "mug": "karina_default", "text": "콜록… 미안해, 포터… 내가 약한 모습 보이기 싫어서 괜찮은 척하다가 일정 다 망쳤네…"},
       {"cmd": "wait_for_dialog_touch"},
       {"cmd": "set_system_var", "var": "_coin", "val": "_coin - 200"},
+      {"cmd": "set_var", "var": "hosp_fee_text", "val": "'치료비로 200 G를 냈어요. 남은 소지금은 ' + _coin + ' G예요… 다음 열흘은 병동에서 안정을 취해야 해요.'"},
+      {"cmd": "set_dialog", "name": "도비", "mug": "dobby_01", "text": "hosp_fee_text"},
+      {"cmd": "wait_for_dialog_touch"},
       {"cmd": "set_system_var", "var": "_fatigue", "val": 0},
       {"cmd": "set_var", "var": "hospital_admission_two_turns", "val": 1},
+      {"cmd": "run", "trigger_id": "sys_force_rest_terms"},
+      {"cmd": "set_var", "var": "hosp_toast_text", "val": "'병동 입원 · 치료비 -200 G (현재 소지금 ' + _coin + ' G) · 다음 열흘은 기숙사 휴식입니다.'"},
+      {"cmd": "toast", "text": "hosp_toast_text", "duration": 3},
       {"cmd": "close_modal_slide"},
       {"cmd": "hide_dialog"},
       {"cmd": "run", "trigger_id": "set_idle"}
@@ -807,7 +816,7 @@
     "action": [
       {"cmd": "hide_control"},
       {"cmd": "set_background", "background": "school_front"},
-      {"cmd": "set_system_var", "var": "_cloth", "val": "'uniform'"},
+      {"cmd": "set_system_var", "var": "_temp_cloth", "val": "'uniform'"},
       {"cmd": "set_system_var", "var": "_mood", "val": "'smile'"},
       {"cmd": "show_stand"},
       {"cmd": "show_hub"},
@@ -831,7 +840,7 @@
     "action": [
       {"cmd": "hide_control"},
       {"cmd": "set_background", "background": "school_front"},
-      {"cmd": "set_system_var", "var": "_cloth", "val": "'uniform'"},
+      {"cmd": "set_system_var", "var": "_temp_cloth", "val": "'uniform'"},
       {"cmd": "set_system_var", "var": "_mood", "val": "'smile'"},
       {"cmd": "show_stand"},
       {"cmd": "show_hub"},

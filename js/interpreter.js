@@ -44,7 +44,7 @@
     adv_west_altar_add_smart: 1,
   };
   /* 달력 루프(sys_check_calendar_events) 본체가 직접 부르는 set_idle 은 서브 호출 깊이에서도 진짜 idle 복귀다. */
-  const IDLE_REAL_CALLERS = { sys_check_calendar_events: 1 };
+  const IDLE_REAL_CALLERS = { sys_check_calendar_events: 1, sys_month_end_events: 1, sys_month_end_events_go: 1 };
   const COSMETIC_CMDS = { all_fade_in:1, all_fade_out:1, bg_fade_in:1, bg_fade_out:1, fg_fade_in:1, fg_fade_out:1 };
 
   // 상위 프레임 중 아직 실행할(의미 있는) 액션이 남아 있는가 — 페이드 인/아웃 같은 마무리 연출은 무시.
@@ -341,7 +341,13 @@
     close_modal_inventory(){ L.closeModalKind('inventory'); },
     open_modal_shop(){ L.showModal('shop'); global.ModalShop.open(); },
     close_modal_shop(){ L.closeModalKind('shop'); },
-    open_modal_slide(){ L.showModal('slideshow'); if(global.SkipButton) global.SkipButton.show(); },
+    open_modal_slide(){
+      /* 전용 일러스트가 없는(맵에서 제거된) 키는 슬라이드 모달을 열지 않고 라이브 연출(배경+스탠딩)로 진행한다 */
+      const map = D.masters.slideshows && D.masters.slideshows.map;
+      const sheet = global.DrawSlideshow && global.DrawSlideshow.sheet;
+      if(map && (!sheet || !map[sheet])) return;
+      L.showModal('slideshow'); if(global.SkipButton) global.SkipButton.show();
+    },
     close_modal_slide(){ L.closeModalKind('slideshow'); if(global.SkipButton) global.SkipButton.hide(); },
     open_modal_schedule(){ L.showModal('schedule'); },
     close_modal_schedule(){ L.closeModalKind('schedule'); },
@@ -410,7 +416,16 @@
       global.DrawBackground.setKey(strResolve(act, ['background','key']));
     },
     set_slide(act){
-      global.DrawSlideshow.setSheet(strResolve(act, ['slide','key']));
+      const key = strResolve(act, ['slide','key']);
+      const map = D.masters.slideshows && D.masters.slideshows.map;
+      if(key && map && !map[key]){
+        /* 전용 일러스트가 없는 키: 엉뚱한 중복 그림이 뜨지 않게 장면을 비우고 열려 있던 슬라이드 모달은 닫는다 */
+        global.DrawSlideshow.setSheet(null);
+        if(L.modalKind === 'slideshow') L.closeModalKind('slideshow');
+        if(global.SkipButton) global.SkipButton.hide();
+        return;
+      }
+      global.DrawSlideshow.setSheet(key);
     },
     set_title_card(act){
       showTitleCard(strResolve(act, ['title','msg','key']));
@@ -588,11 +603,35 @@
 
   // ── 페이드 필터 트윈 ──
   const FADE_DUR = 600;
+  const FADE_IMG_WAIT_MAX = 500;   // 페이드인 전 배경·슬라이드 이미지 로드 대기 상한(ms)
   let fadeJob = null;
+  let fadeWait = null;
+  function fadeAssetsReady(){
+    const BG = global.DrawBackground;
+    if(BG && typeof BG.isLoaded === 'function' && !BG.isLoaded()) return false;
+    const SS = global.DrawSlideshow;
+    if(SS && typeof SS.isReady === 'function' && !SS.isReady()) return false;
+    return true;
+  }
   function fadeFilter(which, from, to, color){
     const c = L.resolveColor(color);
     L.setFilter(which, from, c);
+    /* 페이드인(투명도 0으로): 배경·슬라이드 이미지가 아직 로드 전이면 최대 500ms 기다렸다 시작해
+     * 첫 진입 암전/팝인을 완화한다. (페이드아웃은 기다리지 않음) */
+    if(to === 0 && !fadeAssetsReady()){
+      fadeWait = { which, from, to, color: c, start: performance.now() };
+      waiting = { kind:'fade_img' };
+      return;
+    }
     fadeJob = { which, from, to, start: performance.now(), dur: FADE_DUR, color: c };
+    waiting = { kind:'fade' };
+  }
+  function tickFadeWait(now){
+    if(!fadeWait) return;
+    if(!(waiting && waiting.kind === 'fade_img')){ fadeWait = null; return; }
+    if(!fadeAssetsReady() && (now - fadeWait.start) < FADE_IMG_WAIT_MAX) return;
+    const w = fadeWait; fadeWait = null;
+    fadeJob = { which: w.which, from: w.from, to: w.to, start: now, dur: FADE_DUR, color: w.color };
     waiting = { kind:'fade' };
   }
   function tickFade(now){
@@ -654,6 +693,7 @@
     tickTime(now);
     autoResolveChoice();
     pollAnimations();
+    tickFadeWait(now);
     tickFade(now);
     tickCard(now);
   }

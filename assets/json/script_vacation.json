@@ -111,7 +111,7 @@
   {
     "id": "adv_forest",
     "action": [
-      {"cmd": "set_background", "background": "victory"},
+      {"cmd": "set_background", "background": "forest"},
       {"cmd": "set_slide", "slide": "adv_forest_slide"},
       {"cmd": "open_modal_slide"},
       {"cmd": "show_dialog"},
@@ -192,7 +192,6 @@
   {
     "id": "vac_rest_days",
     "action": [
-      {"cmd": "hide_dialog"},
       {"cmd": "set_var", "var": "vac_days", "val": "[1, 2, 3]"},
       {"cmd": "set_var", "var": "term_succ_count", "val": 5},
       {"cmd": "run_foreach", "var": "d_idx", "list": "vac_days", "trigger_id": "vac_rest_day"},

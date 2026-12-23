@@ -224,6 +224,30 @@
     sliceV(ctx, cur, curX, thumbY, curW, thumbH, CUR_CAP_SRC, s);
   }
 
+  /* 상품 선택 시 가격·효과·착용 나이 제한을 한 줄로 요약 — 대사 끝에 자동 부착된다 (_shop_selected_spec) */
+  const STAT_KO = {
+    magic:'마법', intellect:'지능', int:'지능', stamina:'체력', sta:'체력',
+    charisma:'카리스마', cha:'카리스마', charm:'매력', chm:'매력', morality:'도덕성', mor:'도덕성',
+    stress:'스트레스', fatigue:'피로도', affection:'호감도', madness:'광기',
+  };
+  function itemSpecText(itemId, price, mode){
+    const it = D.itemById(itemId);
+    const parts = [];
+    parts.push((mode === 'sell' ? '판매가 ' : '가격 ') + price + ' G');
+    const mods = (it && it.modifiers) || {};
+    const eff = Object.keys(mods).filter(k => Number(mods[k]))
+      .map(k => (STAT_KO[k] || k) + ' ' + (Number(mods[k]) > 0 ? '+' : '') + Number(mods[k]));
+    if(eff.length) parts.push('효과: ' + eff.join(', '));
+    else if(it && it.desc) parts.push(String(it.desc));
+    const g = it && it.ageGate;
+    if(g){
+      if(g.max != null && g.min != null) parts.push(g.min + '~' + g.max + '세만 착용');
+      else if(g.max != null) parts.push(g.max + '세 이하만 착용');
+      else if(g.min != null) parts.push(g.min + '세 이상 착용');
+    }
+    return '[' + parts.join(' · ') + ']';
+  }
+
   global.ModalShop = {
     color:'rgba(193,160,90,0.9)',
     open(){ tab = 'buy'; selected = null; scrollY = 0; },
@@ -325,6 +349,7 @@
       D.setSystemVar('_shop_mode', tab);
       D.setSystemVar('_shop_selected_item', e.itemId);
       D.setSystemVar('_shop_selected_price', e.price);
+      D.setSystemVar('_shop_selected_spec', itemSpecText(e.itemId, e.price, tab));
       if(D.trigger('sys_shop_on_item_click')){
         global.GAME_INTERP.chooseButton('sys_shop_on_item_click');
       }

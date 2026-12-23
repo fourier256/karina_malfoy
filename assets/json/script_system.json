@@ -48,7 +48,8 @@
       {"cmd": "set_system_var", "var": "_potion_age", "val": "''"},
       {"cmd": "set_system_var", "var": "_potion_mood", "val": "''"},
       {"cmd": "set_system_var", "var": "_potion_month", "val": 0},
-      {"cmd": "set_system_var", "var": "_inv_selected_item", "val": "''"}
+      {"cmd": "set_system_var", "var": "_inv_selected_item", "val": "''"},
+      {"cmd": "set_system_var", "var": "_temp_cloth", "val": "''"}
     ]
   },
   {
@@ -83,7 +84,6 @@
     "id": "sys_inc_day_raw",
     "action": [
       {"cmd": "set_var", "var": "mq_last_month", "val": "_month"},
-      {"cmd": "run_if", "condition": "_fatigue >= 60", "trigger_id_true": "sys_enter_rest_mode"},
       {"cmd": "set_system_var", "var": "_day", "val": "_day + 1"},
       {"cmd": "run", "trigger_id": "sys_day_tick_effects"},
       {"cmd": "set_var", "var": "mq_month_changed", "val": "0"},
@@ -101,6 +101,7 @@
       {"cmd": "hide_text_crawl"},
       {"cmd": "hide_dialog"},
       {"cmd": "set_system_var", "var": "_mood", "val": "'auto'"},
+      {"cmd": "set_system_var", "var": "_temp_cloth", "val": "''"},
       {"cmd": "set_background", "background": "dorm"},
       {"cmd": "show_stand"},
       {"cmd": "show_hub"},
@@ -612,6 +613,7 @@
       {"cmd": "set_var", "var": "shop_line", "val": "'음, 마감 상태가 꽤 쓸 만해 보이네. 가격표를 보니 신중히 결정해야겠어. 포터, 이 물건을 살까?'"},
       {"cmd": "set_var", "var": "shop_mug", "val": "'karina_neutral'"},
       {"cmd": "run", "trigger_id": "sys_shop_line_buy"},
+      {"cmd": "set_var", "var": "shop_line", "val": "shop_line + '\\n' + _shop_selected_spec"},
       {"cmd": "set_dialog", "name": "카리나 말포이", "mug": "shop_mug", "text": "shop_line"},
       {"cmd": "set_var", "var": "btn_idx", "val": 0},
       {"cmd": "set_var", "var": "btn_text", "val": "'응'"},
@@ -661,6 +663,7 @@
       {"cmd": "set_var", "var": "shop_line", "val": "'가방에 보관해 둔 귀중품이네. 상점 주인이 제시한 값에 처분할까?'"},
       {"cmd": "set_var", "var": "shop_mug", "val": "'karina_neutral'"},
       {"cmd": "run", "trigger_id": "sys_shop_line_sell"},
+      {"cmd": "set_var", "var": "shop_line", "val": "shop_line + '\\n' + _shop_selected_spec"},
       {"cmd": "set_dialog", "name": "카리나 말포이", "mug": "shop_mug", "text": "shop_line"},
       {"cmd": "set_var", "var": "btn_idx", "val": 0},
       {"cmd": "set_var", "var": "btn_text", "val": "'응'"},
@@ -2096,7 +2099,6 @@
       {"cmd": "hide_stand"},
       {"cmd": "hide_control"},
       {"cmd": "set_background", "background": "black"},
-      {"cmd": "set_title_card", "title": "term_1_end"},
       {"cmd": "all_fade_in", "color": "black"},
       {"cmd": "run", "trigger_id": "sys_term_settlement"},
       {"cmd": "run", "trigger_id": "sys_post_term_sub_events"},
@@ -2116,7 +2118,6 @@
       {"cmd": "hide_stand"},
       {"cmd": "hide_control"},
       {"cmd": "set_background", "background": "black"},
-      {"cmd": "set_title_card", "title": "term_2_end"},
       {"cmd": "all_fade_in", "color": "black"},
       {"cmd": "run", "trigger_id": "sys_term_settlement"},
       {"cmd": "run", "trigger_id": "sys_post_term_sub_events"},
@@ -2136,11 +2137,11 @@
       {"cmd": "hide_stand"},
       {"cmd": "hide_control"},
       {"cmd": "set_background", "background": "black"},
-      {"cmd": "set_title_card", "title": "term_3_end"},
       {"cmd": "all_fade_in", "color": "black"},
       {"cmd": "run", "trigger_id": "sys_term_settlement"},
       {"cmd": "run", "trigger_id": "sys_post_term_sub_events"},
       {"cmd": "hide_dialog"},
+      {"cmd": "run", "trigger_id": "sys_month_end_events"},
       {"cmd": "all_fade_out", "color": "black"},
       {"cmd": "set_title_card", "title": "next_month"},
       {"cmd": "run", "trigger_id": "sys_advance_calendar"},
@@ -2287,6 +2288,13 @@
   {
     "id": "sys_exec_adv_forest",
     "action": [
+      {"cmd": "set_background", "background": "forest"},
+      {"cmd": "show_hub"},
+      {"cmd": "all_fade_in", "color": "black"},
+      {"cmd": "show_dialog"},
+      {"cmd": "set_dialog", "name": "카리나 말포이", "mug": "karina_neutral", "text": "금지된 숲 외곽부터 정찰해 보자. 열흘 동안 숲을 샅샅이 살필 테니까 내 뒤에서 잘 따라와, 포터!"},
+      {"cmd": "wait_for_dialog_touch"},
+      {"cmd": "hide_dialog"},
       {"cmd": "run", "trigger_id": "adv_pass_10days_fast"},
       {"cmd": "set_var", "var": "eval_duel", "val": "eval_duel + 6"},
       {"cmd": "open_adv_region", "region": "east"}
@@ -2302,6 +2310,13 @@
   {
     "id": "sys_exec_adv_south",
     "action": [
+      {"cmd": "set_background", "background": "forest_south"},
+      {"cmd": "show_hub"},
+      {"cmd": "all_fade_in", "color": "black"},
+      {"cmd": "show_dialog"},
+      {"cmd": "set_dialog", "name": "카리나 말포이", "mug": "karina_neutral", "text": "남부 달빛 초원 방향 숲길로 출발이야. 달이 뜨면 마법 약초가 피어난다던데… 기대되는걸, 포터!"},
+      {"cmd": "wait_for_dialog_touch"},
+      {"cmd": "hide_dialog"},
       {"cmd": "run", "trigger_id": "adv_pass_10days_fast"},
       {"cmd": "open_adv_region", "region": "south"}
     ]
@@ -2309,6 +2324,13 @@
   {
     "id": "sys_exec_adv_east",
     "action": [
+      {"cmd": "set_background", "background": "forest_east"},
+      {"cmd": "show_hub"},
+      {"cmd": "all_fade_in", "color": "black"},
+      {"cmd": "show_dialog"},
+      {"cmd": "set_dialog", "name": "카리나 말포이", "mug": "karina_neutral", "text": "동부 금지된 숲으로 간다. 유니콘에 켄타우로스라… 흥, 내가 겁먹을 줄 알아? 잘 따라와, 포터!"},
+      {"cmd": "wait_for_dialog_touch"},
+      {"cmd": "hide_dialog"},
       {"cmd": "run", "trigger_id": "adv_pass_10days_fast"},
       {"cmd": "open_adv_region", "region": "east"}
     ]
@@ -2316,6 +2338,13 @@
   {
     "id": "sys_exec_adv_north",
     "action": [
+      {"cmd": "set_background", "background": "ruins_north"},
+      {"cmd": "show_hub"},
+      {"cmd": "all_fade_in", "color": "black"},
+      {"cmd": "show_dialog"},
+      {"cmd": "set_dialog", "name": "카리나 말포이", "mug": "karina_neutral", "text": "북부 고대 성소 쪽 폐허로 출발하지. 고대 도서관이 있다는 소문이야… 지식은 내 편이니까 두고 봐."},
+      {"cmd": "wait_for_dialog_touch"},
+      {"cmd": "hide_dialog"},
       {"cmd": "run", "trigger_id": "adv_pass_10days_fast"},
       {"cmd": "open_adv_region", "region": "north"}
     ]
@@ -2323,6 +2352,13 @@
   {
     "id": "sys_exec_adv_west",
     "action": [
+      {"cmd": "set_background", "background": "dungeon_west"},
+      {"cmd": "show_hub"},
+      {"cmd": "all_fade_in", "color": "black"},
+      {"cmd": "show_dialog"},
+      {"cmd": "set_dialog", "name": "카리나 말포이", "mug": "karina_neutral", "text": "서부 심연의 폐허라… 봉인된 망령과 바실리스크 둥지가 있는 곳이지. 포터, 지팡이 꽉 쥐고 있어!"},
+      {"cmd": "wait_for_dialog_touch"},
+      {"cmd": "hide_dialog"},
       {"cmd": "run", "trigger_id": "adv_pass_10days_fast"},
       {"cmd": "open_adv_region", "region": "west"}
     ]
@@ -2336,7 +2372,8 @@
       {"cmd": "run", "trigger_id": "sys_settle_brief_gold"},
       {"cmd": "wait_for_dialog_touch"},
       {"cmd": "run", "trigger_id": "sys_settle_brief_stats"},
-      {"cmd": "wait_for_dialog_touch"}
+      {"cmd": "wait_for_dialog_touch"},
+      {"cmd": "run_if", "condition": "_fatigue >= 60 && _fatigue < 85", "trigger_id_true": "sys_settle_warn_fatigue"}
     ]
   },
   {
@@ -2360,7 +2397,7 @@
   {
     "id": "sys_post_term_sub_events",
     "action": [
-      {"cmd": "run_if", "condition": "_fatigue >= 95", "trigger_id_true": "fatigue_hospitalization", "trigger_id_false": "sys_post_term_check_promo"}
+      {"cmd": "run_if", "condition": "_fatigue >= 95", "trigger_id_true": "fatigue_hospitalization", "trigger_id_false": "sys_post_term_check_rest"}
     ]
   },
   {
@@ -2408,13 +2445,7 @@
       {"cmd": "all_fade_in", "color": "black"},
       {"cmd": "run_if", "condition": "_month == 9", "trigger_id_true": "semester_start"},
       {"cmd": "run_if", "condition": "_month == 6 || _month == 7", "trigger_id_true": "birthday_main"},
-      {"cmd": "run_if", "condition": "_month == 5 && (_grade == 5 || _grade == 7)", "trigger_id_true": "national_exam_start"},
-      {"cmd": "run_if", "condition": "_month == 12 && _grade >= 4 && fired_yule_ball_year != _year", "trigger_id_true": "sys_run_yule_ball_sequence"},
       {"cmd": "run", "trigger_id": "sys_check_special_milestones"},
-      {"cmd": "run_if", "condition": "_month == 10", "trigger_id_true": "dual_prepare_entry"},
-      {"cmd": "run_if", "condition": "_month == 11", "trigger_id_true": "quididch_r1"},
-      {"cmd": "run_if", "condition": "_month == 2 && fired_quididch_r1 == 1", "trigger_id_true": "quididch_r2"},
-      {"cmd": "run_if", "condition": "_month == 6 && fired_quididch_r2 == 1", "trigger_id_true": "quididch_r3"},
       {"cmd": "run_if", "condition": "_month == 7", "trigger_id_true": "vacation_order"},
       {"cmd": "run", "trigger_id": "set_idle"}
     ]
@@ -3160,7 +3191,7 @@
       {"cmd": "show_stand"},
       {"cmd": "show_hub"},
       {"cmd": "show_dialog"},
-      {"cmd": "set_dialog", "name": "결투 클럽 진행요원", "mug": "karina_neutral", "text": "(결투 클럽 무대 뒤, 진행요원이 명단을 톡톡 친다.) 규정은 간단하네. 16강부터 시작해 한 번이라도 지면 끝. 이길 때마다 상품을 하나 고르고, 바로 다음 상대가 올라오지. …준비됐나, 말포이 양?"},
+      {"cmd": "set_dialog", "name": "결투 클럽 진행요원", "mug": "official_01", "text": "(결투 클럽 무대 뒤, 진행요원이 명단을 톡톡 친다.) 규정은 간단하네. 16강부터 시작해 한 번이라도 지면 끝. 이길 때마다 상품을 하나 고르고, 바로 다음 상대가 올라오지. …준비됐나, 말포이 양?"},
       {"cmd": "wait_for_dialog_touch"},
       {"cmd": "add_dialog_button", "text": "16강 시작", "trigger_id": "duel_club_start_round"},
       {"cmd": "add_dialog_button", "text": "나가겠다", "trigger_id": "duel_club_quit"},
@@ -3199,7 +3230,7 @@
       {"cmd": "show_stand"},
       {"cmd": "show_hub"},
       {"cmd": "show_dialog"},
-      {"cmd": "set_dialog", "name": "결투 클럽 진행요원", "mug": "karina_neutral", "text": "【16강】 웨일스 출신 4학년, 루시안 워렌. …가벼워 보이지만 방심은 금물이야. 시작하지."},
+      {"cmd": "set_dialog", "name": "결투 클럽 진행요원", "mug": "official_01", "text": "【16강】 웨일스 출신 4학년, 루시안 워렌. …가벼워 보이지만 방심은 금물이야. 시작하지."},
       {"cmd": "wait_for_dialog_touch"},
       {"cmd": "add_dialog_button", "text": "전장으로", "trigger_id": "duel_club_fight"},
       {"cmd": "wait_for_dialog_choice"}
@@ -3212,7 +3243,7 @@
       {"cmd": "show_stand"},
       {"cmd": "show_hub"},
       {"cmd": "show_dialog"},
-      {"cmd": "set_dialog", "name": "결투 클럽 진행요원", "mug": "karina_neutral", "text": "【8강】 슬리데린 6학년, 도리스 카로우. 어둠의 마법을 제법 쓴다는 소문이야. 긴장돼?"},
+      {"cmd": "set_dialog", "name": "결투 클럽 진행요원", "mug": "official_01", "text": "【8강】 슬리데린 6학년, 도리스 카로우. 어둠의 마법을 제법 쓴다는 소문이야. 긴장돼?"},
       {"cmd": "wait_for_dialog_touch"},
       {"cmd": "add_dialog_button", "text": "전장으로", "trigger_id": "duel_club_fight"},
       {"cmd": "wait_for_dialog_choice"}
@@ -3225,7 +3256,7 @@
       {"cmd": "show_stand"},
       {"cmd": "show_hub"},
       {"cmd": "show_dialog"},
-      {"cmd": "set_dialog", "name": "결투 클럽 진행요원", "mug": "karina_neutral", "text": "【4강】 오러 훈련생 출신, 알렉스 로우. 관중석이 꽉 찼어. 여기서 이기면 결승이야."},
+      {"cmd": "set_dialog", "name": "결투 클럽 진행요원", "mug": "official_01", "text": "【4강】 오러 훈련생 출신, 알렉스 로우. 관중석이 꽉 찼어. 여기서 이기면 결승이야."},
       {"cmd": "wait_for_dialog_touch"},
       {"cmd": "add_dialog_button", "text": "전장으로", "trigger_id": "duel_club_fight"},
       {"cmd": "wait_for_dialog_choice"}
@@ -3238,7 +3269,7 @@
       {"cmd": "show_stand"},
       {"cmd": "show_hub"},
       {"cmd": "show_dialog"},
-      {"cmd": "set_dialog", "name": "결투 클럽 진행요원", "mug": "karina_neutral", "text": "【결승】 작년 우승자, 세드릭 디고리. …포터, 이건 진짜 실력으로 붙는 거야. 도망치면 끝이야."},
+      {"cmd": "set_dialog", "name": "결투 클럽 진행요원", "mug": "official_01", "text": "【결승】 작년 우승자, 세드릭 디고리. …포터, 이건 진짜 실력으로 붙는 거야. 도망치면 끝이야."},
       {"cmd": "wait_for_dialog_touch"},
       {"cmd": "add_dialog_button", "text": "전장으로", "trigger_id": "duel_club_fight"},
       {"cmd": "wait_for_dialog_choice"}
@@ -3263,7 +3294,7 @@
       {"cmd": "show_stand"},
       {"cmd": "show_hub"},
       {"cmd": "show_dialog"},
-      {"cmd": "set_dialog", "name": "결투 클럽 진행요원", "mug": "karina_neutral", "text": "(상대의 지팡이가 튕겨 나가 바닥을 굴렀다.) 승리다! 숨을 고르게, 말포이 양. 상품을 하나 고를 수 있네."},
+      {"cmd": "set_dialog", "name": "결투 클럽 진행요원", "mug": "official_01", "text": "(상대의 지팡이가 튕겨 나가 바닥을 굴렀다.) 승리다! 숨을 고르게, 말포이 양. 상품을 하나 고를 수 있네."},
       {"cmd": "wait_for_dialog_touch"},
       {"cmd": "add_dialog_button", "text": "지식 — 지능 +3, 마법 +3", "trigger_id": "duel_club_pick_int"},
       {"cmd": "add_dialog_button", "text": "유물 — 행운의 물방울", "trigger_id": "duel_club_pick_relic"},
@@ -3308,7 +3339,7 @@
       {"cmd": "set_system_var", "var": "_chm", "val": "_chm + 10"},
       {"cmd": "set_system_var", "var": "_stress", "val": "_stress - 10"},
       {"cmd": "show_dialog"},
-      {"cmd": "set_dialog", "name": "결투 클럽 진행요원", "mug": "karina_smile", "text": "(관중석이 일제히 일어난다.) 결투 클럽 우승은 카리나 말포이! …대단하군. 자, 상은 따로 챙겨두지."},
+      {"cmd": "set_dialog", "name": "결투 클럽 진행요원", "mug": "official_01", "text": "(관중석이 일제히 일어난다.) 결투 클럽 우승은 카리나 말포이! …대단하군. 자, 상은 따로 챙겨두지."},
       {"cmd": "wait_for_dialog_touch"},
       {"cmd": "run_if", "condition": "claimed_champions_strike != 1", "trigger_id_true": "sys_grant_champions_strike"},
       {"cmd": "set_var", "var": "dual_cup_wins", "val": "dual_cup_wins + 1"},
@@ -3320,7 +3351,7 @@
     "action": [
       {"cmd": "set_system_var", "var": "_tourney_active", "val": 0},
       {"cmd": "show_dialog"},
-      {"cmd": "set_dialog", "name": "결투 클럽 진행요원", "mug": "karina_neutral", "text": "(지팡이가 손에서 미끄러졌다.) …아쉽군. 탈락일세. 다음 주기에 다시 도전하게."},
+      {"cmd": "set_dialog", "name": "결투 클럽 진행요원", "mug": "official_01", "text": "(지팡이가 손에서 미끄러졌다.) …아쉽군. 탈락일세. 다음 주기에 다시 도전하게."},
       {"cmd": "wait_for_dialog_touch"},
       {"cmd": "run", "trigger_id": "set_idle"}
     ]
@@ -4430,6 +4461,40 @@
     "id": "sys_feb_overflow_tick",
     "action": [
       {"cmd": "run_if", "condition": "term_day_ticks < 9", "trigger_id_true": "sys_day_tick_effects"}
+    ]
+  },
+  {
+    "id": "sys_month_end_events",
+    "action": [
+      {"cmd": "run_if", "condition": "(_month == 12 && _grade >= 4 && fired_yule_ball_year != _year) || _month == 10 || _month == 11 || (_month == 2 && fired_quididch_r1 == 1) || (_month == 6 && fired_quididch_r2 == 1) || (_month == 5 && (_grade == 5 || _grade == 7))", "trigger_id_true": "sys_month_end_events_go"}
+    ]
+  },
+  {
+    "id": "sys_month_end_events_go",
+    "action": [
+      {"cmd": "run", "trigger_id": "set_idle"},
+      {"cmd": "all_fade_in", "color": "black"},
+      {"cmd": "run_if", "condition": "_month == 12 && _grade >= 4 && fired_yule_ball_year != _year", "trigger_id_true": "sys_run_yule_ball_sequence"},
+      {"cmd": "run_if", "condition": "_month == 10", "trigger_id_true": "dual_prepare_entry"},
+      {"cmd": "run_if", "condition": "_month == 11", "trigger_id_true": "quididch_r1"},
+      {"cmd": "run_if", "condition": "_month == 2 && fired_quididch_r1 == 1", "trigger_id_true": "quididch_r2"},
+      {"cmd": "run_if", "condition": "_month == 6 && fired_quididch_r2 == 1", "trigger_id_true": "quididch_r3"},
+      {"cmd": "run_if", "condition": "_month == 5 && (_grade == 5 || _grade == 7)", "trigger_id_true": "national_exam_start"},
+      {"cmd": "run", "trigger_id": "set_idle"}
+    ]
+  },
+  {
+    "id": "sys_settle_warn_fatigue",
+    "action": [
+      {"cmd": "set_var", "var": "fatigue_warn_text", "val": "'아가씨 눈 밑이 퀭해요! 이대로 더 무리하면 쓰러져서 병동에 실려 갈 거예요! (현재 피로도 ' + _fatigue + ')'"},
+      {"cmd": "set_dialog", "name": "도비", "mug": "dobby_01", "text": "fatigue_warn_text"},
+      {"cmd": "wait_for_dialog_touch"}
+    ]
+  },
+  {
+    "id": "sys_post_term_check_rest",
+    "action": [
+      {"cmd": "run_if", "condition": "_fatigue >= 85 && _term < 3", "trigger_id_true": "harry_forced_rest_care", "trigger_id_false": "sys_post_term_check_promo"}
     ]
   }
 ]

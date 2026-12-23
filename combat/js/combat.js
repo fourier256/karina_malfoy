@@ -438,11 +438,16 @@
       const sa = String(a), sb = String(b);
       if (E.isBlockTile(sa) || E.isBlockTile(sb)) return null;         /* X·O 는 합성되지 않음 */
       if (sa.indexOf('!') >= 0 || sb.indexOf('!') >= 0) return null;   /* 인피니툼끼리는 더 합쳐지지 않음 */
-      /* 3·4티어 주문 2장 -> 인피니툼 (같은 심볼) */
+      /* 3·4티어 주문 2장 -> 인피니툼 (같은 심볼).
+       * 인피니툼은 일반 주문을 얻을 때 자동 등록되지 않으므로, 코덱스 대신
+       * 원본 주문(sa)의 인피니툼 카드(copy.i + '_inf')가 전체 카드 목록에 존재하는지로 판정한다. */
       const tb2 = E.tierOf(sa);
       if (sa === sb && (tb2 === 3 || tb2 === 4)) {
         const inf = sa + '!';
-        return this.codex[inf] ? inf : null;
+        if (this.codex[inf]) return inf;
+        const baseSk = this.codex[sa];
+        const ib = (baseSk && baseSk.i) ? E.findSkill(baseSk.i + '_inf') : null;
+        return ib ? inf : null;
       }
       const comb = E.fuseKey(a, b);
       if (!comb || comb.length < 2 || comb.length > 4) return null;
@@ -500,6 +505,13 @@
                 if (raw && raw.length <= 4 && !this.codex[raw]) this.lastBlocked.push(raw);
               }
               if (comb) {
+                /* 3·4티어 2장 합성으로 태어난 인피니툼은 이 순간 코덱스에 등재한다
+                 * (자동 등록하지 않으므로, 실제로 합성해 내야 발동 스킬 데이터가 생긴다) */
+                if (comb.indexOf('!') >= 0 && !this.codex[comb]) {
+                  const baseSk = this.codex[cur.k];
+                  const ib = baseSk && E.findSkill(baseSk.i + '_inf');
+                  if (ib) this.codex[comb] = Object.assign({}, ib, { e: (ib.e || []).map(x => Object.assign({}, x)), up: false });
+                }
                 /* 합성 시 구성 원소 카드들을 타일 내부에 합쳐 보존 (사용더미로 보내지 않음) */
                 out.push({
                   k: comb,

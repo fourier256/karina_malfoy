@@ -218,17 +218,9 @@
     const copy = Object.assign({}, base, { e: cloneEffects(base.e), up: false });
     const replaced = RUN.codex[copy.s];
     RUN.codex[copy.s] = copy;
-    /* 3·4티어 주문을 얻으면 그 인피니툼 주문도 코덱스에 열린다 (2장 합성용) */
-    let inf = null;
-    const tb = E.tierOf(copy.s);
-    if (tb === 3 || tb === 4) {
-      const ib = E.findSkill(copy.i + '_inf');
-      if (ib) {
-        inf = Object.assign({}, ib, { e: cloneEffects(ib.e), up: false });
-        RUN.codex[inf.s] = inf;
-      }
-    }
-    return { sk: copy, replaced: replaced ? replaced.n : null, inf: inf };
+    /* 3·4티어 주문을 얻어도 인피니툼(_inf)은 자동 등록하지 않는다.
+     * 인피니툼은 같은 심볼 3·4티어 2장을 실제로 합성해야 얻어진다 (combat.js canMerge/slide). */
+    return { sk: copy, replaced: replaced ? replaced.n : null, inf: null };
   };
 
   E.upgradeCodexSkill = function (sym) {

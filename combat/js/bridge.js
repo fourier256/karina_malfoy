@@ -147,13 +147,9 @@
     const copy = cloneSk(base);
     const replaced = codex[copy.s];
     codex[copy.s] = copy;
-    let inf = null;
-    const tb = ENG.tierOf(copy.s);
-    if (tb === 3 || tb === 4) {
-      const ib = allSkills().find(s => s && s.i === (copy.i + '_inf'));
-      if (ib) { inf = cloneSk(ib); codex[inf.s] = inf; }
-    }
-    return { sk: copy, replaced: replaced ? replaced.n : null, inf: inf };
+    /* 3·4티어 주문을 얻어도 인피니툼(_inf)은 자동 등록하지 않는다.
+     * 인피니툼은 같은 심볼 3·4티어 2장을 실제로 합성해야 얻어진다 (combat.js canMerge/slide). */
+    return { sk: copy, replaced: replaced ? replaced.n : null, inf: null };
   }
   function relicTierOf(id) {
     const sts = (window.STS && window.STS.relics && window.STS.relics[id]) || null;

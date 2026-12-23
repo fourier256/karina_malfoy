@@ -554,7 +554,43 @@
   {
     "id": "karina_runaway",
     "action": [
+      {"cmd": "set_var", "var": "cal_ev_fired", "val": 1},
       {"cmd": "hide_control"},
+      {"cmd": "set_background", "background": "dorm"},
+      {"cmd": "hide_stand"},
+      {"cmd": "show_hub"},
+      {"cmd": "show_dialog"},
+      {"cmd": "set_dialog", "name": "도비", "mug": "dobby_01", "text": "포터 서기님, 큰일났어요! 카리나 아가씨가 사라졌습니다!"},
+      {"cmd": "wait_for_dialog_touch"},
+      {"cmd": "set_dialog", "name": "도비", "mug": "dobby_01", "text": "요 며칠 기분이 안 좋으신 것 같더니, 찾지 말라는 쪽지 하나 남기신 채 사라져버렸어요!"},
+      {"cmd": "wait_for_dialog_touch"},
+      {"cmd": "set_dialog", "name": "도비", "mug": "dobby_01", "text": "어떡하죠?"},
+      {"cmd": "wait_for_dialog_touch"},
+      {"cmd": "add_dialog_button", "text": "찾지 않는다", "trigger_id": "karina_runaway_abandon"},
+      {"cmd": "add_dialog_button", "text": "다이건 앨리로 찾아 나선다", "trigger_id": "karina_runaway_find"},
+      {"cmd": "wait_for_dialog_choice"}
+    ]
+  },
+  {
+    "id": "karina_runaway_abandon",
+    "action": [
+      {"cmd": "hide_dialog"},
+      {"cmd": "hide_hub"},
+      {"cmd": "hide_stand"},
+      {"cmd": "all_fade_out", "color": "black"},
+      {"cmd": "set_background", "background": "black"},
+      {"cmd": "all_fade_in", "color": "black"},
+      {"cmd": "set_text_crawl", "text": "그 날 이후로 카리나를 봤다는 사람은 없다.\n\n다만, 항간에 떠도는 소문으로,\n그녀는 녹턴앨리의 부랑자가 되었다거나,\n영국을 떠나 아무도 모르는 곳으로 도망 쳤다거나 하는\n이야기만 전해진다."},
+      {"cmd": "wait_for_text_crawl_touch"},
+      {"cmd": "hide_text_crawl"},
+      {"cmd": "all_fade_out", "color": "black"},
+      {"cmd": "set_var", "var": "fired_karina_runaway", "val": 1},
+      {"cmd": "open_main_menu"}
+    ]
+  },
+  {
+    "id": "karina_runaway_find",
+    "action": [
       {"cmd": "set_background", "background": "diagon_alley"},
       {"cmd": "set_system_var", "var": "_mood", "val": "'neutral'"},
       {"cmd": "show_stand"},
@@ -571,6 +607,7 @@
       {"cmd": "set_var", "var": "eval_social", "val": "eval_social - (eval_social / 10)"},
       {"cmd": "set_var", "var": "eval_life", "val": "eval_life - (eval_life / 10)"},
       {"cmd": "set_system_var", "var": "_stress", "val": "_stress - 15"},
+      {"cmd": "set_system_var", "var": "_affection", "val": "_affection + 8"},
       {"cmd": "close_modal_slide"},
       {"cmd": "hide_dialog"},
       {"cmd": "run", "trigger_id": "set_idle"}

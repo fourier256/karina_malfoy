@@ -2410,6 +2410,7 @@
   {
     "id": "sys_check_calendar_events",
     "action": [
+      {"cmd": "set_var", "var": "cal_ev_fired", "val": 0},
       {"cmd": "run", "trigger_id": "set_idle"},
       {"cmd": "all_fade_in", "color": "black"},
       {"cmd": "show_dialog"},
@@ -2422,7 +2423,7 @@
       {"cmd": "run_if", "condition": "(_month == 6 && fired_karina_birthday_year != _year) || (_month == 7 && fired_harry_birthday_year != _year)", "trigger_id_true": "birthday_main"},
       {"cmd": "run", "trigger_id": "sys_check_special_milestones"},
       {"cmd": "run_if", "condition": "_month == 12 || _month == 1 || _month == 4", "trigger_id_true": "sys_quidditch_sub_event_dispatch"},
-      {"cmd": "run_if", "condition": "peeves_heir_unlocked != 1", "trigger_id_true": "sys_peeves_corridor_event"},
+      {"cmd": "run_if", "condition": "peeves_heir_unlocked != 1 && cal_ev_fired != 1", "trigger_id_true": "sys_peeves_corridor_event"},
       {"cmd": "run_if", "condition": "_month == 7 && fired_vacation_order_year != _year", "trigger_id_true": "vacation_order"},
       {"cmd": "run", "trigger_id": "set_idle"}
     ]

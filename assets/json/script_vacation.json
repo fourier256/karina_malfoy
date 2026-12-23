@@ -140,7 +140,9 @@
       {"cmd": "set_system_var", "var": "_fatigue", "val": "_fatigue + 18"},
       {"cmd": "set_dialog", "name": "카리나 말포이", "mug": "karina_smile", "text": "실전 마법 감각이 한층 날카로워졌어! 수확한 희귀 마법 재료들도 꽤 비싸게 팔리겠는데?"},
       {"cmd": "wait", "time": 3},
-      {"cmd": "toast", "text": "탐색 성공! 마력 +4 / 체력 +3 / 전리품 +180 G", "duration": 2.4}
+      {"cmd": "show_dialog"},
+      {"cmd": "set_dialog", "name": "도비", "mug": "dobby_01", "text": "탐색 성공! 마력 +4 / 체력 +3 / 전리품 +180 G · 피로도 +18"},
+      {"cmd": "wait_for_dialog_touch"}
     ]
   },
   {
@@ -152,7 +154,9 @@
       {"cmd": "set_system_var", "var": "_stress", "val": "_stress + 12"},
       {"cmd": "set_dialog", "name": "카리나 말포이", "mug": "karina_angry", "text": "으으… 안개가 너무 짙어서 퇴각할 수밖에 없었어. 다음번엔 철저히 준비해서 다시 올 거야!"},
       {"cmd": "wait", "time": 3},
-      {"cmd": "toast", "text": "탐색 철수… 마력 +1 / 피로·스트레스 증가", "duration": 2.2}
+      {"cmd": "show_dialog"},
+      {"cmd": "set_dialog", "name": "도비", "mug": "dobby_01", "text": "탐색 철수… 마력 +1 / 피로·스트레스 증가 · 스트레스 +12 · 피로도 +25"},
+      {"cmd": "wait_for_dialog_touch"}
     ]
   },
   {
@@ -181,7 +185,9 @@
       {"cmd": "set_system_var", "var": "_stress", "val": "_stress - 5"},
       {"cmd": "set_dialog", "name": "카리나 말포이", "mug": "karina_smile", "text": "완승이야, 포터! 상급생들까지 내 방어 주문 앞에 꼼짝 못 하는 거 봤지?"},
       {"cmd": "wait", "time": 3},
-      {"cmd": "toast", "text": "결투 우승! 품위 +4 / 마력 +3 / 상금 +220 G", "duration": 2.4}
+      {"cmd": "show_dialog"},
+      {"cmd": "set_dialog", "name": "도비", "mug": "dobby_01", "text": "결투 우승! 품위 +4 / 마력 +3 / 상금 +220 G · 스트레스 -5 · 피로도 +16"},
+      {"cmd": "wait_for_dialog_touch"}
     ]
   },
   {
@@ -193,7 +199,9 @@
       {"cmd": "set_system_var", "var": "_stress", "val": "_stress + 15"},
       {"cmd": "set_dialog", "name": "카리나 말포이", "mug": "karina_angry", "text": "분해…! 카운터 타이밍이 한 끗 늦었어. 포터, 상대 주문 패턴 전부 기록해 뒀지?!"},
       {"cmd": "wait", "time": 3},
-      {"cmd": "toast", "text": "결투 패배… 마력 +1 / 피로·스트레스 증가", "duration": 2.2}
+      {"cmd": "show_dialog"},
+      {"cmd": "set_dialog", "name": "도비", "mug": "dobby_01", "text": "결투 패배… 마력 +1 / 피로·스트레스 증가 · 스트레스 +15 · 피로도 +22"},
+      {"cmd": "wait_for_dialog_touch"}
     ]
   },
   {

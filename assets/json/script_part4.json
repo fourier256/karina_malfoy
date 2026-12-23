@@ -84,6 +84,9 @@
       {"cmd": "set_system_var", "var": "_int", "val": "_int + 5"},
       {"cmd": "set_var", "var": "eval_life", "val": "eval_life + 10"},
       {"cmd": "set_var", "var": "quid_fast_recovery_buff", "val": 1},
+      {"cmd": "show_dialog"},
+      {"cmd": "set_dialog", "name": "도비", "mug": "dobby_01", "text": "【보상】 지능 +5 · 도덕 +8"},
+      {"cmd": "wait_for_dialog_touch"},
       {"cmd": "run", "trigger_id": "job_infirmary_end"}
     ]
   },
@@ -95,6 +98,9 @@
       {"cmd": "set_dialog", "name": "카리나 말포이", "mug": "karina_angry", "text": "으아악! 약병 라벨을 헷갈려서 귀에서 김이 나는 약을 먹였잖아! 폼프리 부인한테 귀에 딱지가 앉도록 혼났어…!"},
       {"cmd": "wait_for_dialog_touch"},
       {"cmd": "set_system_var", "var": "_stress", "val": "_stress + 10"},
+      {"cmd": "show_dialog"},
+      {"cmd": "set_dialog", "name": "도비", "mug": "dobby_01", "text": "【보상】 스트레스 +10"},
+      {"cmd": "wait_for_dialog_touch"},
       {"cmd": "run", "trigger_id": "job_infirmary_end"}
     ]
   },
@@ -106,6 +112,9 @@
       {"cmd": "wait_for_dialog_touch"},
       {"cmd": "set_system_var", "var": "_mor", "val": "_mor + 3"},
       {"cmd": "set_system_var", "var": "_affection", "val": "_affection + 3"},
+      {"cmd": "show_dialog"},
+      {"cmd": "set_dialog", "name": "도비", "mug": "dobby_01", "text": "【보상】 도덕 +3 · 호감도 +3"},
+      {"cmd": "wait_for_dialog_touch"},
       {"cmd": "run", "trigger_id": "job_infirmary_end"}
     ]
   },
@@ -145,6 +154,9 @@
       {"cmd": "set_system_var", "var": "_madness", "val": "_madness + 5"},
       {"cmd": "set_system_var", "var": "_int", "val": "_int + 3"},
       {"cmd": "add_item", "item": "venom_flask", "tab": "valuable"},
+      {"cmd": "show_dialog"},
+      {"cmd": "set_dialog", "name": "도비", "mug": "dobby_01", "text": "【보상】 지능 +3 · 광기 +5 · 「맹독 플라스크」 획득"},
+      {"cmd": "wait_for_dialog_touch"},
       {"cmd": "run", "trigger_id": "job_potions_rare_herb_end"}
     ]
   },
@@ -157,6 +169,9 @@
       {"cmd": "set_system_var", "var": "_mor", "val": "_mor + 5"},
       {"cmd": "set_var", "var": "fav_snape", "val": "fav_snape + 8"},
       {"cmd": "set_system_var", "var": "_coin", "val": "_coin + 100"},
+      {"cmd": "show_dialog"},
+      {"cmd": "set_dialog", "name": "도비", "mug": "dobby_01", "text": "【보상】 도덕 +5 · 스네이프 교수 호감도 +8 · 소지금 +100 G"},
+      {"cmd": "wait_for_dialog_touch"},
       {"cmd": "run", "trigger_id": "job_potions_rare_herb_end"}
     ]
   },
@@ -199,6 +214,9 @@
       {"cmd": "set_system_var", "var": "_cha", "val": "_cha + 8"},
       {"cmd": "set_system_var", "var": "_madness", "val": "_madness + 5"},
       {"cmd": "set_system_var", "var": "_coin", "val": "_coin + 80"},
+      {"cmd": "show_dialog"},
+      {"cmd": "set_dialog", "name": "도비", "mug": "dobby_01", "text": "【보상】 카리스마 +8 · 광기 +5 · 소지금 +80 G"},
+      {"cmd": "wait_for_dialog_touch"},
       {"cmd": "run", "trigger_id": "job_kitchen_elves_end"}
     ]
   },
@@ -215,6 +233,9 @@
       {"cmd": "set_system_var", "var": "_affection", "val": "_affection + 6"},
       {"cmd": "set_system_var", "var": "_stress", "val": "_stress - 15"},
       {"cmd": "set_system_var", "var": "_fatigue", "val": "_fatigue - 10"},
+      {"cmd": "show_dialog"},
+      {"cmd": "set_dialog", "name": "도비", "mug": "dobby_01", "text": "【보상】 도덕 +10 · 호감도 +6 · 스트레스 -15 · 피로도 -10"},
+      {"cmd": "wait_for_dialog_touch"},
       {"cmd": "run", "trigger_id": "job_kitchen_elves_end"}
     ]
   },
@@ -272,6 +293,9 @@
       {"cmd": "set_var", "var": "eval_duel", "val": "eval_duel + 8"},
       {"cmd": "set_system_var", "var": "_sta", "val": "_sta + 5"},
       {"cmd": "set_system_var", "var": "_coin", "val": "_coin + 120"},
+      {"cmd": "show_dialog"},
+      {"cmd": "set_dialog", "name": "도비", "mug": "dobby_01", "text": "【보상】 체력 +5 · 소지금 +120 G"},
+      {"cmd": "wait_for_dialog_touch"},
       {"cmd": "run_if", "condition": "claimed_devils_snare != 1", "trigger_id_true": "sys_grant_devils_snare"},
       {"cmd": "run", "trigger_id": "job_greenhouse_end"}
     ]
@@ -288,6 +312,9 @@
       {"cmd": "wait_for_dialog_touch"},
       {"cmd": "set_system_var", "var": "_cha", "val": "_cha - 5"},
       {"cmd": "set_system_var", "var": "_stress", "val": "_stress + 10"},
+      {"cmd": "show_dialog"},
+      {"cmd": "set_dialog", "name": "도비", "mug": "dobby_01", "text": "【보상】 카리스마 -5 · 스트레스 +10"},
+      {"cmd": "wait_for_dialog_touch"},
       {"cmd": "run", "trigger_id": "job_greenhouse_end"}
     ]
   },
@@ -323,6 +350,9 @@
       {"cmd": "set_system_var", "var": "_mor", "val": "_mor + 8"},
       {"cmd": "set_system_var", "var": "_chm", "val": "_chm + 5"},
       {"cmd": "set_system_var", "var": "_coin", "val": "_coin + 100"},
+      {"cmd": "show_dialog"},
+      {"cmd": "set_dialog", "name": "도비", "mug": "dobby_01", "text": "【보상】 매력 +5 · 도덕 +8 · 소지금 +100 G"},
+      {"cmd": "wait_for_dialog_touch"},
       {"cmd": "close_modal_slide"},
       {"cmd": "hide_dialog"},
       {"cmd": "run", "trigger_id": "set_idle"}
@@ -340,6 +370,9 @@
       {"cmd": "set_system_var", "var": "_sta", "val": "_sta - 10"},
       {"cmd": "set_system_var", "var": "_fatigue", "val": "_fatigue + 5"},
       {"cmd": "set_system_var", "var": "_stress", "val": "_stress + 10"},
+      {"cmd": "show_dialog"},
+      {"cmd": "set_dialog", "name": "도비", "mug": "dobby_01", "text": "【보상】 체력 -10 · 스트레스 +10 · 피로도 +5"},
+      {"cmd": "wait_for_dialog_touch"},
       {"cmd": "close_modal_slide"},
       {"cmd": "hide_dialog"},
       {"cmd": "run", "trigger_id": "set_idle"}
@@ -381,6 +414,9 @@
       {"cmd": "set_system_var", "var": "_cha", "val": "_cha + 10"},
       {"cmd": "set_var", "var": "eval_social", "val": "eval_social + 10"},
       {"cmd": "set_system_var", "var": "_coin", "val": "_coin + 150"},
+      {"cmd": "show_dialog"},
+      {"cmd": "set_dialog", "name": "도비", "mug": "dobby_01", "text": "【보상】 카리스마 +10 · 소지금 +150 G"},
+      {"cmd": "wait_for_dialog_touch"},
       {"cmd": "run", "trigger_id": "job_pub_drunkard_end"}
     ]
   },
@@ -395,6 +431,9 @@
       {"cmd": "set_system_var", "var": "_affection", "val": "_affection + 6"},
       {"cmd": "set_system_var", "var": "_cha", "val": "_cha + 5"},
       {"cmd": "set_system_var", "var": "_stress", "val": "_stress - 10"},
+      {"cmd": "show_dialog"},
+      {"cmd": "set_dialog", "name": "도비", "mug": "dobby_01", "text": "【보상】 카리스마 +5 · 호감도 +6 · 스트레스 -10"},
+      {"cmd": "wait_for_dialog_touch"},
       {"cmd": "run", "trigger_id": "job_pub_drunkard_end"}
     ]
   },
@@ -422,6 +461,9 @@
       {"cmd": "set_system_var", "var": "_stress", "val": "_stress - 20"},
       {"cmd": "set_system_var", "var": "_fatigue", "val": "_fatigue - 10"},
       {"cmd": "set_system_var", "var": "_sta", "val": "_sta + 5"},
+      {"cmd": "show_dialog"},
+      {"cmd": "set_dialog", "name": "도비", "mug": "dobby_01", "text": "【보상】 체력 +5 · 스트레스 -20 · 피로도 -10"},
+      {"cmd": "wait_for_dialog_touch"},
       {"cmd": "run_if", "condition": "candy_side_effect == 1", "trigger_id_true": "job_honeydukes_steam"},
       {"cmd": "close_modal_slide"},
       {"cmd": "hide_dialog"},
@@ -434,7 +476,10 @@
       {"cmd": "set_system_var", "var": "_mood", "val": "'angry'"},
       {"cmd": "set_dialog", "name": "카리나 말포이", "mug": "karina_angry", "text": "…잠깐만, 포터! 너 왜 웃음을 참는데?! 설마 지금 내 귀에서 분홍색 수증기 나오는 거 아니지?! 거울 가져와, 당장 가려줘!!"},
       {"cmd": "wait_for_dialog_touch"},
-      {"cmd": "set_system_var", "var": "_cha", "val": "_cha - 5"}
+      {"cmd": "set_system_var", "var": "_cha", "val": "_cha - 5"},
+      {"cmd": "show_dialog"},
+      {"cmd": "set_dialog", "name": "도비", "mug": "dobby_01", "text": "【보상】 카리스마 -5"},
+      {"cmd": "wait_for_dialog_touch"}
     ]
   },
   {
@@ -471,6 +516,9 @@
       {"cmd": "set_system_var", "var": "_chm", "val": "_chm + 12"},
       {"cmd": "set_system_var", "var": "_coin", "val": "_coin + 200"},
       {"cmd": "add_item", "item": "weasley_swamp_firework", "tab": "valuable"},
+      {"cmd": "show_dialog"},
+      {"cmd": "set_dialog", "name": "도비", "mug": "dobby_01", "text": "【보상】 매력 +12 · 소지금 +200 G · 「위즐리 늪지 폭죽」 획득"},
+      {"cmd": "wait_for_dialog_touch"},
       {"cmd": "run", "trigger_id": "job_zonko_end"}
     ]
   },
@@ -483,6 +531,9 @@
       {"cmd": "set_dialog", "name": "카리나 말포이", "mug": "karina_angry", "text": "하아… 위즐리 쌍둥이 녀석들, 다음에 복도에서 마주치기만 해 봐라…!"},
       {"cmd": "wait_for_dialog_touch"},
       {"cmd": "set_system_var", "var": "_stress", "val": "_stress + 10"},
+      {"cmd": "show_dialog"},
+      {"cmd": "set_dialog", "name": "도비", "mug": "dobby_01", "text": "【보상】 스트레스 +10 · 소지금 -100 G"},
+      {"cmd": "wait_for_dialog_touch"},
       {"cmd": "run", "trigger_id": "job_zonko_end"}
     ]
   },
@@ -536,6 +587,9 @@
       {"cmd": "set_var", "var": "eval_duel", "val": "eval_duel + 15"},
       {"cmd": "set_system_var", "var": "_mag", "val": "_mag + 10"},
       {"cmd": "set_system_var", "var": "_coin", "val": "_coin + 250"},
+      {"cmd": "show_dialog"},
+      {"cmd": "set_dialog", "name": "도비", "mug": "dobby_01", "text": "【보상】 마법 +10 · 소지금 +250 G"},
+      {"cmd": "wait_for_dialog_touch"},
       {"cmd": "run", "trigger_id": "job_graveyard_end"}
     ]
   },
@@ -558,6 +612,9 @@
       {"cmd": "set_system_var", "var": "_mor", "val": "_mor + 10"},
       {"cmd": "set_system_var", "var": "_chm", "val": "_chm + 10"},
       {"cmd": "add_item", "item": "wraith_knight_lantern", "tab": "relic"},
+      {"cmd": "show_dialog"},
+      {"cmd": "set_dialog", "name": "도비", "mug": "dobby_01", "text": "【보상】 매력 +10 · 도덕 +10 · 「망령 기사의 등불」 획득"},
+      {"cmd": "wait_for_dialog_touch"},
       {"cmd": "run", "trigger_id": "job_graveyard_end"}
     ]
   },
@@ -606,6 +663,9 @@
       {"cmd": "set_system_var", "var": "_madness", "val": "_madness + 15"},
       {"cmd": "set_system_var", "var": "_mor", "val": "_mor - 10"},
       {"cmd": "set_var", "var": "eval_magic", "val": "eval_magic + 10"},
+      {"cmd": "show_dialog"},
+      {"cmd": "set_dialog", "name": "도비", "mug": "dobby_01", "text": "【보상】 도덕 -10 · 광기 +15 · 소지금 +500 G"},
+      {"cmd": "wait_for_dialog_touch"},
       {"cmd": "run", "trigger_id": "job_borgin_end"}
     ]
   },
@@ -620,6 +680,9 @@
       {"cmd": "set_system_var", "var": "_fatigue", "val": "_fatigue + 15"},
       {"cmd": "set_system_var", "var": "_stress", "val": "_stress + 20"},
       {"cmd": "set_system_var", "var": "_madness", "val": "_madness + 10"},
+      {"cmd": "show_dialog"},
+      {"cmd": "set_dialog", "name": "도비", "mug": "dobby_01", "text": "【보상】 체력 -25 · 스트레스 +20 · 피로도 +15 · 광기 +10"},
+      {"cmd": "wait_for_dialog_touch"},
       {"cmd": "run", "trigger_id": "job_borgin_end"}
     ]
   },
@@ -631,6 +694,9 @@
       {"cmd": "wait_for_dialog_touch"},
       {"cmd": "set_system_var", "var": "_mor", "val": "_mor + 5"},
       {"cmd": "set_system_var", "var": "_coin", "val": "_coin + 50"},
+      {"cmd": "show_dialog"},
+      {"cmd": "set_dialog", "name": "도비", "mug": "dobby_01", "text": "【보상】 도덕 +5 · 소지금 +50 G"},
+      {"cmd": "wait_for_dialog_touch"},
       {"cmd": "run", "trigger_id": "job_borgin_end"}
     ]
   },
@@ -673,6 +739,9 @@
       {"cmd": "set_dialog", "name": "카리나 말포이", "mug": "karina_default", "text": "아버지 심부름으로 고서적 목록을 확인하러 들렀을 뿐인데, 말포이 가문의 사생활까지 마법부에 보고해야 하나요?"},
       {"cmd": "wait_for_dialog_touch"},
       {"cmd": "set_system_var", "var": "_cha", "val": "_cha + 5"},
+      {"cmd": "show_dialog"},
+      {"cmd": "set_dialog", "name": "도비", "mug": "dobby_01", "text": "【보상】 카리스마 +5"},
+      {"cmd": "wait_for_dialog_touch"},
       {"cmd": "run", "trigger_id": "job_knockturn_end"}
     ]
   },
@@ -689,6 +758,9 @@
       {"cmd": "set_dialog", "name": "단속반 오러", "mug": "auror_01", "text": "흠… 인상 선한 그리핀도르 학생이 보증을 서니 이번 한 번은 길 안내만 해주고 돌려보내 주마."},
       {"cmd": "wait_for_dialog_touch"},
       {"cmd": "set_system_var", "var": "_affection", "val": "_affection + 5"},
+      {"cmd": "show_dialog"},
+      {"cmd": "set_dialog", "name": "도비", "mug": "dobby_01", "text": "【보상】 호감도 +5"},
+      {"cmd": "wait_for_dialog_touch"},
       {"cmd": "run", "trigger_id": "job_knockturn_end"}
     ]
   },
@@ -702,6 +774,9 @@
       {"cmd": "set_system_var", "var": "_mor", "val": "_mor - 15"},
       {"cmd": "set_var", "var": "net_ministry", "val": "net_ministry - 20"},
       {"cmd": "set_system_var", "var": "_madness", "val": "_madness + 20"},
+      {"cmd": "show_dialog"},
+      {"cmd": "set_dialog", "name": "도비", "mug": "dobby_01", "text": "【보상】 도덕 -15 · 광기 +20 · 마법부 인맥 -20"},
+      {"cmd": "wait_for_dialog_touch"},
       {"cmd": "run", "trigger_id": "job_knockturn_end"}
     ]
   },
@@ -727,6 +802,9 @@
       {"cmd": "wait_for_dialog_touch"},
       {"cmd": "set_var", "var": "job_wage_150_percent", "val": 1},
       {"cmd": "set_system_var", "var": "_stress", "val": "_stress - 5"},
+      {"cmd": "show_dialog"},
+      {"cmd": "set_dialog", "name": "도비", "mug": "dobby_01", "text": "【보상】 스트레스 -5"},
+      {"cmd": "wait_for_dialog_touch"},
       {"cmd": "close_modal_slide"},
       {"cmd": "hide_dialog"},
       {"cmd": "run", "trigger_id": "set_idle"}
@@ -749,6 +827,9 @@
       {"cmd": "wait_for_dialog_touch"},
       {"cmd": "set_var", "var": "job_fail_nullified", "val": 1},
       {"cmd": "set_system_var", "var": "_affection", "val": "_affection + 5"},
+      {"cmd": "show_dialog"},
+      {"cmd": "set_dialog", "name": "도비", "mug": "dobby_01", "text": "【보상】 호감도 +5"},
+      {"cmd": "wait_for_dialog_touch"},
       {"cmd": "close_modal_slide"},
       {"cmd": "hide_dialog"},
       {"cmd": "set_var", "var": "fired_job_common_harry_help", "val": 1},
@@ -785,6 +866,9 @@
       {"cmd": "set_var", "var": "eval_duel", "val": "eval_duel + 10"},
       {"cmd": "set_system_var", "var": "_cha", "val": "_cha + 5"},
       {"cmd": "set_var", "var": "pro_quidditch_scouted", "val": 1},
+      {"cmd": "show_dialog"},
+      {"cmd": "set_dialog", "name": "도비", "mug": "dobby_01", "text": "【보상】 카리스마 +5"},
+      {"cmd": "wait_for_dialog_touch"},
       {"cmd": "close_modal_slide"},
       {"cmd": "hide_dialog"},
       {"cmd": "set_var", "var": "fired_job_common_pro_scout", "val": 1},
@@ -809,7 +893,10 @@
     "id": "sys_grant_devils_snare",
     "action": [
       {"cmd": "set_var", "var": "claimed_devils_snare", "val": 1},
-      {"cmd": "add_item", "item": "devils_snare_card", "tab": "magic"}
+      {"cmd": "add_item", "item": "devils_snare_card", "tab": "magic"},
+      {"cmd": "show_dialog"},
+      {"cmd": "set_dialog", "name": "도비", "mug": "dobby_01", "text": "주문 「악마의 덫」 획득!"},
+      {"cmd": "wait_for_dialog_touch"}
     ]
   },
   {
@@ -829,6 +916,9 @@
       {"cmd": "wait_for_dialog_touch"},
       {"cmd": "set_system_var", "var": "_coin", "val": "_coin + 150"},
       {"cmd": "set_var", "var": "random_card_upgrade_gain", "val": 1},
+      {"cmd": "show_dialog"},
+      {"cmd": "set_dialog", "name": "도비", "mug": "dobby_01", "text": "【보상】 소지금 +150 G"},
+      {"cmd": "wait_for_dialog_touch"},
       {"cmd": "close_modal_slide"},
       {"cmd": "hide_dialog"},
       {"cmd": "set_var", "var": "fired_job_dorm_secret_stash", "val": 1},

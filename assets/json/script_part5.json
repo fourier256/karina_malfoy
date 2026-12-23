@@ -49,6 +49,9 @@
       {"cmd": "add_item", "item": "unicorn_silver_hair", "tab": "relic"},
       {"cmd": "set_var", "var": "has_unicorn_horn", "val": 0},
       {"cmd": "set_var", "var": "consume_unicorn_horn", "val": 1},
+      {"cmd": "show_dialog"},
+      {"cmd": "set_dialog", "name": "도비", "mug": "dobby_01", "text": "【보상】 매력 +25 · 도덕 +20 · 광기 -20 · 「유니콘 은빛 갈기」 획득"},
+      {"cmd": "wait_for_dialog_touch"},
       {"cmd": "run", "trigger_id": "adv_east_unicorn_end"}
     ]
   },
@@ -61,8 +64,12 @@
       {"cmd": "wait_for_dialog_touch"},
       {"cmd": "set_dialog", "name": "카리나 말포이", "mug": "karina_angry", "text": "앗…! 유니콘이 슬픈 눈으로 돌아서자마자 내 품위가 반토막 난 것처럼 얼굴이 화끈거려…!"},
       {"cmd": "wait_for_dialog_touch"},
+      {"cmd": "set_var", "var": "reward_text", "val": "'카리스마 ' + (((0 - _cha / 2) * 10 - (0 - _cha / 2) * 10 % 1) / 10) + ' → ' + (((_cha / 2) * 10 - (_cha / 2) * 10 % 1) / 10) + ' · 광기 +15'"},
       {"cmd": "set_system_var", "var": "_cha", "val": "_cha / 2"},
       {"cmd": "set_system_var", "var": "_madness", "val": "_madness + 15"},
+      {"cmd": "show_dialog"},
+      {"cmd": "set_dialog", "name": "도비", "mug": "dobby_01", "text": "reward_text"},
+      {"cmd": "wait_for_dialog_touch"},
       {"cmd": "run", "trigger_id": "adv_east_unicorn_end"}
     ]
   },
@@ -111,6 +118,9 @@
       {"cmd": "set_system_var", "var": "_int", "val": "_int + 10"},
       {"cmd": "add_item", "item": "starlight_arrow_card", "tab": "magic"},
       {"cmd": "set_var", "var": "transform_basic_strike_to_starlight", "val": 1},
+      {"cmd": "show_dialog"},
+      {"cmd": "set_dialog", "name": "도비", "mug": "dobby_01", "text": "【보상】 지능 +10 · 체력 -5 · 마법 +10 · 주문 「별빛 화살」 획득"},
+      {"cmd": "wait_for_dialog_touch"},
       {"cmd": "run", "trigger_id": "adv_east_firenze_end"}
     ]
   },
@@ -122,6 +132,9 @@
       {"cmd": "wait_for_dialog_touch"},
       {"cmd": "set_system_var", "var": "_int", "val": "_int + 2"},
       {"cmd": "set_system_var", "var": "_stress", "val": "_stress - 2"},
+      {"cmd": "show_dialog"},
+      {"cmd": "set_dialog", "name": "도비", "mug": "dobby_01", "text": "【보상】 지능 +2 · 스트레스 -2"},
+      {"cmd": "wait_for_dialog_touch"},
       {"cmd": "run", "trigger_id": "adv_east_firenze_end"}
     ]
   },
@@ -168,6 +181,9 @@
       {"cmd": "wait_for_dialog_touch"},
       {"cmd": "set_system_var", "var": "_coin", "val": "_coin + 150"},
       {"cmd": "set_var", "var": "random_common_relic_gain", "val": 1},
+      {"cmd": "show_dialog"},
+      {"cmd": "set_dialog", "name": "도비", "mug": "dobby_01", "text": "【보상】 소지금 +150 G"},
+      {"cmd": "wait_for_dialog_touch"},
       {"cmd": "close_modal_slide"},
       {"cmd": "hide_dialog"},
       {"cmd": "run", "trigger_id": "set_idle"}
@@ -194,6 +210,9 @@
       {"cmd": "set_dialog", "name": "카리나 말포이", "mug": "karina_default", "text": "흥, 말포이는 저런 천박한 미끼에 낚이지 않는 법이지!"},
       {"cmd": "wait_for_dialog_touch"},
       {"cmd": "set_system_var", "var": "_int", "val": "_int + 2"},
+      {"cmd": "show_dialog"},
+      {"cmd": "set_dialog", "name": "도비", "mug": "dobby_01", "text": "【보상】 지능 +2"},
+      {"cmd": "wait_for_dialog_touch"},
       {"cmd": "close_modal_slide"},
       {"cmd": "hide_dialog"},
       {"cmd": "run", "trigger_id": "set_idle"}
@@ -231,6 +250,9 @@
       {"cmd": "set_system_var", "var": "_chm", "val": "_chm + 10"},
       {"cmd": "set_system_var", "var": "_affection", "val": "_affection + 8"},
       {"cmd": "add_item", "item": "reapers_gaze_card", "tab": "magic"},
+      {"cmd": "show_dialog"},
+      {"cmd": "set_dialog", "name": "도비", "mug": "dobby_01", "text": "【보상】 매력 +10 · 도덕 +10 · 호감도 +8 · 피로도 +5 · 주문 「사신의 시선」 획득"},
+      {"cmd": "wait_for_dialog_touch"},
       {"cmd": "close_modal_slide"},
       {"cmd": "hide_dialog"},
       {"cmd": "set_var", "var": "fired_adv_east_thestral", "val": 1},
@@ -244,6 +266,9 @@
       {"cmd": "set_dialog", "name": "카리나 말포이", "mug": "karina_default", "text": "…뭔가 숨기는 눈치인데. 뭐, 네가 가자면 갈게."},
       {"cmd": "wait_for_dialog_touch"},
       {"cmd": "set_system_var", "var": "_int", "val": "_int + 2"},
+      {"cmd": "show_dialog"},
+      {"cmd": "set_dialog", "name": "도비", "mug": "dobby_01", "text": "【보상】 지능 +2"},
+      {"cmd": "wait_for_dialog_touch"},
       {"cmd": "close_modal_slide"},
       {"cmd": "hide_dialog"},
       {"cmd": "run", "trigger_id": "set_idle"}
@@ -276,6 +301,9 @@
       {"cmd": "set_dialog", "name": "카리나 말포이", "mug": "karina_smile", "text": "어머, 간식 먹느라 정신 팔린 사이에 저절로 떨어진 마력 나뭇가지를 선물로 내밀어 주네! 지팡이의 마력을 북돋워 줄 보조재로 딱이야!"},
       {"cmd": "wait_for_dialog_touch"},
       {"cmd": "add_item", "item": "bowtruckle_twig", "tab": "relic"},
+      {"cmd": "show_dialog"},
+      {"cmd": "set_dialog", "name": "도비", "mug": "dobby_01", "text": "【보상】 소지금 -30 G · 「보우트러클 가지」 획득"},
+      {"cmd": "wait_for_dialog_touch"},
       {"cmd": "close_modal_slide"},
       {"cmd": "hide_dialog"},
       {"cmd": "run", "trigger_id": "set_idle"}
@@ -289,6 +317,9 @@
       {"cmd": "set_dialog", "name": "카리나 말포이", "mug": "karina_angry", "text": "아야야!! 조그만 녀석들이 눈을 찌르려고 덤비잖아!!"},
       {"cmd": "wait_for_dialog_touch"},
       {"cmd": "set_system_var", "var": "_madness", "val": "_madness + 10"},
+      {"cmd": "show_dialog"},
+      {"cmd": "set_dialog", "name": "도비", "mug": "dobby_01", "text": "【보상】 광기 +10"},
+      {"cmd": "wait_for_dialog_touch"},
       {"cmd": "close_modal_slide"},
       {"cmd": "hide_dialog"},
       {"cmd": "all_fade_out", "color": "black"},
@@ -324,6 +355,9 @@
       {"cmd": "set_var", "var": "net_school", "val": "net_school + 10"},
       {"cmd": "set_system_var", "var": "_cha", "val": "_cha + 5"},
       {"cmd": "set_var", "var": "adv_consume_one_step", "val": 1},
+      {"cmd": "show_dialog"},
+      {"cmd": "set_dialog", "name": "도비", "mug": "dobby_01", "text": "【보상】 카리스마 +5 · 도덕 +15 · 학교 인맥 +10"},
+      {"cmd": "wait_for_dialog_touch"},
       {"cmd": "close_modal_slide"},
       {"cmd": "hide_dialog"},
       {"cmd": "run", "trigger_id": "set_idle"}
@@ -336,6 +370,9 @@
       {"cmd": "set_dialog", "name": "카리나 말포이", "mug": "karina_default", "text": "저 붉은 불꽃 떨어진 쪽으로 쭉 뛰어가면 해그리드 오두막이 나올 거야. 뒤돌아보지 말고 뛰어!"},
       {"cmd": "wait_for_dialog_touch"},
       {"cmd": "set_system_var", "var": "_mor", "val": "_mor + 3"},
+      {"cmd": "show_dialog"},
+      {"cmd": "set_dialog", "name": "도비", "mug": "dobby_01", "text": "【보상】 도덕 +3"},
+      {"cmd": "wait_for_dialog_touch"},
       {"cmd": "close_modal_slide"},
       {"cmd": "hide_dialog"},
       {"cmd": "run", "trigger_id": "set_idle"}
@@ -374,6 +411,9 @@
       {"cmd": "wait_for_dialog_touch"},
       {"cmd": "set_system_var", "var": "_cha", "val": "_cha + 10"},
       {"cmd": "set_var", "var": "random_rare_relic_gain", "val": 1},
+      {"cmd": "show_dialog"},
+      {"cmd": "set_dialog", "name": "도비", "mug": "dobby_01", "text": "【보상】 카리스마 +10"},
+      {"cmd": "wait_for_dialog_touch"},
       {"cmd": "close_modal_slide"},
       {"cmd": "hide_dialog"},
       {"cmd": "run_if", "condition": "claimed_hippogriff_strike != 1", "trigger_id_true": "sys_grant_hippogriff_strike"},
@@ -403,6 +443,9 @@
       {"cmd": "set_var", "var": "eval_duel", "val": "eval_duel + 15"},
       {"cmd": "set_system_var", "var": "_coin", "val": "_coin + 200"},
       {"cmd": "set_var", "var": "elite_reward_drop", "val": 1},
+      {"cmd": "show_dialog"},
+      {"cmd": "set_dialog", "name": "도비", "mug": "dobby_01", "text": "【보상】 소지금 +200 G"},
+      {"cmd": "wait_for_dialog_touch"},
       {"cmd": "close_modal_slide"},
       {"cmd": "hide_dialog"},
       {"cmd": "run", "trigger_id": "set_idle"}
@@ -456,6 +499,9 @@
       {"cmd": "set_var", "var": "eval_duel", "val": "eval_duel + 30"},
       {"cmd": "set_system_var", "var": "_cha", "val": "_cha + 10"},
       {"cmd": "set_var", "var": "bounty_banazard_captured", "val": 1},
+      {"cmd": "show_dialog"},
+      {"cmd": "set_dialog", "name": "도비", "mug": "dobby_01", "text": "【보상】 카리스마 +10 · 소지금 +500 G"},
+      {"cmd": "wait_for_dialog_touch"},
       {"cmd": "close_modal_slide"},
       {"cmd": "hide_dialog"},
       {"cmd": "set_var", "var": "fired_adv_east_bounty_banazard", "val": 1},
@@ -478,6 +524,9 @@
       {"cmd": "set_var", "var": "adv_defeat_penalty_nullified", "val": 1},
       {"cmd": "set_system_var", "var": "_affection", "val": "_affection + 25"},
       {"cmd": "set_system_var", "var": "_chm", "val": "_chm + 20"},
+      {"cmd": "show_dialog"},
+      {"cmd": "set_dialog", "name": "도비", "mug": "dobby_01", "text": "【보상】 매력 +20 · 호감도 +25"},
+      {"cmd": "wait_for_dialog_touch"},
       {"cmd": "close_modal_slide"},
       {"cmd": "hide_dialog"},
       {"cmd": "run", "trigger_id": "set_idle"}
@@ -493,6 +542,9 @@
       {"cmd": "set_system_var", "var": "_coin", "val": "_coin + 300"},
       {"cmd": "set_system_var", "var": "_madness", "val": "_madness + 30"},
       {"cmd": "set_system_var", "var": "_mor", "val": "_mor - 15"},
+      {"cmd": "show_dialog"},
+      {"cmd": "set_dialog", "name": "도비", "mug": "dobby_01", "text": "【보상】 도덕 -15 · 광기 +30 · 소지금 +300 G"},
+      {"cmd": "wait_for_dialog_touch"},
       {"cmd": "close_modal_slide"},
       {"cmd": "hide_dialog"},
       {"cmd": "run", "trigger_id": "set_idle"}
@@ -535,6 +587,9 @@
       {"cmd": "add_item", "item": "relic_veil_compass", "tab": "relic"},
       {"cmd": "set_var", "var": "boss_relic_east", "val": 1},
       {"cmd": "set_var", "var": "any_boss_cleared_once", "val": 1},
+      {"cmd": "show_dialog"},
+      {"cmd": "set_dialog", "name": "도비", "mug": "dobby_01", "text": "【보상】 소지금 +300 G · 「아크로만툴라 독샘」 · 「베일 너머 나침반」 획득"},
+      {"cmd": "wait_for_dialog_touch"},
       {"cmd": "close_modal_slide"},
       {"cmd": "hide_dialog"},
       {"cmd": "set_var", "var": "fired_adv_east_boss_acromantula", "val": 1},
@@ -570,8 +625,12 @@
       {"cmd": "wait_for_dialog_touch"},
       {"cmd": "set_system_var", "var": "_mor", "val": "_mor + 10"},
       {"cmd": "set_system_var", "var": "_chm", "val": "_chm + 10"},
+      {"cmd": "set_var", "var": "reward_text", "val": "(((0 - _stress) && ('스트레스 ' + (0 - _stress) + ' → 0') || '스트레스 0 유지')) + ' · ' + (((0 - _fatigue) && ('피로도 ' + (0 - _fatigue) + ' → 0') || '피로도 0 유지')) + ' · 도덕 +10 · 매력 +10'"},
       {"cmd": "set_system_var", "var": "_stress", "val": 0},
       {"cmd": "set_system_var", "var": "_fatigue", "val": 0},
+      {"cmd": "show_dialog"},
+      {"cmd": "set_dialog", "name": "도비", "mug": "dobby_01", "text": "reward_text"},
+      {"cmd": "wait_for_dialog_touch"},
       {"cmd": "close_modal_slide"},
       {"cmd": "hide_dialog"},
       {"cmd": "run", "trigger_id": "set_idle"}
@@ -584,9 +643,13 @@
       {"cmd": "wait_for_dialog_touch"},
       {"cmd": "set_system_var", "var": "_chm", "val": "_chm + 20"},
       {"cmd": "set_system_var", "var": "_cha", "val": "_cha + 10"},
+      {"cmd": "set_var", "var": "reward_text", "val": "(((0 - _stress) && ('스트레스 ' + (0 - _stress) + ' → 0') || '스트레스 0 유지')) + ' · ' + (((0 - _fatigue) && ('피로도 ' + (0 - _fatigue) + ' → 0') || '피로도 0 유지')) + ' · 매력 +20 · 카리스마 +10'"},
       {"cmd": "set_system_var", "var": "_stress", "val": 0},
       {"cmd": "set_system_var", "var": "_fatigue", "val": 0},
       {"cmd": "set_var", "var": "adv_heal_full_hp", "val": 1},
+      {"cmd": "show_dialog"},
+      {"cmd": "set_dialog", "name": "도비", "mug": "dobby_01", "text": "reward_text"},
+      {"cmd": "wait_for_dialog_touch"},
       {"cmd": "close_modal_slide"},
       {"cmd": "hide_dialog"},
       {"cmd": "run", "trigger_id": "set_idle"}
@@ -642,6 +705,9 @@
     "action": [
       {"cmd": "set_system_var", "var": "_sta", "val": "_sta - 20"},
       {"cmd": "eval_chance", "var": "kelpie_ok_hit", "chance": 50, "multiple": 1},
+      {"cmd": "show_dialog"},
+      {"cmd": "set_dialog", "name": "도비", "mug": "dobby_01", "text": "【보상】 체력 -20"},
+      {"cmd": "wait_for_dialog_touch"},
       {"cmd": "run_if", "condition": "kelpie_ok_hit == 1", "trigger_id_true": "adv_south_kelpie_ok", "trigger_id_false": "adv_south_kelpie_fail"}
     ]
   },
@@ -654,6 +720,9 @@
       {"cmd": "wait_for_dialog_touch"},
       {"cmd": "set_system_var", "var": "_coin", "val": "_coin + 300"},
       {"cmd": "set_var", "var": "random_rare_relic_gain", "val": 1},
+      {"cmd": "show_dialog"},
+      {"cmd": "set_dialog", "name": "도비", "mug": "dobby_01", "text": "【보상】 소지금 +300 G"},
+      {"cmd": "wait_for_dialog_touch"},
       {"cmd": "close_modal_slide"},
       {"cmd": "hide_dialog"},
       {"cmd": "run", "trigger_id": "set_idle"}
@@ -667,6 +736,9 @@
       {"cmd": "set_dialog", "name": "카리나 말포이", "mug": "karina_angry", "text": "콜록콜록! 물만 잔뜩 먹고 허탕 쳤잖아! 포터, 당장 건조 마법 걸어줘!!"},
       {"cmd": "wait_for_dialog_touch"},
       {"cmd": "set_system_var", "var": "_stress", "val": "_stress + 10"},
+      {"cmd": "show_dialog"},
+      {"cmd": "set_dialog", "name": "도비", "mug": "dobby_01", "text": "【보상】 스트레스 +10"},
+      {"cmd": "wait_for_dialog_touch"},
       {"cmd": "close_modal_slide"},
       {"cmd": "hide_dialog"},
       {"cmd": "run", "trigger_id": "set_idle"}
@@ -676,6 +748,9 @@
     "id": "adv_south_kelpie_banish",
     "action": [
       {"cmd": "set_system_var", "var": "_int", "val": "_int + 5"},
+      {"cmd": "show_dialog"},
+      {"cmd": "set_dialog", "name": "도비", "mug": "dobby_01", "text": "【보상】 지능 +5"},
+      {"cmd": "wait_for_dialog_touch"},
       {"cmd": "close_modal_slide"},
       {"cmd": "hide_dialog"},
       {"cmd": "run", "trigger_id": "set_idle"}
@@ -708,6 +783,9 @@
       {"cmd": "wait_for_dialog_touch"},
       {"cmd": "set_var", "var": "adv_heal_30_percent", "val": 1},
       {"cmd": "set_system_var", "var": "_int", "val": "_int + 5"},
+      {"cmd": "show_dialog"},
+      {"cmd": "set_dialog", "name": "도비", "mug": "dobby_01", "text": "【보상】 지능 +5"},
+      {"cmd": "wait_for_dialog_touch"},
       {"cmd": "close_modal_slide"},
       {"cmd": "hide_dialog"},
       {"cmd": "run", "trigger_id": "set_idle"}
@@ -724,6 +802,9 @@
       {"cmd": "set_system_var", "var": "_stress", "val": "_stress - 10"},
       {"cmd": "set_system_var", "var": "_fatigue", "val": "_fatigue - 10"},
       {"cmd": "set_system_var", "var": "_affection", "val": "_affection + 4"},
+      {"cmd": "show_dialog"},
+      {"cmd": "set_dialog", "name": "도비", "mug": "dobby_01", "text": "【보상】 호감도 +4 · 스트레스 -10 · 피로도 -10"},
+      {"cmd": "wait_for_dialog_touch"},
       {"cmd": "close_modal_slide"},
       {"cmd": "hide_dialog"},
       {"cmd": "run", "trigger_id": "set_idle"}
@@ -795,6 +876,9 @@
       {"cmd": "set_var", "var": "eval_duel", "val": "eval_duel + 15"},
       {"cmd": "set_system_var", "var": "_coin", "val": "_coin + 250"},
       {"cmd": "add_item", "item": "redcap_iron_stud", "tab": "relic"},
+      {"cmd": "show_dialog"},
+      {"cmd": "set_dialog", "name": "도비", "mug": "dobby_01", "text": "【보상】 소지금 +250 G · 「레드캡 철못」 획득"},
+      {"cmd": "wait_for_dialog_touch"},
       {"cmd": "close_modal_slide"},
       {"cmd": "hide_dialog"},
       {"cmd": "run", "trigger_id": "set_idle"}
@@ -814,6 +898,9 @@
       {"cmd": "set_var", "var": "eval_magic", "val": "eval_magic + 30"},
       {"cmd": "set_system_var", "var": "_int", "val": "_int + 10"},
       {"cmd": "set_var", "var": "bounty_banista_captured", "val": 1},
+      {"cmd": "show_dialog"},
+      {"cmd": "set_dialog", "name": "도비", "mug": "dobby_01", "text": "【보상】 지능 +10 · 소지금 +600 G"},
+      {"cmd": "wait_for_dialog_touch"},
       {"cmd": "close_modal_slide"},
       {"cmd": "hide_dialog"},
       {"cmd": "set_var", "var": "fired_adv_south_bounty_banista", "val": 1},
@@ -848,6 +935,9 @@
       {"cmd": "add_item", "item": "relic_echo_hourglass", "tab": "relic"},
       {"cmd": "set_var", "var": "boss_relic_south", "val": 1},
       {"cmd": "set_var", "var": "any_boss_cleared_once", "val": 1},
+      {"cmd": "show_dialog"},
+      {"cmd": "set_dialog", "name": "도비", "mug": "dobby_01", "text": "【보상】 소지금 +400 G · 「트롤 군주 토템」 · 「메아리 모래시계」 획득"},
+      {"cmd": "wait_for_dialog_touch"},
       {"cmd": "close_modal_slide"},
       {"cmd": "hide_dialog"},
       {"cmd": "set_var", "var": "fired_adv_south_boss_troll_lord", "val": 1},
@@ -890,6 +980,9 @@
       {"cmd": "set_var", "var": "has_water_spirit_ring", "val": 0},
       {"cmd": "set_var", "var": "consume_water_spirit_ring", "val": 1},
       {"cmd": "set_var", "var": "water_spirit_repay_timer", "val": 12},
+      {"cmd": "show_dialog"},
+      {"cmd": "set_dialog", "name": "도비", "mug": "dobby_01", "text": "【보상】 카리스마 +25 · 도덕 +15"},
+      {"cmd": "wait_for_dialog_touch"},
       {"cmd": "close_modal_slide"},
       {"cmd": "hide_dialog"},
       {"cmd": "set_var", "var": "fired_adv_west_water_spirit", "val": 1},
@@ -901,6 +994,9 @@
     "action": [
       {"cmd": "set_system_var", "var": "_madness", "val": "_madness + 15"},
       {"cmd": "set_system_var", "var": "_mor", "val": "_mor - 10"},
+      {"cmd": "show_dialog"},
+      {"cmd": "set_dialog", "name": "도비", "mug": "dobby_01", "text": "【보상】 도덕 -10 · 광기 +15"},
+      {"cmd": "wait_for_dialog_touch"},
       {"cmd": "close_modal_slide"},
       {"cmd": "hide_dialog"},
       {"cmd": "set_var", "var": "fired_adv_west_water_spirit", "val": 1},
@@ -924,6 +1020,9 @@
       {"cmd": "wait_for_dialog_touch"},
       {"cmd": "set_system_var", "var": "_coin", "val": "_coin + 2000"},
       {"cmd": "set_system_var", "var": "_chm", "val": "_chm + 35"},
+      {"cmd": "show_dialog"},
+      {"cmd": "set_dialog", "name": "도비", "mug": "dobby_01", "text": "【보상】 매력 +35 · 소지금 +2000 G"},
+      {"cmd": "wait_for_dialog_touch"},
       {"cmd": "close_modal_slide"},
       {"cmd": "hide_dialog"},
       {"cmd": "set_var", "var": "fired_adv_west_water_spirit_repay", "val": 1},
@@ -973,6 +1072,9 @@
     "id": "adv_altar_stat_sta",
     "action": [
       {"cmd": "set_system_var", "var": "_sta", "val": "_sta + 25"},
+      {"cmd": "show_dialog"},
+      {"cmd": "set_dialog", "name": "도비", "mug": "dobby_01", "text": "【보상】 체력 +25"},
+      {"cmd": "wait_for_dialog_touch"},
       {"cmd": "run", "trigger_id": "adv_altar_deal_cost"}
     ]
   },
@@ -980,6 +1082,9 @@
     "id": "adv_altar_stat_int",
     "action": [
       {"cmd": "set_system_var", "var": "_int", "val": "_int + 25"},
+      {"cmd": "show_dialog"},
+      {"cmd": "set_dialog", "name": "도비", "mug": "dobby_01", "text": "【보상】 지능 +25"},
+      {"cmd": "wait_for_dialog_touch"},
       {"cmd": "run", "trigger_id": "adv_altar_deal_cost"}
     ]
   },
@@ -987,6 +1092,9 @@
     "id": "adv_altar_stat_mag",
     "action": [
       {"cmd": "set_system_var", "var": "_mag", "val": "_mag + 25"},
+      {"cmd": "show_dialog"},
+      {"cmd": "set_dialog", "name": "도비", "mug": "dobby_01", "text": "【보상】 마법 +25"},
+      {"cmd": "wait_for_dialog_touch"},
       {"cmd": "run", "trigger_id": "adv_altar_deal_cost"}
     ]
   },
@@ -994,6 +1102,9 @@
     "id": "adv_altar_stat_chm",
     "action": [
       {"cmd": "set_system_var", "var": "_chm", "val": "_chm + 25"},
+      {"cmd": "show_dialog"},
+      {"cmd": "set_dialog", "name": "도비", "mug": "dobby_01", "text": "【보상】 매력 +25"},
+      {"cmd": "wait_for_dialog_touch"},
       {"cmd": "run", "trigger_id": "adv_altar_deal_cost"}
     ]
   },
@@ -1001,6 +1112,9 @@
     "id": "adv_altar_stat_cha",
     "action": [
       {"cmd": "set_system_var", "var": "_cha", "val": "_cha + 25"},
+      {"cmd": "show_dialog"},
+      {"cmd": "set_dialog", "name": "도비", "mug": "dobby_01", "text": "【보상】 카리스마 +25"},
+      {"cmd": "wait_for_dialog_touch"},
       {"cmd": "run", "trigger_id": "adv_altar_deal_cost"}
     ]
   },
@@ -1010,6 +1124,9 @@
       {"cmd": "set_system_var", "var": "_mor", "val": "_mor - 20"},
       {"cmd": "set_system_var", "var": "_madness", "val": "_madness + 25"},
       {"cmd": "add_item", "item": "greed_curse_card", "tab": "magic"},
+      {"cmd": "show_dialog"},
+      {"cmd": "set_dialog", "name": "도비", "mug": "dobby_01", "text": "【보상】 도덕 -20 · 광기 +25 · 주문 「탐욕의 저주」 획득"},
+      {"cmd": "wait_for_dialog_touch"},
       {"cmd": "close_modal_slide"},
       {"cmd": "hide_dialog"},
       {"cmd": "run_if", "condition": "claimed_debore != 1", "trigger_id_true": "sys_grant_debore"},
@@ -1028,6 +1145,9 @@
       {"cmd": "set_system_var", "var": "_mag", "val": "_mag + 20"},
       {"cmd": "set_system_var", "var": "_mor", "val": "_mor - 40"},
       {"cmd": "set_system_var", "var": "_madness", "val": "_madness + 40"},
+      {"cmd": "show_dialog"},
+      {"cmd": "set_dialog", "name": "도비", "mug": "dobby_01", "text": "【보상】 마법 +20 · 도덕 -40 · 광기 +40"},
+      {"cmd": "wait_for_dialog_touch"},
       {"cmd": "close_modal_slide"},
       {"cmd": "hide_dialog"},
       {"cmd": "run", "trigger_id": "set_idle"}
@@ -1043,6 +1163,9 @@
       {"cmd": "set_system_var", "var": "_mor", "val": "_mor + 15"},
       {"cmd": "set_system_var", "var": "_madness", "val": "_madness - 10"},
       {"cmd": "set_system_var", "var": "_cha", "val": "_cha + 5"},
+      {"cmd": "show_dialog"},
+      {"cmd": "set_dialog", "name": "도비", "mug": "dobby_01", "text": "【보상】 카리스마 +5 · 도덕 +15 · 광기 -10"},
+      {"cmd": "wait_for_dialog_touch"},
       {"cmd": "close_modal_slide"},
       {"cmd": "hide_dialog"},
       {"cmd": "run", "trigger_id": "set_idle"}
@@ -1079,12 +1202,16 @@
       {"cmd": "show_dialog"},
       {"cmd": "set_dialog", "name": "카리나 말포이", "mug": "karina_smile", "text": "…후훗, 착한 아이 노릇 따위 처음부터 말포이한테는 어울리지 않았는지도 모르지. 포터, 지금 날 보는 네 눈이 왜 그렇게 떨리고 있어?"},
       {"cmd": "wait_for_dialog_touch"},
+      {"cmd": "set_var", "var": "reward_text", "val": "(((0 - _mor) && ('도덕 ' + (0 - _mor) + ' → 0') || '도덕 0 유지')) + ' · 광기 +50 · 마법 +20 · 매력 +35 · 카리스마 +35'"},
       {"cmd": "set_system_var", "var": "_mor", "val": 0},
       {"cmd": "set_system_var", "var": "_madness", "val": "_madness + 50"},
       {"cmd": "set_system_var", "var": "_mag", "val": "_mag + 20"},
       {"cmd": "set_system_var", "var": "_chm", "val": "_chm + 35"},
       {"cmd": "set_system_var", "var": "_cha", "val": "_cha + 35"},
       {"cmd": "set_var", "var": "has_abyss_pendant", "val": 0},
+      {"cmd": "show_dialog"},
+      {"cmd": "set_dialog", "name": "도비", "mug": "dobby_01", "text": "reward_text"},
+      {"cmd": "wait_for_dialog_touch"},
       {"cmd": "close_modal_slide"},
       {"cmd": "hide_dialog"},
       {"cmd": "set_var", "var": "fired_adv_west_sealed_wraith", "val": 1},
@@ -1109,6 +1236,9 @@
       {"cmd": "set_system_var", "var": "_madness", "val": "_madness - 15"},
       {"cmd": "set_var", "var": "has_abyss_pendant", "val": 0},
       {"cmd": "set_var", "var": "fired_adv_west_sealed_wraith", "val": 1},
+      {"cmd": "show_dialog"},
+      {"cmd": "set_dialog", "name": "도비", "mug": "dobby_01", "text": "【보상】 도덕 +20 · 광기 -15"},
+      {"cmd": "wait_for_dialog_touch"},
       {"cmd": "run", "trigger_id": "set_idle"}
     ]
   },
@@ -1161,7 +1291,11 @@
       {"cmd": "set_dialog", "name": "카리나 말포이", "mug": "karina_smile", "text": "세상에… 어떤 주문도 튕겨낼 것 같은 은청색 드래곤 비늘 드레스잖아! 어머, 할아버님(?) 안목이 정말 훌륭하시네요! 포터, 금화 주머니도 터지려고 해!"},
       {"cmd": "wait_for_dialog_touch"},
       {"cmd": "run_if", "condition": "has_dragon_scale_dress != 1", "trigger_id_true": "adv_west_dragon_dress_grant"},
+      {"cmd": "set_var", "var": "reward_text", "val": "'소지금 +' + (_chm * 5) + ' G'"},
       {"cmd": "set_system_var", "var": "_coin", "val": "_coin + (_chm * 5)"},
+      {"cmd": "show_dialog"},
+      {"cmd": "set_dialog", "name": "도비", "mug": "dobby_01", "text": "reward_text"},
+      {"cmd": "wait_for_dialog_touch"},
       {"cmd": "close_modal_slide"},
       {"cmd": "hide_dialog"},
       {"cmd": "run", "trigger_id": "set_idle"}
@@ -1173,13 +1307,19 @@
       {"cmd": "set_var", "var": "has_dragon_scale_dress", "val": 1},
       {"cmd": "add_item", "item": "dragon_scale_dress", "tab": "cloth"},
       {"cmd": "set_system_var", "var": "_sta", "val": "_sta + 20"},
-      {"cmd": "set_system_var", "var": "_chm", "val": "_chm + 20"}
+      {"cmd": "set_system_var", "var": "_chm", "val": "_chm + 20"},
+      {"cmd": "show_dialog"},
+      {"cmd": "set_dialog", "name": "도비", "mug": "dobby_01", "text": "【보상】 체력 +20 · 매력 +20 · 「용비늘 드레스」 획득"},
+      {"cmd": "wait_for_dialog_touch"}
     ]
   },
   {
     "id": "adv_west_dragon_pay",
     "action": [
       {"cmd": "set_system_var", "var": "_coin", "val": "_coin - 200"},
+      {"cmd": "show_dialog"},
+      {"cmd": "set_dialog", "name": "도비", "mug": "dobby_01", "text": "【보상】 소지금 -200 G"},
+      {"cmd": "wait_for_dialog_touch"},
       {"cmd": "close_modal_slide"},
       {"cmd": "hide_dialog"},
       {"cmd": "run", "trigger_id": "set_idle"}
@@ -1210,6 +1350,9 @@
       {"cmd": "set_system_var", "var": "_coin", "val": "_coin + 300"},
       {"cmd": "add_item", "item": "basilisk_gaze_card", "tab": "magic"},
       {"cmd": "set_system_var", "var": "_affection", "val": "_affection + 5"},
+      {"cmd": "show_dialog"},
+      {"cmd": "set_dialog", "name": "도비", "mug": "dobby_01", "text": "【보상】 호감도 +5 · 소지금 +300 G · 주문 「바실리스크의 시선」 획득"},
+      {"cmd": "wait_for_dialog_touch"},
       {"cmd": "close_modal_slide"},
       {"cmd": "hide_dialog"},
       {"cmd": "set_var", "var": "fired_adv_west_parseltongue", "val": 1},
@@ -1244,6 +1387,9 @@
       {"cmd": "set_var", "var": "catsith_turn1_draw_passive", "val": 1},
       {"cmd": "set_var", "var": "has_cats_eye_gem", "val": 0},
       {"cmd": "set_var", "var": "consume_cats_eye_gem", "val": 1},
+      {"cmd": "show_dialog"},
+      {"cmd": "set_dialog", "name": "도비", "mug": "dobby_01", "text": "【보상】 체력 +10 · 매력 +15 · 피로도 -20"},
+      {"cmd": "wait_for_dialog_touch"},
       {"cmd": "close_modal_slide"},
       {"cmd": "hide_dialog"},
       {"cmd": "set_var", "var": "fired_adv_west_cat_sith", "val": 1},
@@ -1273,6 +1419,9 @@
     "action": [
       {"cmd": "set_system_var", "var": "_coin", "val": "_coin - 150"},
       {"cmd": "set_var", "var": "random_rare_relic_gain", "val": 1},
+      {"cmd": "show_dialog"},
+      {"cmd": "set_dialog", "name": "도비", "mug": "dobby_01", "text": "【보상】 소지금 -150 G"},
+      {"cmd": "wait_for_dialog_touch"},
       {"cmd": "close_modal_slide"},
       {"cmd": "hide_dialog"},
       {"cmd": "run", "trigger_id": "set_idle"}
@@ -1289,6 +1438,9 @@
       {"cmd": "set_system_var", "var": "_madness", "val": "_madness + 25"},
       {"cmd": "set_system_var", "var": "_mor", "val": "_mor - 20"},
       {"cmd": "set_var", "var": "robbery_count", "val": "robbery_count + 1"},
+      {"cmd": "show_dialog"},
+      {"cmd": "set_dialog", "name": "도비", "mug": "dobby_01", "text": "【보상】 도덕 -20 · 광기 +25 · 소지금 +250 G"},
+      {"cmd": "wait_for_dialog_touch"},
       {"cmd": "close_modal_slide"},
       {"cmd": "hide_dialog"},
       {"cmd": "run", "trigger_id": "set_idle"}
@@ -1317,6 +1469,9 @@
       {"cmd": "wait_for_dialog_touch"},
       {"cmd": "set_var", "var": "eval_duel", "val": "eval_duel + 20"},
       {"cmd": "add_item", "item": "enchanted_plate_shard", "tab": "relic"},
+      {"cmd": "show_dialog"},
+      {"cmd": "set_dialog", "name": "도비", "mug": "dobby_01", "text": "【보상】 「마법 갑주 파편」 획득"},
+      {"cmd": "wait_for_dialog_touch"},
       {"cmd": "close_modal_slide"},
       {"cmd": "hide_dialog"},
       {"cmd": "run", "trigger_id": "set_idle"}
@@ -1359,6 +1514,9 @@
       {"cmd": "add_item", "item": "relic_returning_vow", "tab": "relic"},
       {"cmd": "set_var", "var": "boss_relic_west", "val": 1},
       {"cmd": "set_var", "var": "any_boss_cleared_once", "val": 1},
+      {"cmd": "show_dialog"},
+      {"cmd": "set_dialog", "name": "도비", "mug": "dobby_01", "text": "【보상】 소지금 +500 G · 「바실리스크 송곳니」 · 「돌아오는 서약」 획득"},
+      {"cmd": "wait_for_dialog_touch"},
       {"cmd": "close_modal_slide"},
       {"cmd": "hide_dialog"},
       {"cmd": "set_var", "var": "fired_adv_west_boss_basilisk", "val": 1},
@@ -1381,6 +1539,9 @@
       {"cmd": "set_system_var", "var": "_int", "val": "_int + 15"},
       {"cmd": "set_var", "var": "eval_magic", "val": "eval_magic + 10"},
       {"cmd": "set_var", "var": "upgrade_all_basic_cards", "val": 1},
+      {"cmd": "show_dialog"},
+      {"cmd": "set_dialog", "name": "도비", "mug": "dobby_01", "text": "【보상】 지능 +15"},
+      {"cmd": "wait_for_dialog_touch"},
       {"cmd": "close_modal_slide"},
       {"cmd": "hide_dialog"},
       {"cmd": "run_if", "condition": "claimed_ancient_rune_ward != 1", "trigger_id_true": "sys_grant_ancient_rune_ward"},
@@ -1416,8 +1577,12 @@
       {"cmd": "set_dialog", "name": "카리나 말포이", "mug": "karina_angry", "text": "거울에는… 그, 그냥 내가 마법부 장관이 돼서 너한테 평생 월급 안 주고 부려먹는 미래가 비쳤을 뿐이거든?! 아, 아무튼 그런 거니까 절대 들여다보지 마!!"},
       {"cmd": "wait_for_dialog_touch"},
       {"cmd": "set_system_var", "var": "_chm", "val": "_chm + 20"},
+      {"cmd": "set_var", "var": "reward_text", "val": "(((0 - _stress) && ('스트레스 ' + (0 - _stress) + ' → 0') || '스트레스 0 유지')) + ' · 매력 +20 · 호감도 +10'"},
       {"cmd": "set_system_var", "var": "_stress", "val": 0},
       {"cmd": "set_system_var", "var": "_affection", "val": "_affection + 10"},
+      {"cmd": "show_dialog"},
+      {"cmd": "set_dialog", "name": "도비", "mug": "dobby_01", "text": "reward_text"},
+      {"cmd": "wait_for_dialog_touch"},
       {"cmd": "run", "trigger_id": "adv_north_erised_end"}
     ]
   },
@@ -1430,6 +1595,9 @@
       {"cmd": "wait_for_dialog_touch"},
       {"cmd": "set_system_var", "var": "_affection", "val": "_affection + 15"},
       {"cmd": "set_system_var", "var": "_mor", "val": "_mor + 15"},
+      {"cmd": "show_dialog"},
+      {"cmd": "set_dialog", "name": "도비", "mug": "dobby_01", "text": "【보상】 도덕 +15 · 호감도 +15"},
+      {"cmd": "wait_for_dialog_touch"},
       {"cmd": "run", "trigger_id": "adv_north_erised_end"}
     ]
   },
@@ -1466,6 +1634,9 @@
       {"cmd": "set_system_var", "var": "_coin", "val": "_coin - 100"},
       {"cmd": "set_system_var", "var": "_madness", "val": "_madness - 20"},
       {"cmd": "set_var", "var": "remove_all_curse_cards", "val": 1},
+      {"cmd": "show_dialog"},
+      {"cmd": "set_dialog", "name": "도비", "mug": "dobby_01", "text": "【보상】 광기 -20 · 소지금 -100 G"},
+      {"cmd": "wait_for_dialog_touch"},
       {"cmd": "close_modal_slide"},
       {"cmd": "hide_dialog"},
       {"cmd": "run", "trigger_id": "set_idle"}
@@ -1495,6 +1666,9 @@
       {"cmd": "set_system_var", "var": "_mag", "val": "_mag + 20"},
       {"cmd": "set_var", "var": "eval_magic", "val": "eval_magic + 20"},
       {"cmd": "add_item", "item": "silver_patronus_crystal", "tab": "relic"},
+      {"cmd": "show_dialog"},
+      {"cmd": "set_dialog", "name": "도비", "mug": "dobby_01", "text": "【보상】 마법 +20 · 「은빛 수호신 수정」 획득"},
+      {"cmd": "wait_for_dialog_touch"},
       {"cmd": "close_modal_slide"},
       {"cmd": "hide_dialog"},
       {"cmd": "run_if", "condition": "claimed_expecto_patronum != 1", "trigger_id_true": "sys_grant_expecto_patronum"},
@@ -1516,6 +1690,9 @@
       {"cmd": "set_var", "var": "eval_magic", "val": "eval_magic + 40"},
       {"cmd": "set_system_var", "var": "_cha", "val": "_cha + 15"},
       {"cmd": "set_var", "var": "bounty_castille_captured", "val": 1},
+      {"cmd": "show_dialog"},
+      {"cmd": "set_dialog", "name": "도비", "mug": "dobby_01", "text": "【보상】 카리스마 +15 · 소지금 +1000 G"},
+      {"cmd": "wait_for_dialog_touch"},
       {"cmd": "close_modal_slide"},
       {"cmd": "hide_dialog"},
       {"cmd": "set_var", "var": "fired_adv_north_bounty_castille", "val": 1},
@@ -1561,6 +1738,9 @@
       {"cmd": "set_var", "var": "boss_relic_north", "val": 1},
       {"cmd": "set_var", "var": "any_boss_cleared_once", "val": 1},
       {"cmd": "set_var", "var": "fired_adv_north_boss_academia", "val": 1},
+      {"cmd": "show_dialog"},
+      {"cmd": "set_dialog", "name": "도비", "mug": "dobby_01", "text": "【보상】 「균열의 거울」 획득"},
+      {"cmd": "wait_for_dialog_touch"},
       {"cmd": "run_if", "condition": "founders_sanctuary_visited != 1", "trigger_id_true": "adv_north_founders_sanctuary", "trigger_id_false": "adv_north_academia_finish"}
     ]
   },
@@ -1594,6 +1774,9 @@
     "id": "sanctuary_stat_int",
     "action": [
       {"cmd": "set_system_var", "var": "_int", "val": "_int + 50"},
+      {"cmd": "show_dialog"},
+      {"cmd": "set_dialog", "name": "도비", "mug": "dobby_01", "text": "【보상】 지능 +50"},
+      {"cmd": "wait_for_dialog_touch"},
       {"cmd": "run", "trigger_id": "sanctuary_awaken_done"}
     ]
   },
@@ -1601,6 +1784,9 @@
     "id": "sanctuary_stat_mor",
     "action": [
       {"cmd": "set_system_var", "var": "_mor", "val": "_mor + 50"},
+      {"cmd": "show_dialog"},
+      {"cmd": "set_dialog", "name": "도비", "mug": "dobby_01", "text": "【보상】 도덕 +50"},
+      {"cmd": "wait_for_dialog_touch"},
       {"cmd": "run", "trigger_id": "sanctuary_awaken_done"}
     ]
   },
@@ -1608,6 +1794,9 @@
     "id": "sanctuary_stat_sta",
     "action": [
       {"cmd": "set_system_var", "var": "_sta", "val": "_sta + 50"},
+      {"cmd": "show_dialog"},
+      {"cmd": "set_dialog", "name": "도비", "mug": "dobby_01", "text": "【보상】 체력 +50"},
+      {"cmd": "wait_for_dialog_touch"},
       {"cmd": "run", "trigger_id": "sanctuary_awaken_done"}
     ]
   },
@@ -1615,6 +1804,9 @@
     "id": "sanctuary_stat_mag",
     "action": [
       {"cmd": "set_system_var", "var": "_mag", "val": "_mag + 50"},
+      {"cmd": "show_dialog"},
+      {"cmd": "set_dialog", "name": "도비", "mug": "dobby_01", "text": "【보상】 마법 +50"},
+      {"cmd": "wait_for_dialog_touch"},
       {"cmd": "run", "trigger_id": "sanctuary_awaken_done"}
     ]
   },
@@ -1622,6 +1814,9 @@
     "id": "sanctuary_stat_chm",
     "action": [
       {"cmd": "set_system_var", "var": "_chm", "val": "_chm + 50"},
+      {"cmd": "show_dialog"},
+      {"cmd": "set_dialog", "name": "도비", "mug": "dobby_01", "text": "【보상】 매력 +50"},
+      {"cmd": "wait_for_dialog_touch"},
       {"cmd": "run", "trigger_id": "sanctuary_awaken_done"}
     ]
   },
@@ -1629,6 +1824,9 @@
     "id": "sanctuary_stat_cha",
     "action": [
       {"cmd": "set_system_var", "var": "_cha", "val": "_cha + 50"},
+      {"cmd": "show_dialog"},
+      {"cmd": "set_dialog", "name": "도비", "mug": "dobby_01", "text": "【보상】 카리스마 +50"},
+      {"cmd": "wait_for_dialog_touch"},
       {"cmd": "run", "trigger_id": "sanctuary_awaken_done"}
     ]
   },
@@ -1660,6 +1858,9 @@
       {"cmd": "wait_for_dialog_touch"},
       {"cmd": "set_system_var", "var": "_coin", "val": "_coin + 100"},
       {"cmd": "set_var", "var": "random_ground_loot_bonus", "val": 1},
+      {"cmd": "show_dialog"},
+      {"cmd": "set_dialog", "name": "도비", "mug": "dobby_01", "text": "【보상】 소지금 +100 G"},
+      {"cmd": "wait_for_dialog_touch"},
       {"cmd": "close_modal_slide"},
       {"cmd": "hide_dialog"},
       {"cmd": "run", "trigger_id": "set_idle"}
@@ -1690,6 +1891,9 @@
       {"cmd": "set_system_var", "var": "_coin", "val": "_coin + 200"},
       {"cmd": "set_system_var", "var": "_mor", "val": "_mor + 5"},
       {"cmd": "set_system_var", "var": "_stress", "val": "_stress - 10"},
+      {"cmd": "show_dialog"},
+      {"cmd": "set_dialog", "name": "도비", "mug": "dobby_01", "text": "【보상】 도덕 +5 · 스트레스 -10 · 소지금 +200 G"},
+      {"cmd": "wait_for_dialog_touch"},
       {"cmd": "close_modal_slide"},
       {"cmd": "hide_dialog"},
       {"cmd": "set_var", "var": "fired_adv_common_hagrid_congrats", "val": 1},
@@ -1700,49 +1904,70 @@
     "id": "sys_grant_debore",
     "action": [
       {"cmd": "set_var", "var": "claimed_debore", "val": 1},
-      {"cmd": "add_item", "item": "debore", "tab": "magic"}
+      {"cmd": "add_item", "item": "debore", "tab": "magic"},
+      {"cmd": "show_dialog"},
+      {"cmd": "set_dialog", "name": "도비", "mug": "dobby_01", "text": "주문 「데보레」 획득!"},
+      {"cmd": "wait_for_dialog_touch"}
     ]
   },
   {
     "id": "sys_grant_debore_magnum",
     "action": [
       {"cmd": "set_var", "var": "claimed_debore_magnum", "val": 1},
-      {"cmd": "add_item", "item": "debore_magnum", "tab": "magic"}
+      {"cmd": "add_item", "item": "debore_magnum", "tab": "magic"},
+      {"cmd": "show_dialog"},
+      {"cmd": "set_dialog", "name": "도비", "mug": "dobby_01", "text": "주문 「데보레 마그눔」 획득!"},
+      {"cmd": "wait_for_dialog_touch"}
     ]
   },
   {
     "id": "sys_grant_anima_demonium",
     "action": [
       {"cmd": "set_var", "var": "claimed_anima_demonium", "val": 1},
-      {"cmd": "add_item", "item": "anima_demonium", "tab": "magic"}
+      {"cmd": "add_item", "item": "anima_demonium", "tab": "magic"},
+      {"cmd": "show_dialog"},
+      {"cmd": "set_dialog", "name": "도비", "mug": "dobby_01", "text": "주문 「아니마 데모니움」 획득!"},
+      {"cmd": "wait_for_dialog_touch"}
     ]
   },
   {
     "id": "sys_grant_sang_gladius",
     "action": [
       {"cmd": "set_var", "var": "claimed_sang_gladius", "val": 1},
-      {"cmd": "add_item", "item": "sang_gladius", "tab": "magic"}
+      {"cmd": "add_item", "item": "sang_gladius", "tab": "magic"},
+      {"cmd": "show_dialog"},
+      {"cmd": "set_dialog", "name": "도비", "mug": "dobby_01", "text": "주문 「상귀니오 글라디우스」 획득!"},
+      {"cmd": "wait_for_dialog_touch"}
     ]
   },
   {
     "id": "sys_grant_expecto_patronum",
     "action": [
       {"cmd": "set_var", "var": "claimed_expecto_patronum", "val": 1},
-      {"cmd": "add_item", "item": "expecto_patronum_card", "tab": "magic"}
+      {"cmd": "add_item", "item": "expecto_patronum_card", "tab": "magic"},
+      {"cmd": "show_dialog"},
+      {"cmd": "set_dialog", "name": "도비", "mug": "dobby_01", "text": "주문 「익스펙토 패트로눔」 획득!"},
+      {"cmd": "wait_for_dialog_touch"}
     ]
   },
   {
     "id": "sys_grant_hippogriff_strike",
     "action": [
       {"cmd": "set_var", "var": "claimed_hippogriff_strike", "val": 1},
-      {"cmd": "add_item", "item": "hippogriff_strike_card", "tab": "magic"}
+      {"cmd": "add_item", "item": "hippogriff_strike_card", "tab": "magic"},
+      {"cmd": "show_dialog"},
+      {"cmd": "set_dialog", "name": "도비", "mug": "dobby_01", "text": "주문 「히포그리프 강습」 획득!"},
+      {"cmd": "wait_for_dialog_touch"}
     ]
   },
   {
     "id": "sys_grant_ancient_rune_ward",
     "action": [
       {"cmd": "set_var", "var": "claimed_ancient_rune_ward", "val": 1},
-      {"cmd": "add_item", "item": "ancient_rune_ward_card", "tab": "magic"}
+      {"cmd": "add_item", "item": "ancient_rune_ward_card", "tab": "magic"},
+      {"cmd": "show_dialog"},
+      {"cmd": "set_dialog", "name": "도비", "mug": "dobby_01", "text": "주문 「고대 룬 수호」 획득!"},
+      {"cmd": "wait_for_dialog_touch"}
     ]
   },
   {
@@ -1796,6 +2021,9 @@
       {"cmd": "set_dialog", "name": "카리나 말포이", "mug": "karina_default", "text": "상대해 줄 시간 없어, 폴터가이스트. 포터, 금역 안쪽으로 서둘러 가자."},
       {"cmd": "wait_for_dialog_touch"},
       {"cmd": "set_system_var", "var": "_int", "val": "_int + 1"},
+      {"cmd": "show_dialog"},
+      {"cmd": "set_dialog", "name": "도비", "mug": "dobby_01", "text": "【보상】 지능 +1"},
+      {"cmd": "wait_for_dialog_touch"},
       {"cmd": "hide_dialog"}
     ]
   },

@@ -30,6 +30,9 @@
       {"cmd": "wait_for_dialog_touch"},
       {"cmd": "set_system_var", "var": "_chm", "val": "_chm + 5"},
       {"cmd": "set_var", "var": "yule_dress_bonus", "val": 40},
+      {"cmd": "show_dialog"},
+      {"cmd": "set_dialog", "name": "도비", "mug": "dobby_01", "text": "【보상】 매력 +5 · 소지금 -300 G"},
+      {"cmd": "wait_for_dialog_touch"},
       {"cmd": "run", "trigger_id": "yule_dress_end"}
     ]
   },
@@ -44,6 +47,9 @@
       {"cmd": "set_system_var", "var": "_cha", "val": "_cha - 15"},
       {"cmd": "set_system_var", "var": "_stress", "val": "_stress + 20"},
       {"cmd": "set_var", "var": "yule_dress_bonus", "val": 0},
+      {"cmd": "show_dialog"},
+      {"cmd": "set_dialog", "name": "도비", "mug": "dobby_01", "text": "【보상】 카리스마 -15 · 스트레스 +20"},
+      {"cmd": "wait_for_dialog_touch"},
       {"cmd": "run", "trigger_id": "yule_dress_end"}
     ]
   },
@@ -103,6 +109,9 @@
       {"cmd": "set_system_var", "var": "_affection", "val": "_affection + 15"},
       {"cmd": "set_system_var", "var": "_stress", "val": "_stress - 20"},
       {"cmd": "set_var", "var": "yule_harry_partner", "val": 1},
+      {"cmd": "show_dialog"},
+      {"cmd": "set_dialog", "name": "도비", "mug": "dobby_01", "text": "【보상】 호감도 +15 · 스트레스 -20"},
+      {"cmd": "wait_for_dialog_touch"},
       {"cmd": "run", "trigger_id": "yule_partner_end"}
     ]
   },
@@ -115,6 +124,9 @@
       {"cmd": "wait_for_dialog_touch"},
       {"cmd": "set_var", "var": "eval_social", "val": "eval_social + 20"},
       {"cmd": "set_var", "var": "net_house_family", "val": "net_house_family + 15"},
+      {"cmd": "show_dialog"},
+      {"cmd": "set_dialog", "name": "도비", "mug": "dobby_01", "text": "【보상】 가문 인맥 +15"},
+      {"cmd": "wait_for_dialog_touch"},
       {"cmd": "run", "trigger_id": "yule_partner_end"}
     ]
   },
@@ -127,6 +139,9 @@
       {"cmd": "set_dialog", "name": "카리나 말포이", "mug": "karina_smile", "text": "내 격에 걸맞은 파트너가 이 홀 안에 없다면, 말포이는 누구의 팔도 빌리지 않고 홀로 걸어 들어가는 법이지! 길 비켜!"},
       {"cmd": "wait_for_dialog_touch"},
       {"cmd": "set_system_var", "var": "_cha", "val": "_cha + 15"},
+      {"cmd": "show_dialog"},
+      {"cmd": "set_dialog", "name": "도비", "mug": "dobby_01", "text": "【보상】 카리스마 +15"},
+      {"cmd": "wait_for_dialog_touch"},
       {"cmd": "run", "trigger_id": "yule_partner_end"}
     ]
   },
@@ -176,6 +191,9 @@
       {"cmd": "set_system_var", "var": "_coin", "val": "_coin + 300"},
       {"cmd": "add_item", "item": "yule_queen_crown", "tab": "relic"},
       {"cmd": "set_var", "var": "yule_queen_won", "val": 1},
+      {"cmd": "show_dialog"},
+      {"cmd": "set_dialog", "name": "도비", "mug": "dobby_01", "text": "【보상】 카리스마 +10 · 매력 +10 · 소지금 +300 G · 「율 볼 여왕의 티아라」 획득"},
+      {"cmd": "wait_for_dialog_touch"},
       {"cmd": "run", "trigger_id": "yule_queen_end"}
     ]
   },
@@ -187,6 +205,9 @@
       {"cmd": "set_dialog", "name": "카리나 말포이", "mug": "karina_angry", "text": "말도 안 돼… 심사위원들 눈이 촛불 연기에 다 멀었나 봐! 흥, 내년 무도회에선 감히 내 이름 빼고는 입도 못 뻥긋하게 만들어주겠어!"},
       {"cmd": "wait_for_dialog_touch"},
       {"cmd": "set_system_var", "var": "_stress", "val": "_stress + 10"},
+      {"cmd": "show_dialog"},
+      {"cmd": "set_dialog", "name": "도비", "mug": "dobby_01", "text": "【보상】 스트레스 +10"},
+      {"cmd": "wait_for_dialog_touch"},
       {"cmd": "run", "trigger_id": "yule_queen_end"}
     ]
   },
@@ -265,6 +286,9 @@
       {"cmd": "set_system_var", "var": "_chm", "val": "_chm + 15"},
       {"cmd": "set_system_var", "var": "_mor", "val": "_mor + 10"},
       {"cmd": "set_var", "var": "flag_clocktower", "val": 1},
+      {"cmd": "show_dialog"},
+      {"cmd": "set_dialog", "name": "도비", "mug": "dobby_01", "text": "【보상】 매력 +15 · 도덕 +10 · 호감도 +15"},
+      {"cmd": "wait_for_dialog_touch"},
       {"cmd": "close_modal_slide"},
       {"cmd": "hide_dialog"},
       {"cmd": "set_var", "var": "fired_yule_kiss", "val": 1},
@@ -320,7 +344,7 @@
       {"cmd": "set_var", "var": "fav_prefect", "val": "fav_prefect + 10"},
       {"cmd": "set_system_var", "var": "_cha", "val": "_cha + 3"},
       {"cmd": "show_dialog"},
-      {"cmd": "set_dialog", "name": "도비", "mug": "dobby_01", "text": "【방문 보상】 카리스마 +3"},
+      {"cmd": "set_dialog", "name": "도비", "mug": "dobby_01", "text": "【방문 보상】 카리스마 +3 · 기숙사 인맥 +5 · 기숙사 반장 호감도 +10"},
       {"cmd": "wait_for_dialog_touch"},
       {"cmd": "run", "trigger_id": "visit_prefect_1_end"}
     ]
@@ -337,7 +361,7 @@
       {"cmd": "set_var", "var": "fav_prefect", "val": "fav_prefect + 10"},
       {"cmd": "set_system_var", "var": "_int", "val": "_int + 3"},
       {"cmd": "show_dialog"},
-      {"cmd": "set_dialog", "name": "도비", "mug": "dobby_01", "text": "【방문 보상】 지능 +3"},
+      {"cmd": "set_dialog", "name": "도비", "mug": "dobby_01", "text": "【방문 보상】 지능 +3 · 기숙사 인맥 +5 · 기숙사 반장 호감도 +10"},
       {"cmd": "wait_for_dialog_touch"},
       {"cmd": "run", "trigger_id": "visit_prefect_1_end"}
     ]
@@ -386,7 +410,7 @@
       {"cmd": "set_var", "var": "net_school", "val": "net_school + 8"},
       {"cmd": "set_system_var", "var": "_madness", "val": "_madness - 5"},
       {"cmd": "show_dialog"},
-      {"cmd": "set_dialog", "name": "도비", "mug": "dobby_01", "text": "【방문 보상】 피로도 +5 · 도덕성 +5 · 광기 -5"},
+      {"cmd": "set_dialog", "name": "도비", "mug": "dobby_01", "text": "【방문 보상】 피로도 +5 · 도덕성 +5 · 광기 -5 · 학교 인맥 +8"},
       {"cmd": "wait_for_dialog_touch"},
       {"cmd": "run", "trigger_id": "visit_prefect_2_end"}
     ]
@@ -403,6 +427,9 @@
   {
     "id": "visit_prefect_2_end",
     "action": [
+      {"cmd": "show_dialog"},
+      {"cmd": "set_dialog", "name": "도비", "mug": "dobby_01", "text": "【보상】 기숙사 반장 호감도 +20"},
+      {"cmd": "wait_for_dialog_touch"},
       {"cmd": "close_modal_slide"},
       {"cmd": "hide_dialog"},
       {"cmd": "set_var", "var": "fired_visit_prefect_2", "val": 1},
@@ -434,6 +461,9 @@
       {"cmd": "set_var", "var": "eval_social", "val": "eval_social + 5"},
       {"cmd": "set_var", "var": "visit_captain_unlocked", "val": 1},
       {"cmd": "set_var", "var": "visit_slughorn_unlocked", "val": 1},
+      {"cmd": "show_dialog"},
+      {"cmd": "set_dialog", "name": "도비", "mug": "dobby_01", "text": "【보상】 기숙사 반장 호감도 +30"},
+      {"cmd": "wait_for_dialog_touch"},
       {"cmd": "close_modal_slide"},
       {"cmd": "hide_dialog"},
       {"cmd": "set_var", "var": "fired_visit_prefect_3", "val": 1},
@@ -477,7 +507,7 @@
       {"cmd": "set_var", "var": "fav_captain", "val": "fav_captain + 10"},
       {"cmd": "set_system_var", "var": "_cha", "val": "_cha + 3"},
       {"cmd": "show_dialog"},
-      {"cmd": "set_dialog", "name": "도비", "mug": "dobby_01", "text": "【방문 보상】 카리스마 +3"},
+      {"cmd": "set_dialog", "name": "도비", "mug": "dobby_01", "text": "【방문 보상】 카리스마 +3 · 퀴디치 주장 호감도 +10"},
       {"cmd": "wait_for_dialog_touch"},
       {"cmd": "run", "trigger_id": "visit_captain_1_end"}
     ]
@@ -494,7 +524,7 @@
       {"cmd": "set_var", "var": "fav_captain", "val": "fav_captain + 10"},
       {"cmd": "set_system_var", "var": "_int", "val": "_int + 3"},
       {"cmd": "show_dialog"},
-      {"cmd": "set_dialog", "name": "도비", "mug": "dobby_01", "text": "【방문 보상】 지능 +3"},
+      {"cmd": "set_dialog", "name": "도비", "mug": "dobby_01", "text": "【방문 보상】 지능 +3 · 퀴디치 주장 호감도 +10"},
       {"cmd": "wait_for_dialog_touch"},
       {"cmd": "run", "trigger_id": "visit_captain_1_end"}
     ]
@@ -530,6 +560,9 @@
       {"cmd": "set_dialog", "name": "카리나 말포이", "mug": "karina_smile", "text": "어머, 주장 선배도 가끔은 머리를 쓸 줄 아시네요! 포터, 당장 우리 FM 전술 보드에 이 데이터 반영해!"},
       {"cmd": "wait_for_dialog_touch"},
       {"cmd": "set_var", "var": "quid_scout_buff", "val": 1},
+      {"cmd": "show_dialog"},
+      {"cmd": "set_dialog", "name": "도비", "mug": "dobby_01", "text": "【보상】 퀴디치 주장 호감도 +30"},
+      {"cmd": "wait_for_dialog_touch"},
       {"cmd": "close_modal_slide"},
       {"cmd": "hide_dialog"},
       {"cmd": "set_var", "var": "fired_visit_captain_2", "val": 1},
@@ -562,7 +595,7 @@
       {"cmd": "set_var", "var": "net_dorm", "val": "net_dorm + 15"},
       {"cmd": "set_system_var", "var": "_cha", "val": "_cha + 5"},
       {"cmd": "show_dialog"},
-      {"cmd": "set_dialog", "name": "도비", "mug": "dobby_01", "text": "【방문 보상】 카리스마 +5"},
+      {"cmd": "set_dialog", "name": "도비", "mug": "dobby_01", "text": "【방문 보상】 카리스마 +5 · 기숙사 인맥 +15 · 퀴디치 주장 호감도 +40"},
       {"cmd": "wait_for_dialog_touch"},
       {"cmd": "set_var", "var": "visit_mcgonagall_unlocked", "val": 1},
       {"cmd": "close_modal_slide"},
@@ -608,7 +641,7 @@
       {"cmd": "set_var", "var": "net_slughorn", "val": "net_slughorn + 15"},
       {"cmd": "set_system_var", "var": "_cha", "val": "_cha + 5"},
       {"cmd": "show_dialog"},
-      {"cmd": "set_dialog", "name": "도비", "mug": "dobby_01", "text": "【방문 보상】 카리스마 +5"},
+      {"cmd": "set_dialog", "name": "도비", "mug": "dobby_01", "text": "【방문 보상】 카리스마 +5 · 슬러그혼 인맥 +15"},
       {"cmd": "wait_for_dialog_touch"},
       {"cmd": "run", "trigger_id": "visit_slughorn_1_end"}
     ]
@@ -625,7 +658,7 @@
       {"cmd": "set_var", "var": "net_slughorn", "val": "net_slughorn + 15"},
       {"cmd": "set_system_var", "var": "_int", "val": "_int + 5"},
       {"cmd": "show_dialog"},
-      {"cmd": "set_dialog", "name": "도비", "mug": "dobby_01", "text": "【방문 보상】 지능 +5"},
+      {"cmd": "set_dialog", "name": "도비", "mug": "dobby_01", "text": "【방문 보상】 지능 +5 · 슬러그혼 인맥 +15"},
       {"cmd": "wait_for_dialog_touch"},
       {"cmd": "run", "trigger_id": "visit_slughorn_1_end"}
     ]
@@ -662,7 +695,7 @@
       {"cmd": "wait_for_dialog_touch"},
       {"cmd": "add_item", "item": "felix_felicis_drop", "tab": "relic"},
       {"cmd": "show_dialog"},
-      {"cmd": "set_dialog", "name": "도비", "mug": "dobby_01", "text": "【방문 보상】 「펠릭스 펠리시스 원액」 획득"},
+      {"cmd": "set_dialog", "name": "도비", "mug": "dobby_01", "text": "【방문 보상】 「펠릭스 펠리시스 원액」 획득 · 슬러그혼 인맥 +25"},
       {"cmd": "wait_for_dialog_touch"},
       {"cmd": "close_modal_slide"},
       {"cmd": "hide_dialog"},
@@ -695,6 +728,9 @@
       {"cmd": "set_var", "var": "eval_social", "val": "eval_social + 15"},
       {"cmd": "set_var", "var": "net_ministry", "val": "net_ministry + 10"},
       {"cmd": "set_var", "var": "visit_official_unlocked", "val": 1},
+      {"cmd": "show_dialog"},
+      {"cmd": "set_dialog", "name": "도비", "mug": "dobby_01", "text": "【보상】 마법부 인맥 +10 · 슬러그혼 인맥 +30"},
+      {"cmd": "wait_for_dialog_touch"},
       {"cmd": "close_modal_slide"},
       {"cmd": "hide_dialog"},
       {"cmd": "set_var", "var": "fired_visit_slughorn_3", "val": 1},
@@ -737,6 +773,9 @@
       {"cmd": "wait_for_dialog_touch"},
       {"cmd": "set_var", "var": "fav_snape", "val": "fav_snape + 5"},
       {"cmd": "set_system_var", "var": "_stress", "val": "_stress + 5"},
+      {"cmd": "show_dialog"},
+      {"cmd": "set_dialog", "name": "도비", "mug": "dobby_01", "text": "【보상】 스트레스 +5 · 스네이프 교수 호감도 +5"},
+      {"cmd": "wait_for_dialog_touch"},
       {"cmd": "run", "trigger_id": "visit_snape_1_end"}
     ]
   },
@@ -752,7 +791,7 @@
       {"cmd": "set_var", "var": "eval_magic", "val": "eval_magic + 5"},
       {"cmd": "set_system_var", "var": "_mag", "val": "_mag + 5"},
       {"cmd": "show_dialog"},
-      {"cmd": "set_dialog", "name": "도비", "mug": "dobby_01", "text": "【방문 보상】 마법 +5"},
+      {"cmd": "set_dialog", "name": "도비", "mug": "dobby_01", "text": "【방문 보상】 마법 +5 · 스네이프 교수 호감도 +15"},
       {"cmd": "wait_for_dialog_touch"},
       {"cmd": "run", "trigger_id": "visit_snape_1_end"}
     ]
@@ -864,7 +903,7 @@
       {"cmd": "set_system_var", "var": "_mag", "val": "_mag + 5"},
       {"cmd": "set_system_var", "var": "_mor", "val": "_mor + 5"},
       {"cmd": "show_dialog"},
-      {"cmd": "set_dialog", "name": "도비", "mug": "dobby_01", "text": "【방문 보상】 지능 +5 · 마법 +5 · 도덕성 +5"},
+      {"cmd": "set_dialog", "name": "도비", "mug": "dobby_01", "text": "【방문 보상】 지능 +5 · 마법 +5 · 도덕성 +5 · 맥고나걸 교수 호감도 +10"},
       {"cmd": "wait_for_dialog_touch"},
       {"cmd": "set_var", "var": "fav_mcgonagall", "val": "fav_mcgonagall + 10"},
       {"cmd": "close_modal_slide"},
@@ -905,7 +944,7 @@
       {"cmd": "wait_for_dialog_touch"},
       {"cmd": "set_system_var", "var": "_int", "val": "_int + 5"},
       {"cmd": "show_dialog"},
-      {"cmd": "set_dialog", "name": "도비", "mug": "dobby_01", "text": "【방문 보상】 지능 +5"},
+      {"cmd": "set_dialog", "name": "도비", "mug": "dobby_01", "text": "【방문 보상】 지능 +5 · 맥고나걸 교수 호감도 +5"},
       {"cmd": "wait_for_dialog_touch"},
       {"cmd": "set_var", "var": "fav_mcgonagall", "val": "fav_mcgonagall + 5"},
       {"cmd": "run", "trigger_id": "visit_mcgonagall_2_end"}
@@ -1004,7 +1043,7 @@
       {"cmd": "set_system_var", "var": "_cha", "val": "_cha + 8"},
       {"cmd": "set_system_var", "var": "_mor", "val": "_mor + 5"},
       {"cmd": "show_dialog"},
-      {"cmd": "set_dialog", "name": "도비", "mug": "dobby_01", "text": "【방문 보상】 카리스마 +8 · 도덕성 +5"},
+      {"cmd": "set_dialog", "name": "도비", "mug": "dobby_01", "text": "【방문 보상】 카리스마 +8 · 도덕성 +5 · 마법부 인맥 +10 · 담당관 호감도 +15"},
       {"cmd": "wait_for_dialog_touch"},
       {"cmd": "set_var", "var": "net_ministry", "val": "net_ministry + 10"},
       {"cmd": "set_var", "var": "fav_official", "val": "fav_official + 15"},
@@ -1021,7 +1060,7 @@
       {"cmd": "wait_for_dialog_touch"},
       {"cmd": "set_system_var", "var": "_cha", "val": "_cha + 10"},
       {"cmd": "show_dialog"},
-      {"cmd": "set_dialog", "name": "도비", "mug": "dobby_01", "text": "【방문 보상】 카리스마 +10"},
+      {"cmd": "set_dialog", "name": "도비", "mug": "dobby_01", "text": "【방문 보상】 카리스마 +10 · 마법부 인맥 +10 · 담당관 호감도 +15"},
       {"cmd": "wait_for_dialog_touch"},
       {"cmd": "set_var", "var": "net_ministry", "val": "net_ministry + 10"},
       {"cmd": "set_var", "var": "fav_official", "val": "fav_official + 15"},
@@ -1062,7 +1101,7 @@
       {"cmd": "set_var", "var": "eval_social", "val": "eval_social + 15"},
       {"cmd": "set_system_var", "var": "_int", "val": "_int + 5"},
       {"cmd": "show_dialog"},
-      {"cmd": "set_dialog", "name": "도비", "mug": "dobby_01", "text": "【방문 보상】 금화 +300 · 지능 +5"},
+      {"cmd": "set_dialog", "name": "도비", "mug": "dobby_01", "text": "【방문 보상】 금화 +300 · 지능 +5 · 담당관 호감도 +35"},
       {"cmd": "wait_for_dialog_touch"},
       {"cmd": "close_modal_slide"},
       {"cmd": "hide_dialog"},
@@ -1092,7 +1131,7 @@
       {"cmd": "wait_for_dialog_touch"},
       {"cmd": "set_system_var", "var": "_cha", "val": "_cha + 10"},
       {"cmd": "show_dialog"},
-      {"cmd": "set_dialog", "name": "도비", "mug": "dobby_01", "text": "【방문 보상】 카리스마 +10"},
+      {"cmd": "set_dialog", "name": "도비", "mug": "dobby_01", "text": "【방문 보상】 카리스마 +10 · 담당관 호감도 +35"},
       {"cmd": "wait_for_dialog_touch"},
       {"cmd": "set_var", "var": "visit_minister_unlocked", "val": 1},
       {"cmd": "close_modal_slide"},
@@ -1141,7 +1180,7 @@
       {"cmd": "set_var", "var": "fav_dumbledore", "val": "fav_dumbledore + 15"},
       {"cmd": "set_system_var", "var": "_stress", "val": "_stress - 10"},
       {"cmd": "show_dialog"},
-      {"cmd": "set_dialog", "name": "도비", "mug": "dobby_01", "text": "【방문 보상】 지능 +10 · 도덕성 +5 · 스트레스 -10"},
+      {"cmd": "set_dialog", "name": "도비", "mug": "dobby_01", "text": "【방문 보상】 지능 +10 · 도덕성 +5 · 스트레스 -10 · 덤블도어 인맥 +15 · 덤블도어 교장 호감도 +15"},
       {"cmd": "wait_for_dialog_touch"},
       {"cmd": "run", "trigger_id": "visit_dumbledore_1_end"}
     ]
@@ -1157,7 +1196,7 @@
       {"cmd": "set_system_var", "var": "_int", "val": "_int + 10"},
       {"cmd": "set_system_var", "var": "_cha", "val": "_cha + 5"},
       {"cmd": "show_dialog"},
-      {"cmd": "set_dialog", "name": "도비", "mug": "dobby_01", "text": "【방문 보상】 지능 +10 · 카리스마 +5"},
+      {"cmd": "set_dialog", "name": "도비", "mug": "dobby_01", "text": "【방문 보상】 지능 +10 · 카리스마 +5 · 덤블도어 인맥 +15 · 덤블도어 교장 호감도 +15"},
       {"cmd": "wait_for_dialog_touch"},
       {"cmd": "set_var", "var": "net_dumbledore", "val": "net_dumbledore + 15"},
       {"cmd": "set_var", "var": "fav_dumbledore", "val": "fav_dumbledore + 15"},
@@ -1196,7 +1235,7 @@
       {"cmd": "wait_for_dialog_touch"},
       {"cmd": "add_item", "item": "fawkes_golden_feather", "tab": "relic"},
       {"cmd": "show_dialog"},
-      {"cmd": "set_dialog", "name": "도비", "mug": "dobby_01", "text": "【방문 보상】 「폭스의 황금 깃털」 획득"},
+      {"cmd": "set_dialog", "name": "도비", "mug": "dobby_01", "text": "【방문 보상】 「폭스의 황금 깃털」 획득 · 덤블도어 교장 호감도 +45"},
       {"cmd": "wait_for_dialog_touch"},
       {"cmd": "close_modal_slide"},
       {"cmd": "hide_dialog"},
@@ -1235,7 +1274,7 @@
       {"cmd": "set_system_var", "var": "_mor", "val": "_mor + 10"},
       {"cmd": "set_system_var", "var": "_affection", "val": "_affection + 10"},
       {"cmd": "show_dialog"},
-      {"cmd": "set_dialog", "name": "도비", "mug": "dobby_01", "text": "【방문 보상】 매력 +15 · 도덕성 +10 · 호감도 +10"},
+      {"cmd": "set_dialog", "name": "도비", "mug": "dobby_01", "text": "【방문 보상】 매력 +15 · 도덕성 +10 · 호감도 +10 · 덤블도어 교장 호감도 +30"},
       {"cmd": "wait_for_dialog_touch"},
       {"cmd": "set_var", "var": "flag_guidance_of_time", "val": 1},
       {"cmd": "close_modal_slide"},
@@ -1272,7 +1311,7 @@
       {"cmd": "set_var", "var": "fav_minister", "val": "fav_minister + 15"},
       {"cmd": "set_system_var", "var": "_cha", "val": "_cha + 5"},
       {"cmd": "show_dialog"},
-      {"cmd": "set_dialog", "name": "도비", "mug": "dobby_01", "text": "【방문 보상】 카리스마 +5"},
+      {"cmd": "set_dialog", "name": "도비", "mug": "dobby_01", "text": "【방문 보상】 카리스마 +5 · 마법부 인맥 +20 · 마법부 장관 호감도 +15"},
       {"cmd": "wait_for_dialog_touch"},
       {"cmd": "close_modal_slide"},
       {"cmd": "hide_dialog"},
@@ -1304,7 +1343,7 @@
       {"cmd": "set_system_var", "var": "_cha", "val": "_cha + 15"},
       {"cmd": "set_system_var", "var": "_chm", "val": "_chm + 10"},
       {"cmd": "show_dialog"},
-      {"cmd": "set_dialog", "name": "도비", "mug": "dobby_01", "text": "【방문 보상】 카리스마 +15 · 매력 +10"},
+      {"cmd": "set_dialog", "name": "도비", "mug": "dobby_01", "text": "【방문 보상】 카리스마 +15 · 매력 +10 · 마법부 인맥 +15 · 마법부 장관 호감도 +45"},
       {"cmd": "wait_for_dialog_touch"},
       {"cmd": "set_var", "var": "eval_social", "val": "eval_social + 25"},
       {"cmd": "set_var", "var": "minister_career_unlocked", "val": 1},
@@ -1339,7 +1378,7 @@
       {"cmd": "wait_for_dialog_touch"},
       {"cmd": "set_system_var", "var": "_cha", "val": "_cha + 20"},
       {"cmd": "show_dialog"},
-      {"cmd": "set_dialog", "name": "도비", "mug": "dobby_01", "text": "【방문 보상】 카리스마 +20"},
+      {"cmd": "set_dialog", "name": "도비", "mug": "dobby_01", "text": "【방문 보상】 카리스마 +20 · 마법부 인맥 +15 · 마법부 장관 호감도 +30"},
       {"cmd": "wait_for_dialog_touch"},
       {"cmd": "set_var", "var": "minister_stipend_bonus", "val": 300},
       {"cmd": "close_modal_slide"},
@@ -1446,7 +1485,11 @@
       {"cmd": "show_dialog"},
       {"cmd": "set_dialog", "name": "도비", "mug": "dobby_01", "text": "【방문 보상】 매력 +15 · 도덕성 +10"},
       {"cmd": "wait_for_dialog_touch"},
+      {"cmd": "set_var", "var": "reward_text", "val": "(((0 - _stress) && ('스트레스 ' + (0 - _stress) + ' → 0') || '스트레스 0 유지'))"},
       {"cmd": "set_system_var", "var": "_stress", "val": 0},
+      {"cmd": "show_dialog"},
+      {"cmd": "set_dialog", "name": "도비", "mug": "dobby_01", "text": "reward_text"},
+      {"cmd": "wait_for_dialog_touch"},
       {"cmd": "set_var", "var": "peeves_heir_unlocked", "val": 1},
       {"cmd": "close_modal_slide"},
       {"cmd": "hide_dialog"},
@@ -1483,7 +1526,7 @@
       {"cmd": "set_var", "var": "net_house_family", "val": "net_house_family + 15"},
       {"cmd": "set_system_var", "var": "_cha", "val": "_cha + 10"},
       {"cmd": "show_dialog"},
-      {"cmd": "set_dialog", "name": "도비", "mug": "dobby_01", "text": "【방문 보상】 카리스마 +10"},
+      {"cmd": "set_dialog", "name": "도비", "mug": "dobby_01", "text": "【방문 보상】 카리스마 +10 · 가문 인맥 +15"},
       {"cmd": "wait_for_dialog_touch"},
       {"cmd": "run", "trigger_id": "visit_lucius_end"}
     ]
@@ -1504,7 +1547,7 @@
       {"cmd": "set_var", "var": "net_house_family", "val": "net_house_family + 5"},
       {"cmd": "set_system_var", "var": "_cha", "val": "_cha + 5"},
       {"cmd": "show_dialog"},
-      {"cmd": "set_dialog", "name": "도비", "mug": "dobby_01", "text": "【방문 보상】 호감도 +10 · 카리스마 +5"},
+      {"cmd": "set_dialog", "name": "도비", "mug": "dobby_01", "text": "【방문 보상】 호감도 +10 · 카리스마 +5 · 가문 인맥 +5"},
       {"cmd": "wait_for_dialog_touch"},
       {"cmd": "run", "trigger_id": "visit_lucius_end"}
     ]
@@ -1626,6 +1669,9 @@
       {"cmd": "wait_for_dialog_touch"},
       {"cmd": "set_system_var", "var": "_stress", "val": "_stress + 10"},
       {"cmd": "set_system_var", "var": "_cha", "val": "_cha - 5"},
+      {"cmd": "show_dialog"},
+      {"cmd": "set_dialog", "name": "도비", "mug": "dobby_01", "text": "【보상】 카리스마 -5 · 스트레스 +10"},
+      {"cmd": "wait_for_dialog_touch"},
       {"cmd": "close_modal_slide"},
       {"cmd": "hide_dialog"},
       {"cmd": "run", "trigger_id": "set_idle"}
@@ -1641,6 +1687,9 @@
       {"cmd": "wait_for_dialog_touch"},
       {"cmd": "set_system_var", "var": "_stress", "val": "_stress + 10"},
       {"cmd": "set_system_var", "var": "_cha", "val": "_cha - 5"},
+      {"cmd": "show_dialog"},
+      {"cmd": "set_dialog", "name": "도비", "mug": "dobby_01", "text": "【보상】 카리스마 -5 · 스트레스 +10"},
+      {"cmd": "wait_for_dialog_touch"},
       {"cmd": "close_modal_slide"},
       {"cmd": "hide_dialog"},
       {"cmd": "run", "trigger_id": "set_idle"}
@@ -2145,6 +2194,9 @@
       {"cmd": "wait_for_dialog_touch"},
       {"cmd": "set_system_var", "var": "_mood", "val": "'smile'"},
       {"cmd": "set_dialog", "name": "덤블도어", "mug": "dumbledore_01", "text": "후후, 걱정 말게, 카리나 양. 이 이야기는 자네가 끝까지 걸어가야 완성될 테니. 다만… 다음에는 저 아이가 스스로 뒤를 돌아 이쪽을 볼 수 있을 만큼, 자네가 곁에 있어 주거라."},
+      {"cmd": "wait_for_dialog_touch"},
+      {"cmd": "show_dialog"},
+      {"cmd": "set_dialog", "name": "도비", "mug": "dobby_01", "text": "【보상】 덤블도어 교장 호감도 +10"},
       {"cmd": "wait_for_dialog_touch"},
       {"cmd": "close_modal_slide"},
       {"cmd": "hide_dialog"},

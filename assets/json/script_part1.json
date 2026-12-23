@@ -119,6 +119,10 @@
       {"cmd": "show_dialog"},
       {"cmd": "set_dialog", "name": "도비", "mug": "dobby_01", "text": "해리 서기님, 아가씨! 새 학년 아침이에요. 말포이 본가에서 루시우스 주인님의 편지랑 가문 지원금이 도착했어요! (+500 갈레온, 카리스마 비례 추가 지급)"},
       {"cmd": "wait_for_dialog_touch"},
+      {"cmd": "set_var", "var": "reward_text", "val": "'소지금 +' + (500 + tmp_charisma_bonus) + ' G (가문 지원금 500 G + 카리스마 보너스 ' + tmp_charisma_bonus + ' G)'"},
+      {"cmd": "show_dialog"},
+      {"cmd": "set_dialog", "name": "도비", "mug": "dobby_01", "text": "reward_text"},
+      {"cmd": "wait_for_dialog_touch"},
       {"cmd": "run_if", "condition": "flag_has_started != 1", "trigger_id_true": "ev1_first_year_deck"},
       {"cmd": "run_if", "condition": "_mor >= 50 && _stress < 60", "trigger_id_true": "ev1_branch_good", "trigger_id_false": "ev1_branch_warned"}
     ]
@@ -130,7 +134,10 @@
       {"cmd": "set_var", "var": "deck_initialized", "val": 1},
       {"cmd": "set_dialog", "name": "도비", "mug": "dobby_01", "text": "그리고 본가 서고에서 보내온 호신용 기초 주문 카드 묶음도 전술 가방에 챙겨 뒀어요! ([타격 주문]×5, [프로테고]×4, [말포이의 위엄]×1 — 기본 시작 덱 획득)"},
       {"cmd": "wait_for_dialog_touch"},
-      {"cmd": "set_system_var", "var": "_int", "val": "_int + 2"}
+      {"cmd": "set_system_var", "var": "_int", "val": "_int + 2"},
+      {"cmd": "show_dialog"},
+      {"cmd": "set_dialog", "name": "도비", "mug": "dobby_01", "text": "【보상】 지능 +2"},
+      {"cmd": "wait_for_dialog_touch"}
     ]
   },
   {
@@ -140,6 +147,9 @@
       {"cmd": "wait_for_dialog_touch"},
       {"cmd": "set_system_var", "var": "_stress", "val": "_stress - 5"},
       {"cmd": "set_system_var", "var": "_affection", "val": "_affection + 3"},
+      {"cmd": "show_dialog"},
+      {"cmd": "set_dialog", "name": "도비", "mug": "dobby_01", "text": "【보상】 호감도 +3 · 스트레스 -5"},
+      {"cmd": "wait_for_dialog_touch"},
       {"cmd": "run", "trigger_id": "ev1_end"}
     ]
   },
@@ -152,6 +162,9 @@
       {"cmd": "set_system_var", "var": "_stress", "val": "_stress + 10"},
       {"cmd": "set_system_var", "var": "_affection", "val": "_affection - 5"},
       {"cmd": "set_dialog", "name": "도비", "mug": "dobby_01", "text": "히익! 루시우스 주인님 눈매가 아직도 눈에 밟혀요… 서기님, 올해는 아가씨의 지력이랑 카리스마를 각별히 챙겨야겠어요!"},
+      {"cmd": "wait_for_dialog_touch"},
+      {"cmd": "show_dialog"},
+      {"cmd": "set_dialog", "name": "도비", "mug": "dobby_01", "text": "【보상】 호감도 -5 · 스트레스 +10"},
       {"cmd": "wait_for_dialog_touch"},
       {"cmd": "run", "trigger_id": "ev1_end"}
     ]
@@ -174,6 +187,9 @@
       {"cmd": "show_hub"},
       {"cmd": "set_system_var", "var": "_chm", "val": "_chm + 1"},
       {"cmd": "show_dialog"},
+      {"cmd": "set_dialog", "name": "도비", "mug": "dobby_01", "text": "【보상】 매력 +1"},
+      {"cmd": "wait_for_dialog_touch"},
+      {"cmd": "show_dialog"},
       {"cmd": "set_dialog", "name": "도비", "mug": "dobby_01", "text": "해리! 오늘은 일 년 중에 제일 경사스러운 카리나 아가씨 생일이에요."},
       {"cmd": "wait_for_dialog_touch"},
       {"cmd": "set_dialog", "name": "도비", "mug": "dobby_01", "text": "아가씨가 아침부터 아무 일도 없는 척 책을 읽으면서도 서기님 쪽을 스무 번도 넘게 흘끔흘끔 보셨어요… 준비해 둔 선물이 있나요?"},
@@ -188,6 +204,9 @@
     "id": "karina_birthday_premium",
     "action": [
       {"cmd": "set_system_var", "var": "_coin", "val": "_coin - 100"},
+      {"cmd": "show_dialog"},
+      {"cmd": "set_dialog", "name": "도비", "mug": "dobby_01", "text": "【보상】 소지금 -100 G"},
+      {"cmd": "wait_for_dialog_touch"},
       {"cmd": "run_if", "condition": "_affection >= 70", "trigger_id_true": "karina_birthday_premium_high", "trigger_id_false": "karina_birthday_premium_low"}
     ]
   },
@@ -200,6 +219,9 @@
       {"cmd": "wait_for_dialog_touch"},
       {"cmd": "set_system_var", "var": "_affection", "val": "_affection + 10"},
       {"cmd": "set_system_var", "var": "_stress", "val": "_stress - 15"},
+      {"cmd": "show_dialog"},
+      {"cmd": "set_dialog", "name": "도비", "mug": "dobby_01", "text": "【보상】 호감도 +10 · 스트레스 -15"},
+      {"cmd": "wait_for_dialog_touch"},
       {"cmd": "run", "trigger_id": "karina_birthday_end"}
     ]
   },
@@ -214,6 +236,9 @@
       {"cmd": "wait_for_dialog_touch"},
       {"cmd": "set_system_var", "var": "_affection", "val": "_affection + 10"},
       {"cmd": "set_system_var", "var": "_stress", "val": "_stress - 15"},
+      {"cmd": "show_dialog"},
+      {"cmd": "set_dialog", "name": "도비", "mug": "dobby_01", "text": "【보상】 호감도 +10 · 스트레스 -15"},
+      {"cmd": "wait_for_dialog_touch"},
       {"cmd": "run", "trigger_id": "karina_birthday_end"}
     ]
   },
@@ -221,6 +246,9 @@
     "id": "karina_birthday_handmade",
     "action": [
       {"cmd": "set_system_var", "var": "_coin", "val": "_coin - 30"},
+      {"cmd": "show_dialog"},
+      {"cmd": "set_dialog", "name": "도비", "mug": "dobby_01", "text": "【보상】 소지금 -30 G"},
+      {"cmd": "wait_for_dialog_touch"},
       {"cmd": "run_if", "condition": "_affection >= 70", "trigger_id_true": "karina_birthday_handmade_high", "trigger_id_false": "karina_birthday_handmade_low"}
     ]
   },
@@ -232,6 +260,9 @@
       {"cmd": "wait_for_dialog_touch"},
       {"cmd": "set_system_var", "var": "_affection", "val": "_affection + 5"},
       {"cmd": "set_system_var", "var": "_mor", "val": "_mor + 3"},
+      {"cmd": "show_dialog"},
+      {"cmd": "set_dialog", "name": "도비", "mug": "dobby_01", "text": "【보상】 도덕 +3 · 호감도 +5"},
+      {"cmd": "wait_for_dialog_touch"},
       {"cmd": "run", "trigger_id": "karina_birthday_end"}
     ]
   },
@@ -245,6 +276,9 @@
       {"cmd": "wait_for_dialog_touch"},
       {"cmd": "set_system_var", "var": "_affection", "val": "_affection + 5"},
       {"cmd": "set_system_var", "var": "_mor", "val": "_mor + 3"},
+      {"cmd": "show_dialog"},
+      {"cmd": "set_dialog", "name": "도비", "mug": "dobby_01", "text": "【보상】 도덕 +3 · 호감도 +5"},
+      {"cmd": "wait_for_dialog_touch"},
       {"cmd": "run", "trigger_id": "karina_birthday_end"}
     ]
   },
@@ -257,6 +291,9 @@
       {"cmd": "wait_for_dialog_touch"},
       {"cmd": "set_system_var", "var": "_affection", "val": "_affection - 10"},
       {"cmd": "set_system_var", "var": "_stress", "val": "_stress + 15"},
+      {"cmd": "show_dialog"},
+      {"cmd": "set_dialog", "name": "도비", "mug": "dobby_01", "text": "【보상】 호감도 -10 · 스트레스 +15"},
+      {"cmd": "wait_for_dialog_touch"},
       {"cmd": "run", "trigger_id": "karina_birthday_end"}
     ]
   },
@@ -307,6 +344,9 @@
       {"cmd": "wait_for_dialog_touch"},
       {"cmd": "set_system_var", "var": "_affection", "val": "_affection + 6"},
       {"cmd": "set_system_var", "var": "_mor", "val": "_mor + 3"},
+      {"cmd": "show_dialog"},
+      {"cmd": "set_dialog", "name": "도비", "mug": "dobby_01", "text": "【보상】 도덕 +3 · 호감도 +6"},
+      {"cmd": "wait_for_dialog_touch"},
       {"cmd": "run", "trigger_id": "harry_birthday_extra"}
     ]
   },
@@ -319,6 +359,9 @@
       {"cmd": "wait_for_dialog_touch"},
       {"cmd": "set_system_var", "var": "_affection", "val": "_affection + 6"},
       {"cmd": "set_system_var", "var": "_mor", "val": "_mor + 3"},
+      {"cmd": "show_dialog"},
+      {"cmd": "set_dialog", "name": "도비", "mug": "dobby_01", "text": "【보상】 도덕 +3 · 호감도 +6"},
+      {"cmd": "wait_for_dialog_touch"},
       {"cmd": "run", "trigger_id": "harry_birthday_extra"}
     ]
   },
@@ -338,6 +381,9 @@
       {"cmd": "wait_for_dialog_touch"},
       {"cmd": "add_item", "item": "clerk_fountain_pen", "tab": "relic"},
       {"cmd": "set_dialog", "name": "카리나 말포이", "mug": "karina_smile", "text": "넌 손이 왜 이렇게 늘 따뜻하니… 자, 전달 끝났으니까 어서 자기나 해, 포터."},
+      {"cmd": "wait_for_dialog_touch"},
+      {"cmd": "show_dialog"},
+      {"cmd": "set_dialog", "name": "도비", "mug": "dobby_01", "text": "【보상】 「서기관의 만년필」 획득"},
       {"cmd": "wait_for_dialog_touch"}
     ]
   },
@@ -402,7 +448,7 @@
       {"cmd": "set_system_var", "var": "_cha", "val": "_cha + 15"},
       {"cmd": "set_system_var", "var": "_coin", "val": "_coin + 1000"},
       {"cmd": "show_dialog"},
-      {"cmd": "set_dialog", "name": "도비", "mug": "dobby_01", "text": "【N.E.W.T. 우수 통과】 마력 +5 · 지력 +5 · 금화 +1000"},
+      {"cmd": "set_dialog", "name": "도비", "mug": "dobby_01", "text": "【N.E.W.T. 우수 통과】 마력 +5 · 지력 +5 · 금화 +1000 · 카리스마 +15"},
       {"cmd": "wait_for_dialog_touch"},
       {"cmd": "set_var", "var": "top_career_unlocked", "val": 1},
       {"cmd": "run", "trigger_id": "national_exam_end"}
@@ -417,6 +463,9 @@
       {"cmd": "set_dialog", "name": "도비", "mug": "dobby_01", "text": "으앙, 아가씨… 루시우스 주인님께서 아쉬운 성적이라고 편지가 오셨어요. 부족한 과목은 다음 기회에 더 갈고닦아요!"},
       {"cmd": "wait_for_dialog_touch"},
       {"cmd": "set_system_var", "var": "_stress", "val": "_stress + 15"},
+      {"cmd": "show_dialog"},
+      {"cmd": "set_dialog", "name": "도비", "mug": "dobby_01", "text": "【보상】 스트레스 +15"},
+      {"cmd": "wait_for_dialog_touch"},
       {"cmd": "run", "trigger_id": "national_exam_end"}
     ]
   },
@@ -425,6 +474,9 @@
     "action": [
       {"cmd": "set_system_var", "var": "_mood", "val": "'smile'"},
       {"cmd": "set_dialog", "name": "카리나 말포이", "mug": "karina_smile", "text": "보라고, 포터! 마법학도, 변신술도, 어둠의 마법 방어술도 전부 'O(최우수)'야! 이걸로 아버지도, 마법부 고위 관료들도 나를 한 사람의 완벽한 마녀로 대우할 수밖에 없을 거야."},
+      {"cmd": "wait_for_dialog_touch"},
+      {"cmd": "show_dialog"},
+      {"cmd": "set_dialog", "name": "도비", "mug": "dobby_01", "text": "【보상】 카리스마 +15 · 소지금 +500 G"},
       {"cmd": "wait_for_dialog_touch"},
       {"cmd": "run_if", "condition": "_affection >= 70", "trigger_id_true": "national_exam_pass_high"},
       {"cmd": "set_var", "var": "eval_magic", "val": "eval_magic + 40"},
@@ -453,6 +505,9 @@
       {"cmd": "set_system_var", "var": "_cha", "val": "_cha - 20"},
       {"cmd": "set_system_var", "var": "_stress", "val": "_stress + 30"},
       {"cmd": "set_var", "var": "stipend_cut", "val": 1},
+      {"cmd": "show_dialog"},
+      {"cmd": "set_dialog", "name": "도비", "mug": "dobby_01", "text": "【보상】 카리스마 -20 · 스트레스 +30"},
+      {"cmd": "wait_for_dialog_touch"},
       {"cmd": "run", "trigger_id": "national_exam_end"}
     ]
   },
@@ -488,6 +543,9 @@
       {"cmd": "set_system_var", "var": "_cha", "val": "_cha + 10"},
       {"cmd": "set_var", "var": "net_house_family", "val": "net_house_family + 15"},
       {"cmd": "set_system_var", "var": "_stress", "val": "_stress + 10"},
+      {"cmd": "show_dialog"},
+      {"cmd": "set_dialog", "name": "도비", "mug": "dobby_01", "text": "【보상】 카리스마 +10 · 스트레스 +10 · 가문 인맥 +15"},
+      {"cmd": "wait_for_dialog_touch"},
       {"cmd": "run", "trigger_id": "vacation_end"}
     ]
   },
@@ -502,6 +560,9 @@
       {"cmd": "wait_for_dialog_touch"},
       {"cmd": "set_var", "var": "net_house_family", "val": "net_house_family - 5"},
       {"cmd": "set_system_var", "var": "_affection", "val": "_affection + 5"},
+      {"cmd": "show_dialog"},
+      {"cmd": "set_dialog", "name": "도비", "mug": "dobby_01", "text": "【보상】 호감도 +5 · 가문 인맥 -5"},
+      {"cmd": "wait_for_dialog_touch"},
       {"cmd": "run", "trigger_id": "vacation_end"}
     ]
   },
@@ -576,6 +637,9 @@
       {"cmd": "set_system_var", "var": "_coin", "val": "_coin + 150"},
       {"cmd": "set_var", "var": "eval_duel", "val": "eval_duel + 10"},
       {"cmd": "set_system_var", "var": "_cha", "val": "_cha + 5"},
+      {"cmd": "show_dialog"},
+      {"cmd": "set_dialog", "name": "도비", "mug": "dobby_01", "text": "【보상】 카리스마 +5 · 소지금 +150 G"},
+      {"cmd": "wait_for_dialog_touch"},
       {"cmd": "run", "trigger_id": "quididch_r1_end"}
     ]
   },
@@ -587,6 +651,9 @@
       {"cmd": "set_dialog", "name": "카리나 말포이", "mug": "karina_angry", "text": "으으… 후반전 체력 저하로 수비 대형이 벌어진 게 패인이었어! 분해서 잠도 안 오겠네… 포터, 오늘 경기 데이터 전부 복기해서 다음 경기에선 기필코 설욕할 거야!"},
       {"cmd": "wait_for_dialog_touch"},
       {"cmd": "set_system_var", "var": "_stress", "val": "_stress + 10"},
+      {"cmd": "show_dialog"},
+      {"cmd": "set_dialog", "name": "도비", "mug": "dobby_01", "text": "【보상】 스트레스 +10"},
+      {"cmd": "wait_for_dialog_touch"},
       {"cmd": "run", "trigger_id": "quididch_r1_end"}
     ]
   },
@@ -606,6 +673,9 @@
       {"cmd": "set_dialog", "name": "카리나 말포이", "mug": "karina_angry", "text": "…개막전을 기권하겠다고? 말포이 이름이 걸린 경기를 그냥 넘기다니, 정말 분하네…"},
       {"cmd": "wait_for_dialog_touch"},
       {"cmd": "set_system_var", "var": "_stress", "val": "_stress + 10"},
+      {"cmd": "show_dialog"},
+      {"cmd": "set_dialog", "name": "도비", "mug": "dobby_01", "text": "【보상】 스트레스 +10"},
+      {"cmd": "wait_for_dialog_touch"},
       {"cmd": "run", "trigger_id": "quididch_r1_end"}
     ]
   },
@@ -667,6 +737,9 @@
       {"cmd": "set_var", "var": "league_points", "val": "league_points + 3"},
       {"cmd": "set_system_var", "var": "_coin", "val": "_coin + 200"},
       {"cmd": "set_var", "var": "eval_duel", "val": "eval_duel + 15"},
+      {"cmd": "show_dialog"},
+      {"cmd": "set_dialog", "name": "도비", "mug": "dobby_01", "text": "【보상】 소지금 +200 G"},
+      {"cmd": "wait_for_dialog_touch"},
       {"cmd": "run", "trigger_id": "quididch_r2_end"}
     ]
   },
@@ -678,6 +751,9 @@
       {"cmd": "set_dialog", "name": "카리나 말포이", "mug": "karina_angry", "text": "이 악천후에 끝내 승점을 못 챙겼어… 분해! 다음 결승에서 반드시 설욕한다!"},
       {"cmd": "wait_for_dialog_touch"},
       {"cmd": "set_system_var", "var": "_stress", "val": "_stress + 10"},
+      {"cmd": "show_dialog"},
+      {"cmd": "set_dialog", "name": "도비", "mug": "dobby_01", "text": "【보상】 스트레스 +10"},
+      {"cmd": "wait_for_dialog_touch"},
       {"cmd": "run", "trigger_id": "quididch_r2_end"}
     ]
   },
@@ -697,6 +773,9 @@
       {"cmd": "set_dialog", "name": "카리나 말포이", "mug": "karina_angry", "text": "2차전을 기권 처리한다고…? 다음 결승에서는 절대 물러서지 않을 거야!"},
       {"cmd": "wait_for_dialog_touch"},
       {"cmd": "set_system_var", "var": "_stress", "val": "_stress + 10"},
+      {"cmd": "show_dialog"},
+      {"cmd": "set_dialog", "name": "도비", "mug": "dobby_01", "text": "【보상】 스트레스 +10"},
+      {"cmd": "wait_for_dialog_touch"},
       {"cmd": "run", "trigger_id": "quididch_r2_end"}
     ]
   },
@@ -736,6 +815,9 @@
       {"cmd": "set_dialog", "name": "카리나 말포이", "mug": "karina_angry", "text": "결승전을… 기권한다고? 다들 기다리고 있는데 정말 아쉽네…"},
       {"cmd": "wait_for_dialog_touch"},
       {"cmd": "set_system_var", "var": "_stress", "val": "_stress + 15"},
+      {"cmd": "show_dialog"},
+      {"cmd": "set_dialog", "name": "도비", "mug": "dobby_01", "text": "【보상】 스트레스 +15"},
+      {"cmd": "wait_for_dialog_touch"},
       {"cmd": "run", "trigger_id": "quididch_r3_end"}
     ]
   },
@@ -757,6 +839,9 @@
       {"cmd": "set_system_var", "var": "_stress", "val": "_stress - 20"},
       {"cmd": "add_item", "item": "quidditch_cup_trophy", "tab": "relic"},
       {"cmd": "add_item", "item": "golden_snitch_badge", "tab": "relic"},
+      {"cmd": "show_dialog"},
+      {"cmd": "set_dialog", "name": "도비", "mug": "dobby_01", "text": "【보상】 카리스마 +15 · 스트레스 -20 · 기숙사 인맥 +25 · 소지금 +500 G · 「퀴디치 컵 트로피」 · 「골든 스너치 배지」 획득"},
+      {"cmd": "wait_for_dialog_touch"},
       {"cmd": "run_if", "condition": "_affection >= 70", "trigger_id_true": "quididch_champ_high"},
       {"cmd": "run", "trigger_id": "quididch_r3_end"}
     ]
@@ -769,7 +854,10 @@
       {"cmd": "set_dialog", "name": "카리나 말포이", "mug": "karina_smile", "text": "저 시끄러운 함성 속에서도, 벤치에서 작전 수신호 보내던 네 모습만 제일 선명하게 보였어. …최고의 시즌을 만들어줘서 고마워, 내 전속 매니저."},
       {"cmd": "wait_for_dialog_touch"},
       {"cmd": "set_system_var", "var": "_affection", "val": "_affection + 5"},
-      {"cmd": "set_system_var", "var": "_stress", "val": "_stress - 5"}
+      {"cmd": "set_system_var", "var": "_stress", "val": "_stress - 5"},
+      {"cmd": "show_dialog"},
+      {"cmd": "set_dialog", "name": "도비", "mug": "dobby_01", "text": "【보상】 호감도 +5 · 스트레스 -5"},
+      {"cmd": "wait_for_dialog_touch"}
     ]
   },
   {
@@ -780,6 +868,9 @@
       {"cmd": "set_dialog", "name": "카리나 말포이", "mug": "karina_angry", "text": "결승에서… 한 끗 차이로 트로피를 놓쳤어. 분해서 견딜 수가 없어… 하지만 내년은 없으니까, 이 눈물은 오늘로 끝이야."},
       {"cmd": "wait_for_dialog_touch"},
       {"cmd": "set_system_var", "var": "_stress", "val": "_stress + 20"},
+      {"cmd": "show_dialog"},
+      {"cmd": "set_dialog", "name": "도비", "mug": "dobby_01", "text": "【보상】 스트레스 +20"},
+      {"cmd": "wait_for_dialog_touch"},
       {"cmd": "run", "trigger_id": "quididch_r3_end"}
     ]
   },
@@ -889,6 +980,9 @@
       {"cmd": "wait_for_dialog_touch"},
       {"cmd": "set_var", "var": "dual_rest_heal", "val": 60},
       {"cmd": "set_system_var", "var": "_affection", "val": "_affection + 3"},
+      {"cmd": "show_dialog"},
+      {"cmd": "set_dialog", "name": "도비", "mug": "dobby_01", "text": "【보상】 호감도 +3"},
+      {"cmd": "wait_for_dialog_touch"},
       {"cmd": "run", "trigger_id": "dual_prepare_end"}
     ]
   },
@@ -901,6 +995,9 @@
       {"cmd": "set_var", "var": "dual_deck_tuned", "val": 1},
       {"cmd": "set_var", "var": "eval_duel", "val": "eval_duel + 5"},
       {"cmd": "set_system_var", "var": "_int", "val": "_int + 2"},
+      {"cmd": "show_dialog"},
+      {"cmd": "set_dialog", "name": "도비", "mug": "dobby_01", "text": "【보상】 지능 +2"},
+      {"cmd": "wait_for_dialog_touch"},
       {"cmd": "run", "trigger_id": "dual_prepare_end"}
     ]
   },
@@ -938,6 +1035,9 @@
       {"cmd": "set_var", "var": "eval_duel", "val": "eval_duel + 20"},
       {"cmd": "set_system_var", "var": "_mag", "val": "_mag + 10"},
       {"cmd": "set_var", "var": "dual_rare_card", "val": 1},
+      {"cmd": "show_dialog"},
+      {"cmd": "set_dialog", "name": "도비", "mug": "dobby_01", "text": "【보상】 마법 +10 · 소지금 +300 G"},
+      {"cmd": "wait_for_dialog_touch"},
       {"cmd": "run", "trigger_id": "dual_champ_end"}
     ]
   },
@@ -952,6 +1052,9 @@
       {"cmd": "set_system_var", "var": "_cha", "val": "_cha + 15"},
       {"cmd": "set_var", "var": "net_ministry", "val": "net_ministry + 20"},
       {"cmd": "set_var", "var": "dual_rare_card", "val": 1},
+      {"cmd": "show_dialog"},
+      {"cmd": "set_dialog", "name": "도비", "mug": "dobby_01", "text": "【보상】 카리스마 +15 · 마법부 인맥 +20 · 소지금 +700 G"},
+      {"cmd": "wait_for_dialog_touch"},
       {"cmd": "run", "trigger_id": "dual_champ_end"}
     ]
   },
@@ -1001,6 +1104,9 @@
       {"cmd": "set_system_var", "var": "_madness", "val": "_madness + 15"},
       {"cmd": "set_var", "var": "net_dumbledore", "val": "net_dumbledore - 15"},
       {"cmd": "set_var", "var": "dark_card_used", "val": 1},
+      {"cmd": "show_dialog"},
+      {"cmd": "set_dialog", "name": "도비", "mug": "dobby_01", "text": "【보상】 도덕 -20 · 광기 +15 · 덤블도어 인맥 -15"},
+      {"cmd": "wait_for_dialog_touch"},
       {"cmd": "run", "trigger_id": "dual_dark_end"}
     ]
   },
@@ -1013,6 +1119,9 @@
       {"cmd": "wait_for_dialog_touch"},
       {"cmd": "set_system_var", "var": "_mag", "val": "_mag + 5"},
       {"cmd": "set_system_var", "var": "_mor", "val": "_mor + 10"},
+      {"cmd": "show_dialog"},
+      {"cmd": "set_dialog", "name": "도비", "mug": "dobby_01", "text": "【보상】 마법 +5 · 도덕 +10"},
+      {"cmd": "wait_for_dialog_touch"},
       {"cmd": "run", "trigger_id": "dual_dark_end"}
     ]
   },
@@ -1050,6 +1159,9 @@
       {"cmd": "set_dialog", "name": "카리나 말포이", "mug": "karina_default", "text": "…고마워, 포터. 지팡이 밸런스가 훨씬 날카로워졌어. 다음 대회에선 기필코 전승으로 갚아줄 거야!"},
       {"cmd": "wait_for_dialog_touch"},
       {"cmd": "set_var", "var": "wand_tuned", "val": 1},
+      {"cmd": "show_dialog"},
+      {"cmd": "set_dialog", "name": "도비", "mug": "dobby_01", "text": "【보상】 소지금 -100 G"},
+      {"cmd": "wait_for_dialog_touch"},
       {"cmd": "run", "trigger_id": "dual_lose_end"}
     ]
   },
@@ -1060,6 +1172,9 @@
       {"cmd": "set_dialog", "name": "카리나 말포이", "mug": "karina_angry", "text": "으아아악! 깃털 베개 다 터뜨려버릴 거야! 오늘 밤 아무도 나한테 말 걸지 마!!"},
       {"cmd": "wait_for_dialog_touch"},
       {"cmd": "set_system_var", "var": "_stress", "val": "_stress + 15"},
+      {"cmd": "show_dialog"},
+      {"cmd": "set_dialog", "name": "도비", "mug": "dobby_01", "text": "【보상】 스트레스 +15"},
+      {"cmd": "wait_for_dialog_touch"},
       {"cmd": "run", "trigger_id": "dual_lose_end"}
     ]
   },

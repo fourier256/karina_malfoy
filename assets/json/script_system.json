@@ -2251,6 +2251,7 @@
       {"cmd": "set_dialog", "name": "카리나 말포이", "mug": "karina_smile", "text": "녹턴앨리 투기장이라… 판돈 냄새가 솔솔 나는군. 오늘은 주머니를 두둑이 채워 볼까."},
       {"cmd": "wait_for_dialog_touch"},
       {"cmd": "hide_dialog"},
+      {"cmd": "all_fade_out", "color": "black"},
       {"cmd": "run", "trigger_id": "adv_pass_10days_fast"},
       {"cmd": "run", "trigger_id": "arena_tourney"}
     ]
@@ -2265,6 +2266,7 @@
       {"cmd": "set_dialog", "name": "카리나 말포이", "mug": "karina_neutral", "text": "남부 달빛 초원 방향 숲길로 출발이야. 달이 뜨면 마법 약초가 피어난다던데… 기대되는걸, 포터!"},
       {"cmd": "wait_for_dialog_touch"},
       {"cmd": "hide_dialog"},
+      {"cmd": "all_fade_out", "color": "black"},
       {"cmd": "run", "trigger_id": "adv_pass_10days_fast"},
       {"cmd": "open_adv_region", "region": "south"}
     ]
@@ -2279,6 +2281,7 @@
       {"cmd": "set_dialog", "name": "카리나 말포이", "mug": "karina_neutral", "text": "동부 금지된 숲으로 간다. 유니콘에 켄타우로스라… 흥, 내가 겁먹을 줄 알아? 잘 따라와, 포터!"},
       {"cmd": "wait_for_dialog_touch"},
       {"cmd": "hide_dialog"},
+      {"cmd": "all_fade_out", "color": "black"},
       {"cmd": "run", "trigger_id": "adv_pass_10days_fast"},
       {"cmd": "open_adv_region", "region": "east"}
     ]
@@ -2293,6 +2296,7 @@
       {"cmd": "set_dialog", "name": "카리나 말포이", "mug": "karina_neutral", "text": "북부 고대 성소 쪽 폐허로 출발하지. 고대 도서관이 있다는 소문이야… 지식은 내 편이니까 두고 봐."},
       {"cmd": "wait_for_dialog_touch"},
       {"cmd": "hide_dialog"},
+      {"cmd": "all_fade_out", "color": "black"},
       {"cmd": "run", "trigger_id": "adv_pass_10days_fast"},
       {"cmd": "open_adv_region", "region": "north"}
     ]
@@ -2307,6 +2311,7 @@
       {"cmd": "set_dialog", "name": "카리나 말포이", "mug": "karina_neutral", "text": "서부 심연의 폐허라… 봉인된 망령과 바실리스크 둥지가 있는 곳이지. 포터, 지팡이 꽉 쥐고 있어!"},
       {"cmd": "wait_for_dialog_touch"},
       {"cmd": "hide_dialog"},
+      {"cmd": "all_fade_out", "color": "black"},
       {"cmd": "run", "trigger_id": "adv_pass_10days_fast"},
       {"cmd": "open_adv_region", "region": "west"}
     ]

@@ -561,6 +561,8 @@
     launched = true;
     if (global.GAME_LAYERS && global.GAME_LAYERS.showFullModal) global.GAME_LAYERS.showFullModal('adventure');
     global.CombatGame.open(buildParams(region), done, playAdv, onRegionFight);
+    if (typeof global.CombatGame.fadeOverlay === 'function') global.CombatGame.fadeOverlay(1, 0, 400);
+    if (global.GAME_LAYERS && global.GAME_LAYERS.setFilter) global.GAME_LAYERS.setFilter('all', 0, '#000');
     return true;
   }
   function isRegionRun() { return !!(regionRun && regionRun.active); }

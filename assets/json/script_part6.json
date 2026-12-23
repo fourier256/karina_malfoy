@@ -580,12 +580,13 @@
       {"cmd": "all_fade_out", "color": "black"},
       {"cmd": "set_background", "background": "black"},
       {"cmd": "all_fade_in", "color": "black"},
-      {"cmd": "set_text_crawl", "text": "그 날 이후로 카리나를 봤다는 사람은 없다.\n\n다만, 항간에 떠도는 소문으로,\n그녀는 녹턴앨리의 부랑자가 되었다거나,\n영국을 떠나 아무도 모르는 곳으로 도망 쳤다거나 하는\n이야기만 전해진다."},
+      {"cmd": "show_text_crawl"},
+      {"cmd": "set_text_crawl", "text": ["그 날 이후로 카리나를 봤다는 사람은 없다.", "다만, 항간에 떠도는 소문으로,", "그녀는 녹턴앨리의 부랑자가 되었다거나,", "영국을 떠나 아무도 모르는 곳으로 도망 쳤다거나 하는", "이야기만 전해진다."]},
       {"cmd": "wait_for_text_crawl_touch"},
       {"cmd": "hide_text_crawl"},
       {"cmd": "all_fade_out", "color": "black"},
       {"cmd": "set_var", "var": "fired_karina_runaway", "val": 1},
-      {"cmd": "open_main_menu"}
+      {"cmd": "run", "trigger_id": "sys_open_main_menu"}
     ]
   },
   {

@@ -304,6 +304,12 @@
 
     render() { if (this.scene && this.scene.render) this.scene.render(); }
 
+    /* 씬이 내려간 뒤 EFX.wait 대기에서 깨어난 턴 진행이 죽은 씬을 건드리지 않게 한다 */
+    _sceneAlive() {
+      try { return !!(this.scene && this.scene.sys && this.scene.sys.isActive && this.scene.sys.isActive()); }
+      catch (e) { return false; }
+    }
+
     mkEnemy(init, i) {
       const d = mob(init.id);
       const hp = init.hp != null ? init.hp : Phaser.Math.Between(d.hp[0], d.hp[1]);
@@ -901,10 +907,10 @@
       this.checkDeaths();
       this.render();
       await EFX.wait(240);
-      if (this.over) return;
+      if (this.over || !this._sceneAlive()) return;
 
       await this.enemyTurn();
-      if (this.over) return;
+      if (this.over || !this._sceneAlive()) return;
 
       ['vuln', 'weak', 'frail'].forEach(k => { if (P[k] > 0) P[k]--; });
       this.aliveEnemies().forEach(e => {
@@ -926,17 +932,19 @@
           if (e.turnsTaken >= 3) { e.asleep = false; e.metallicize = 0; e.turnsTaken = 0; this.log(e.name + '이(가) 잠에서 깨어났습니다'); }
           this.render();
           await EFX.wait(160);
+          if (this.over || !this._sceneAlive()) return;
           continue;
         }
         const m = e.move || this.chooseMove(e);
         e.history.push(m.id);
         if (this.scene && this.scene.fxEnemyAttack && !m.escape) this.scene.fxEnemyAttack(e);
         await EFX.wait(170);
+        if (this.over || !this._sceneAlive()) return;
         this.execMove(e, m);
         this.checkDeaths();
         this.render();
         await EFX.wait(140);
-        if (this.over) return;
+        if (this.over || !this._sceneAlive()) return;
       }
     }
 

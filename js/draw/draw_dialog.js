@@ -5,8 +5,9 @@
  *  인라인 강조 색상:
  *   · 마법/주문  「...」 (주문·마법 뒤 또는 알려진 주문 카드 이름)  → 초록 #5ee67d
  *   · 돈/골드    +120G, 250 G, 1,000G, 금화 +500, +500 갈레온 등    → 금색 #ffd24d
+ *   · 유물/아이템 「...」 (성물·유물·아이템 뒤 또는 알려진 비-마법 아이템 이름) → 금색 #ffd24d
  *   · 능력치     지능/도덕/체력/마법/매력/카리스마/피로도/스트레스/
- *                광기/호감도/인맥 + 부호 붙은 숫자                   → 청록 #4de0d6
+ *                광기/호감도/인맥/평가 + 수식어(기숙사·교수·스네이프 교수 등) + 부호 붙은 숫자 → 청록 #4de0d6
  *   · 명시적 태그 [g]...[/g], [gold]...[/gold], [stat]...[/stat] 지원 (태그는 화면에 노출되지 않음)
  *  일반 문자열은 예전과 완전히 같은 경로(ChipDialogBox.bodyText)로 그린다.
  */
@@ -47,12 +48,17 @@
 
   // ── 인라인 색상 파서 ──────────────────────────────────────────────
   let spellSetCache = null, spellSetSig = '';
-  function spellNameSet(){
+  let itemSetCache = null, itemSetSig = '';
+  function _itemsArr(){
     let arr = null;
     try {
       const raw = D && D.masters && D.masters.items;
       arr = Array.isArray(raw) ? raw : (raw && raw.items) || null;
     } catch(e){ arr = null; }
+    return arr;
+  }
+  function spellNameSet(){
+    const arr = _itemsArr();
     if(!arr) return null;
     const sig = String(arr.length) + ':' + String(arr[0] && arr[0].id);
     if(spellSetCache && spellSetSig === sig) return spellSetCache;
@@ -61,6 +67,19 @@
       if(it && it.tab === 'magic' && it.name) set[String(it.name)] = 1;
     }
     spellSetCache = set; spellSetSig = sig;
+    return set;
+  }
+  /* 유물·귀중품·복식 등 비-마법 아이템 이름 — 「...」만으로도 금색 강조 */
+  function itemNameSet(){
+    const arr = _itemsArr();
+    if(!arr) return null;
+    const sig = String(arr.length) + ':' + String(arr[0] && arr[0].id);
+    if(itemSetCache && itemSetSig === sig) return itemSetCache;
+    const set = {};
+    for(const it of arr){
+      if(it && it.tab !== 'magic' && it.name) set[String(it.name)] = 1;
+    }
+    itemSetCache = set; itemSetSig = sig;
     return set;
   }
 
@@ -111,13 +130,25 @@
       }
     }
 
+    // 2-1) 성물/유물/아이템 「...」 → 금색 (맥락 표현 + 알려진 비-마법 아이템 이름)
+    collect(/(?:성물|유물|아이템)\s*((?:「[^」]+」)(?:\s*[·,]\s*「[^」]+」)*)/g, text, RICH_COLORS.gold, ranges, true);
+    const items = itemNameSet();
+    if(items){
+      const rRe = /「([^」]+)」/g; let rm;
+      while((rm = rRe.exec(text)) !== null){
+        if(items[rm[1]]){
+          ranges.push({ start: rm.index, end: rm.index + rm[0].length, color: RICH_COLORS.gold });
+        }
+      }
+    }
+
     // 3) 돈/골드
     collect(/[+\-]\s?\d[\d,]*(?:\.\d+)?\s*(?:G|갈레온)(?![A-Za-z])/g, text, RICH_COLORS.gold, ranges, false);
     collect(/\d[\d,]*\s*(?:G|갈레온)(?![A-Za-z])/g, text, RICH_COLORS.gold, ranges, false);
     collect(/(?:금화|소지금|코인)\s*[+\-]?\s*\d[\d,]*\s*(?:G|갈레온)?/g, text, RICH_COLORS.gold, ranges, false);
 
-    // 4) 능력치 + 부호 붙은 숫자
-    collect(/(?:지능|지력|도덕성?|체력|마법|매력|카리스마|피로도|피로|스트레스|광기|호감도|인맥|마력|품위)\s*[+−\-]\s*\d+(?:\.\d+)?/g, text, RICH_COLORS.stat, ranges, false);
+    // 4) 능력치 + (수식어 붙은 복합 라벨: 사교 평가 / 스네이프 교수 호감도 / 덤블도어 인맥 등) + 부호 붙은 숫자
+    collect(/(?:[가-힣]+[ \t]+){0,3}(?:지능|지력|도덕성?|체력|마법|매력|카리스마|피로도|피로|스트레스|광기|호감도|인맥|마력|품위|평가)\s*[+−\-]\s*\d+(?:\.\d+)?/g, text, RICH_COLORS.stat, ranges, false);
 
     if(!ranges.length){ pushSeg(out, text, null); return; }
 
@@ -288,6 +319,7 @@
     get empty(){ return !body; },
     get typing(){ return !pendingStart && count() < chars.length; },
     get visibleText(){ return chars.slice(0, count()).join(''); },
+    get visibleColors(){ return charColors.slice(0, count()); },
     finish(){ pendingStart = false; started = -Infinity; interval = 0; },
 
     drawBox(ctx){

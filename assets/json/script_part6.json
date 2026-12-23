@@ -252,6 +252,7 @@
       {"cmd": "set_system_var", "var": "_mood", "val": "'neutral'"},
       {"cmd": "show_stand"},
       {"cmd": "show_hub"},
+      {"cmd": "set_slide", "slide": "ev_harry_nursing_care", "comment": "열이 올라 뺨이 발갛게 달아오른 채 침대에 누운 카리나 말포이의 이마에 물수건을 얹어주고 이불을 턱 끝까지 여며주는 해리 포터, 그리고 그의 손을 놓지 않고 꼭 붙잡은 카리나."},
       {"cmd": "open_modal_slide"},
       {"cmd": "show_dialog"},
       {"cmd": "set_dialog", "name": "카리나 말포이", "mug": "karina_default", "text": "쿨럭… 또 무리했나 봐. 포터, 이번에도 내 일정표를 다 지울 셈이야…?"},
@@ -1008,6 +1009,7 @@
   {
     "id": "rival_ginny_2",
     "action": [
+      {"cmd": "set_var", "var": "fired_rival_ginny_2_year", "val": "_year"},
       {"cmd": "hide_control"},
       {"cmd": "set_background", "background": "school_front"},
       {"cmd": "set_system_var", "var": "_temp_cloth", "val": "'uniform'"},
@@ -1106,6 +1108,7 @@
   {
     "id": "rival_cedric_2",
     "action": [
+      {"cmd": "set_var", "var": "fired_rival_cedric_2_year", "val": "_year"},
       {"cmd": "hide_control"},
       {"cmd": "set_background", "background": "classroom"},
       {"cmd": "set_system_var", "var": "_mood", "val": "'neutral'"},
@@ -1296,6 +1299,7 @@
   {
     "id": "rival_pansy_2",
     "action": [
+      {"cmd": "set_var", "var": "fired_rival_pansy_2_year", "val": "_year"},
       {"cmd": "run_if", "condition": "yule_queen_won != 1", "trigger_id_true": "adv_node_skip", "trigger_id_false": "rival_pansy_2_main"}
     ]
   },

@@ -913,7 +913,13 @@
   {
     "id": "sys_social_snape_btn",
     "action": [
-      {"cmd": "run_if", "condition": "fired_visit_snape_3 == 1", "trigger_id_true": "sys_social_snape", "trigger_id_false": "sys_visit_snape"}
+      {"cmd": "run_if", "condition": "fired_visit_snape_3 == 1", "trigger_id_true": "sys_social_snape", "trigger_id_false": "sys_social_snape_btn_chk"}
+    ]
+  },
+  {
+    "id": "sys_social_snape_btn_chk",
+    "action": [
+      {"cmd": "run_if", "condition": "(fired_visit_snape_2 == 1 && fav_snape >= 90 && eval_magic >= 300) || (fired_visit_snape_2 != 1 && fired_visit_snape_1 == 1 && fav_snape >= 50) || (fired_visit_snape_1 != 1 && eval_magic >= 100)", "trigger_id_true": "sys_visit_snape", "trigger_id_false": "sys_social_snape"}
     ]
   },
   {
@@ -2056,7 +2062,6 @@
   {
     "id": "sys_month_execute",
     "action": [
-      {"cmd": "run_if", "condition": "_potion_month != _month", "trigger_id_true": "sys_potion_expire"},
       {"cmd": "all_fade_out", "color": "black"},
       {"cmd": "close_modal_schedule"},
       {"cmd": "hide_dialog"},
@@ -2266,8 +2271,23 @@
   {
     "id": "sys_exec_work_bar",
     "action": [
+      {"cmd": "run_if", "condition": "_potion_month != 0 && _potion_month != _month", "trigger_id_true": "sys_potion_expire"},
+      {"cmd": "run_if", "condition": "(_potion_age == 'adult' || (_potion_age != 'child' && _age >= 14)) && _cloth == 'stage_costume'", "trigger_id_true": "sys_exec_work_bar_go", "trigger_id_false": "sys_exec_work_bar_deny"}
+    ]
+  },
+  {
+    "id": "sys_exec_work_bar_go",
+    "action": [
       {"cmd": "run", "trigger_id": "work_bar"},
       {"cmd": "set_var", "var": "eval_life", "val": "eval_life + term_succ_count * 3"}
+    ]
+  },
+  {
+    "id": "sys_exec_work_bar_deny",
+    "action": [
+      {"cmd": "show_dialog"},
+      {"cmd": "set_dialog", "name": "도비", "mug": "dobby_01", "text": "아, 아가씨… 변신 물약이나 무대의상 효과가 이번 달로 끝나 버려서 술집 카운터에 설 자격이 사라졌어요. 이번 텀은 어쩔 수 없이 쉬어야겠네요…"},
+      {"cmd": "wait_for_dialog_touch"}
     ]
   },
   {
@@ -2280,6 +2300,7 @@
       {"cmd": "set_dialog", "name": "카리나 말포이", "mug": "karina_neutral", "text": "금지된 숲 외곽부터 정찰해 보자. 열흘 동안 숲을 샅샅이 살필 테니까 내 뒤에서 잘 따라와, 포터!"},
       {"cmd": "wait_for_dialog_touch"},
       {"cmd": "hide_dialog"},
+      {"cmd": "all_fade_out", "color": "black"},
       {"cmd": "run", "trigger_id": "adv_pass_10days_fast"},
       {"cmd": "set_var", "var": "eval_duel", "val": "eval_duel + 6"},
       {"cmd": "open_adv_region", "region": "east"}
@@ -2448,8 +2469,8 @@
       {"cmd": "run_if", "condition": "cur_term_act == 'work_herb' && fired_job_greenhouse_tentacula != 1", "trigger_id_true": "job_greenhouse_tentacula"},
       {"cmd": "run_if", "condition": "cur_term_act == 'work_potion' && fired_job_potion_rare_herb != 1", "trigger_id_true": "job_potion_rare_herb"},
       {"cmd": "run_if", "condition": "cur_term_act == 'work_clerk' && fired_job_common_harry_help != 1", "trigger_id_true": "job_common_harry_help"},
-      {"cmd": "run_if", "condition": "cur_term_act == 'adv_forest' && fired_adv_east_unicorn != 1", "trigger_id_true": "adv_east_unicorn"},
-      {"cmd": "run_if", "condition": "cur_term_act == 'adv_duel' && fired_corridor_random_challenger != 1", "trigger_id_true": "corridor_random_challenger"}
+      {"cmd": "run_if", "condition": "cur_term_act == 'adv_east' && fired_adv_east_unicorn != 1", "trigger_id_true": "adv_east_unicorn"},
+      {"cmd": "run_if", "condition": "cur_term_act == 'adv_arena' && fired_corridor_random_challenger != 1", "trigger_id_true": "corridor_random_challenger"}
     ]
   },
   {
@@ -2462,6 +2483,7 @@
     "id": "sys_check_calendar_events",
     "action": [
       {"cmd": "set_var", "var": "cal_ev_fired", "val": 0},
+      {"cmd": "run_if", "condition": "delinquent_debuff_months > 0", "trigger_id_true": "sys_delinquent_month_dec"},
       {"cmd": "run", "trigger_id": "set_idle"},
       {"cmd": "all_fade_in", "color": "black"},
       {"cmd": "show_dialog"},
@@ -2481,6 +2503,20 @@
   {
     "id": "sys_quidditch_sub_event_dispatch",
     "action": [
+    ]
+  },
+  {
+    "id": "sys_delinquent_month_dec",
+    "action": [
+      {"cmd": "set_var", "var": "delinquent_debuff_months", "val": "delinquent_debuff_months - 1"},
+      {"cmd": "run_if", "condition": "delinquent_debuff_months <= 0", "trigger_id_true": "sys_delinquent_cleared"}
+    ]
+  },
+  {
+    "id": "sys_delinquent_cleared",
+    "action": [
+      {"cmd": "set_var", "var": "delinquent_debuff_months", "val": 0},
+      {"cmd": "toast", "text": "반항기가 가라앉아 수업 성공률 페널티가 사라졌어요.", "duration": 2}
     ]
   },
   {
@@ -2528,17 +2564,17 @@
       {"cmd": "run_if", "condition": "_cha >= 65 && fired_bress_of_s_r1 != 1", "trigger_id_true": "bress_of_s_r1"},
       {"cmd": "run_if", "condition": "_mor >= 65 && fired_bress_of_h_r1 != 1", "trigger_id_true": "bress_of_h_r1"},
       {"cmd": "run_if", "condition": "_grade >= 4 && eval_duel >= 150 && fired_rival_cedric_1 != 1", "trigger_id_true": "rival_cedric_1"},
-      {"cmd": "run_if", "condition": "fired_rival_cedric_1 == 1 && cedric_final_defeated != 1", "trigger_id_true": "rival_cedric_2"},
+      {"cmd": "run_if", "condition": "fired_rival_cedric_1 == 1 && cedric_final_defeated != 1 && fired_rival_cedric_2_year != _year", "trigger_id_true": "rival_cedric_2"},
       {"cmd": "run_if", "condition": "_grade >= 6 && cedric_final_defeated == 1 && fired_rival_cedric_3 != 1", "trigger_id_true": "rival_cedric_3"},
       {"cmd": "run_if", "condition": "_grade >= 4 && eval_magic >= 150 && fired_rival_hermione_1 != 1", "trigger_id_true": "rival_hermione_1"},
       {"cmd": "run_if", "condition": "fired_rival_hermione_1 == 1 && fired_rival_hermione_2 != 1 && (_int + _mag >= 150)", "trigger_id_true": "rival_hermione_2"},
       {"cmd": "run_if", "condition": "_grade >= 6 && hermione_exam_defeated == 1 && fired_rival_hermione_3 != 1", "trigger_id_true": "rival_hermione_3"},
       {"cmd": "run_if", "condition": "_grade >= 5 && _chm >= 75 && fired_proposal_pureblood != 1", "trigger_id_true": "proposal_pureblood_suitor"},
       {"cmd": "run_if", "condition": "_grade >= 4 && eval_duel >= 150 && fired_rival_ginny_1 != 1", "trigger_id_true": "rival_ginny_1"},
-      {"cmd": "run_if", "condition": "fired_rival_ginny_1 == 1 && ginny_wins < 2 && fired_rival_ginny_3 != 1", "trigger_id_true": "rival_ginny_2"},
+      {"cmd": "run_if", "condition": "fired_rival_ginny_1 == 1 && ginny_wins < 2 && fired_rival_ginny_3 != 1 && fired_rival_ginny_2_year != _year", "trigger_id_true": "rival_ginny_2"},
       {"cmd": "run_if", "condition": "_grade >= 6 && ginny_wins >= 2 && fired_rival_ginny_3 != 1", "trigger_id_true": "rival_ginny_3"},
       {"cmd": "run_if", "condition": "_grade >= 4 && eval_social >= 150 && fired_rival_pansy_1 != 1", "trigger_id_true": "rival_pansy_1"},
-      {"cmd": "run_if", "condition": "fired_rival_pansy_1 == 1 && yule_queen_won == 1 && pansy_wins < 2 && fired_rival_pansy_3 != 1", "trigger_id_true": "rival_pansy_2"},
+      {"cmd": "run_if", "condition": "fired_rival_pansy_1 == 1 && yule_queen_won == 1 && pansy_wins < 2 && fired_rival_pansy_3 != 1 && fired_rival_pansy_2_year != _year", "trigger_id_true": "rival_pansy_2"},
       {"cmd": "run_if", "condition": "_grade >= 6 && pansy_wins >= 2 && fired_rival_pansy_3 != 1", "trigger_id_true": "rival_pansy_3"}
     ]
   },
@@ -2900,8 +2936,7 @@
       {"cmd": "set_var", "var": "btn_idx", "val": 2},
       {"cmd": "set_var", "var": "btn_text", "val": "'아니오'"},
       {"cmd": "set_var", "var": "btn_trig", "val": "'tutorial_no'"},
-      {"cmd": "run", "trigger_id": "add_sys_button"},
-      {"cmd": "wait_for_dialog_touch"}
+      {"cmd": "run", "trigger_id": "add_sys_button"}
     ]
   },
   {
@@ -3704,7 +3739,7 @@
     "id": "status_hex_0",
     "action": [
       {"cmd": "show_dialog"},
-      {"cmd": "set_dialog", "name": "도비", "mug": "dobby_01", "text": "'지능이에요, 서기 나으리! 결투 손패가 4장에서 지능이 오를수록 8장까지 늘고, 출발 전 마법 준비도 최대 4번까지 늘어요. 정신 마법 주문 위력과 변신술·마법약 수업에도 실린답니다.'"},
+      {"cmd": "set_dialog", "name": "도비", "mug": "dobby_01", "text": "지능이에요, 서기 나으리! 결투 손패가 4장에서 지능이 오를수록 8장까지 늘고, 출발 전 마법 준비도 최대 4번까지 늘어요. 정신 마법 주문 위력과 변신술·마법약 수업에도 실린답니다."},
       {"cmd": "wait_for_dialog_touch"},
       {"cmd": "hide_dialog"}
     ]
@@ -3713,7 +3748,7 @@
     "id": "status_hex_1",
     "action": [
       {"cmd": "show_dialog"},
-      {"cmd": "set_dialog", "name": "도비", "mug": "dobby_01", "text": "'도덕성이에요! 어둠 마법 주문은 도덕성이 낮을수록 강해지고 높을수록 약해져요. 어둠의 길과 사람을 대하는 선택, 엔딩의 갈래도 이 수치가 가른답니다.'"},
+      {"cmd": "set_dialog", "name": "도비", "mug": "dobby_01", "text": "도덕성이에요! 어둠 마법 주문은 도덕성이 낮을수록 강해지고 높을수록 약해져요. 어둠의 길과 사람을 대하는 선택, 엔딩의 갈래도 이 수치가 가른답니다."},
       {"cmd": "wait_for_dialog_touch"},
       {"cmd": "hide_dialog"}
     ]
@@ -3722,7 +3757,7 @@
     "id": "status_hex_2",
     "action": [
       {"cmd": "show_dialog"},
-      {"cmd": "set_dialog", "name": "도비", "mug": "dobby_01", "text": "'체력이에요! 결투를 시작할 때 체력이 40에 이 수치만큼 더해져요. 자연 마법 주문의 위력과 비행술 훈련, 힘이 필요한 판정에도 쓰인답니다.'"},
+      {"cmd": "set_dialog", "name": "도비", "mug": "dobby_01", "text": "체력이에요! 결투를 시작할 때 체력이 40에 이 수치만큼 더해져요. 자연 마법 주문의 위력과 비행술 훈련, 힘이 필요한 판정에도 쓰인답니다."},
       {"cmd": "wait_for_dialog_touch"},
       {"cmd": "hide_dialog"}
     ]
@@ -3731,7 +3766,7 @@
     "id": "status_hex_3",
     "action": [
       {"cmd": "show_dialog"},
-      {"cmd": "set_dialog", "name": "도비", "mug": "dobby_01", "text": "'마법이에요! 변환 마법과 불 마법 주문의 위력에 실리고, 마법학 수업과 마법약 수업의 성적도 받쳐 줘요. 마법사로서의 평가와 엔딩도 이 수치를 봅니다.'"},
+      {"cmd": "set_dialog", "name": "도비", "mug": "dobby_01", "text": "마법이에요! 변환 마법과 불 마법 주문의 위력에 실리고, 마법학 수업과 마법약 수업의 성적도 받쳐 줘요. 마법사로서의 평가와 엔딩도 이 수치를 봅니다."},
       {"cmd": "wait_for_dialog_touch"},
       {"cmd": "hide_dialog"}
     ]
@@ -3740,7 +3775,7 @@
     "id": "status_hex_4",
     "action": [
       {"cmd": "show_dialog"},
-      {"cmd": "set_dialog", "name": "도비", "mug": "dobby_01", "text": "'매력이에요! 방어 마법 주문의 위력을 높여요. 제왕예절 교육과 무도회·청혼 같은 인연의 장면, 여러 엔딩의 문턱도 이 수치가 정한답니다.'"},
+      {"cmd": "set_dialog", "name": "도비", "mug": "dobby_01", "text": "매력이에요! 방어 마법 주문의 위력을 높여요. 제왕예절 교육과 무도회·청혼 같은 인연의 장면, 여러 엔딩의 문턱도 이 수치가 정한답니다."},
       {"cmd": "wait_for_dialog_touch"},
       {"cmd": "hide_dialog"}
     ]
@@ -3749,7 +3784,7 @@
     "id": "status_hex_5",
     "action": [
       {"cmd": "show_dialog"},
-      {"cmd": "set_dialog", "name": "도비", "mug": "dobby_01", "text": "'카리스마예요! 제왕예절 교육과 사교계 예방, 설득과 협상에서 힘을 발휘해요. 사교와 명성으로 이어지는 엔딩의 문턱도 이 수치가 정합니다.'"},
+      {"cmd": "set_dialog", "name": "도비", "mug": "dobby_01", "text": "카리스마예요! 제왕예절 교육과 사교계 예방, 설득과 협상에서 힘을 발휘해요. 사교와 명성으로 이어지는 엔딩의 문턱도 이 수치가 정합니다."},
       {"cmd": "wait_for_dialog_touch"},
       {"cmd": "hide_dialog"}
     ]

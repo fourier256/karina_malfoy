@@ -101,11 +101,15 @@
   };
   const origTurn = Combat.prototype.startPlayerTurn;
   Combat.prototype.startPlayerTurn = function () {
+    /* 고양이 반사신경(catsith_turn1_draw_passive): 첫 턴에 카드 1장 추가 드로우.
+     * origTurn 내부 드로우 목표(n = 손패 + bonusDraw)에 미리 합산해 한 번의 render()로 끝낸다.
+     * (전 턴은 this.turn === 0 상태에서 진입) */
+    const catsith = (window.RUN && window.RUN.passives && window.RUN.passives.catsith) ? 1 : 0;
+    if (this.turn === 0 && catsith) this.bonusDraw = (this.bonusDraw || 0) + catsith;
     origTurn.apply(this, arguments);
     this.handSizeDbg = COMBAT_PARAMS_HAND;
-    /* 고양이 반사신경(catsith_turn1_draw_passive): 첫 턴에 카드 1장 추가 드로우 */
-    const catsith = (window.RUN && window.RUN.passives && window.RUN.passives.catsith) ? 1 : 0;
-    const target = TARGET_HAND() + (this.turn === 1 ? (this.bonusDraw || 0) + catsith : 0);
+    const target = TARGET_HAND() + (this.turn === 1 ? (this.bonusDraw || 0) : 0);
+    const handBefore = this.hand.length;
     for (let g = 0; g < 40 && this.hand.length < target; g++) {
       const before = this.hand.length;
       this.drawCards(1);
@@ -115,7 +119,9 @@
     if (el) el.textContent = 'HAND=' + this.hand.length + ' TARGET=' + target +
       ' PILE=' + this.drawPile.length + ' DECK=' + (window.RUN ? RUN.deck.length : -1) +
       ' PARAM=' + JSON.stringify(q.handSize) + ' PCODE=' + (this.handSizeDbg || '');
-    if (this.scene && this.scene.render) this.scene.render();
+    /* 추가 드로우가 실제로 있었고 소환 연출 중이 아닐 때만 다시 그린다.
+     * (render() 는 tileRoot 를 파괴하므로 소환 트윈 도중 호출하면 busy 고착 → 턴 교착) */
+    if (this.hand.length !== handBefore && this.scene && this.scene.render && !this.scene.busy) this.scene.render();
   };
 
   const origCreate = CombatScene.prototype.create;

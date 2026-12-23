@@ -1262,6 +1262,302 @@
    ]
   },
   {
+   "id": "corruption_curse_card",
+   "name": "타락의 저주",
+   "short": "타락의 저주",
+   "symbol": "TTC",
+   "type": "S",
+   "rarity": "U",
+   "school": "dark",
+   "curse": true,
+   "effects": [
+    {
+     "kind": "selfDamage",
+     "amount": 5,
+     "upAmount": 5
+    },
+    {
+     "kind": "buff",
+     "stat": "str",
+     "amount": 4,
+     "upAmount": 5
+    }
+   ]
+  },
+  {
+   "id": "champions_strike_card",
+   "name": "챔피언의 일격",
+   "short": "챔피언의 일격",
+   "symbol": "TTTC",
+   "type": "A",
+   "rarity": "R",
+   "school": "trans",
+   "effects": [
+    {
+     "kind": "damage",
+     "amount": 48,
+     "upAmount": 62,
+     "target": "single",
+     "bonusPerStr": 2
+    }
+   ]
+  },
+  {
+   "id": "sectumsempra_card",
+   "name": "섹툼셈프라",
+   "short": "섹툼셈프라",
+   "symbol": "TTT",
+   "type": "A",
+   "rarity": "R",
+   "school": "dark",
+   "effects": [
+    {
+     "kind": "damage",
+     "amount": 9,
+     "upAmount": 12,
+     "target": "single",
+     "hits": 3
+    },
+    {
+     "kind": "debuff",
+     "stat": "vuln",
+     "amount": 2,
+     "upAmount": 3,
+     "target": "single"
+    }
+   ]
+  },
+  {
+   "id": "insight_of_wisdom_card",
+   "name": "지혜의 통찰",
+   "short": "지혜의 통찰",
+   "symbol": "RRC",
+   "type": "S",
+   "rarity": "U",
+   "school": "mind",
+   "effects": [
+    {
+     "kind": "block",
+     "amount": 12,
+     "upAmount": 17
+    },
+    {
+     "kind": "draw",
+     "amount": 3,
+     "upAmount": 4
+    }
+   ]
+  },
+  {
+   "id": "serpent_whisper_card",
+   "name": "뱀의 속삭임",
+   "short": "뱀의 속삭임",
+   "symbol": "RRC",
+   "type": "S",
+   "rarity": "U",
+   "school": "mind",
+   "effects": [
+    {
+     "kind": "debuff",
+     "stat": "str",
+     "amount": -4,
+     "upAmount": -5,
+     "target": "all"
+    }
+   ]
+  },
+  {
+   "id": "expelliarmus_card",
+   "name": "엑스펠리아르무스",
+   "short": "엑스펠리아르무스",
+   "symbol": "RC",
+   "type": "A",
+   "rarity": "U",
+   "school": "charm",
+   "effects": [
+    {
+     "kind": "damage",
+     "amount": 7,
+     "upAmount": 10,
+     "target": "single"
+    },
+    {
+     "kind": "debuff",
+     "stat": "str",
+     "amount": -3,
+     "upAmount": -4,
+     "target": "single"
+    }
+   ]
+  },
+  {
+   "id": "stupefy_card",
+   "name": "스투페파이",
+   "short": "스투페파이",
+   "symbol": "T",
+   "type": "A",
+   "rarity": "U",
+   "school": "trans",
+   "effects": [
+    {
+     "kind": "damage",
+     "amount": 11,
+     "upAmount": 15,
+     "target": "single"
+    },
+    {
+     "kind": "debuff",
+     "stat": "weak",
+     "amount": 1,
+     "upAmount": 2,
+     "target": "single"
+    }
+   ]
+  },
+  {
+   "id": "accio_arcane_card",
+   "name": "아씨오 아르카넘",
+   "short": "아씨오 아르카넘",
+   "symbol": "TTTC",
+   "type": "S",
+   "rarity": "R",
+   "school": "trans",
+   "effects": [
+    {
+     "kind": "block",
+     "amount": 18,
+     "upAmount": 24
+    },
+    {
+     "kind": "draw",
+     "amount": 4,
+     "upAmount": 6
+    }
+   ]
+  },
+  {
+   "id": "object_transfig_card",
+   "name": "물체 변환",
+   "short": "물체 변환",
+   "symbol": "TT",
+   "type": "A",
+   "rarity": "C",
+   "school": "trans",
+   "effects": [
+    {
+     "kind": "block",
+     "amount": 8,
+     "upAmount": 11
+    },
+    {
+     "kind": "damage",
+     "amount": 0,
+     "upAmount": 0,
+     "target": "single",
+     "scaleBy": "block"
+    }
+   ]
+  },
+  {
+   "id": "animagus_sense_card",
+   "name": "애니마구스 감각",
+   "short": "애니마구스 감각",
+   "symbol": "TTTC",
+   "type": "S",
+   "rarity": "R",
+   "school": "trans",
+   "effects": [
+    {
+     "kind": "block",
+     "amount": 30,
+     "upAmount": 40
+    },
+    {
+     "kind": "buff",
+     "stat": "dex",
+     "amount": 2,
+     "upAmount": 3
+    }
+   ]
+  },
+  {
+   "id": "devils_snare_card",
+   "name": "악마의 덫",
+   "short": "악마의 덫",
+   "symbol": "RRRC",
+   "type": "S",
+   "rarity": "R",
+   "school": "nature",
+   "effects": [
+    {
+     "kind": "block",
+     "amount": 18,
+     "upAmount": 24
+    },
+    {
+     "kind": "debuff",
+     "stat": "weak",
+     "amount": 3,
+     "upAmount": 4,
+     "target": "all"
+    },
+    {
+     "kind": "debuff",
+     "stat": "str",
+     "amount": -3,
+     "upAmount": -4,
+     "target": "all"
+    }
+   ]
+  },
+  {
+   "id": "chant_of_abyss_card",
+   "name": "심연의 성가",
+   "short": "심연의 성가",
+   "symbol": "TTT",
+   "type": "A",
+   "rarity": "U",
+   "school": "dark",
+   "effects": [
+    {
+     "kind": "damage",
+     "amount": 26,
+     "upAmount": 35,
+     "target": "single"
+    },
+    {
+     "kind": "addCard",
+     "symbol": "X",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "id": "hallucination_curse_card",
+   "name": "환각의 저주",
+   "short": "환각의 저주",
+   "symbol": "RRC",
+   "type": "S",
+   "rarity": "U",
+   "school": "mind",
+   "effects": [
+    {
+     "kind": "debuff",
+     "stat": "weak",
+     "amount": 2,
+     "upAmount": 3,
+     "target": "all"
+    },
+    {
+     "kind": "debuff",
+     "stat": "vuln",
+     "amount": 2,
+     "upAmount": 3,
+     "target": "all"
+    }
+   ]
+  },
+  {
    "id": "aeternum_inf",
    "name": "프로테고 아에테르눔 인피니툼",
    "short": "프로테고 아에테르눔∞",

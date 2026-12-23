@@ -601,13 +601,13 @@
     },
     selectHexIndex(i) {
       if (i < 0) return;
+      const I = global.GAME_INTERP;
+      /* 이미 트리거가 실행 중이거나 다른 대화 대기 중이면 점프하지 않고 무시(진행 중 스택 보호) */
+      if (I && (I.running || I.waiting)) return;
       D.setSystemVar('_hex_pick', i);
       if (D.trigger('status_hex_info')) {
-        const I = global.GAME_INTERP;
-        /* 이미 다른 대화 대기 중이면 점프하지 않고 무시(진행 중 스택 보호) */
-        if (I && I.waiting) return;
         if (I && I.jump) I.jump('status_hex_info');
-        else I.run('status_hex_info');
+        else if (I) I.run('status_hex_info');
       }
     },
 

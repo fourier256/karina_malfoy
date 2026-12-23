@@ -1094,7 +1094,7 @@
       {"cmd": "all_fade_in", "color": "black"},
       {"cmd": "show_dialog"},
       {"cmd": "set_dialog", "name": "도비", "mug": "dobby_01", "text": "…꿈이었을까요, 아니면 정말 시간이 되감긴 걸까요? 서기님, 이제 어떻게 할까요?"},
-      {"cmd": "add_dialog_button", "text": "새로운 시간선 시작 (2회차 인계)", "trigger_id": "mainmenu_ng_plus"},
+      {"cmd": "add_dialog_button", "text": "새로운 시간선 시작 (회차 인계)", "trigger_id": "mainmenu_ng_plus"},
       {"cmd": "add_dialog_button", "text": "메인 메뉴로", "trigger_id": "sys_open_main_menu"},
       {"cmd": "wait_for_dialog_choice"},
       {"cmd": "flush_save"}
@@ -1134,7 +1134,7 @@
       {"cmd": "all_fade_in", "color": "black"},
       {"cmd": "show_dialog"},
       {"cmd": "set_dialog", "name": "도비", "mug": "dobby_01", "text": "시간의 끝을 넘어 여기까지 오셨어요…! 서기님, 이제 어떻게 할까요?"},
-      {"cmd": "add_dialog_button", "text": "새로운 시간선 시작 (2회차 인계)", "trigger_id": "mainmenu_ng_plus"},
+      {"cmd": "add_dialog_button", "text": "새로운 시간선 시작 (회차 인계)", "trigger_id": "mainmenu_ng_plus"},
       {"cmd": "add_dialog_button", "text": "메인 메뉴로", "trigger_id": "sys_open_main_menu"},
       {"cmd": "wait_for_dialog_choice"},
       {"cmd": "flush_save"}

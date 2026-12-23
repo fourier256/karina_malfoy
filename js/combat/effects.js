@@ -40,5 +40,7 @@
     scene.tweens.add({ targets: g, alpha: 0, duration: 220, onComplete: () => g.destroy() });
   };
 
+  /* 단순 타이머 대기 — 씬/전투가 끝나도 아무 객체도 건드리지 않는다.
+   * 깨어난 쪽(Combat.endTurn/enemyTurn)이 over·scene.sys.isActive() 를 확인해 진행을 멈춘다. */
   FX.wait = (ms) => new Promise((r) => setTimeout(r, ms));
 })();

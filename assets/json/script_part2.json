@@ -828,8 +828,9 @@
       {"cmd": "set_dialog", "name": "카리나 말포이", "mug": "karina_smile", "text": "이 날카로운 마력의 결은… 시중 마법서에선 본 적 없는 귀한 카드잖아요! 소중히 제 덱에 넣을게요, 교수님!"},
       {"cmd": "wait_for_dialog_touch"},
       {"cmd": "add_item", "item": "sectumsempra_card", "tab": "magic"},
+      {"cmd": "set_var", "var": "fav_snape", "val": "fav_snape + 35"},
       {"cmd": "show_dialog"},
-      {"cmd": "set_dialog", "name": "도비", "mug": "dobby_01", "text": "【방문 보상】 「섹툼셈프라」 획득 · 기숙사 보온 마법 부여"},
+      {"cmd": "set_dialog", "name": "도비", "mug": "dobby_01", "text": "【방문 보상】 「섹툼셈프라」 획득 · 스네이프 교수 호감도 +35 · 기숙사 보온 마법 부여"},
       {"cmd": "wait_for_dialog_touch"},
       {"cmd": "set_var", "var": "snape_spell_card", "val": 1},
       {"cmd": "set_dialog", "name": "스네이프 교수", "mug": "snape_01", "text": "…그리고 그 창고 방, 겨울이면 얼음장이 될 거다. 내 연구실 조교가 감기로 앓아눕는 꼴은 보고 싶지 않으니, 네 방 벽에 영구 보온 주문을 하나 걸어두지."},
@@ -1322,7 +1323,7 @@
   {
     "id": "visit_minister_2",
     "action": [
-      {"cmd": "run_if", "condition": "fav_minister < 15 || _cha < 80", "trigger_id_true": "visit_locked_generic", "trigger_id_false": "visit_minister_2_main"}
+      {"cmd": "run_if", "condition": "fav_minister < 15 || _cha < 80", "trigger_id_true": "sys_social_minister_repeat", "trigger_id_false": "visit_minister_2_main"}
     ]
   },
   {
@@ -1358,7 +1359,7 @@
   {
     "id": "visit_minister_3",
     "action": [
-      {"cmd": "run_if", "condition": "fav_minister < 60", "trigger_id_true": "visit_locked_generic", "trigger_id_false": "visit_minister_3_main"}
+      {"cmd": "run_if", "condition": "fav_minister < 60", "trigger_id_true": "sys_social_minister_repeat", "trigger_id_false": "visit_minister_3_main"}
     ]
   },
   {
@@ -2156,13 +2157,13 @@
   {
     "id": "visit_dumbledore_2_norm",
     "action": [
-      {"cmd": "run_if", "condition": "fav_dumbledore < 15 || _mor < 75", "trigger_id_true": "visit_locked_generic", "trigger_id_false": "visit_dumbledore_2_main"}
+      {"cmd": "run_if", "condition": "fav_dumbledore < 15 || _mor < 75", "trigger_id_true": "sys_social_dumbledore_repeat", "trigger_id_false": "visit_dumbledore_2_main"}
     ]
   },
   {
     "id": "visit_dumbledore_3_norm",
     "action": [
-      {"cmd": "run_if", "condition": "_grade < 6 || fav_dumbledore < 60 || _affection < 80", "trigger_id_true": "visit_locked_generic", "trigger_id_false": "visit_dumbledore_3_main"}
+      {"cmd": "run_if", "condition": "_grade < 6 || fav_dumbledore < 60 || _affection < 80", "trigger_id_true": "sys_social_dumbledore_repeat", "trigger_id_false": "visit_dumbledore_3_main"}
     ]
   },
   {

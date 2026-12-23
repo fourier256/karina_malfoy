@@ -159,6 +159,9 @@
     switch(h.kind){
       case 'hub-status':
       case 'hub-date': {
+        /* 진행 중인 트리거·대기 상태에서는 열지 않는다 — I.run('ui_status') 가
+         * 인터프리터 메인 스택을 통째로 날려 월간 스케줄/이벤트를 증발시키기 때문. */
+        if(I.running || I.waiting || !L.isVisible('control')) break;
         /* 능력치 모달 열기는 ui_status 트리거가 단일 진실 원천 */
         const D = global.GAME_DATA;
         if(D && D.trigger('ui_status')) I.run('ui_status');

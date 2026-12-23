@@ -451,6 +451,71 @@
    "name": "사신의 시선",
    "tooltip": "피해 44 · 체력 6 회복.",
    "tooltipUp": "피해 57 · 체력 9 회복."
+  },
+  "corruption_curse_card": {
+   "name": "타락의 저주",
+   "tooltip": "체력 5를 잃고 힘 +4.",
+   "tooltipUp": "체력 5를 잃고 힘 +5."
+  },
+  "champions_strike_card": {
+   "name": "챔피언의 일격",
+   "tooltip": "피해 48 · 힘 1당 추가 피해 2.",
+   "tooltipUp": "피해 62 · 힘 1당 추가 피해 2."
+  },
+  "sectumsempra_card": {
+   "name": "섹툼셈프라",
+   "tooltip": "피해 9를 3번 · 취약 2.",
+   "tooltipUp": "피해 12를 3번 · 취약 3."
+  },
+  "insight_of_wisdom_card": {
+   "name": "지혜의 통찰",
+   "tooltip": "방어도 12 · 카드 3장 뽑기.",
+   "tooltipUp": "방어도 17 · 카드 4장 뽑기."
+  },
+  "serpent_whisper_card": {
+   "name": "뱀의 속삭임",
+   "tooltip": "적 전체의 힘 −4.",
+   "tooltipUp": "적 전체의 힘 −5."
+  },
+  "expelliarmus_card": {
+   "name": "엑스펠리아르무스",
+   "tooltip": "피해 7 · 적의 힘 −3.",
+   "tooltipUp": "피해 10 · 적의 힘 −4."
+  },
+  "stupefy_card": {
+   "name": "스투페파이",
+   "tooltip": "피해 11 · 약화 1.",
+   "tooltipUp": "피해 15 · 약화 2."
+  },
+  "accio_arcane_card": {
+   "name": "아씨오 아르카넘",
+   "tooltip": "방어도 18 · 카드 4장 뽑기.",
+   "tooltipUp": "방어도 24 · 카드 6장 뽑기."
+  },
+  "object_transfig_card": {
+   "name": "물체 변환",
+   "tooltip": "방어도 8을 얻고, 현재 방어도만큼 피해.",
+   "tooltipUp": "방어도 11을 얻고, 현재 방어도만큼 피해."
+  },
+  "animagus_sense_card": {
+   "name": "애니마구스 감각",
+   "tooltip": "방어도 30 · 민첩 +2.",
+   "tooltipUp": "방어도 40 · 민첩 +3."
+  },
+  "devils_snare_card": {
+   "name": "악마의 덫",
+   "tooltip": "방어도 18 · 적 전체 약화 3 · 적 전체의 힘 −3.",
+   "tooltipUp": "방어도 24 · 적 전체 약화 4 · 적 전체의 힘 −4."
+  },
+  "chant_of_abyss_card": {
+   "name": "심연의 성가",
+   "tooltip": "피해 26 · 사용 더미에 저주 카드(X) 1장을 섞는다.",
+   "tooltipUp": "피해 35 · 사용 더미에 저주 카드(X) 1장을 섞는다."
+  },
+  "hallucination_curse_card": {
+   "name": "환각의 저주",
+   "tooltip": "적 전체 약화 2 · 취약 2.",
+   "tooltipUp": "적 전체 약화 3 · 취약 3."
   }
  }
 }

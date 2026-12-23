@@ -61,7 +61,13 @@
     const t = cfg.tuning.karinaTeamBuff || {};
     const nz = v => Math.max(0, Math.min(100, Number(v) || 0)) / 100;
     const sta = nz(k.sta), ints = nz(k.int != null ? k.int : 30), cha = nz(k.cha);
-    const move = 1 + ints * (t.intWeight || t.staWeight || 0.22);
+    /* 비행술 중급 수료(class_promo_flying_mid) 패시브: 팀 전체 이동속도 +flying_speed_mid_buff% */
+    let flyBuff = 0;
+    try {
+      const G = global.GAME_DATA;
+      if (G) flyBuff = Math.max(0, Math.min(50, Number(G.getVar('flying_speed_mid_buff')) || 0));
+    } catch (e) {}
+    const move = (1 + ints * (t.intWeight || t.staWeight || 0.22)) * (1 + flyBuff / 100);
     return {
       sta, int: ints, cha, move,
       staMax: 1 + sta * (t.staMaxWeight || 0.4),

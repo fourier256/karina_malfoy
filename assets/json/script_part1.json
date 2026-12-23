@@ -115,16 +115,33 @@
       {"cmd": "show_stand"},
       {"cmd": "show_hub"},
       {"cmd": "set_var", "var": "tmp_charisma_bonus", "val": "_cha * 2"},
-      {"cmd": "set_system_var", "var": "_coin", "val": "_coin + 500 + tmp_charisma_bonus"},
+      {"cmd": "set_var", "var": "tmp_stipend_base", "val": "500 * (1 - (stipend_cut == 1) * 0.5)"},
+      {"cmd": "set_var", "var": "tmp_minister_bonus", "val": "(minister_stipend_bonus == 300) * 300"},
+      {"cmd": "set_var", "var": "tmp_stipend_total", "val": "tmp_stipend_base + tmp_charisma_bonus + tmp_minister_bonus"},
+      {"cmd": "set_system_var", "var": "_coin", "val": "_coin + tmp_stipend_total"},
       {"cmd": "show_dialog"},
-      {"cmd": "set_dialog", "name": "도비", "mug": "dobby_01", "text": "해리 서기님, 아가씨! 새 학년 아침이에요. 말포이 본가에서 루시우스 주인님의 편지랑 가문 지원금이 도착했어요! (+500 갈레온, 카리스마 비례 추가 지급)"},
+      {"cmd": "set_dialog", "name": "도비", "mug": "dobby_01", "text": "해리 서기님, 아가씨! 새 학년 아침이에요. 말포이 본가에서 루시우스 주인님의 편지랑 가문 지원금이 도착했어요!"},
       {"cmd": "wait_for_dialog_touch"},
-      {"cmd": "set_var", "var": "reward_text", "val": "'소지금 +' + (500 + tmp_charisma_bonus) + ' G (가문 지원금 500 G + 카리스마 보너스 ' + tmp_charisma_bonus + ' G)'"},
+      {"cmd": "set_var", "var": "reward_text", "val": "'소지금 +' + tmp_stipend_total + ' G (가문 지원금 ' + tmp_stipend_base + ' G + 카리스마 보너스 ' + tmp_charisma_bonus + ' G)'"},
+      {"cmd": "run_if", "condition": "stipend_cut == 1", "trigger_id_true": "ev1_stipend_cut_note"},
+      {"cmd": "run_if", "condition": "minister_stipend_bonus == 300", "trigger_id_true": "ev1_minister_stipend_note"},
       {"cmd": "show_dialog"},
       {"cmd": "set_dialog", "name": "도비", "mug": "dobby_01", "text": "reward_text"},
       {"cmd": "wait_for_dialog_touch"},
       {"cmd": "run_if", "condition": "flag_has_started != 1", "trigger_id_true": "ev1_first_year_deck"},
       {"cmd": "run_if", "condition": "_mor >= 50 && _stress < 60", "trigger_id_true": "ev1_branch_good", "trigger_id_false": "ev1_branch_warned"}
+    ]
+  },
+  {
+    "id": "ev1_stipend_cut_note",
+    "action": [
+      {"cmd": "set_var", "var": "reward_text", "val": "reward_text + ' · 국가시험 낙제로 가문 지원금 절반 감액'"}
+    ]
+  },
+  {
+    "id": "ev1_minister_stipend_note",
+    "action": [
+      {"cmd": "set_var", "var": "reward_text", "val": "reward_text + ' · 마법부 장관 특별 활동비 +300 G'"}
     ]
   },
   {

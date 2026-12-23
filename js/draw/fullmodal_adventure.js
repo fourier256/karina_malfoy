@@ -45,7 +45,8 @@
     return list.filter(x => x && x.tab === 'magic').map(x => x.id);
   }
   /* 전투에서 실제로 쓸 수 있는 주문 id만: items.json 마법 탭 ∩ assets/json/combat/cards.json.
-   * 마법서('2')와 전투 미지원 이벤트 카드(*_card)는 제외된다. */
+   * 이벤트 카드(*_card)도 카드 정의가 등록되어 있으면 보상·드래프트 풀에 포함된다.
+   * (cards.json 로드 실패 시 폴백에서만 마법서 '2' 와 *_card 를 제외) */
   function combatSpells() {
     const all = magicItems();
     const cards = (D.masters.cards && D.masters.cards.cards) || [];

@@ -107,6 +107,8 @@ class CombatScene extends Phaser.Scene {
     this.drawBg();
     this.uiRoot = this.add.container(0, 0).setDepth(20);
     this.tileRoot = this.add.container(0, 0).setDepth(500);
+    /* 소환/발동 연출 전용 컨테이너 — draw() 가 tileRoot·uiRoot 를 다시 만들어도 파괴되지 않는다 */
+    this.fxRoot = this.add.container(0, 0).setDepth(8600);
     this.dragGfx = this.add.graphics().setDepth(9000);
 
     this.c = new Combat(this, this.enc);
@@ -671,11 +673,11 @@ class CombatScene extends Phaser.Scene {
     const R = this.cellRect(sp.cell);
     const size = R.w;
     const card = this.makeTile(sp.key, size);
-    card.setPosition(from.x, from.y).setScale(0.52).setDepth(8600);
-    this.tileRoot.add(card);
+    card.setPosition(from.x, from.y).setScale(0.52).setDepth(2);
+    this.fxRoot.add(card);
 
-    const shadow = this.add.ellipse(from.x, from.y + size * 0.32, size * 0.86, size * 0.3, 0x000000, 0.4).setDepth(8500);
-    this.tileRoot.add(shadow);
+    const shadow = this.add.ellipse(from.x, from.y + size * 0.32, size * 0.86, size * 0.3, 0x000000, 0.4).setDepth(1);
+    this.fxRoot.add(shadow);
 
     const riseY = from.y - 150;
     this.tweens.add({
@@ -704,7 +706,9 @@ class CombatScene extends Phaser.Scene {
             this.dust(R.cx, R.cy + size * 0.42, 0x9fd8ff, 14);
             /* 손패 → 보드 착지에는 화면 진동을 넣지 않는다 (진동은 20+ 피해·인피니툼 합성에서만) */
             this.hiddenUids.delete(sp.uid);
-            this.tiles[sp.uid] = card;
+            /* fxRoot 의 연출 타일은 제거 — 다음 draw() 가 tileRoot 에 실제 타일을 그린다 */
+            if (card && card.active) card.destroy();
+            delete this.tiles[sp.uid];
             if (done) done();
           }
         });
@@ -721,6 +725,7 @@ class CombatScene extends Phaser.Scene {
       if (i >= batch.length) { this.busy = false; this.draw(); return; }
       const sp = batch[i++];
       const base = this.handPos.length ? this.handPos[0] : { x: GW / 2, y: 1748 };
+      if (i > 1) this.draw();
       this.summonTile(sp, { x: base.x + (i - 1) * 26, y: base.y }, next);
     };
     next();
@@ -1018,8 +1023,8 @@ class CombatScene extends Phaser.Scene {
     /* 발동 연출: 타일이 위로 솟았다가 사라짐 */
     const R = this.cellRect(idx);
     const key = tile.k;
-    const ghost = this.makeTile(key, R.w).setPosition(R.cx, R.cy).setDepth(8750);
-    this.tileRoot.add(ghost);
+    const ghost = this.makeTile(key, R.w).setPosition(R.cx, R.cy).setDepth(3);
+    this.fxRoot.add(ghost);
     this.tweens.add({
       targets: ghost, y: R.cy - 220, scale: 0.55, alpha: 0, angle: 12,
       duration: 260, ease: 'Cubic.easeIn', onComplete: () => ghost.destroy()
@@ -1028,7 +1033,11 @@ class CombatScene extends Phaser.Scene {
   }
 
   onEndTurn() {
-    if (this.c && this.c.phase === 'player' && !this.c.over && !this.busy) this.c.endTurn();
+    /* pointerup 핸들러 안에서 endTurn() 을 동기 실행하면 render()→uiRoot 파괴가 Phaser 입력 루프 도중 끼어든다.
+     * 다음 틱으로 미뤄 호출한다. */
+    this.time.delayedCall(0, () => {
+      if (this.c && this.c.phase === 'player' && !this.c.over && !this.busy) this.c.endTurn();
+    });
   }
 
   /* ── 이펙트: 고전 포켓몬식 공격 돌진 · 피격 점등/떨림 · 파티클 ── */

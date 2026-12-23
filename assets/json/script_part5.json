@@ -885,29 +885,6 @@
     ]
   },
   {
-    "id": "adv_south_banista_win",
-    "action": [
-      {"cmd": "set_system_var", "var": "_mood", "val": "'smile'"},
-      {"cmd": "show_stand"},
-      {"cmd": "set_slide", "slide": "ev_adv_bounty_banista", "comment": "독안개를 바람으로 흩어버리고 제압당한 현상범 바니스타 앞에서 지팡이를 거두는 카리나 말포이."},
-      {"cmd": "open_modal_slide"},
-      {"cmd": "show_dialog"},
-      {"cmd": "set_dialog", "name": "카리나 말포이", "mug": "karina_smile", "text": "독안개 따위 내 마력 방벽 앞에서는 산들바람 수준이지! 이번 달 마법부 표창 상금도 우리 거네, 포터!"},
-      {"cmd": "wait_for_dialog_touch"},
-      {"cmd": "set_system_var", "var": "_coin", "val": "_coin + 600"},
-      {"cmd": "set_var", "var": "eval_magic", "val": "eval_magic + 30"},
-      {"cmd": "set_system_var", "var": "_int", "val": "_int + 10"},
-      {"cmd": "set_var", "var": "bounty_banista_captured", "val": 1},
-      {"cmd": "show_dialog"},
-      {"cmd": "set_dialog", "name": "도비", "mug": "dobby_01", "text": "【보상】 지능 +10 · 소지금 +600 G"},
-      {"cmd": "wait_for_dialog_touch"},
-      {"cmd": "close_modal_slide"},
-      {"cmd": "hide_dialog"},
-      {"cmd": "set_var", "var": "fired_adv_south_bounty_banista", "val": 1},
-      {"cmd": "run", "trigger_id": "set_idle"}
-    ]
-  },
-  {
     "id": "adv_south_boss_troll_lord",
     "action": [
       {"cmd": "hide_control"},
@@ -1672,30 +1649,6 @@
       {"cmd": "close_modal_slide"},
       {"cmd": "hide_dialog"},
       {"cmd": "run_if", "condition": "claimed_expecto_patronum != 1", "trigger_id_true": "sys_grant_expecto_patronum"},
-      {"cmd": "run", "trigger_id": "set_idle"}
-    ]
-  },
-  {
-    "id": "adv_north_castille_win",
-    "action": [
-      {"cmd": "set_system_var", "var": "_mood", "val": "'smile'"},
-      {"cmd": "show_stand"},
-      {"cmd": "set_slide", "slide": "ev_adv_bounty_castille", "comment": "지팡이를 빼앗기고 제압된 일급 흑마법사 카스티유 앞에서 승리의 미소를 짓는 카리나 말포이."},
-      {"cmd": "open_modal_slide"},
-      {"cmd": "show_dialog"},
-      {"cmd": "set_dialog", "name": "카리나 말포이", "mug": "karina_smile", "text": "오러들도 놓친 일급 수배범을 내 손으로 잡았어! 마법부 장관님이 직접 상패 들고 달려오시겠는데?!"},
-      {"cmd": "wait_for_dialog_touch"},
-      {"cmd": "set_system_var", "var": "_coin", "val": "_coin + 1000"},
-      {"cmd": "set_var", "var": "eval_duel", "val": "eval_duel + 40"},
-      {"cmd": "set_var", "var": "eval_magic", "val": "eval_magic + 40"},
-      {"cmd": "set_system_var", "var": "_cha", "val": "_cha + 15"},
-      {"cmd": "set_var", "var": "bounty_castille_captured", "val": 1},
-      {"cmd": "show_dialog"},
-      {"cmd": "set_dialog", "name": "도비", "mug": "dobby_01", "text": "【보상】 카리스마 +15 · 소지금 +1000 G"},
-      {"cmd": "wait_for_dialog_touch"},
-      {"cmd": "close_modal_slide"},
-      {"cmd": "hide_dialog"},
-      {"cmd": "set_var", "var": "fired_adv_north_bounty_castille", "val": 1},
       {"cmd": "run", "trigger_id": "set_idle"}
     ]
   },

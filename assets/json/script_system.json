@@ -2389,7 +2389,7 @@
       {"cmd": "run", "trigger_id": "sys_check_special_milestones"},
       {"cmd": "run", "trigger_id": "set_idle"},
       {"cmd": "all_fade_in", "color": "black"},
-      {"cmd": "run_if", "condition": "_month == 3", "trigger_id_true": "dual_prepare_entry"},
+      {"cmd": "run_if", "condition": "_month == 10", "trigger_id_true": "dual_prepare_entry"},
       {"cmd": "run_if", "condition": "_month == 11", "trigger_id_true": "quididch_r1"},
       {"cmd": "run_if", "condition": "_month == 2 && fired_quididch_r1 == 1", "trigger_id_true": "quididch_r2"},
       {"cmd": "run_if", "condition": "_month == 6 && fired_quididch_r2 == 1", "trigger_id_true": "quididch_r3"},

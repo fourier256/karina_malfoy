@@ -504,32 +504,38 @@
       {
         "key": "_int",
         "label": "지능",
-        "hole": 1
-      },
-      {
-        "key": "_sta",
-        "label": "체력",
-        "hole": 2
+        "hole": 1,
+        "icon": 0
       },
       {
         "key": "_mor",
         "label": "도덕성",
-        "hole": 3
+        "hole": 3,
+        "icon": 1
+      },
+      {
+        "key": "_sta",
+        "label": "체력",
+        "hole": 4,
+        "icon": 2
       },
       {
         "key": "_mag",
         "label": "마법",
-        "hole": 4
+        "hole": 6,
+        "icon": 3
       },
       {
         "key": "_chm",
         "label": "매력",
-        "hole": 5
+        "hole": 5,
+        "icon": 4
       },
       {
         "key": "_cha",
         "label": "카리스마",
-        "hole": 6
+        "hole": 2,
+        "icon": 5
       }
     ],
     "aux": [

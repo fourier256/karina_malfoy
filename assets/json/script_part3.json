@@ -2,3288 +2,1087 @@
   {
     "id": "class_promo_dada_mid",
     "action": [
-      {
-        "cmd": "hide_control"
-      },
-      {
-        "cmd": "set_background",
-        "background": "classroom"
-      },
-      {
-        "cmd": "set_system_var",
-        "var": "_mood",
-        "val": "'smile'"
-      },
-      {
-        "cmd": "show_stand"
-      },
-      {
-        "cmd": "show_hub"
-      },
-      {
-        "cmd": "set_slide",
-        "slide": "ev_promo_dada_mid",
-        "comment": "어둠의 마법 방어술 교실 단상 위에서 카리나 말포이가 날카로운 붉은 섬광의 무장해제 주문(엑스펠리아무스)을 시전해 훈련용 더미의 지팡이를 공중으로 튕겨내는 역동적인 장면."
-      },
-      {
-        "cmd": "open_modal_slide"
-      },
-      {
-        "cmd": "show_dialog"
-      },
-      {
-        "cmd": "set_dialog",
-        "name": "방어술 교수",
-        "mug": "dada_prof_01",
-        "text": "놀라운 반사신경이군요, 말포이 양! 기초 반은 이제 졸업입니다. 실전 결투의 꽃인 무장해제 주문 공식을 전수하죠!"
-      },
-      {
-        "cmd": "wait_for_dialog_touch"
-      },
-      {
-        "cmd": "set_dialog",
-        "name": "카리나 말포이",
-        "mug": "karina_smile",
-        "text": "상대 지팡이 힘을 빼놓는 카드네! 포터, 바로 덱 리스트에 올려!"
-      },
-      {
-        "cmd": "wait_for_dialog_touch"
-      },
-      {
-        "cmd": "set_system_var",
-        "var": "_mag",
-        "val": "_mag + 5"
-      },
-      {
-        "cmd": "set_system_var",
-        "var": "_sta",
-        "val": "_sta + 5"
-      },
-      {
-        "cmd": "add_item",
-        "item": "expelliarmus_card",
-        "tab": "magic"
-      },
-      {
-        "cmd": "close_modal_slide"
-      },
-      {
-        "cmd": "hide_dialog"
-      },
-      {
-        "cmd": "set_var",
-        "var": "fired_class_promo_dada_mid",
-        "val": 1
-      },
-      {
-        "cmd": "run",
-        "trigger_id": "set_idle"
-      }
+      {"cmd": "hide_control"},
+      {"cmd": "set_background", "background": "classroom"},
+      {"cmd": "set_system_var", "var": "_mood", "val": "'smile'"},
+      {"cmd": "show_stand"},
+      {"cmd": "show_hub"},
+      {"cmd": "set_slide", "slide": "ev_promo_dada_mid", "comment": "어둠의 마법 방어술 교실 단상 위에서 카리나 말포이가 날카로운 붉은 섬광의 무장해제 주문(엑스펠리아무스)을 시전해 훈련용 더미의 지팡이를 공중으로 튕겨내는 역동적인 장면."},
+      {"cmd": "open_modal_slide"},
+      {"cmd": "show_dialog"},
+      {"cmd": "set_dialog", "name": "방어술 교수", "mug": "dada_prof_01", "text": "놀라운 반사신경이군요, 말포이 양! 기초 반은 이제 졸업입니다. 실전 결투의 꽃인 무장해제 주문을 전수하죠!"},
+      {"cmd": "wait_for_dialog_touch"},
+      {"cmd": "set_dialog", "name": "카리나 말포이", "mug": "karina_smile", "text": "상대 지팡이 힘을 빼놓는 카드네! 포터, 바로 덱 리스트에 올려!"},
+      {"cmd": "wait_for_dialog_touch"},
+      {"cmd": "set_system_var", "var": "_mag", "val": "_mag + 5"},
+      {"cmd": "set_system_var", "var": "_sta", "val": "_sta + 5"},
+      {"cmd": "add_item", "item": "expelliarmus_card", "tab": "magic"},
+      {"cmd": "close_modal_slide"},
+      {"cmd": "hide_dialog"},
+      {"cmd": "set_var", "var": "fired_class_promo_dada_mid", "val": 1},
+      {"cmd": "run", "trigger_id": "set_idle"}
     ]
   },
   {
     "id": "class_promo_dada_master",
     "action": [
-      {
-        "cmd": "hide_control"
-      },
-      {
-        "cmd": "set_background",
-        "background": "classroom"
-      },
-      {
-        "cmd": "set_system_var",
-        "var": "_mood",
-        "val": "'smile'"
-      },
-      {
-        "cmd": "show_stand"
-      },
-      {
-        "cmd": "show_hub"
-      },
-      {
-        "cmd": "set_slide",
-        "slide": "ev_promo_dada_patronus",
-        "comment": "카리나 말포이의 지팡이 끝에서 눈부신 은백색 백조(또는 백공작) 형상의 완전한 수호령 패트로누스가 솟구쳐 교실의 어둠을 몰아내고, 뺨을 살짝 붉힌 카리나가 해리 쪽을 흘끔 보는 장면."
-      },
-      {
-        "cmd": "open_modal_slide"
-      },
-      {
-        "cmd": "show_dialog"
-      },
-      {
-        "cmd": "set_dialog",
-        "name": "방어술 교수",
-        "mug": "dada_prof_01",
-        "text": "학부생이 이토록 완전한 은빛 수호령을 구현하다니 경이롭습니다! 그 어떤 어둠과 광기도 말포이 양을 침범하지 못할 거예요!"
-      },
-      {
-        "cmd": "wait_for_dialog_touch"
-      },
-      {
-        "cmd": "set_dialog",
-        "name": "카리나 말포이",
-        "mug": "karina_smile",
-        "text": "가장 행복했던 기억을 떠올리라길래… 흥, 무슨 기억을 떠올렸는지는 죽어도 안 알려줄 거야, 포터!"
-      },
-      {
-        "cmd": "wait_for_dialog_touch"
-      },
-      {
-        "cmd": "set_system_var",
-        "var": "_mag",
-        "val": "_mag + 10"
-      },
-      {
-        "cmd": "set_system_var",
-        "var": "_madness",
-        "val": "_madness - 10"
-      },
-      {
-        "cmd": "add_item",
-        "item": "expecto_patronum_card",
-        "tab": "magic"
-      },
-      {
-        "cmd": "close_modal_slide"
-      },
-      {
-        "cmd": "hide_dialog"
-      },
-      {
-        "cmd": "set_var",
-        "var": "fired_class_promo_dada_master",
-        "val": 1
-      },
-      {
-        "cmd": "run",
-        "trigger_id": "set_idle"
-      }
+      {"cmd": "hide_control"},
+      {"cmd": "set_background", "background": "classroom"},
+      {"cmd": "set_system_var", "var": "_mood", "val": "'smile'"},
+      {"cmd": "show_stand"},
+      {"cmd": "show_hub"},
+      {"cmd": "set_slide", "slide": "ev_promo_dada_patronus", "comment": "카리나 말포이의 지팡이 끝에서 눈부신 은백색 백조(또는 백공작) 형상의 완전한 수호령 패트로누스가 솟구쳐 교실의 어둠을 몰아내고, 뺨을 살짝 붉힌 카리나가 해리 쪽을 흘끔 보는 장면."},
+      {"cmd": "open_modal_slide"},
+      {"cmd": "show_dialog"},
+      {"cmd": "set_dialog", "name": "방어술 교수", "mug": "dada_prof_01", "text": "학부생이 이토록 완전한 은빛 수호령을 구현하다니 경이롭습니다! 그 어떤 어둠과 광기도 말포이 양을 침범하지 못할 거예요!"},
+      {"cmd": "wait_for_dialog_touch"},
+      {"cmd": "set_dialog", "name": "카리나 말포이", "mug": "karina_smile", "text": "가장 행복했던 기억을 떠올리라길래… 흥, 무슨 기억을 떠올렸는지는 죽어도 안 알려줄 거야, 포터!"},
+      {"cmd": "wait_for_dialog_touch"},
+      {"cmd": "set_system_var", "var": "_mag", "val": "_mag + 10"},
+      {"cmd": "set_system_var", "var": "_madness", "val": "_madness - 10"},
+      {"cmd": "add_item", "item": "expecto_patronum_card", "tab": "magic"},
+      {"cmd": "close_modal_slide"},
+      {"cmd": "hide_dialog"},
+      {"cmd": "set_var", "var": "fired_class_promo_dada_master", "val": 1},
+      {"cmd": "run", "trigger_id": "set_idle"}
     ]
   },
   {
     "id": "class_promo_charms_mid",
     "action": [
-      {
-        "cmd": "hide_control"
-      },
-      {
-        "cmd": "set_background",
-        "background": "classroom"
-      },
-      {
-        "cmd": "set_system_var",
-        "var": "_mood",
-        "val": "'smile'"
-      },
-      {
-        "cmd": "show_stand"
-      },
-      {
-        "cmd": "show_hub"
-      },
-      {
-        "cmd": "set_slide",
-        "slide": "ev_promo_charms_mid",
-        "comment": "책더미 위에 올라선 플리트윅 교수가 박수를 치고, 카리나가 교과서적인 손목 스냅으로 기절 주문 스투페파이의 붉은 고리를 과녁 정중앙에 명중시키는 장면."
-      },
-      {
-        "cmd": "open_modal_slide"
-      },
-      {
-        "cmd": "show_dialog"
-      },
-      {
-        "cmd": "set_dialog",
-        "name": "플리트윅 교수",
-        "mug": "flitwick_01",
-        "text": "삑삑! 정말 정교한 손목 스냅이에요, 말포이 양! 이제 중급 타격 주문을 배울 자격이 충분합니다!"
-      },
-      {
-        "cmd": "wait_for_dialog_touch"
-      },
-      {
-        "cmd": "set_system_var",
-        "var": "_mag",
-        "val": "_mag + 5"
-      },
-      {
-        "cmd": "set_system_var",
-        "var": "_int",
-        "val": "_int + 3"
-      },
-      {
-        "cmd": "add_item",
-        "item": "stupefy_card",
-        "tab": "magic"
-      },
-      {
-        "cmd": "close_modal_slide"
-      },
-      {
-        "cmd": "hide_dialog"
-      },
-      {
-        "cmd": "set_var",
-        "var": "fired_class_promo_charms_mid",
-        "val": 1
-      },
-      {
-        "cmd": "run",
-        "trigger_id": "set_idle"
-      }
+      {"cmd": "hide_control"},
+      {"cmd": "set_background", "background": "classroom"},
+      {"cmd": "set_system_var", "var": "_mood", "val": "'smile'"},
+      {"cmd": "show_stand"},
+      {"cmd": "show_hub"},
+      {"cmd": "set_slide", "slide": "ev_promo_charms_mid", "comment": "책더미 위에 올라선 플리트윅 교수가 박수를 치고, 카리나가 교과서적인 손목 스냅으로 기절 주문 스투페파이의 붉은 고리를 과녁 정중앙에 명중시키는 장면."},
+      {"cmd": "open_modal_slide"},
+      {"cmd": "show_dialog"},
+      {"cmd": "set_dialog", "name": "플리트윅 교수", "mug": "flitwick_01", "text": "삑삑! 정말 정교한 손목 스냅이에요, 말포이 양! 이제 중급 타격 주문을 배울 자격이 충분합니다!"},
+      {"cmd": "wait_for_dialog_touch"},
+      {"cmd": "set_system_var", "var": "_mag", "val": "_mag + 5"},
+      {"cmd": "set_system_var", "var": "_int", "val": "_int + 3"},
+      {"cmd": "add_item", "item": "stupefy_card", "tab": "magic"},
+      {"cmd": "close_modal_slide"},
+      {"cmd": "hide_dialog"},
+      {"cmd": "set_var", "var": "fired_class_promo_charms_mid", "val": 1},
+      {"cmd": "run", "trigger_id": "set_idle"}
     ]
   },
   {
     "id": "class_promo_charms_master",
     "action": [
-      {
-        "cmd": "hide_control"
-      },
-      {
-        "cmd": "set_background",
-        "background": "classroom"
-      },
-      {
-        "cmd": "set_system_var",
-        "var": "_mood",
-        "val": "'smile'"
-      },
-      {
-        "cmd": "show_stand"
-      },
-      {
-        "cmd": "show_hub"
-      },
-      {
-        "cmd": "set_slide",
-        "slide": "ev_promo_charms_master",
-        "comment": "교실 허공에 흩어진 빛나는 마법 카드들 중 핵심 카드 한 장이 황금빛 궤적을 그리며 카리나의 손안으로 정확히 날아들어 오는 소환 마법 극의 연출."
-      },
-      {
-        "cmd": "open_modal_slide"
-      },
-      {
-        "cmd": "show_dialog"
-      },
-      {
-        "cmd": "set_dialog",
-        "name": "플리트윅 교수",
-        "mug": "flitwick_01",
-        "text": "오오, 세상에! 소환 마법의 극의에 도달했군요! 원하는 주문을 언제든 손안으로 불러들이는 경지입니다!"
-      },
-      {
-        "cmd": "wait_for_dialog_touch"
-      },
-      {
-        "cmd": "set_dialog",
-        "name": "카리나 말포이",
-        "mug": "karina_smile",
-        "text": "슬더스식 카드 게임에서 확정 서치 카드가 얼마나 사기인지 너도 잘 알지, 서기?"
-      },
-      {
-        "cmd": "wait_for_dialog_touch"
-      },
-      {
-        "cmd": "set_system_var",
-        "var": "_mag",
-        "val": "_mag + 10"
-      },
-      {
-        "cmd": "set_system_var",
-        "var": "_int",
-        "val": "_int + 5"
-      },
-      {
-        "cmd": "add_item",
-        "item": "accio_arcane_card",
-        "tab": "magic"
-      },
-      {
-        "cmd": "close_modal_slide"
-      },
-      {
-        "cmd": "hide_dialog"
-      },
-      {
-        "cmd": "set_var",
-        "var": "fired_class_promo_charms_master",
-        "val": 1
-      },
-      {
-        "cmd": "run",
-        "trigger_id": "set_idle"
-      }
+      {"cmd": "hide_control"},
+      {"cmd": "set_background", "background": "classroom"},
+      {"cmd": "set_system_var", "var": "_mood", "val": "'smile'"},
+      {"cmd": "show_stand"},
+      {"cmd": "show_hub"},
+      {"cmd": "set_slide", "slide": "ev_promo_charms_master", "comment": "교실 허공에 흩어진 빛나는 마법 카드들 중 핵심 카드 한 장이 황금빛 궤적을 그리며 카리나의 손안으로 정확히 날아들어 오는 소환 마법 극의 연출."},
+      {"cmd": "open_modal_slide"},
+      {"cmd": "show_dialog"},
+      {"cmd": "set_dialog", "name": "플리트윅 교수", "mug": "flitwick_01", "text": "오오, 세상에! 소환 마법의 극의에 도달했군요! 원하는 주문을 언제든 손안으로 불러들이는 경지입니다!"},
+      {"cmd": "wait_for_dialog_touch"},
+      {"cmd": "set_dialog", "name": "카리나 말포이", "mug": "karina_smile", "text": "슬더스식 카드 게임에서 확정 서치 카드가 얼마나 사기인지 너도 잘 알지, 서기?"},
+      {"cmd": "wait_for_dialog_touch"},
+      {"cmd": "set_system_var", "var": "_mag", "val": "_mag + 10"},
+      {"cmd": "set_system_var", "var": "_int", "val": "_int + 5"},
+      {"cmd": "add_item", "item": "accio_arcane_card", "tab": "magic"},
+      {"cmd": "close_modal_slide"},
+      {"cmd": "hide_dialog"},
+      {"cmd": "set_var", "var": "fired_class_promo_charms_master", "val": 1},
+      {"cmd": "run", "trigger_id": "set_idle"}
     ]
   },
   {
     "id": "class_promo_transfig_mid",
     "action": [
-      {
-        "cmd": "hide_control"
-      },
-      {
-        "cmd": "set_background",
-        "background": "classroom"
-      },
-      {
-        "cmd": "set_system_var",
-        "var": "_mood",
-        "val": "'neutral'"
-      },
-      {
-        "cmd": "show_stand"
-      },
-      {
-        "cmd": "show_hub"
-      },
-      {
-        "cmd": "set_slide",
-        "slide": "ev_promo_transfig_mid",
-        "comment": "변신술 교실에서 카리나가 지팡이를 휘두르자 돌멩이들이 은빛 방패와 날카로운 창으로 동시에 정교하게 변형되고, 맥고나걸 교수가 고개를 끄덕이는 모습."
-      },
-      {
-        "cmd": "open_modal_slide"
-      },
-      {
-        "cmd": "show_dialog"
-      },
-      {
-        "cmd": "set_dialog",
-        "name": "맥고나걸 교수",
-        "mug": "mcgonagall_01",
-        "text": "한 치의 군더더기도 없는 변신술이구나, 말포이 양. 중급 과정으로 올려주마. 공방을 자유자재로 뒤바꾸는 응용법을 익히거라."
-      },
-      {
-        "cmd": "wait_for_dialog_touch"
-      },
-      {
-        "cmd": "set_system_var",
-        "var": "_int",
-        "val": "_int + 5"
-      },
-      {
-        "cmd": "set_system_var",
-        "var": "_mag",
-        "val": "_mag + 5"
-      },
-      {
-        "cmd": "add_item",
-        "item": "object_transfig_card",
-        "tab": "magic"
-      },
-      {
-        "cmd": "close_modal_slide"
-      },
-      {
-        "cmd": "hide_dialog"
-      },
-      {
-        "cmd": "set_var",
-        "var": "fired_class_promo_transfig_mid",
-        "val": 1
-      },
-      {
-        "cmd": "run",
-        "trigger_id": "set_idle"
-      }
+      {"cmd": "hide_control"},
+      {"cmd": "set_background", "background": "classroom"},
+      {"cmd": "set_system_var", "var": "_mood", "val": "'neutral'"},
+      {"cmd": "show_stand"},
+      {"cmd": "show_hub"},
+      {"cmd": "set_slide", "slide": "ev_promo_transfig_mid", "comment": "변신술 교실에서 카리나가 지팡이를 휘두르자 돌멩이들이 은빛 방패와 날카로운 창으로 동시에 정교하게 변형되고, 맥고나걸 교수가 고개를 끄덕이는 모습."},
+      {"cmd": "open_modal_slide"},
+      {"cmd": "show_dialog"},
+      {"cmd": "set_dialog", "name": "맥고나걸 교수", "mug": "mcgonagall_01", "text": "한 치의 군더더기도 없는 변신술이구나, 말포이 양. 중급 과정으로 올려주마. 공방을 자유자재로 뒤바꾸는 응용법을 익히거라."},
+      {"cmd": "wait_for_dialog_touch"},
+      {"cmd": "set_system_var", "var": "_int", "val": "_int + 5"},
+      {"cmd": "set_system_var", "var": "_mag", "val": "_mag + 5"},
+      {"cmd": "add_item", "item": "object_transfig_card", "tab": "magic"},
+      {"cmd": "close_modal_slide"},
+      {"cmd": "hide_dialog"},
+      {"cmd": "set_var", "var": "fired_class_promo_transfig_mid", "val": 1},
+      {"cmd": "run", "trigger_id": "set_idle"}
     ]
   },
   {
     "id": "class_promo_transfig_master",
     "action": [
-      {
-        "cmd": "hide_control"
-      },
-      {
-        "cmd": "set_background",
-        "background": "classroom"
-      },
-      {
-        "cmd": "set_system_var",
-        "var": "_mood",
-        "val": "'smile'"
-      },
-      {
-        "cmd": "show_stand"
-      },
-      {
-        "cmd": "show_hub"
-      },
-      {
-        "cmd": "set_slide",
-        "slide": "ev_promo_transfig_animagus",
-        "comment": "날렵하고 우아한 하얀 페르시안 고양이의 은빛 마력 잔상이 카리나 말포이의 실루엣과 겹쳐지며 애니마구스의 감각을 일깨우는 환상적인 일러스트."
-      },
-      {
-        "cmd": "open_modal_slide"
-      },
-      {
-        "cmd": "show_dialog"
-      },
-      {
-        "cmd": "set_dialog",
-        "name": "맥고나걸 교수",
-        "mug": "mcgonagall_01",
-        "text": "변신술의 최고 경지인 애니마구스의 감각마저 터득하기 직전이구나! 내 수업에서 이만한 재능을 본 건 정말 오랜만이란다."
-      },
-      {
-        "cmd": "wait_for_dialog_touch"
-      },
-      {
-        "cmd": "set_dialog",
-        "name": "카리나 말포이",
-        "mug": "karina_smile",
-        "text": "몸놀림까지 고양이처럼 가벼워진 기분이야! 이제 적의 공격쯤은 우아하게 흘려넘겨 주지!"
-      },
-      {
-        "cmd": "wait_for_dialog_touch"
-      },
-      {
-        "cmd": "set_system_var",
-        "var": "_int",
-        "val": "_int + 10"
-      },
-      {
-        "cmd": "set_system_var",
-        "var": "_mag",
-        "val": "_mag + 8"
-      },
-      {
-        "cmd": "add_item",
-        "item": "animagus_sense_card",
-        "tab": "magic"
-      },
-      {
-        "cmd": "close_modal_slide"
-      },
-      {
-        "cmd": "hide_dialog"
-      },
-      {
-        "cmd": "set_var",
-        "var": "fired_class_promo_transfig_master",
-        "val": 1
-      },
-      {
-        "cmd": "run",
-        "trigger_id": "set_idle"
-      }
+      {"cmd": "hide_control"},
+      {"cmd": "set_background", "background": "classroom"},
+      {"cmd": "set_system_var", "var": "_mood", "val": "'smile'"},
+      {"cmd": "show_stand"},
+      {"cmd": "show_hub"},
+      {"cmd": "set_slide", "slide": "ev_promo_transfig_animagus", "comment": "날렵하고 우아한 하얀 페르시안 고양이의 은빛 마력 잔상이 카리나 말포이의 실루엣과 겹쳐지며 애니마구스의 감각을 일깨우는 환상적인 일러스트."},
+      {"cmd": "open_modal_slide"},
+      {"cmd": "show_dialog"},
+      {"cmd": "set_dialog", "name": "맥고나걸 교수", "mug": "mcgonagall_01", "text": "변신술의 최고 경지인 애니마구스의 감각마저 터득하기 직전이구나! 내 수업에서 이만한 재능을 본 건 정말 오랜만이란다."},
+      {"cmd": "wait_for_dialog_touch"},
+      {"cmd": "set_dialog", "name": "카리나 말포이", "mug": "karina_smile", "text": "몸놀림까지 고양이처럼 가벼워진 기분이야! 이제 적의 공격쯤은 우아하게 흘려넘겨 주지!"},
+      {"cmd": "wait_for_dialog_touch"},
+      {"cmd": "set_system_var", "var": "_int", "val": "_int + 10"},
+      {"cmd": "set_system_var", "var": "_mag", "val": "_mag + 8"},
+      {"cmd": "add_item", "item": "animagus_sense_card", "tab": "magic"},
+      {"cmd": "close_modal_slide"},
+      {"cmd": "hide_dialog"},
+      {"cmd": "set_var", "var": "fired_class_promo_transfig_master", "val": 1},
+      {"cmd": "run", "trigger_id": "set_idle"}
     ]
   },
   {
     "id": "class_promo_potions_mid",
     "action": [
-      {
-        "cmd": "hide_control"
-      },
-      {
-        "cmd": "set_background",
-        "background": "classroom"
-      },
-      {
-        "cmd": "set_system_var",
-        "var": "_mood",
-        "val": "'neutral'"
-      },
-      {
-        "cmd": "show_stand"
-      },
-      {
-        "cmd": "show_hub"
-      },
-      {
-        "cmd": "set_slide",
-        "slide": "ev_promo_potions_mid",
-        "comment": "지하 마법약 교실에서 티 없이 맑은 청록빛 물약이 담긴 크리스털 플라스크를 들어 보이는 카리나와 팔짱을 낀 채 인정하는 눈빛을 보내는 스네이프 교수."
-      },
-      {
-        "cmd": "open_modal_slide"
-      },
-      {
-        "cmd": "show_dialog"
-      },
-      {
-        "cmd": "set_dialog",
-        "name": "스네이프 교수",
-        "mug": "snape_01",
-        "text": "…이 교실의 멍청이들 사이에서 유일하게 레시피의 행간을 읽을 줄 아는 학생이로군. 중급 조제 자격을 인정하겠다."
-      },
-      {
-        "cmd": "wait_for_dialog_touch"
-      },
-      {
-        "cmd": "set_system_var",
-        "var": "_int",
-        "val": "_int + 5"
-      },
-      {
-        "cmd": "set_system_var",
-        "var": "_cha",
-        "val": "_cha + 3"
-      },
-      {
-        "cmd": "set_var",
-        "var": "potion_slot_expanded",
-        "val": 1
-      },
-      {
-        "cmd": "close_modal_slide"
-      },
-      {
-        "cmd": "hide_dialog"
-      },
-      {
-        "cmd": "set_var",
-        "var": "fired_class_promo_potions_mid",
-        "val": 1
-      },
-      {
-        "cmd": "run",
-        "trigger_id": "set_idle"
-      }
+      {"cmd": "hide_control"},
+      {"cmd": "set_background", "background": "classroom"},
+      {"cmd": "set_system_var", "var": "_mood", "val": "'neutral'"},
+      {"cmd": "show_stand"},
+      {"cmd": "show_hub"},
+      {"cmd": "set_slide", "slide": "ev_promo_potions_mid", "comment": "지하 마법약 교실에서 티 없이 맑은 청록빛 물약이 담긴 크리스털 플라스크를 들어 보이는 카리나와 팔짱을 낀 채 인정하는 눈빛을 보내는 스네이프 교수."},
+      {"cmd": "open_modal_slide"},
+      {"cmd": "show_dialog"},
+      {"cmd": "set_dialog", "name": "스네이프 교수", "mug": "snape_01", "text": "…이 교실의 멍청이들 사이에서 유일하게 레시피의 행간을 읽을 줄 아는 학생이로군. 중급 조제 자격을 인정하겠다."},
+      {"cmd": "wait_for_dialog_touch"},
+      {"cmd": "set_system_var", "var": "_int", "val": "_int + 5"},
+      {"cmd": "set_system_var", "var": "_cha", "val": "_cha + 3"},
+      {"cmd": "set_var", "var": "potion_slot_expanded", "val": 1},
+      {"cmd": "close_modal_slide"},
+      {"cmd": "hide_dialog"},
+      {"cmd": "set_var", "var": "fired_class_promo_potions_mid", "val": 1},
+      {"cmd": "run", "trigger_id": "set_idle"}
     ]
   },
   {
     "id": "class_promo_potions_master",
     "action": [
-      {
-        "cmd": "hide_control"
-      },
-      {
-        "cmd": "set_background",
-        "background": "classroom"
-      },
-      {
-        "cmd": "set_system_var",
-        "var": "_mood",
-        "val": "'smile'"
-      },
-      {
-        "cmd": "show_stand"
-      },
-      {
-        "cmd": "show_hub"
-      },
-      {
-        "cmd": "set_slide",
-        "slide": "ev_promo_potions_master",
-        "comment": "나선형 유리 증류기와 백금 가마솥 사이에서 무지갯빛 오로라 증기를 뿜어내는 최고급 특제 비약을 완성하고 자신만만하게 미소 짓는 마법약 마스터 카리나."
-      },
-      {
-        "cmd": "open_modal_slide"
-      },
-      {
-        "cmd": "show_dialog"
-      },
-      {
-        "cmd": "set_dialog",
-        "name": "스네이프 교수",
-        "mug": "snape_01",
-        "text": "완벽한 농도와 마력 증류다. 이제 네 손끝에서 나오는 약제는 성 뭉고 병원 납품용에도 뒤지지 않겠군."
-      },
-      {
-        "cmd": "wait_for_dialog_touch"
-      },
-      {
-        "cmd": "set_dialog",
-        "name": "카리나 말포이",
-        "mug": "karina_smile",
-        "text": "후훗, 스네이프 교수님께 완벽하다는 말을 듣다니! 이제 탐험 나갈 때마다 내 특제 포션을 직접 챙겨갈 수 있겠어!"
-      },
-      {
-        "cmd": "wait_for_dialog_touch"
-      },
-      {
-        "cmd": "set_system_var",
-        "var": "_int",
-        "val": "_int + 10"
-      },
-      {
-        "cmd": "set_system_var",
-        "var": "_mag",
-        "val": "_mag + 8"
-      },
-      {
-        "cmd": "set_var",
-        "var": "free_greater_potion_passive",
-        "val": 1
-      },
-      {
-        "cmd": "close_modal_slide"
-      },
-      {
-        "cmd": "hide_dialog"
-      },
-      {
-        "cmd": "set_var",
-        "var": "fired_class_promo_potions_master",
-        "val": 1
-      },
-      {
-        "cmd": "run",
-        "trigger_id": "set_idle"
-      }
+      {"cmd": "hide_control"},
+      {"cmd": "set_background", "background": "classroom"},
+      {"cmd": "set_system_var", "var": "_mood", "val": "'smile'"},
+      {"cmd": "show_stand"},
+      {"cmd": "show_hub"},
+      {"cmd": "set_slide", "slide": "ev_promo_potions_master", "comment": "나선형 유리 증류기와 백금 가마솥 사이에서 무지갯빛 오로라 증기를 뿜어내는 최고급 특제 비약을 완성하고 자신만만하게 미소 짓는 마법약 마스터 카리나."},
+      {"cmd": "open_modal_slide"},
+      {"cmd": "show_dialog"},
+      {"cmd": "set_dialog", "name": "스네이프 교수", "mug": "snape_01", "text": "완벽한 농도와 마력 증류다. 이제 네 손끝에서 나오는 약제는 성 뭉고 병원 납품용에도 뒤지지 않겠군."},
+      {"cmd": "wait_for_dialog_touch"},
+      {"cmd": "set_dialog", "name": "카리나 말포이", "mug": "karina_smile", "text": "후훗, 스네이프 교수님께 완벽하다는 말을 듣다니! 이제 탐험 나갈 때마다 내 특제 포션을 직접 챙겨갈 수 있겠어!"},
+      {"cmd": "wait_for_dialog_touch"},
+      {"cmd": "set_system_var", "var": "_int", "val": "_int + 10"},
+      {"cmd": "set_system_var", "var": "_mag", "val": "_mag + 8"},
+      {"cmd": "set_var", "var": "free_greater_potion_passive", "val": 1},
+      {"cmd": "close_modal_slide"},
+      {"cmd": "hide_dialog"},
+      {"cmd": "set_var", "var": "fired_class_promo_potions_master", "val": 1},
+      {"cmd": "run", "trigger_id": "set_idle"}
     ]
   },
   {
     "id": "class_promo_flying_mid",
     "action": [
-      {
-        "cmd": "hide_control"
-      },
-      {
-        "cmd": "set_background",
-        "background": "school_front"
-      },
-      {
-        "cmd": "set_system_var",
-        "var": "_cloth",
-        "val": "'uniform'"
-      },
-      {
-        "cmd": "set_system_var",
-        "var": "_mood",
-        "val": "'smile'"
-      },
-      {
-        "cmd": "show_stand"
-      },
-      {
-        "cmd": "show_hub"
-      },
-      {
-        "cmd": "set_slide",
-        "slide": "ev_promo_flying_mid",
-        "comment": "푸른 호그와트 하늘 위에서 빗자루를 타고 골대 링 사이를 번개처럼 통과하는 카리나와 지상에서 호루라기를 불며 엄지를 치켜세우는 후치 부인."
-      },
-      {
-        "cmd": "open_modal_slide"
-      },
-      {
-        "cmd": "show_dialog"
-      },
-      {
-        "cmd": "set_dialog",
-        "name": "후치 부인",
-        "mug": "hooch_01",
-        "text": "자세 좋고, 가속 타이밍 완벽해! 중급 비행 인가를 내주지. 경기장에서 네 속도를 따라잡을 선수가 몇 없겠구나!"
-      },
-      {
-        "cmd": "wait_for_dialog_touch"
-      },
-      {
-        "cmd": "set_system_var",
-        "var": "_sta",
-        "val": "_sta + 8"
-      },
-      {
-        "cmd": "set_var",
-        "var": "flying_speed_mid_buff",
-        "val": 15
-      },
-      {
-        "cmd": "close_modal_slide"
-      },
-      {
-        "cmd": "hide_dialog"
-      },
-      {
-        "cmd": "set_var",
-        "var": "fired_class_promo_flying_mid",
-        "val": 1
-      },
-      {
-        "cmd": "run",
-        "trigger_id": "set_idle"
-      }
+      {"cmd": "hide_control"},
+      {"cmd": "set_background", "background": "school_front"},
+      {"cmd": "set_system_var", "var": "_cloth", "val": "'uniform'"},
+      {"cmd": "set_system_var", "var": "_mood", "val": "'smile'"},
+      {"cmd": "show_stand"},
+      {"cmd": "show_hub"},
+      {"cmd": "set_slide", "slide": "ev_promo_flying_mid", "comment": "푸른 호그와트 하늘 위에서 빗자루를 타고 골대 링 사이를 번개처럼 통과하는 카리나와 지상에서 호루라기를 불며 엄지를 치켜세우는 후치 부인."},
+      {"cmd": "open_modal_slide"},
+      {"cmd": "show_dialog"},
+      {"cmd": "set_dialog", "name": "후치 부인", "mug": "hooch_01", "text": "자세 좋고, 가속 타이밍 완벽해! 중급 비행 인가를 내주지. 경기장에서 네 속도를 따라잡을 선수가 몇 없겠구나!"},
+      {"cmd": "wait_for_dialog_touch"},
+      {"cmd": "set_system_var", "var": "_sta", "val": "_sta + 8"},
+      {"cmd": "set_var", "var": "flying_speed_mid_buff", "val": 15},
+      {"cmd": "close_modal_slide"},
+      {"cmd": "hide_dialog"},
+      {"cmd": "set_var", "var": "fired_class_promo_flying_mid", "val": 1},
+      {"cmd": "run", "trigger_id": "set_idle"}
     ]
   },
   {
     "id": "class_promo_flying_master",
     "action": [
-      {
-        "cmd": "hide_control"
-      },
-      {
-        "cmd": "set_background",
-        "background": "school_front"
-      },
-      {
-        "cmd": "set_system_var",
-        "var": "_cloth",
-        "val": "'uniform'"
-      },
-      {
-        "cmd": "set_system_var",
-        "var": "_mood",
-        "val": "'smile'"
-      },
-      {
-        "cmd": "show_stand"
-      },
-      {
-        "cmd": "show_hub"
-      },
-      {
-        "cmd": "set_slide",
-        "slide": "ev_promo_flying_wronski",
-        "comment": "잔디밭 지면 직전까지 수직으로 급강하했다가 극적인 V자 궤적으로 치솟아 오르며 롱스키 페인트를 완벽하게 구사하는 시커 카리나 말포이의 박진감 넘치는 앵글."
-      },
-      {
-        "cmd": "open_modal_slide"
-      },
-      {
-        "cmd": "show_dialog"
-      },
-      {
-        "cmd": "set_dialog",
-        "name": "후치 부인",
-        "mug": "hooch_01",
-        "text": "내 평생 호그와트 구장에서 저토록 대담하고 정교한 급강하 기술을 본 적이 손에 꼽는다! 프로 구단에 당장 입단해도 되겠어!"
-      },
-      {
-        "cmd": "wait_for_dialog_touch"
-      },
-      {
-        "cmd": "set_dialog",
-        "name": "카리나 말포이",
-        "mug": "karina_smile",
-        "text": "포터랑 새벽마다 맞춘 호흡에 정식 교본 기술까지 완성했으니, 이제 골든 스니치는 내 주머니 속 물건이나 다름없어!"
-      },
-      {
-        "cmd": "wait_for_dialog_touch"
-      },
-      {
-        "cmd": "set_system_var",
-        "var": "_sta",
-        "val": "_sta + 12"
-      },
-      {
-        "cmd": "set_system_var",
-        "var": "_cha",
-        "val": "_cha + 5"
-      },
-      {
-        "cmd": "set_var",
-        "var": "wronski_feint_unlocked",
-        "val": 1
-      },
-      {
-        "cmd": "close_modal_slide"
-      },
-      {
-        "cmd": "hide_dialog"
-      },
-      {
-        "cmd": "set_var",
-        "var": "fired_class_promo_flying_master",
-        "val": 1
-      },
-      {
-        "cmd": "run",
-        "trigger_id": "set_idle"
-      }
+      {"cmd": "hide_control"},
+      {"cmd": "set_background", "background": "school_front"},
+      {"cmd": "set_system_var", "var": "_cloth", "val": "'uniform'"},
+      {"cmd": "set_system_var", "var": "_mood", "val": "'smile'"},
+      {"cmd": "show_stand"},
+      {"cmd": "show_hub"},
+      {"cmd": "set_slide", "slide": "ev_promo_flying_wronski", "comment": "잔디밭 지면 직전까지 수직으로 급강하했다가 극적인 V자 궤적으로 치솟아 오르며 롱스키 페인트를 완벽하게 구사하는 시커 카리나 말포이의 박진감 넘치는 앵글."},
+      {"cmd": "open_modal_slide"},
+      {"cmd": "show_dialog"},
+      {"cmd": "set_dialog", "name": "후치 부인", "mug": "hooch_01", "text": "내 평생 호그와트 구장에서 저토록 대담하고 정교한 급강하 기술을 본 적이 손에 꼽는다! 프로 구단에 당장 입단해도 되겠어!"},
+      {"cmd": "wait_for_dialog_touch"},
+      {"cmd": "set_dialog", "name": "카리나 말포이", "mug": "karina_smile", "text": "포터랑 새벽마다 맞춘 호흡에 정식 교본 기술까지 완성했으니, 이제 골든 스니치는 내 주머니 속 물건이나 다름없어!"},
+      {"cmd": "wait_for_dialog_touch"},
+      {"cmd": "set_system_var", "var": "_sta", "val": "_sta + 12"},
+      {"cmd": "set_system_var", "var": "_cha", "val": "_cha + 5"},
+      {"cmd": "set_var", "var": "wronski_feint_unlocked", "val": 1},
+      {"cmd": "close_modal_slide"},
+      {"cmd": "hide_dialog"},
+      {"cmd": "set_var", "var": "fired_class_promo_flying_master", "val": 1},
+      {"cmd": "run", "trigger_id": "set_idle"}
     ]
   },
   {
     "id": "class_promo_herbology_mid",
     "action": [
-      {
-        "cmd": "hide_control"
-      },
-      {
-        "cmd": "set_background",
-        "background": "classroom"
-      },
-      {
-        "cmd": "set_system_var",
-        "var": "_mood",
-        "val": "'neutral'"
-      },
-      {
-        "cmd": "show_stand"
-      },
-      {
-        "cmd": "show_hub"
-      },
-      {
-        "cmd": "set_slide",
-        "slide": "ev_promo_herbology_mid",
-        "comment": "햇살 가득한 유리 온실에서 용가죽 장갑을 낀 카리나가 까다로운 독초의 이파리를 능숙하게 손질하고 스프라우트 교수가 흐뭇하게 박수치는 모습."
-      },
-      {
-        "cmd": "open_modal_slide"
-      },
-      {
-        "cmd": "show_dialog"
-      },
-      {
-        "cmd": "set_dialog",
-        "name": "스프라우트 교수",
-        "mug": "sprout_01",
-        "text": "어머나, 말포이 양이 흙 묻히는 걸 마다하지 않고 이렇게 약초를 잘 다룰 줄이야! 독초들의 습성도 완벽히 꿰뚫었구나!"
-      },
-      {
-        "cmd": "wait_for_dialog_touch"
-      },
-      {
-        "cmd": "set_system_var",
-        "var": "_int",
-        "val": "_int + 5"
-      },
-      {
-        "cmd": "set_system_var",
-        "var": "_sta",
-        "val": "_sta + 5"
-      },
-      {
-        "cmd": "set_var",
-        "var": "poison_bleed_resist_passive",
-        "val": 1
-      },
-      {
-        "cmd": "close_modal_slide"
-      },
-      {
-        "cmd": "hide_dialog"
-      },
-      {
-        "cmd": "set_var",
-        "var": "fired_class_promo_herbology_mid",
-        "val": 1
-      },
-      {
-        "cmd": "run",
-        "trigger_id": "set_idle"
-      }
+      {"cmd": "hide_control"},
+      {"cmd": "set_background", "background": "classroom"},
+      {"cmd": "set_system_var", "var": "_mood", "val": "'neutral'"},
+      {"cmd": "show_stand"},
+      {"cmd": "show_hub"},
+      {"cmd": "set_slide", "slide": "ev_promo_herbology_mid", "comment": "햇살 가득한 유리 온실에서 용가죽 장갑을 낀 카리나가 까다로운 독초의 이파리를 능숙하게 손질하고 스프라우트 교수가 흐뭇하게 박수치는 모습."},
+      {"cmd": "open_modal_slide"},
+      {"cmd": "show_dialog"},
+      {"cmd": "set_dialog", "name": "스프라우트 교수", "mug": "sprout_01", "text": "어머나, 말포이 양이 흙 묻히는 걸 마다하지 않고 이렇게 약초를 잘 다룰 줄이야! 독초들의 습성도 완벽히 꿰뚫었구나!"},
+      {"cmd": "wait_for_dialog_touch"},
+      {"cmd": "set_system_var", "var": "_int", "val": "_int + 5"},
+      {"cmd": "set_system_var", "var": "_sta", "val": "_sta + 5"},
+      {"cmd": "set_var", "var": "poison_bleed_resist_passive", "val": 1},
+      {"cmd": "close_modal_slide"},
+      {"cmd": "hide_dialog"},
+      {"cmd": "set_var", "var": "fired_class_promo_herbology_mid", "val": 1},
+      {"cmd": "run", "trigger_id": "set_idle"}
     ]
   },
   {
     "id": "class_promo_herbology_master",
     "action": [
-      {
-        "cmd": "hide_control"
-      },
-      {
-        "cmd": "set_background",
-        "background": "classroom"
-      },
-      {
-        "cmd": "set_system_var",
-        "var": "_mood",
-        "val": "'smile'"
-      },
-      {
-        "cmd": "show_stand"
-      },
-      {
-        "cmd": "show_hub"
-      },
-      {
-        "cmd": "set_slide",
-        "slide": "ev_promo_herbology_master",
-        "comment": "제3온실의 거대한 악마의 덫 덩굴들이 카리나의 지팡이 지휘에 따라 얌전하게 꽃처럼 피어나며 녹색 마법 카드로 응축되는 장면."
-      },
-      {
-        "cmd": "open_modal_slide"
-      },
-      {
-        "cmd": "show_dialog"
-      },
-      {
-        "cmd": "set_dialog",
-        "name": "스프라우트 교수",
-        "mug": "sprout_01",
-        "text": "온실의 가장 까다로운 마법 식물들까지 네 손길 앞에서는 순한 양이 되는구나! 약초학 상급 마스터로 임명하마!"
-      },
-      {
-        "cmd": "wait_for_dialog_touch"
-      },
-      {
-        "cmd": "set_dialog",
-        "name": "카리나 말포이",
-        "mug": "karina_smile",
-        "text": "손톱 밑에 흙 들어가는 건 질색이지만… 전투에서 적의 발을 꽁꽁 묶어버리는 이 덩굴 주문만큼은 정말 쓸 만하단 말이지!"
-      },
-      {
-        "cmd": "wait_for_dialog_touch"
-      },
-      {
-        "cmd": "set_system_var",
-        "var": "_int",
-        "val": "_int + 8"
-      },
-      {
-        "cmd": "set_system_var",
-        "var": "_mor",
-        "val": "_mor + 8"
-      },
-      {
-        "cmd": "add_item",
-        "item": "devils_snare_card",
-        "tab": "magic"
-      },
-      {
-        "cmd": "close_modal_slide"
-      },
-      {
-        "cmd": "hide_dialog"
-      },
-      {
-        "cmd": "set_var",
-        "var": "fired_class_promo_herbology_master",
-        "val": 1
-      },
-      {
-        "cmd": "run",
-        "trigger_id": "set_idle"
-      }
+      {"cmd": "hide_control"},
+      {"cmd": "set_background", "background": "classroom"},
+      {"cmd": "set_system_var", "var": "_mood", "val": "'smile'"},
+      {"cmd": "show_stand"},
+      {"cmd": "show_hub"},
+      {"cmd": "set_slide", "slide": "ev_promo_herbology_master", "comment": "제3온실의 거대한 악마의 덫 덩굴들이 카리나의 지팡이 지휘에 따라 얌전하게 꽃처럼 피어나며 녹색 마법 카드로 응축되는 장면."},
+      {"cmd": "open_modal_slide"},
+      {"cmd": "show_dialog"},
+      {"cmd": "set_dialog", "name": "스프라우트 교수", "mug": "sprout_01", "text": "온실의 가장 까다로운 마법 식물들까지 네 손길 앞에서는 순한 양이 되는구나! 약초학 상급 마스터로 임명하마!"},
+      {"cmd": "wait_for_dialog_touch"},
+      {"cmd": "set_dialog", "name": "카리나 말포이", "mug": "karina_smile", "text": "손톱 밑에 흙 들어가는 건 질색이지만… 전투에서 적의 발을 꽁꽁 묶어버리는 이 덩굴 주문만큼은 정말 쓸 만하단 말이지!"},
+      {"cmd": "wait_for_dialog_touch"},
+      {"cmd": "set_system_var", "var": "_int", "val": "_int + 8"},
+      {"cmd": "set_system_var", "var": "_mor", "val": "_mor + 8"},
+      {"cmd": "add_item", "item": "devils_snare_card", "tab": "magic"},
+      {"cmd": "close_modal_slide"},
+      {"cmd": "hide_dialog"},
+      {"cmd": "set_var", "var": "fired_class_promo_herbology_master", "val": 1},
+      {"cmd": "run", "trigger_id": "set_idle"}
     ]
   },
   {
     "id": "class_promo_creatures_mid",
     "action": [
-      {
-        "cmd": "hide_control"
-      },
-      {
-        "cmd": "set_background",
-        "background": "school_front"
-      },
-      {
-        "cmd": "set_system_var",
-        "var": "_mood",
-        "val": "'neutral'"
-      },
-      {
-        "cmd": "show_stand"
-      },
-      {
-        "cmd": "show_hub"
-      },
-      {
-        "cmd": "set_slide",
-        "slide": "ev_promo_creatures_mid",
-        "comment": "금지된 숲 어귀 해그리드의 오두막 앞. 신비한 마법 동물들이 카리나의 차분한 손길에 경계를 풀고 다가오며 해그리드가 너털웃음을 짓는 장면."
-      },
-      {
-        "cmd": "open_modal_slide"
-      },
-      {
-        "cmd": "show_dialog"
-      },
-      {
-        "cmd": "set_dialog",
-        "name": "해그리드",
-        "mug": "hagrid_01",
-        "text": "허허! 말포이네 아가씨가 이렇게 동물들 마음을 잘 헤아릴 줄은 꿈에도 몰랐구먼! 숲속 녀석들도 이제 아가씨를 보면 먼저 길을 비켜줄 거여!"
-      },
-      {
-        "cmd": "wait_for_dialog_touch"
-      },
-      {
-        "cmd": "set_system_var",
-        "var": "_mor",
-        "val": "_mor + 5"
-      },
-      {
-        "cmd": "set_system_var",
-        "var": "_sta",
-        "val": "_sta + 5"
-      },
-      {
-        "cmd": "set_var",
-        "var": "beast_bypass_passive",
-        "val": 1
-      },
-      {
-        "cmd": "close_modal_slide"
-      },
-      {
-        "cmd": "hide_dialog"
-      },
-      {
-        "cmd": "set_var",
-        "var": "fired_class_promo_creatures_mid",
-        "val": 1
-      },
-      {
-        "cmd": "run",
-        "trigger_id": "set_idle"
-      }
+      {"cmd": "hide_control"},
+      {"cmd": "set_background", "background": "school_front"},
+      {"cmd": "set_system_var", "var": "_mood", "val": "'neutral'"},
+      {"cmd": "show_stand"},
+      {"cmd": "show_hub"},
+      {"cmd": "set_slide", "slide": "ev_promo_creatures_mid", "comment": "금지된 숲 어귀 해그리드의 오두막 앞. 신비한 마법 동물들이 카리나의 차분한 손길에 경계를 풀고 다가오며 해그리드가 너털웃음을 짓는 장면."},
+      {"cmd": "open_modal_slide"},
+      {"cmd": "show_dialog"},
+      {"cmd": "set_dialog", "name": "해그리드", "mug": "hagrid_01", "text": "허허! 말포이네 아가씨가 이렇게 동물들 마음을 잘 헤아릴 줄은 꿈에도 몰랐구먼! 숲속 녀석들도 이제 아가씨를 보면 먼저 길을 비켜줄 거여!"},
+      {"cmd": "wait_for_dialog_touch"},
+      {"cmd": "set_system_var", "var": "_mor", "val": "_mor + 5"},
+      {"cmd": "set_system_var", "var": "_sta", "val": "_sta + 5"},
+      {"cmd": "set_var", "var": "beast_bypass_passive", "val": 1},
+      {"cmd": "close_modal_slide"},
+      {"cmd": "hide_dialog"},
+      {"cmd": "set_var", "var": "fired_class_promo_creatures_mid", "val": 1},
+      {"cmd": "run", "trigger_id": "set_idle"}
     ]
   },
   {
     "id": "class_promo_creatures_master",
     "action": [
-      {
-        "cmd": "hide_control"
-      },
-      {
-        "cmd": "set_background",
-        "background": "school_front"
-      },
-      {
-        "cmd": "set_system_var",
-        "var": "_mood",
-        "val": "'smile'"
-      },
-      {
-        "cmd": "show_stand"
-      },
-      {
-        "cmd": "show_hub"
-      },
-      {
-        "cmd": "set_slide",
-        "slide": "ev_promo_creatures_hippogriff",
-        "comment": "거대한 은회색 날개를 펼친 히포그리프 우두머리가 기품 있게 서 있는 카리나 말포이 앞에 먼저 고개를 깊숙이 숙여 경의를 표하는 장엄한 일러스트."
-      },
-      {
-        "cmd": "open_modal_slide"
-      },
-      {
-        "cmd": "show_dialog"
-      },
-      {
-        "cmd": "set_dialog",
-        "name": "해그리드",
-        "mug": "hagrid_01",
-        "text": "세상에나, 히포그리프 우두머리가 아가씨한테 먼저 고개를 숙이다니! 뉴트 스캐맨더 선생이 따로 없구먼유!"
-      },
-      {
-        "cmd": "wait_for_dialog_touch"
-      },
-      {
-        "cmd": "set_dialog",
-        "name": "카리나 말포이",
-        "mug": "karina_smile",
-        "text": "흥, 고귀한 짐승일수록 진짜 품위 있는 주인을 알아보는 법이거든요! 위급할 때 부르면 하늘에서 날아와 줄 거래, 포터!"
-      },
-      {
-        "cmd": "wait_for_dialog_touch"
-      },
-      {
-        "cmd": "set_system_var",
-        "var": "_mor",
-        "val": "_mor + 10"
-      },
-      {
-        "cmd": "set_system_var",
-        "var": "_cha",
-        "val": "_cha + 8"
-      },
-      {
-        "cmd": "add_item",
-        "item": "hippogriff_strike_card",
-        "tab": "magic"
-      },
-      {
-        "cmd": "close_modal_slide"
-      },
-      {
-        "cmd": "hide_dialog"
-      },
-      {
-        "cmd": "set_var",
-        "var": "fired_class_promo_creatures_master",
-        "val": 1
-      },
-      {
-        "cmd": "run",
-        "trigger_id": "set_idle"
-      }
+      {"cmd": "hide_control"},
+      {"cmd": "set_background", "background": "school_front"},
+      {"cmd": "set_system_var", "var": "_mood", "val": "'smile'"},
+      {"cmd": "show_stand"},
+      {"cmd": "show_hub"},
+      {"cmd": "set_slide", "slide": "ev_promo_creatures_hippogriff", "comment": "거대한 은회색 날개를 펼친 히포그리프 우두머리가 기품 있게 서 있는 카리나 말포이 앞에 먼저 고개를 깊숙이 숙여 경의를 표하는 장엄한 일러스트."},
+      {"cmd": "open_modal_slide"},
+      {"cmd": "show_dialog"},
+      {"cmd": "set_dialog", "name": "해그리드", "mug": "hagrid_01", "text": "세상에나, 히포그리프 우두머리가 아가씨한테 먼저 고개를 숙이다니! 뉴트 스캐맨더 선생이 따로 없구먼유!"},
+      {"cmd": "wait_for_dialog_touch"},
+      {"cmd": "set_dialog", "name": "카리나 말포이", "mug": "karina_smile", "text": "흥, 고귀한 짐승일수록 진짜 품위 있는 주인을 알아보는 법이거든요! 위급할 때 부르면 하늘에서 날아와 줄 거래, 포터!"},
+      {"cmd": "wait_for_dialog_touch"},
+      {"cmd": "set_system_var", "var": "_mor", "val": "_mor + 10"},
+      {"cmd": "set_system_var", "var": "_cha", "val": "_cha + 8"},
+      {"cmd": "add_item", "item": "hippogriff_strike_card", "tab": "magic"},
+      {"cmd": "close_modal_slide"},
+      {"cmd": "hide_dialog"},
+      {"cmd": "set_var", "var": "fired_class_promo_creatures_master", "val": 1},
+      {"cmd": "run", "trigger_id": "set_idle"}
     ]
   },
   {
     "id": "class_promo_runes_mid",
     "action": [
-      {
-        "cmd": "hide_control"
-      },
-      {
-        "cmd": "set_background",
-        "background": "classroom"
-      },
-      {
-        "cmd": "set_system_var",
-        "var": "_mood",
-        "val": "'neutral'"
-      },
-      {
-        "cmd": "show_stand"
-      },
-      {
-        "cmd": "show_hub"
-      },
-      {
-        "cmd": "set_slide",
-        "slide": "ev_promo_runes_mid",
-        "comment": "고대 룬 문자 교실에서 석판 위에 새겨진 난해한 룬 기호들이 카리나의 해석에 반응해 금빛으로 공명하며 떠오르는 장면."
-      },
-      {
-        "cmd": "open_modal_slide"
-      },
-      {
-        "cmd": "show_dialog"
-      },
-      {
-        "cmd": "set_dialog",
-        "name": "룬문자 교수",
-        "mug": "babbling_01",
-        "text": "난해한 고대 마법 문법을 완벽하게 해독했군요, 말포이 양. 이제 마법 유물에 깃든 잠재력을 한층 더 끌어낼 수 있을 겁니다."
-      },
-      {
-        "cmd": "wait_for_dialog_touch"
-      },
-      {
-        "cmd": "set_system_var",
-        "var": "_int",
-        "val": "_int + 8"
-      },
-      {
-        "cmd": "set_var",
-        "var": "relic_amplify_passive",
-        "val": 1
-      },
-      {
-        "cmd": "close_modal_slide"
-      },
-      {
-        "cmd": "hide_dialog"
-      },
-      {
-        "cmd": "set_var",
-        "var": "fired_class_promo_runes_mid",
-        "val": 1
-      },
-      {
-        "cmd": "run",
-        "trigger_id": "set_idle"
-      }
+      {"cmd": "hide_control"},
+      {"cmd": "set_background", "background": "classroom"},
+      {"cmd": "set_system_var", "var": "_mood", "val": "'neutral'"},
+      {"cmd": "show_stand"},
+      {"cmd": "show_hub"},
+      {"cmd": "set_slide", "slide": "ev_promo_runes_mid", "comment": "고대 룬 문자 교실에서 석판 위에 새겨진 난해한 룬 기호들이 카리나의 해석에 반응해 금빛으로 공명하며 떠오르는 장면."},
+      {"cmd": "open_modal_slide"},
+      {"cmd": "show_dialog"},
+      {"cmd": "set_dialog", "name": "룬문자 교수", "mug": "babbling_01", "text": "난해한 고대 마법 문법을 완벽하게 해독했군요, 말포이 양. 이제 마법 유물에 깃든 잠재력을 한층 더 끌어낼 수 있을 겁니다."},
+      {"cmd": "wait_for_dialog_touch"},
+      {"cmd": "set_system_var", "var": "_int", "val": "_int + 8"},
+      {"cmd": "set_var", "var": "relic_amplify_passive", "val": 1},
+      {"cmd": "close_modal_slide"},
+      {"cmd": "hide_dialog"},
+      {"cmd": "set_var", "var": "fired_class_promo_runes_mid", "val": 1},
+      {"cmd": "run", "trigger_id": "set_idle"}
     ]
   },
   {
     "id": "class_promo_runes_master",
     "action": [
-      {
-        "cmd": "hide_control"
-      },
-      {
-        "cmd": "set_background",
-        "background": "classroom"
-      },
-      {
-        "cmd": "set_system_var",
-        "var": "_mood",
-        "val": "'smile'"
-      },
-      {
-        "cmd": "show_stand"
-      },
-      {
-        "cmd": "show_hub"
-      },
-      {
-        "cmd": "set_slide",
-        "slide": "ev_promo_runes_master",
-        "comment": "수백 개의 푸른 고대 룬 문자가 겹겹이 회전하며 카리나의 주변에 절대 무너지지 않는 육각형 마력 방벽 결계를 형성하는 화려한 장면."
-      },
-      {
-        "cmd": "open_modal_slide"
-      },
-      {
-        "cmd": "show_dialog"
-      },
-      {
-        "cmd": "set_dialog",
-        "name": "룬문자 교수",
-        "mug": "babbling_01",
-        "text": "고대 수호 결계의 진언까지 재구성해 내다니 학회지에 실어도 될 수준이에요! 상급 과정 수료를 축하합니다!"
-      },
-      {
-        "cmd": "wait_for_dialog_touch"
-      },
-      {
-        "cmd": "set_dialog",
-        "name": "카리나 말포이",
-        "mug": "karina_smile",
-        "text": "슬더스의 '바리케이드' 같은 결계 공식을 드디어 복원했어! 이제 쌓아둔 방어도가 다음 턴에 증발하지 않아, 포터!"
-      },
-      {
-        "cmd": "wait_for_dialog_touch"
-      },
-      {
-        "cmd": "set_system_var",
-        "var": "_int",
-        "val": "_int + 12"
-      },
-      {
-        "cmd": "set_system_var",
-        "var": "_mag",
-        "val": "_mag + 5"
-      },
-      {
-        "cmd": "add_item",
-        "item": "ancient_rune_ward_card",
-        "tab": "magic"
-      },
-      {
-        "cmd": "close_modal_slide"
-      },
-      {
-        "cmd": "hide_dialog"
-      },
-      {
-        "cmd": "set_var",
-        "var": "fired_class_promo_runes_master",
-        "val": 1
-      },
-      {
-        "cmd": "run",
-        "trigger_id": "set_idle"
-      }
+      {"cmd": "hide_control"},
+      {"cmd": "set_background", "background": "classroom"},
+      {"cmd": "set_system_var", "var": "_mood", "val": "'smile'"},
+      {"cmd": "show_stand"},
+      {"cmd": "show_hub"},
+      {"cmd": "set_slide", "slide": "ev_promo_runes_master", "comment": "수백 개의 푸른 고대 룬 문자가 겹겹이 회전하며 카리나의 주변에 절대 무너지지 않는 육각형 마력 방벽 결계를 형성하는 화려한 장면."},
+      {"cmd": "open_modal_slide"},
+      {"cmd": "show_dialog"},
+      {"cmd": "set_dialog", "name": "룬문자 교수", "mug": "babbling_01", "text": "고대 수호 결계의 진언까지 재구성해 내다니 학회지에 실어도 될 수준이에요! 상급 과정 수료를 축하합니다!"},
+      {"cmd": "wait_for_dialog_touch"},
+      {"cmd": "set_dialog", "name": "카리나 말포이", "mug": "karina_smile", "text": "슬더스의 '바리케이드' 같은 결계 마법을 드디어 복원했어! 이제 쌓아둔 방어도가 다음 턴에 증발하지 않아, 포터!"},
+      {"cmd": "wait_for_dialog_touch"},
+      {"cmd": "set_system_var", "var": "_int", "val": "_int + 12"},
+      {"cmd": "set_system_var", "var": "_mag", "val": "_mag + 5"},
+      {"cmd": "add_item", "item": "ancient_rune_ward_card", "tab": "magic"},
+      {"cmd": "close_modal_slide"},
+      {"cmd": "hide_dialog"},
+      {"cmd": "set_var", "var": "fired_class_promo_runes_master", "val": 1},
+      {"cmd": "run", "trigger_id": "set_idle"}
     ]
   },
   {
     "id": "class_promo_astronomy_mid",
     "action": [
-      {
-        "cmd": "hide_control"
-      },
-      {
-        "cmd": "set_background",
-        "background": "school_front"
-      },
-      {
-        "cmd": "set_system_var",
-        "var": "_mood",
-        "val": "'neutral'"
-      },
-      {
-        "cmd": "show_stand"
-      },
-      {
-        "cmd": "show_hub"
-      },
-      {
-        "cmd": "set_slide",
-        "slide": "ev_promo_astronomy_mid",
-        "comment": "은하수가 쏟아질 듯 펼쳐진 천문학 탑 꼭대기에서 황동 망원경과 성좌도를 대조하며 별의 마력 조류를 읽어내는 카리나 말포이."
-      },
-      {
-        "cmd": "open_modal_slide"
-      },
-      {
-        "cmd": "show_dialog"
-      },
-      {
-        "cmd": "set_dialog",
-        "name": "천문학 교수",
-        "mug": "sinistra_01",
-        "text": "행성의 정렬과 마력 조류의 상관관계를 정확히 읽어내는군요. 밤하늘의 별빛이 어두운 길에서 말포이 양의 눈이 되어줄 거예요."
-      },
-      {
-        "cmd": "wait_for_dialog_touch"
-      },
-      {
-        "cmd": "set_system_var",
-        "var": "_int",
-        "val": "_int + 6"
-      },
-      {
-        "cmd": "set_system_var",
-        "var": "_chm",
-        "val": "_chm + 3"
-      },
-      {
-        "cmd": "set_var",
-        "var": "star_node_scout_passive",
-        "val": 1
-      },
-      {
-        "cmd": "close_modal_slide"
-      },
-      {
-        "cmd": "hide_dialog"
-      },
-      {
-        "cmd": "set_var",
-        "var": "fired_class_promo_astronomy_mid",
-        "val": 1
-      },
-      {
-        "cmd": "run",
-        "trigger_id": "set_idle"
-      }
+      {"cmd": "hide_control"},
+      {"cmd": "set_background", "background": "school_front"},
+      {"cmd": "set_system_var", "var": "_mood", "val": "'neutral'"},
+      {"cmd": "show_stand"},
+      {"cmd": "show_hub"},
+      {"cmd": "set_slide", "slide": "ev_promo_astronomy_mid", "comment": "은하수가 쏟아질 듯 펼쳐진 천문학 탑 꼭대기에서 황동 망원경과 성좌도를 대조하며 별의 마력 조류를 읽어내는 카리나 말포이."},
+      {"cmd": "open_modal_slide"},
+      {"cmd": "show_dialog"},
+      {"cmd": "set_dialog", "name": "천문학 교수", "mug": "sinistra_01", "text": "행성의 정렬과 마력 조류의 상관관계를 정확히 읽어내는군요. 밤하늘의 별빛이 어두운 길에서 말포이 양의 눈이 되어줄 거예요."},
+      {"cmd": "wait_for_dialog_touch"},
+      {"cmd": "set_system_var", "var": "_int", "val": "_int + 6"},
+      {"cmd": "set_system_var", "var": "_chm", "val": "_chm + 3"},
+      {"cmd": "set_var", "var": "star_node_scout_passive", "val": 1},
+      {"cmd": "close_modal_slide"},
+      {"cmd": "hide_dialog"},
+      {"cmd": "set_var", "var": "fired_class_promo_astronomy_mid", "val": 1},
+      {"cmd": "run", "trigger_id": "set_idle"}
     ]
   },
   {
     "id": "class_promo_astronomy_master",
     "action": [
-      {
-        "cmd": "hide_control"
-      },
-      {
-        "cmd": "set_background",
-        "background": "school_front"
-      },
-      {
-        "cmd": "set_system_var",
-        "var": "_mood",
-        "val": "'smile'"
-      },
-      {
-        "cmd": "show_stand"
-      },
-      {
-        "cmd": "show_hub"
-      },
-      {
-        "cmd": "set_slide",
-        "slide": "ev_promo_astronomy_master",
-        "comment": "천문학 탑 난간 위로 황금빛 천구의 환영이 펼쳐지고, 별빛을 머금은 카리나 말포이가 해리를 돌아보며 환하게 미소 짓는 몽환적인 야경."
-      },
-      {
-        "cmd": "open_modal_slide"
-      },
-      {
-        "cmd": "show_dialog"
-      },
-      {
-        "cmd": "set_dialog",
-        "name": "천문학 교수",
-        "mug": "sinistra_01",
-        "text": "별들의 운행 법칙을 완전히 체화했군요! 운명의 흐름마저 유리한 때를 골라 탈 수 있는 경지입니다."
-      },
-      {
-        "cmd": "wait_for_dialog_touch"
-      },
-      {
-        "cmd": "set_dialog",
-        "name": "카리나 말포이",
-        "mug": "karina_smile",
-        "text": "별들이 오늘 우리 편을 들어준대, 서기! 이번 달에는 뭘 해도 대성공이 터질 예감이야!"
-      },
-      {
-        "cmd": "wait_for_dialog_touch"
-      },
-      {
-        "cmd": "set_system_var",
-        "var": "_int",
-        "val": "_int + 10"
-      },
-      {
-        "cmd": "set_system_var",
-        "var": "_chm",
-        "val": "_chm + 8"
-      },
-      {
-        "cmd": "set_var",
-        "var": "star_crit_luck_passive",
-        "val": 1
-      },
-      {
-        "cmd": "close_modal_slide"
-      },
-      {
-        "cmd": "hide_dialog"
-      },
-      {
-        "cmd": "set_var",
-        "var": "fired_class_promo_astronomy_master",
-        "val": 1
-      },
-      {
-        "cmd": "run",
-        "trigger_id": "set_idle"
-      }
+      {"cmd": "hide_control"},
+      {"cmd": "set_background", "background": "school_front"},
+      {"cmd": "set_system_var", "var": "_mood", "val": "'smile'"},
+      {"cmd": "show_stand"},
+      {"cmd": "show_hub"},
+      {"cmd": "set_slide", "slide": "ev_promo_astronomy_master", "comment": "천문학 탑 난간 위로 황금빛 천구의 환영이 펼쳐지고, 별빛을 머금은 카리나 말포이가 해리를 돌아보며 환하게 미소 짓는 몽환적인 야경."},
+      {"cmd": "open_modal_slide"},
+      {"cmd": "show_dialog"},
+      {"cmd": "set_dialog", "name": "천문학 교수", "mug": "sinistra_01", "text": "별들의 운행 법칙을 완전히 체화했군요! 운명의 흐름마저 유리한 때를 골라 탈 수 있는 경지입니다."},
+      {"cmd": "wait_for_dialog_touch"},
+      {"cmd": "set_dialog", "name": "카리나 말포이", "mug": "karina_smile", "text": "별들이 오늘 우리 편을 들어준대, 서기! 이번 달에는 뭘 해도 대성공이 터질 예감이야!"},
+      {"cmd": "wait_for_dialog_touch"},
+      {"cmd": "set_system_var", "var": "_int", "val": "_int + 10"},
+      {"cmd": "set_system_var", "var": "_chm", "val": "_chm + 8"},
+      {"cmd": "set_var", "var": "star_crit_luck_passive", "val": 1},
+      {"cmd": "close_modal_slide"},
+      {"cmd": "hide_dialog"},
+      {"cmd": "set_var", "var": "fired_class_promo_astronomy_master", "val": 1},
+      {"cmd": "run", "trigger_id": "set_idle"}
     ]
   },
   {
     "id": "class_promo_etiquette_mid",
     "action": [
-      {
-        "cmd": "hide_control"
-      },
-      {
-        "cmd": "set_background",
-        "background": "classroom"
-      },
-      {
-        "cmd": "set_system_var",
-        "var": "_mood",
-        "val": "'smile'"
-      },
-      {
-        "cmd": "show_stand"
-      },
-      {
-        "cmd": "show_hub"
-      },
-      {
-        "cmd": "set_slide",
-        "slide": "ev_promo_etiquette_mid",
-        "comment": "샹들리에가 빛나는 예법 교실에서 본차이나 찻잔을 완벽한 각도로 들고 우아한 귀족의 미소를 선보이는 카리나와 감탄하는 예법 교사."
-      },
-      {
-        "cmd": "open_modal_slide"
-      },
-      {
-        "cmd": "show_dialog"
-      },
-      {
-        "cmd": "set_dialog",
-        "name": "예법 교사",
-        "mug": "tutor_01",
-        "text": "오호호! 역시 말포이 가문의 따님이십니다. 찻잔을 드는 각도부터 미소 짓는 타이밍까지 사교계의 교과서라 할 만하군요!"
-      },
-      {
-        "cmd": "wait_for_dialog_touch"
-      },
-      {
-        "cmd": "set_system_var",
-        "var": "_chm",
-        "val": "_chm + 6"
-      },
-      {
-        "cmd": "set_system_var",
-        "var": "_cha",
-        "val": "_cha + 6"
-      },
-      {
-        "cmd": "set_var",
-        "var": "etiquette_yule_bonus",
-        "val": 15
-      },
-      {
-        "cmd": "close_modal_slide"
-      },
-      {
-        "cmd": "hide_dialog"
-      },
-      {
-        "cmd": "set_var",
-        "var": "fired_class_promo_etiquette_mid",
-        "val": 1
-      },
-      {
-        "cmd": "run",
-        "trigger_id": "set_idle"
-      }
+      {"cmd": "hide_control"},
+      {"cmd": "set_background", "background": "classroom"},
+      {"cmd": "set_system_var", "var": "_mood", "val": "'smile'"},
+      {"cmd": "show_stand"},
+      {"cmd": "show_hub"},
+      {"cmd": "set_slide", "slide": "ev_promo_etiquette_mid", "comment": "샹들리에가 빛나는 예법 교실에서 본차이나 찻잔을 완벽한 각도로 들고 우아한 귀족의 미소를 선보이는 카리나와 감탄하는 예법 교사."},
+      {"cmd": "open_modal_slide"},
+      {"cmd": "show_dialog"},
+      {"cmd": "set_dialog", "name": "예법 교사", "mug": "tutor_01", "text": "오호호! 역시 말포이 가문의 따님이십니다. 찻잔을 드는 각도부터 미소 짓는 타이밍까지 사교계의 교과서라 할 만하군요!"},
+      {"cmd": "wait_for_dialog_touch"},
+      {"cmd": "set_system_var", "var": "_chm", "val": "_chm + 6"},
+      {"cmd": "set_system_var", "var": "_cha", "val": "_cha + 6"},
+      {"cmd": "set_var", "var": "etiquette_yule_bonus", "val": 15},
+      {"cmd": "close_modal_slide"},
+      {"cmd": "hide_dialog"},
+      {"cmd": "set_var", "var": "fired_class_promo_etiquette_mid", "val": 1},
+      {"cmd": "run", "trigger_id": "set_idle"}
     ]
   },
   {
     "id": "class_promo_etiquette_master",
     "action": [
-      {
-        "cmd": "hide_control"
-      },
-      {
-        "cmd": "set_background",
-        "background": "classroom"
-      },
-      {
-        "cmd": "set_system_var",
-        "var": "_mood",
-        "val": "'smile'"
-      },
-      {
-        "cmd": "show_stand"
-      },
-      {
-        "cmd": "show_hub"
-      },
-      {
-        "cmd": "set_slide",
-        "slide": "ev_promo_etiquette_master",
-        "comment": "백장미 꽃잎이 흩날리는 살롱 홀 중앙에서 왕녀 같은 기품과 카리스마를 발산하며 서 있는 카리나 말포이와 경외심에 고개 숙이는 예법 교사."
-      },
-      {
-        "cmd": "open_modal_slide"
-      },
-      {
-        "cmd": "show_dialog"
-      },
-      {
-        "cmd": "set_dialog",
-        "name": "예법 교사",
-        "mug": "tutor_01",
-        "text": "더 이상 제가 가르쳐 드릴 예법이 남아 있지 않습니다! 아가씨의 걸음걸이 하나하나가 곧 마법 사교계의 유행이자 법도이십니다!"
-      },
-      {
-        "cmd": "wait_for_dialog_touch"
-      },
-      {
-        "cmd": "set_dialog",
-        "name": "카리나 말포이",
-        "mug": "karina_smile",
-        "text": "후훗, 숨 쉬는 것만으로도 귀티가 흐른다는 게 바로 이런 거지! 포터, 내 옆에 서려면 너도 허리 꼿꼿이 펴!"
-      },
-      {
-        "cmd": "wait_for_dialog_touch"
-      },
-      {
-        "cmd": "set_system_var",
-        "var": "_chm",
-        "val": "_chm + 12"
-      },
-      {
-        "cmd": "set_system_var",
-        "var": "_cha",
-        "val": "_cha + 12"
-      },
-      {
-        "cmd": "set_var",
-        "var": "etiquette_master_passive",
-        "val": 1
-      },
-      {
-        "cmd": "close_modal_slide"
-      },
-      {
-        "cmd": "hide_dialog"
-      },
-      {
-        "cmd": "set_var",
-        "var": "fired_class_promo_etiquette_master",
-        "val": 1
-      },
-      {
-        "cmd": "run",
-        "trigger_id": "set_idle"
-      }
+      {"cmd": "hide_control"},
+      {"cmd": "set_background", "background": "classroom"},
+      {"cmd": "set_system_var", "var": "_mood", "val": "'smile'"},
+      {"cmd": "show_stand"},
+      {"cmd": "show_hub"},
+      {"cmd": "set_slide", "slide": "ev_promo_etiquette_master", "comment": "백장미 꽃잎이 흩날리는 살롱 홀 중앙에서 왕녀 같은 기품과 카리스마를 발산하며 서 있는 카리나 말포이와 경외심에 고개 숙이는 예법 교사."},
+      {"cmd": "open_modal_slide"},
+      {"cmd": "show_dialog"},
+      {"cmd": "set_dialog", "name": "예법 교사", "mug": "tutor_01", "text": "더 이상 제가 가르쳐 드릴 예법이 남아 있지 않습니다! 아가씨의 걸음걸이 하나하나가 곧 마법 사교계의 유행이자 법도이십니다!"},
+      {"cmd": "wait_for_dialog_touch"},
+      {"cmd": "set_dialog", "name": "카리나 말포이", "mug": "karina_smile", "text": "후훗, 숨 쉬는 것만으로도 귀티가 흐른다는 게 바로 이런 거지! 포터, 내 옆에 서려면 너도 허리 꼿꼿이 펴!"},
+      {"cmd": "wait_for_dialog_touch"},
+      {"cmd": "set_system_var", "var": "_chm", "val": "_chm + 12"},
+      {"cmd": "set_system_var", "var": "_cha", "val": "_cha + 12"},
+      {"cmd": "set_var", "var": "etiquette_master_passive", "val": 1},
+      {"cmd": "close_modal_slide"},
+      {"cmd": "hide_dialog"},
+      {"cmd": "set_var", "var": "fired_class_promo_etiquette_master", "val": 1},
+      {"cmd": "run", "trigger_id": "set_idle"}
     ]
   },
   {
     "id": "class_acc_cauldron_boom",
     "action": [
-      {
-        "cmd": "hide_control"
-      },
-      {
-        "cmd": "set_background",
-        "background": "classroom"
-      },
-      {
-        "cmd": "set_system_var",
-        "var": "_mood",
-        "val": "'angry'"
-      },
-      {
-        "cmd": "show_stand"
-      },
-      {
-        "cmd": "show_hub"
-      },
-      {
-        "cmd": "set_slide",
-        "slide": "ev_acc_cauldron_unstable",
-        "comment": "마법약 실습실 책상 위에서 보라색 거품과 붉은 불꽃이 위험하게 부글거리며 폭발 직전으로 팽창하는 가마솥과 다급하게 외치는 도비."
-      },
-      {
-        "cmd": "open_modal_slide"
-      },
-      {
-        "cmd": "show_dialog"
-      },
-      {
-        "cmd": "set_dialog",
-        "name": "도비",
-        "mug": "dobby_01",
-        "text": "꺄아악!! 불길 온도가 너무 높았어요! 가마솥이 터지려고 해요, 서기님!!"
-      },
-      {
-        "cmd": "wait_for_dialog_touch"
-      },
-      {
-        "cmd": "add_dialog_button",
-        "text": "해리가 몸을 날려 폭발을 막아낸다",
-        "trigger_id": "class_acc_cauldron_shield_harry"
-      },
-      {
-        "cmd": "add_dialog_button",
-        "text": "즉시 방어 마법 전개 수신호 (마력)",
-        "trigger_id": "class_acc_cauldron_protego"
-      }
+      {"cmd": "hide_control"},
+      {"cmd": "set_background", "background": "classroom"},
+      {"cmd": "set_system_var", "var": "_mood", "val": "'angry'"},
+      {"cmd": "show_stand"},
+      {"cmd": "show_hub"},
+      {"cmd": "set_slide", "slide": "ev_acc_cauldron_unstable", "comment": "마법약 실습실 책상 위에서 보라색 거품과 붉은 불꽃이 위험하게 부글거리며 폭발 직전으로 팽창하는 가마솥과 다급하게 외치는 도비."},
+      {"cmd": "open_modal_slide"},
+      {"cmd": "show_dialog"},
+      {"cmd": "set_dialog", "name": "도비", "mug": "dobby_01", "text": "꺄아악!! 불길 온도가 너무 높았어요! 가마솥이 터지려고 해요, 서기님!!"},
+      {"cmd": "wait_for_dialog_touch"},
+      {"cmd": "add_dialog_button", "text": "해리가 몸을 날려 폭발을 막아낸다", "trigger_id": "class_acc_cauldron_shield_harry"},
+      {"cmd": "add_dialog_button", "text": "즉시 방어 마법 전개 수신호 (마력)", "trigger_id": "class_acc_cauldron_protego"}
     ]
   },
   {
     "id": "class_acc_cauldron_shield_harry",
     "action": [
-      {
-        "cmd": "set_system_var",
-        "var": "_fatigue",
-        "val": "_fatigue + 15"
-      },
-      {
-        "cmd": "set_slide",
-        "slide": "ev_acc_cauldron_harry_hug",
-        "comment": "자욱한 보라색 연기 속에서 해리 포터가 검은 교복 망토로 카리나를 완전히 감싸 안아 폭발로부터 지켜내고, 품속에 안긴 카리나가 눈을 동그랗게 뜬 채 해리의 옷자락을 꽉 쥐고 걱정하는 장면."
-      },
-      {
-        "cmd": "show_dialog"
-      },
-      {
-        "cmd": "set_dialog",
-        "name": "카리나 말포이",
-        "mug": "karina_angry",
-        "text": "(매캐한 연기가 걷히자, 해리의 망토 품속에 쏙 갇힌 카리나가 눈을 동그랗게 뜬 채 옷자락을 꽉 움켜쥐고 있다.) …바, 바보야!! 왜 네가 몸으로 막아?! 지팡이로 막으면 되잖아, 등 데었으면 어쩔 뻔했어!!"
-      },
-      {
-        "cmd": "wait_for_dialog_touch"
-      },
-      {
-        "cmd": "set_system_var",
-        "var": "_mood",
-        "val": "'neutral'"
-      },
-      {
-        "cmd": "set_dialog",
-        "name": "카리나 말포이",
-        "mug": "karina_default",
-        "text": "전속 서기가 내 허락도 없이 다치는 건 중대한 계약 위반이야! 당장 병동 가자, 내가 직접 연고 발라줄 테니까…!"
-      },
-      {
-        "cmd": "wait_for_dialog_touch"
-      },
-      {
-        "cmd": "set_system_var",
-        "var": "_affection",
-        "val": "_affection + 10"
-      },
-      {
-        "cmd": "set_system_var",
-        "var": "_mor",
-        "val": "_mor + 5"
-      },
-      {
-        "cmd": "run",
-        "trigger_id": "class_acc_cauldron_end"
-      }
+      {"cmd": "set_system_var", "var": "_fatigue", "val": "_fatigue + 15"},
+      {"cmd": "set_slide", "slide": "ev_acc_cauldron_harry_hug", "comment": "자욱한 보라색 연기 속에서 해리 포터가 검은 교복 망토로 카리나를 완전히 감싸 안아 폭발로부터 지켜내고, 품속에 안긴 카리나가 눈을 동그랗게 뜬 채 해리의 옷자락을 꽉 쥐고 걱정하는 장면."},
+      {"cmd": "show_dialog"},
+      {"cmd": "set_dialog", "name": "카리나 말포이", "mug": "karina_angry", "text": "(매캐한 연기가 걷히자, 해리의 망토 품속에 쏙 갇힌 카리나가 눈을 동그랗게 뜬 채 옷자락을 꽉 움켜쥐고 있다.) …바, 바보야!! 왜 네가 몸으로 막아?! 지팡이로 막으면 되잖아, 등 데었으면 어쩔 뻔했어!!"},
+      {"cmd": "wait_for_dialog_touch"},
+      {"cmd": "set_system_var", "var": "_mood", "val": "'neutral'"},
+      {"cmd": "set_dialog", "name": "카리나 말포이", "mug": "karina_default", "text": "전속 서기가 내 허락도 없이 다치는 건 중대한 계약 위반이야! 당장 병동 가자, 내가 직접 연고 발라줄 테니까…!"},
+      {"cmd": "wait_for_dialog_touch"},
+      {"cmd": "set_system_var", "var": "_affection", "val": "_affection + 10"},
+      {"cmd": "set_system_var", "var": "_mor", "val": "_mor + 5"},
+      {"cmd": "run", "trigger_id": "class_acc_cauldron_end"}
     ]
   },
   {
     "id": "class_acc_cauldron_protego",
     "action": [
-      {
-        "cmd": "run_if",
-        "condition": "_mag >= 65",
-        "trigger_id_true": "class_acc_cauldron_protego_ok",
-        "trigger_id_false": "class_acc_cauldron_protego_fail"
-      }
+      {"cmd": "run_if", "condition": "_mag >= 65", "trigger_id_true": "class_acc_cauldron_protego_ok", "trigger_id_false": "class_acc_cauldron_protego_fail"}
     ]
   },
   {
     "id": "class_acc_cauldron_protego_ok",
     "action": [
-      {
-        "cmd": "set_system_var",
-        "var": "_mood",
-        "val": "'smile'"
-      },
-      {
-        "cmd": "set_slide",
-        "slide": "ev_acc_cauldron_protego_ok",
-        "comment": "폭발하는 가마솥 위로 반투명한 은청색 프로테고 돔 결계를 순식간에 씌워 파편 한 방울 튀지 않게 완벽히 제압한 카리나 말포이."
-      },
-      {
-        "cmd": "show_dialog"
-      },
-      {
-        "cmd": "set_dialog",
-        "name": "스네이프 교수",
-        "mug": "snape_01",
-        "text": "…폭발 직전의 순간에 반사적으로 프로테고를 전개하다니, 위기 대처 능력만큼은 인정해 주지."
-      },
-      {
-        "cmd": "wait_for_dialog_touch"
-      },
-      {
-        "cmd": "set_var",
-        "var": "eval_magic",
-        "val": "eval_magic + 10"
-      },
-      {
-        "cmd": "set_system_var",
-        "var": "_mag",
-        "val": "_mag + 5"
-      },
-      {
-        "cmd": "run",
-        "trigger_id": "class_acc_cauldron_end"
-      }
+      {"cmd": "set_system_var", "var": "_mood", "val": "'smile'"},
+      {"cmd": "set_slide", "slide": "ev_acc_cauldron_protego_ok", "comment": "폭발하는 가마솥 위로 반투명한 은청색 프로테고 돔 결계를 순식간에 씌워 파편 한 방울 튀지 않게 완벽히 제압한 카리나 말포이."},
+      {"cmd": "show_dialog"},
+      {"cmd": "set_dialog", "name": "스네이프 교수", "mug": "snape_01", "text": "…폭발 직전의 순간에 반사적으로 프로테고를 전개하다니, 위기 대처 능력만큼은 인정해 주지."},
+      {"cmd": "wait_for_dialog_touch"},
+      {"cmd": "set_var", "var": "eval_magic", "val": "eval_magic + 10"},
+      {"cmd": "set_system_var", "var": "_mag", "val": "_mag + 5"},
+      {"cmd": "run", "trigger_id": "class_acc_cauldron_end"}
     ]
   },
   {
     "id": "class_acc_cauldron_protego_fail",
     "action": [
-      {
-        "cmd": "set_system_var",
-        "var": "_mood",
-        "val": "'angry'"
-      },
-      {
-        "cmd": "set_slide",
-        "slide": "ev_acc_cauldron_boom_soot",
-        "comment": "가마솥이 펑 터져 앞머리와 교복 끝단이 보라색 그을음으로 복슬복슬해진 채 눈물을 글썽이며 기침하는 귀여운 카리나 말포이."
-      },
-      {
-        "cmd": "show_dialog"
-      },
-      {
-        "cmd": "set_dialog",
-        "name": "카리나 말포이",
-        "mug": "karina_angry",
-        "text": "콜록, 콜록…! 으아앙, 내 앞머리랑 로브가 보라색으로 다 탔잖아!! 스네이프 교수님 눈초리 무서워 죽겠어!!"
-      },
-      {
-        "cmd": "wait_for_dialog_touch"
-      },
-      {
-        "cmd": "set_system_var",
-        "var": "_sta",
-        "val": "_sta - 15"
-      },
-      {
-        "cmd": "set_system_var",
-        "var": "_fatigue",
-        "val": "_fatigue + 10"
-      },
-      {
-        "cmd": "set_system_var",
-        "var": "_stress",
-        "val": "_stress + 15"
-      },
-      {
-        "cmd": "run",
-        "trigger_id": "class_acc_cauldron_end"
-      }
+      {"cmd": "set_system_var", "var": "_mood", "val": "'angry'"},
+      {"cmd": "set_slide", "slide": "ev_acc_cauldron_boom_soot", "comment": "가마솥이 펑 터져 앞머리와 교복 끝단이 보라색 그을음으로 복슬복슬해진 채 눈물을 글썽이며 기침하는 귀여운 카리나 말포이."},
+      {"cmd": "show_dialog"},
+      {"cmd": "set_dialog", "name": "카리나 말포이", "mug": "karina_angry", "text": "콜록, 콜록…! 으아앙, 내 앞머리랑 로브가 보라색으로 다 탔잖아!! 스네이프 교수님 눈초리 무서워 죽겠어!!"},
+      {"cmd": "wait_for_dialog_touch"},
+      {"cmd": "set_system_var", "var": "_sta", "val": "_sta - 15"},
+      {"cmd": "set_system_var", "var": "_fatigue", "val": "_fatigue + 10"},
+      {"cmd": "set_system_var", "var": "_stress", "val": "_stress + 15"},
+      {"cmd": "run", "trigger_id": "class_acc_cauldron_end"}
     ]
   },
   {
     "id": "class_acc_cauldron_end",
     "action": [
-      {
-        "cmd": "close_modal_slide"
-      },
-      {
-        "cmd": "hide_dialog"
-      },
-      {
-        "cmd": "run",
-        "trigger_id": "set_idle"
-      }
+      {"cmd": "close_modal_slide"},
+      {"cmd": "hide_dialog"},
+      {"cmd": "run", "trigger_id": "set_idle"}
     ]
   },
   {
     "id": "class_acc_snape_night",
     "action": [
-      {
-        "cmd": "hide_control"
-      },
-      {
-        "cmd": "set_background",
-        "background": "classroom"
-      },
-      {
-        "cmd": "set_system_var",
-        "var": "_mood",
-        "val": "'neutral'"
-      },
-      {
-        "cmd": "show_stand"
-      },
-      {
-        "cmd": "show_hub"
-      },
-      {
-        "cmd": "set_slide",
-        "slide": "ev_acc_snape_night_lesson",
-        "comment": "모두가 돌아간 늦은 밤 촛불 하나만 켜진 지하 교실. 낡은 검은 가죽 노트를 펼친 스네이프 교수가 밤샘 실습 중인 카리나에게 은밀한 비전 원리를 전수하는 장면."
-      },
-      {
-        "cmd": "open_modal_slide"
-      },
-      {
-        "cmd": "show_dialog"
-      },
-      {
-        "cmd": "set_dialog",
-        "name": "스네이프 교수",
-        "mug": "snape_01",
-        "text": "…한 달 내내 다른 곳엔 눈길도 주지 않고 가마솥 앞만 지키다니, 지독한 집념이로군. 교과서의 낡아빠진 정석 공식으로는 닿을 수 없는 마력의 지름길이 여기 적혀 있다. 오늘 밤 딱 한 가지만 네 머릿속에 새겨가거라."
-      },
-      {
-        "cmd": "wait_for_dialog_touch"
-      },
-      {
-        "cmd": "add_dialog_button",
-        "text": "마력의 근원 출력 비법 전수 (마력 +20%)",
-        "trigger_id": "class_acc_snape_night_magic"
-      },
-      {
-        "cmd": "add_dialog_button",
-        "text": "고도의 지성적 수식 설계 전수 (지력 +20%)",
-        "trigger_id": "class_acc_snape_night_int"
-      },
-      {
-        "cmd": "add_dialog_button",
-        "text": "상대를 압도하는 위압감 전수 (카리스마 +20%)",
-        "trigger_id": "class_acc_snape_night_cha"
-      }
+      {"cmd": "hide_control"},
+      {"cmd": "set_background", "background": "classroom"},
+      {"cmd": "set_system_var", "var": "_mood", "val": "'neutral'"},
+      {"cmd": "show_stand"},
+      {"cmd": "show_hub"},
+      {"cmd": "set_slide", "slide": "ev_acc_snape_night_lesson", "comment": "모두가 돌아간 늦은 밤 촛불 하나만 켜진 지하 교실. 낡은 검은 가죽 노트를 펼친 스네이프 교수가 밤샘 실습 중인 카리나에게 은밀한 비전 원리를 전수하는 장면."},
+      {"cmd": "open_modal_slide"},
+      {"cmd": "show_dialog"},
+      {"cmd": "set_dialog", "name": "스네이프 교수", "mug": "snape_01", "text": "…한 달 내내 다른 곳엔 눈길도 주지 않고 가마솥 앞만 지키다니, 지독한 집념이로군. 교과서의 낡아빠진 정석 주문으로는 닿을 수 없는 마력의 지름길이 여기 적혀 있다. 오늘 밤 딱 한 가지만 네 머릿속에 새겨가거라."},
+      {"cmd": "wait_for_dialog_touch"},
+      {"cmd": "add_dialog_button", "text": "마력의 근원을 깨우는 비법 전수 (마력 +20%)", "trigger_id": "class_acc_snape_night_magic"},
+      {"cmd": "add_dialog_button", "text": "고도의 지성적 마법 이론 전수 (지력 +20%)", "trigger_id": "class_acc_snape_night_int"},
+      {"cmd": "add_dialog_button", "text": "상대를 압도하는 위압감 전수 (카리스마 +20%)", "trigger_id": "class_acc_snape_night_cha"}
     ]
   },
   {
     "id": "class_acc_snape_night_magic",
     "action": [
-      {
-        "cmd": "set_system_var",
-        "var": "_mag",
-        "val": "_mag + (_mag / 5)"
-      },
-      {
-        "cmd": "run",
-        "trigger_id": "class_acc_snape_night_end"
-      }
+      {"cmd": "set_system_var", "var": "_mag", "val": "_mag + (_mag / 5)"},
+      {"cmd": "run", "trigger_id": "class_acc_snape_night_end"}
     ]
   },
   {
     "id": "class_acc_snape_night_int",
     "action": [
-      {
-        "cmd": "set_system_var",
-        "var": "_int",
-        "val": "_int + (_int / 5)"
-      },
-      {
-        "cmd": "run",
-        "trigger_id": "class_acc_snape_night_end"
-      }
+      {"cmd": "set_system_var", "var": "_int", "val": "_int + (_int / 5)"},
+      {"cmd": "run", "trigger_id": "class_acc_snape_night_end"}
     ]
   },
   {
     "id": "class_acc_snape_night_cha",
     "action": [
-      {
-        "cmd": "set_system_var",
-        "var": "_cha",
-        "val": "_cha + (_cha / 5)"
-      },
-      {
-        "cmd": "run",
-        "trigger_id": "class_acc_snape_night_end"
-      }
+      {"cmd": "set_system_var", "var": "_cha", "val": "_cha + (_cha / 5)"},
+      {"cmd": "run", "trigger_id": "class_acc_snape_night_end"}
     ]
   },
   {
     "id": "class_acc_snape_night_end",
     "action": [
-      {
-        "cmd": "set_system_var",
-        "var": "_mood",
-        "val": "'smile'"
-      },
-      {
-        "cmd": "show_dialog"
-      },
-      {
-        "cmd": "set_dialog",
-        "name": "카리나 말포이",
-        "mug": "karina_smile",
-        "text": "세상에… 교과서 과정 다섯 단계를 단 한 줄로 압축하는 원리였잖아! 포터, 오늘 밤샘 보강은 백만 갈레온짜리 가치였어!"
-      },
-      {
-        "cmd": "wait_for_dialog_touch"
-      },
-      {
-        "cmd": "close_modal_slide"
-      },
-      {
-        "cmd": "hide_dialog"
-      },
-      {
-        "cmd": "set_var",
-        "var": "fired_class_acc_snape_night",
-        "val": 1
-      },
-      {
-        "cmd": "run",
-        "trigger_id": "set_idle"
-      }
+      {"cmd": "set_system_var", "var": "_mood", "val": "'smile'"},
+      {"cmd": "show_dialog"},
+      {"cmd": "set_dialog", "name": "카리나 말포이", "mug": "karina_smile", "text": "세상에… 교과서 과정 다섯 단계를 단 한 줄로 압축하는 원리였잖아! 포터, 오늘 밤샘 보강은 백만 갈레온짜리 가치였어!"},
+      {"cmd": "wait_for_dialog_touch"},
+      {"cmd": "close_modal_slide"},
+      {"cmd": "hide_dialog"},
+      {"cmd": "set_var", "var": "fired_class_acc_snape_night", "val": 1},
+      {"cmd": "run", "trigger_id": "set_idle"}
     ]
   },
   {
     "id": "class_acc_boggart",
     "action": [
-      {
-        "cmd": "run_if",
-        "condition": "_grade < 3",
-        "trigger_id_true": "class_acc_boggart_skip",
-        "trigger_id_false": "class_acc_boggart_main"
-      }
+      {"cmd": "run_if", "condition": "_grade < 3", "trigger_id_true": "class_acc_boggart_skip", "trigger_id_false": "class_acc_boggart_main"}
     ]
   },
   {
     "id": "class_acc_boggart_skip",
     "action": [
-      {
-        "cmd": "hide_dialog"
-      }
+      {"cmd": "hide_dialog"}
     ]
   },
   {
     "id": "class_acc_boggart_main",
     "action": [
-      {
-        "cmd": "hide_control"
-      },
-      {
-        "cmd": "set_background",
-        "background": "classroom"
-      },
-      {
-        "cmd": "set_system_var",
-        "var": "_mood",
-        "val": "'angry'"
-      },
-      {
-        "cmd": "show_stand"
-      },
-      {
-        "cmd": "show_hub"
-      },
-      {
-        "cmd": "set_slide",
-        "slide": "ev_acc_boggart_lucius",
-        "comment": "덜컥거리는 낡은 옷장에서 차갑고 경멸 어린 표정의 루시우스 말포이 형상을 한 보가트가 걸어 나오고, 창백하게 굳어버린 카리나의 어깨를 해리가 뒤에서 잡아주는 장면."
-      },
-      {
-        "cmd": "open_modal_slide"
-      },
-      {
-        "cmd": "show_dialog"
-      },
-      {
-        "cmd": "set_dialog",
-        "name": "보가트(루시우스의 환영)",
-        "mug": "lucius_01",
-        "text": "한심하구나, 카리나. 말포이의 이름에 먹칠을 한 것도 모자라, 마음속으론 그리핀도르를 동경했더란 말이냐? 넌 더 이상 내 딸이 아니다."
-      },
-      {
-        "cmd": "wait_for_dialog_touch"
-      },
-      {
-        "cmd": "set_dialog",
-        "name": "카리나 말포이",
-        "mug": "karina_angry",
-        "text": "헉…! 아, 아니야… 아버지, 전…!"
-      },
-      {
-        "cmd": "wait_for_dialog_touch"
-      },
-      {
-        "cmd": "add_dialog_button",
-        "text": "어깨를 잡아주며 리디큘러스 유도 (매력·도덕)",
-        "trigger_id": "class_acc_boggart_riddikulus"
-      },
-      {
-        "cmd": "add_dialog_button",
-        "text": "순수 마력 포격으로 분쇄 지시 (마력)",
-        "trigger_id": "class_acc_boggart_blast"
-      }
+      {"cmd": "hide_control"},
+      {"cmd": "set_background", "background": "classroom"},
+      {"cmd": "set_system_var", "var": "_mood", "val": "'angry'"},
+      {"cmd": "show_stand"},
+      {"cmd": "show_hub"},
+      {"cmd": "set_slide", "slide": "ev_acc_boggart_lucius", "comment": "덜컥거리는 낡은 옷장에서 차갑고 경멸 어린 표정의 루시우스 말포이 형상을 한 보가트가 걸어 나오고, 창백하게 굳어버린 카리나의 어깨를 해리가 뒤에서 잡아주는 장면."},
+      {"cmd": "open_modal_slide"},
+      {"cmd": "show_dialog"},
+      {"cmd": "set_dialog", "name": "보가트(루시우스의 환영)", "mug": "lucius_01", "text": "한심하구나, 카리나. 말포이의 이름에 먹칠을 한 것도 모자라, 마음속으론 그리핀도르를 동경했더란 말이냐? 넌 더 이상 내 딸이 아니다."},
+      {"cmd": "wait_for_dialog_touch"},
+      {"cmd": "set_dialog", "name": "카리나 말포이", "mug": "karina_angry", "text": "헉…! 아, 아니야… 아버지, 전…!"},
+      {"cmd": "wait_for_dialog_touch"},
+      {"cmd": "add_dialog_button", "text": "어깨를 잡아주며 리디큘러스 유도 (매력·도덕)", "trigger_id": "class_acc_boggart_riddikulus"},
+      {"cmd": "add_dialog_button", "text": "순수 마력 일격으로 분쇄 지시 (마력)", "trigger_id": "class_acc_boggart_blast"}
     ]
   },
   {
     "id": "class_acc_boggart_riddikulus",
     "action": [
-      {
-        "cmd": "run_if",
-        "condition": "_chm + _mor >= 115",
-        "trigger_id_true": "class_acc_boggart_riddikulus_ok",
-        "trigger_id_false": "class_acc_boggart_fail"
-      }
+      {"cmd": "run_if", "condition": "_chm + _mor >= 115", "trigger_id_true": "class_acc_boggart_riddikulus_ok", "trigger_id_false": "class_acc_boggart_fail"}
     ]
   },
   {
     "id": "class_acc_boggart_riddikulus_ok",
     "action": [
-      {
-        "cmd": "set_system_var",
-        "var": "_mood",
-        "val": "'smile'"
-      },
-      {
-        "cmd": "set_slide",
-        "slide": "ev_acc_boggart_riddikulus",
-        "comment": "카리나의 리디큘러스 주문에 루시우스 보가트의 지팡이가 거대한 분홍색 타조 깃털 먼지떨이로 변해 백공작에게 쫓겨 다니고, 교실 한복판에서 통쾌하게 웃음을 터뜨리는 카리나."
-      },
-      {
-        "cmd": "show_dialog"
-      },
-      {
-        "cmd": "set_dialog",
-        "name": "카리나 말포이",
-        "mug": "karina_smile",
-        "text": "리디큘러스!! …푸흡! 아버지 지팡이가 거대한 분홍색 깃털 먼지떨이로 변해서 백공작한테 쫓겨 다니잖아! 하하하! 그래, 내 인생은 내가 정하는 거야!"
-      },
-      {
-        "cmd": "wait_for_dialog_touch"
-      },
-      {
-        "cmd": "set_system_var",
-        "var": "_stress",
-        "val": 0
-      },
-      {
-        "cmd": "set_system_var",
-        "var": "_mag",
-        "val": "_mag + 10"
-      },
-      {
-        "cmd": "set_system_var",
-        "var": "_affection",
-        "val": "_affection + 5"
-      },
-      {
-        "cmd": "run",
-        "trigger_id": "class_acc_boggart_end"
-      }
+      {"cmd": "set_system_var", "var": "_mood", "val": "'smile'"},
+      {"cmd": "set_slide", "slide": "ev_acc_boggart_riddikulus", "comment": "카리나의 리디큘러스 주문에 루시우스 보가트의 지팡이가 거대한 분홍색 타조 깃털 먼지떨이로 변해 백공작에게 쫓겨 다니고, 교실 한복판에서 통쾌하게 웃음을 터뜨리는 카리나."},
+      {"cmd": "show_dialog"},
+      {"cmd": "set_dialog", "name": "카리나 말포이", "mug": "karina_smile", "text": "리디큘러스!! …푸흡! 아버지 지팡이가 거대한 분홍색 깃털 먼지떨이로 변해서 백공작한테 쫓겨 다니잖아! 하하하! 그래, 내 인생은 내가 정하는 거야!"},
+      {"cmd": "wait_for_dialog_touch"},
+      {"cmd": "set_system_var", "var": "_stress", "val": 0},
+      {"cmd": "set_system_var", "var": "_mag", "val": "_mag + 10"},
+      {"cmd": "set_system_var", "var": "_affection", "val": "_affection + 5"},
+      {"cmd": "run", "trigger_id": "class_acc_boggart_end"}
     ]
   },
   {
     "id": "class_acc_boggart_blast",
     "action": [
-      {
-        "cmd": "run_if",
-        "condition": "_mag >= 75",
-        "trigger_id_true": "class_acc_boggart_blast_ok",
-        "trigger_id_false": "class_acc_boggart_fail"
-      }
+      {"cmd": "run_if", "condition": "_mag >= 75", "trigger_id_true": "class_acc_boggart_blast_ok", "trigger_id_false": "class_acc_boggart_fail"}
     ]
   },
   {
     "id": "class_acc_boggart_blast_ok",
     "action": [
-      {
-        "cmd": "set_system_var",
-        "var": "_mood",
-        "val": "'neutral'"
-      },
-      {
-        "cmd": "show_dialog"
-      },
-      {
-        "cmd": "set_dialog",
-        "name": "카리나 말포이",
-        "mug": "karina_default",
-        "text": "하아, 하아… 옷장째로 날려버렸어… 심장 멎는 줄 알았네."
-      },
-      {
-        "cmd": "wait_for_dialog_touch"
-      },
-      {
-        "cmd": "set_system_var",
-        "var": "_mag",
-        "val": "_mag + 5"
-      },
-      {
-        "cmd": "run",
-        "trigger_id": "class_acc_boggart_end"
-      }
+      {"cmd": "set_system_var", "var": "_mood", "val": "'neutral'"},
+      {"cmd": "show_dialog"},
+      {"cmd": "set_dialog", "name": "카리나 말포이", "mug": "karina_default", "text": "하아, 하아… 옷장째로 날려버렸어… 심장 멎는 줄 알았네."},
+      {"cmd": "wait_for_dialog_touch"},
+      {"cmd": "set_system_var", "var": "_mag", "val": "_mag + 5"},
+      {"cmd": "run", "trigger_id": "class_acc_boggart_end"}
     ]
   },
   {
     "id": "class_acc_boggart_fail",
     "action": [
-      {
-        "cmd": "show_dialog"
-      },
-      {
-        "cmd": "set_dialog",
-        "name": "카리나 말포이",
-        "mug": "karina_angry",
-        "text": "으으… 방금 그 차가운 목소리가 귓가에서 안 떠나… 포터, 나 손이 좀 떨려…"
-      },
-      {
-        "cmd": "wait_for_dialog_touch"
-      },
-      {
-        "cmd": "set_system_var",
-        "var": "_stress",
-        "val": "_stress + 20"
-      },
-      {
-        "cmd": "set_system_var",
-        "var": "_fatigue",
-        "val": "_fatigue + 5"
-      },
-      {
-        "cmd": "run",
-        "trigger_id": "class_acc_boggart_end"
-      }
+      {"cmd": "show_dialog"},
+      {"cmd": "set_dialog", "name": "카리나 말포이", "mug": "karina_angry", "text": "으으… 방금 그 차가운 목소리가 귓가에서 안 떠나… 포터, 나 손이 좀 떨려…"},
+      {"cmd": "wait_for_dialog_touch"},
+      {"cmd": "set_system_var", "var": "_stress", "val": "_stress + 20"},
+      {"cmd": "set_system_var", "var": "_fatigue", "val": "_fatigue + 5"},
+      {"cmd": "run", "trigger_id": "class_acc_boggart_end"}
     ]
   },
   {
     "id": "class_acc_boggart_end",
     "action": [
-      {
-        "cmd": "close_modal_slide"
-      },
-      {
-        "cmd": "hide_dialog"
-      },
-      {
-        "cmd": "run",
-        "trigger_id": "set_idle"
-      }
+      {"cmd": "close_modal_slide"},
+      {"cmd": "hide_dialog"},
+      {"cmd": "run", "trigger_id": "set_idle"}
     ]
   },
   {
     "id": "class_acc_dojo_challenger",
     "action": [
-      {
-        "cmd": "hide_control"
-      },
-      {
-        "cmd": "set_background",
-        "background": "classroom"
-      },
-      {
-        "cmd": "set_system_var",
-        "var": "_mood",
-        "val": "'angry'"
-      },
-      {
-        "cmd": "show_stand"
-      },
-      {
-        "cmd": "show_hub"
-      },
-      {
-        "cmd": "set_slide",
-        "slide": "ev_acc_dojo_challenger",
-        "comment": "방어술 교실 문턱을 거만하게 가로막고 지팡이를 겨누며 시비를 거는 덩치 큰 상급생 불량 학생과 차갑게 눈을 빛내는 카리나 말포이."
-      },
-      {
-        "cmd": "open_modal_slide"
-      },
-      {
-        "cmd": "show_dialog"
-      },
-      {
-        "cmd": "set_dialog",
-        "name": "도장 깨기 상급생",
-        "mug": "student_bully_01",
-        "text": "야, 요즘 결투 좀 친다고 소문난 말포이 꼬맹이가 여기 있다며? 창고 방에서 서기 놀이 할 시간에 내 지팡이 맛이나 좀 보시지! 도망치면 이 교실 문턱도 못 넘게 해줄 테다!"
-      },
-      {
-        "cmd": "wait_for_dialog_touch"
-      },
-      {
-        "cmd": "add_dialog_button",
-        "text": "1:1 슬더스 카드 결투로 응징한다",
-        "trigger_id": "class_acc_dojo_fight"
-      },
-      {
-        "cmd": "add_dialog_button",
-        "text": "수준 낮은 도발은 무시하고 나간다",
-        "trigger_id": "class_acc_dojo_ignore"
-      }
+      {"cmd": "hide_control"},
+      {"cmd": "set_background", "background": "classroom"},
+      {"cmd": "set_system_var", "var": "_mood", "val": "'angry'"},
+      {"cmd": "show_stand"},
+      {"cmd": "show_hub"},
+      {"cmd": "set_slide", "slide": "ev_acc_dojo_challenger", "comment": "방어술 교실 문턱을 거만하게 가로막고 지팡이를 겨누며 시비를 거는 덩치 큰 상급생 불량 학생과 차갑게 눈을 빛내는 카리나 말포이."},
+      {"cmd": "open_modal_slide"},
+      {"cmd": "show_dialog"},
+      {"cmd": "set_dialog", "name": "도장 깨기 상급생", "mug": "student_bully_01", "text": "야, 요즘 결투 좀 친다고 소문난 말포이 꼬맹이가 여기 있다며? 창고 방에서 서기 놀이 할 시간에 내 지팡이 맛이나 좀 보시지! 도망치면 이 교실 문턱도 못 넘게 해줄 테다!"},
+      {"cmd": "wait_for_dialog_touch"},
+      {"cmd": "add_dialog_button", "text": "1:1 슬더스 카드 결투로 응징한다", "trigger_id": "class_acc_dojo_fight"},
+      {"cmd": "add_dialog_button", "text": "수준 낮은 도발은 무시하고 나간다", "trigger_id": "class_acc_dojo_ignore"}
     ]
   },
   {
     "id": "class_acc_dojo_fight",
     "action": [
-      {
-        "cmd": "close_modal_slide"
-      },
-      {
-        "cmd": "hide_dialog"
-      },
-      {
-        "cmd": "open_full_modal_adventure"
-      },
-      {
-        "cmd": "run_if",
-        "condition": "_adventure_result == 1",
-        "trigger_id_true": "class_acc_dojo_win",
-        "trigger_id_false": "class_acc_dojo_lose"
-      }
+      {"cmd": "close_modal_slide"},
+      {"cmd": "hide_dialog"},
+      {"cmd": "open_full_modal_adventure"},
+      {"cmd": "run_if", "condition": "_adventure_result == 1", "trigger_id_true": "class_acc_dojo_win", "trigger_id_false": "class_acc_dojo_lose"}
     ]
   },
   {
     "id": "class_acc_dojo_win",
     "action": [
-      {
-        "cmd": "set_system_var",
-        "var": "_mood",
-        "val": "'smile'"
-      },
-      {
-        "cmd": "show_stand"
-      },
-      {
-        "cmd": "set_slide",
-        "slide": "ev_acc_dojo_win",
-        "comment": "복도 바닥에 뻗어버린 상급생 도전자 앞에서 지팡이 끝의 연기를 후 불어 날리며 도도하게 미소 짓는 카리나 말포이."
-      },
-      {
-        "cmd": "open_modal_slide"
-      },
-      {
-        "cmd": "show_dialog"
-      },
-      {
-        "cmd": "set_dialog",
-        "name": "카리나 말포이",
-        "mug": "karina_smile",
-        "text": "흥! 실력도 삼류면서 목소리만 컸네! 바닥에 떨어진 네 자존심이나 주워서 나가!"
-      },
-      {
-        "cmd": "wait_for_dialog_touch"
-      },
-      {
-        "cmd": "set_var",
-        "var": "eval_duel",
-        "val": "eval_duel + 10"
-      },
-      {
-        "cmd": "set_system_var",
-        "var": "_cha",
-        "val": "_cha + 5"
-      },
-      {
-        "cmd": "set_var",
-        "var": "dojo_rare_card_reward",
-        "val": 1
-      },
-      {
-        "cmd": "run",
-        "trigger_id": "class_acc_dojo_end"
-      }
+      {"cmd": "set_system_var", "var": "_mood", "val": "'smile'"},
+      {"cmd": "show_stand"},
+      {"cmd": "set_slide", "slide": "ev_acc_dojo_win", "comment": "복도 바닥에 뻗어버린 상급생 도전자 앞에서 지팡이 끝의 연기를 후 불어 날리며 도도하게 미소 짓는 카리나 말포이."},
+      {"cmd": "open_modal_slide"},
+      {"cmd": "show_dialog"},
+      {"cmd": "set_dialog", "name": "카리나 말포이", "mug": "karina_smile", "text": "흥! 실력도 삼류면서 목소리만 컸네! 바닥에 떨어진 네 자존심이나 주워서 나가!"},
+      {"cmd": "wait_for_dialog_touch"},
+      {"cmd": "set_var", "var": "eval_duel", "val": "eval_duel + 10"},
+      {"cmd": "set_system_var", "var": "_cha", "val": "_cha + 5"},
+      {"cmd": "set_var", "var": "dojo_rare_card_reward", "val": 1},
+      {"cmd": "run", "trigger_id": "class_acc_dojo_end"}
     ]
   },
   {
     "id": "class_acc_dojo_lose",
     "action": [
-      {
-        "cmd": "set_system_var",
-        "var": "_mood",
-        "val": "'angry'"
-      },
-      {
-        "cmd": "show_stand"
-      },
-      {
-        "cmd": "set_slide",
-        "slide": "ev_acc_dojo_challenger",
-        "comment": "교실 입구를 막고 의기양양해하는 상급생과 분통을 터뜨리는 카리나와 도비."
-      },
-      {
-        "cmd": "open_modal_slide"
-      },
-      {
-        "cmd": "show_dialog"
-      },
-      {
-        "cmd": "set_dialog",
-        "name": "도비",
-        "mug": "dobby_01",
-        "text": "으아앙, 분해요! 저 녀석이 교실 앞을 막고 으스대서 다음 달 상순까지 방어술 수업에 못 가게 됐어요…!"
-      },
-      {
-        "cmd": "wait_for_dialog_touch"
-      },
-      {
-        "cmd": "set_system_var",
-        "var": "_stress",
-        "val": "_stress + 10"
-      },
-      {
-        "cmd": "set_var",
-        "var": "dada_class_locked",
-        "val": 1
-      },
-      {
-        "cmd": "run",
-        "trigger_id": "class_acc_dojo_end"
-      }
+      {"cmd": "set_system_var", "var": "_mood", "val": "'angry'"},
+      {"cmd": "show_stand"},
+      {"cmd": "set_slide", "slide": "ev_acc_dojo_challenger", "comment": "교실 입구를 막고 의기양양해하는 상급생과 분통을 터뜨리는 카리나와 도비."},
+      {"cmd": "open_modal_slide"},
+      {"cmd": "show_dialog"},
+      {"cmd": "set_dialog", "name": "도비", "mug": "dobby_01", "text": "으아앙, 분해요! 저 녀석이 교실 앞을 막고 으스대서 다음 달 상순까지 방어술 수업에 못 가게 됐어요…!"},
+      {"cmd": "wait_for_dialog_touch"},
+      {"cmd": "set_system_var", "var": "_stress", "val": "_stress + 10"},
+      {"cmd": "set_var", "var": "dada_class_locked", "val": 1},
+      {"cmd": "run", "trigger_id": "class_acc_dojo_end"}
     ]
   },
   {
     "id": "class_acc_dojo_ignore",
     "action": [
-      {
-        "cmd": "show_dialog"
-      },
-      {
-        "cmd": "set_dialog",
-        "name": "카리나 말포이",
-        "mug": "karina_angry",
-        "text": "쳇… 컨디션 관리 때문에 참는 줄 알아! 기분 더러워서 당분간 저 교실 근처엔 얼씬도 안 할 거야!"
-      },
-      {
-        "cmd": "wait_for_dialog_touch"
-      },
-      {
-        "cmd": "set_var",
-        "var": "dada_class_locked",
-        "val": 1
-      },
-      {
-        "cmd": "run",
-        "trigger_id": "class_acc_dojo_end"
-      }
+      {"cmd": "show_dialog"},
+      {"cmd": "set_dialog", "name": "카리나 말포이", "mug": "karina_angry", "text": "쳇… 컨디션 관리 때문에 참는 줄 알아! 기분 더러워서 당분간 저 교실 근처엔 얼씬도 안 할 거야!"},
+      {"cmd": "wait_for_dialog_touch"},
+      {"cmd": "set_var", "var": "dada_class_locked", "val": 1},
+      {"cmd": "set_system_var", "var": "_int", "val": "_int + 3"},
+      {"cmd": "set_system_var", "var": "_mor", "val": "_mor + 2"},
+      {"cmd": "set_system_var", "var": "_stress", "val": "_stress + 3"},
+      {"cmd": "run", "trigger_id": "class_acc_dojo_end"}
     ]
   },
   {
     "id": "class_acc_dojo_end",
     "action": [
-      {
-        "cmd": "close_modal_slide"
-      },
-      {
-        "cmd": "hide_dialog"
-      },
-      {
-        "cmd": "run",
-        "trigger_id": "set_idle"
-      }
+      {"cmd": "close_modal_slide"},
+      {"cmd": "hide_dialog"},
+      {"cmd": "run", "trigger_id": "set_idle"}
     ]
   },
   {
     "id": "class_acc_mandrake",
     "action": [
-      {
-        "cmd": "hide_control"
-      },
-      {
-        "cmd": "set_background",
-        "background": "classroom"
-      },
-      {
-        "cmd": "set_system_var",
-        "var": "_mood",
-        "val": "'angry'"
-      },
-      {
-        "cmd": "show_stand"
-      },
-      {
-        "cmd": "show_hub"
-      },
-      {
-        "cmd": "set_slide",
-        "slide": "ev_acc_mandrake_scream",
-        "comment": "온실 분갈이 도중 분홍색 털 귀마개가 나뭇가지에 걸려 벗겨진 순간, 입을 크게 벌리고 비명을 지르는 맨드레이크와 귀를 틀어막는 카리나."
-      },
-      {
-        "cmd": "open_modal_slide"
-      },
-      {
-        "cmd": "show_dialog"
-      },
-      {
-        "cmd": "set_dialog",
-        "name": "카리나 말포이",
-        "mug": "karina_angry",
-        "text": "꺄악?! 잠깐만, 내 귀마개가 나뭇가지에 걸려서… 으아아악, 귀 찢어질 것 같아!!"
-      },
-      {
-        "cmd": "wait_for_dialog_touch"
-      },
-      {
-        "cmd": "run_if",
-        "condition": "_sta >= 75",
-        "trigger_id_true": "class_acc_mandrake_ok",
-        "trigger_id_false": "class_acc_mandrake_fail"
-      }
+      {"cmd": "hide_control"},
+      {"cmd": "set_background", "background": "classroom"},
+      {"cmd": "set_system_var", "var": "_mood", "val": "'angry'"},
+      {"cmd": "show_stand"},
+      {"cmd": "show_hub"},
+      {"cmd": "set_slide", "slide": "ev_acc_mandrake_scream", "comment": "온실 분갈이 도중 분홍색 털 귀마개가 나뭇가지에 걸려 벗겨진 순간, 입을 크게 벌리고 비명을 지르는 맨드레이크와 귀를 틀어막는 카리나."},
+      {"cmd": "open_modal_slide"},
+      {"cmd": "show_dialog"},
+      {"cmd": "set_dialog", "name": "카리나 말포이", "mug": "karina_angry", "text": "꺄악?! 잠깐만, 내 귀마개가 나뭇가지에 걸려서… 으아아악, 귀 찢어질 것 같아!!"},
+      {"cmd": "wait_for_dialog_touch"},
+      {"cmd": "run_if", "condition": "_sta >= 75", "trigger_id_true": "class_acc_mandrake_ok", "trigger_id_false": "class_acc_mandrake_fail"}
     ]
   },
   {
     "id": "class_acc_mandrake_ok",
     "action": [
-      {
-        "cmd": "set_system_var",
-        "var": "_mood",
-        "val": "'smile'"
-      },
-      {
-        "cmd": "show_dialog"
-      },
-      {
-        "cmd": "set_dialog",
-        "name": "카리나 말포이",
-        "mug": "karina_smile",
-        "text": "후우, 후우… 평소 체력 단련해 둔 덕분에 기절 안 하고 한 손으로 화분 속으로 쑤셔 넣었어! 스프라우트 교수님도 내 정신력에 놀라시던데?"
-      },
-      {
-        "cmd": "wait_for_dialog_touch"
-      },
-      {
-        "cmd": "set_system_var",
-        "var": "_sta",
-        "val": "_sta + 10"
-      },
-      {
-        "cmd": "set_var",
-        "var": "eval_life",
-        "val": "eval_life + 5"
-      },
-      {
-        "cmd": "close_modal_slide"
-      },
-      {
-        "cmd": "hide_dialog"
-      },
-      {
-        "cmd": "run",
-        "trigger_id": "set_idle"
-      }
+      {"cmd": "set_system_var", "var": "_mood", "val": "'smile'"},
+      {"cmd": "show_dialog"},
+      {"cmd": "set_dialog", "name": "카리나 말포이", "mug": "karina_smile", "text": "후우, 후우… 평소 체력 단련해 둔 덕분에 기절 안 하고 한 손으로 화분 속으로 쑤셔 넣었어! 스프라우트 교수님도 내 정신력에 놀라시던데?"},
+      {"cmd": "wait_for_dialog_touch"},
+      {"cmd": "set_system_var", "var": "_sta", "val": "_sta + 10"},
+      {"cmd": "set_var", "var": "eval_life", "val": "eval_life + 5"},
+      {"cmd": "close_modal_slide"},
+      {"cmd": "hide_dialog"},
+      {"cmd": "run", "trigger_id": "set_idle"}
     ]
   },
   {
     "id": "class_acc_mandrake_fail",
     "action": [
-      {
-        "cmd": "show_dialog"
-      },
-      {
-        "cmd": "set_dialog",
-        "name": "도비",
-        "mug": "dobby_01",
-        "text": "아이고!! 아가씨가 맨드레이크 비명을 정통으로 듣고 그 자리에서 푹 쓰러지셨어요! 병동에 실려 가시느라 진이 다 빠졌어요!"
-      },
-      {
-        "cmd": "wait_for_dialog_touch"
-      },
-      {
-        "cmd": "set_system_var",
-        "var": "_sta",
-        "val": "_sta - 15"
-      },
-      {
-        "cmd": "set_system_var",
-        "var": "_fatigue",
-        "val": "_fatigue + 15"
-      },
-      {
-        "cmd": "set_system_var",
-        "var": "_stress",
-        "val": "_stress + 10"
-      },
-      {
-        "cmd": "close_modal_slide"
-      },
-      {
-        "cmd": "hide_dialog"
-      },
-      {
-        "cmd": "run",
-        "trigger_id": "set_idle"
-      }
+      {"cmd": "show_dialog"},
+      {"cmd": "set_dialog", "name": "도비", "mug": "dobby_01", "text": "아이고!! 아가씨가 맨드레이크 비명을 정통으로 듣고 그 자리에서 푹 쓰러지셨어요! 병동에 실려 가시느라 진이 다 빠졌어요!"},
+      {"cmd": "wait_for_dialog_touch"},
+      {"cmd": "set_system_var", "var": "_sta", "val": "_sta - 15"},
+      {"cmd": "set_system_var", "var": "_fatigue", "val": "_fatigue + 15"},
+      {"cmd": "set_system_var", "var": "_stress", "val": "_stress + 10"},
+      {"cmd": "close_modal_slide"},
+      {"cmd": "hide_dialog"},
+      {"cmd": "run", "trigger_id": "set_idle"}
     ]
   },
   {
     "id": "class_acc_golden_goblet",
     "action": [
-      {
-        "cmd": "hide_control"
-      },
-      {
-        "cmd": "set_background",
-        "background": "classroom"
-      },
-      {
-        "cmd": "set_system_var",
-        "var": "_mood",
-        "val": "'neutral'"
-      },
-      {
-        "cmd": "show_stand"
-      },
-      {
-        "cmd": "show_hub"
-      },
-      {
-        "cmd": "set_slide",
-        "slide": "ev_acc_golden_goblet",
-        "comment": "변신술 교실 책상 위에 섬세한 덩굴 세공이 빛나는 황금 성배 실습물이 놓여 있고, 맥고나걸 교수가 감탄하며 카리나에게 영구 보존 촉매제를 권하는 모습."
-      },
-      {
-        "cmd": "open_modal_slide"
-      },
-      {
-        "cmd": "show_dialog"
-      },
-      {
-        "cmd": "set_dialog",
-        "name": "맥고나걸 교수",
-        "mug": "mcgonagall_01",
-        "text": "말포이 양, 오늘 실습 결과물의 형태미가 아주 뛰어나구나. 혹시 영구 고정 촉매제를 사용해 완벽한 마법 예술품으로 완성해 볼 생각이 있니?"
-      },
-      {
-        "cmd": "wait_for_dialog_touch"
-      },
-      {
-        "cmd": "add_dialog_button",
-        "text": "고급 연금 촉매 비용(100G) 지불해 완성",
-        "trigger_id": "class_acc_golden_goblet_buy"
-      },
-      {
-        "cmd": "add_dialog_button",
-        "text": "추가 비용 없이 일반 과제로 마무리",
-        "trigger_id": "class_acc_golden_goblet_pass"
-      }
+      {"cmd": "hide_control"},
+      {"cmd": "set_background", "background": "classroom"},
+      {"cmd": "set_system_var", "var": "_mood", "val": "'neutral'"},
+      {"cmd": "show_stand"},
+      {"cmd": "show_hub"},
+      {"cmd": "set_slide", "slide": "ev_acc_golden_goblet", "comment": "변신술 교실 책상 위에 섬세한 덩굴 세공이 빛나는 황금 성배 실습물이 놓여 있고, 맥고나걸 교수가 감탄하며 카리나에게 영구 보존 촉매제를 권하는 모습."},
+      {"cmd": "open_modal_slide"},
+      {"cmd": "show_dialog"},
+      {"cmd": "set_dialog", "name": "맥고나걸 교수", "mug": "mcgonagall_01", "text": "말포이 양, 오늘 실습 결과물의 형태미가 아주 뛰어나구나. 혹시 영구 고정 촉매제를 사용해 완벽한 마법 예술품으로 완성해 볼 생각이 있니?"},
+      {"cmd": "wait_for_dialog_touch"},
+      {"cmd": "add_dialog_button", "text": "고급 연금 촉매 비용(100G) 지불해 완성", "trigger_id": "class_acc_golden_goblet_buy"},
+      {"cmd": "add_dialog_button", "text": "추가 비용 없이 일반 과제로 마무리", "trigger_id": "class_acc_golden_goblet_pass"}
     ]
   },
   {
     "id": "class_acc_golden_goblet_buy",
     "action": [
-      {
-        "cmd": "set_system_var",
-        "var": "_coin",
-        "val": "_coin - 100"
-      },
-      {
-        "cmd": "set_system_var",
-        "var": "_mood",
-        "val": "'smile'"
-      },
-      {
-        "cmd": "show_dialog"
-      },
-      {
-        "cmd": "set_dialog",
-        "name": "카리나 말포이",
-        "mug": "karina_smile",
-        "text": "어머, 영롱하게 굳어진 세공 무늬 좀 봐! 교내 예술 전시회나 우리 호실 장식장에 두면 모두가 내 감각을 우러러보겠지? 포터, 흠집 안 나게 비단 보자기에 싸서 옮겨!"
-      },
-      {
-        "cmd": "wait_for_dialog_touch"
-      },
-      {
-        "cmd": "set_system_var",
-        "var": "_chm",
-        "val": "_chm + 10"
-      },
-      {
-        "cmd": "set_system_var",
-        "var": "_cha",
-        "val": "_cha + 5"
-      },
-      {
-        "cmd": "add_item",
-        "item": "transfig_golden_goblet",
-        "tab": "relic"
-      },
-      {
-        "cmd": "run",
-        "trigger_id": "class_acc_golden_goblet_end"
-      }
+      {"cmd": "set_system_var", "var": "_coin", "val": "_coin - 100"},
+      {"cmd": "set_system_var", "var": "_mood", "val": "'smile'"},
+      {"cmd": "show_dialog"},
+      {"cmd": "set_dialog", "name": "카리나 말포이", "mug": "karina_smile", "text": "어머, 영롱하게 굳어진 세공 무늬 좀 봐! 교내 예술 전시회나 우리 호실 장식장에 두면 모두가 내 감각을 우러러보겠지? 포터, 흠집 안 나게 비단 보자기에 싸서 옮겨!"},
+      {"cmd": "wait_for_dialog_touch"},
+      {"cmd": "set_system_var", "var": "_chm", "val": "_chm + 10"},
+      {"cmd": "set_system_var", "var": "_cha", "val": "_cha + 5"},
+      {"cmd": "add_item", "item": "transfig_golden_goblet", "tab": "relic"},
+      {"cmd": "run", "trigger_id": "class_acc_golden_goblet_end"}
     ]
   },
   {
     "id": "class_acc_golden_goblet_pass",
     "action": [
-      {
-        "cmd": "show_dialog"
-      },
-      {
-        "cmd": "set_dialog",
-        "name": "카리나 말포이",
-        "mug": "karina_default",
-        "text": "뭐, 굳이 돈 들여 영구 보존할 필요까진 없지. 기본 학점만 깔끔하게 챙기자고."
-      },
-      {
-        "cmd": "wait_for_dialog_touch"
-      },
-      {
-        "cmd": "run",
-        "trigger_id": "class_acc_golden_goblet_end"
-      }
+      {"cmd": "show_dialog"},
+      {"cmd": "set_dialog", "name": "카리나 말포이", "mug": "karina_default", "text": "뭐, 굳이 돈 들여 영구 보존할 필요까진 없지. 기본 학점만 깔끔하게 챙기자고."},
+      {"cmd": "wait_for_dialog_touch"},
+      {"cmd": "set_system_var", "var": "_int", "val": "_int + 3"},
+      {"cmd": "run", "trigger_id": "class_acc_golden_goblet_end"}
     ]
   },
   {
     "id": "class_acc_golden_goblet_end",
     "action": [
-      {
-        "cmd": "close_modal_slide"
-      },
-      {
-        "cmd": "hide_dialog"
-      },
-      {
-        "cmd": "run",
-        "trigger_id": "set_idle"
-      }
+      {"cmd": "close_modal_slide"},
+      {"cmd": "hide_dialog"},
+      {"cmd": "run", "trigger_id": "set_idle"}
     ]
   },
   {
     "id": "class_acc_wild_broom",
     "action": [
-      {
-        "cmd": "hide_control"
-      },
-      {
-        "cmd": "set_background",
-        "background": "school_front"
-      },
-      {
-        "cmd": "set_system_var",
-        "var": "_cloth",
-        "val": "'uniform'"
-      },
-      {
-        "cmd": "set_system_var",
-        "var": "_mood",
-        "val": "'angry'"
-      },
-      {
-        "cmd": "show_stand"
-      },
-      {
-        "cmd": "show_hub"
-      },
-      {
-        "cmd": "set_slide",
-        "slide": "ev_acc_wild_broom",
-        "comment": "호그와트 잔디 구장 상공에서 야생마처럼 요동치는 빗자루 자루를 두 손으로 꽉 붙잡고 치맛자락이 날리는 채 버티는 카리나와 지상에서 수신호를 보내는 해리."
-      },
-      {
-        "cmd": "open_modal_slide"
-      },
-      {
-        "cmd": "show_dialog"
-      },
-      {
-        "cmd": "set_dialog",
-        "name": "카리나 말포이",
-        "mug": "karina_angry",
-        "text": "이, 이 건방진 빗자루가 감히 누구를 태우고 날뛰는 거야?! 떨어지면 치마 구겨진단 말이야!!"
-      },
-      {
-        "cmd": "wait_for_dialog_touch"
-      },
-      {
-        "cmd": "add_dialog_button",
-        "text": "끝까지 버텨 몸으로 길들이라고 신호 (체력)",
-        "trigger_id": "class_acc_wild_broom_stamina"
-      },
-      {
-        "cmd": "add_dialog_button",
-        "text": "정교한 제동 마법으로 제어 지시 (마력)",
-        "trigger_id": "class_acc_wild_broom_magic"
-      }
+      {"cmd": "hide_control"},
+      {"cmd": "set_background", "background": "school_front"},
+      {"cmd": "set_system_var", "var": "_cloth", "val": "'uniform'"},
+      {"cmd": "set_system_var", "var": "_mood", "val": "'angry'"},
+      {"cmd": "show_stand"},
+      {"cmd": "show_hub"},
+      {"cmd": "set_slide", "slide": "ev_acc_wild_broom", "comment": "호그와트 잔디 구장 상공에서 야생마처럼 요동치는 빗자루 자루를 두 손으로 꽉 붙잡고 치맛자락이 날리는 채 버티는 카리나와 지상에서 수신호를 보내는 해리."},
+      {"cmd": "open_modal_slide"},
+      {"cmd": "show_dialog"},
+      {"cmd": "set_dialog", "name": "카리나 말포이", "mug": "karina_angry", "text": "이, 이 건방진 빗자루가 감히 누구를 태우고 날뛰는 거야?! 떨어지면 치마 구겨진단 말이야!!"},
+      {"cmd": "wait_for_dialog_touch"},
+      {"cmd": "add_dialog_button", "text": "끝까지 버텨 몸으로 길들이라고 신호 (체력)", "trigger_id": "class_acc_wild_broom_stamina"},
+      {"cmd": "add_dialog_button", "text": "정교한 제동 주문으로 길들이라고 지시 (마력)", "trigger_id": "class_acc_wild_broom_magic"}
     ]
   },
   {
     "id": "class_acc_wild_broom_stamina",
     "action": [
-      {
-        "cmd": "run_if",
-        "condition": "_sta >= 70",
-        "trigger_id_true": "class_acc_wild_broom_stamina_ok",
-        "trigger_id_false": "class_acc_wild_broom_fail"
-      }
+      {"cmd": "run_if", "condition": "_sta >= 70", "trigger_id_true": "class_acc_wild_broom_stamina_ok", "trigger_id_false": "class_acc_wild_broom_fail"}
     ]
   },
   {
     "id": "class_acc_wild_broom_stamina_ok",
     "action": [
-      {
-        "cmd": "set_system_var",
-        "var": "_mood",
-        "val": "'smile'"
-      },
-      {
-        "cmd": "show_dialog"
-      },
-      {
-        "cmd": "set_dialog",
-        "name": "카리나 말포이",
-        "mug": "karina_smile",
-        "text": "하아… 봤지?! 결국 내 말 한마디에 얌전한 강아지처럼 말을 듣잖아! 균형 감각이 한 단계 더 트인 기분이야!"
-      },
-      {
-        "cmd": "wait_for_dialog_touch"
-      },
-      {
-        "cmd": "set_system_var",
-        "var": "_sta",
-        "val": "_sta + 10"
-      },
-      {
-        "cmd": "set_var",
-        "var": "next_quid_snitch_bonus",
-        "val": 10
-      },
-      {
-        "cmd": "run",
-        "trigger_id": "class_acc_wild_broom_end"
-      }
+      {"cmd": "set_system_var", "var": "_mood", "val": "'smile'"},
+      {"cmd": "show_dialog"},
+      {"cmd": "set_dialog", "name": "카리나 말포이", "mug": "karina_smile", "text": "하아… 봤지?! 결국 내 말 한마디에 얌전한 강아지처럼 말을 듣잖아! 균형 감각이 한 단계 더 트인 기분이야!"},
+      {"cmd": "wait_for_dialog_touch"},
+      {"cmd": "set_system_var", "var": "_sta", "val": "_sta + 10"},
+      {"cmd": "set_var", "var": "next_quid_snitch_bonus", "val": 10},
+      {"cmd": "run", "trigger_id": "class_acc_wild_broom_end"}
     ]
   },
   {
     "id": "class_acc_wild_broom_magic",
     "action": [
-      {
-        "cmd": "run_if",
-        "condition": "_mag >= 70",
-        "trigger_id_true": "class_acc_wild_broom_magic_ok",
-        "trigger_id_false": "class_acc_wild_broom_fail"
-      }
+      {"cmd": "run_if", "condition": "_mag >= 70", "trigger_id_true": "class_acc_wild_broom_magic_ok", "trigger_id_false": "class_acc_wild_broom_fail"}
     ]
   },
   {
     "id": "class_acc_wild_broom_magic_ok",
     "action": [
-      {
-        "cmd": "set_system_var",
-        "var": "_mood",
-        "val": "'smile'"
-      },
-      {
-        "cmd": "show_dialog"
-      },
-      {
-        "cmd": "set_dialog",
-        "name": "카리나 말포이",
-        "mug": "karina_smile",
-        "text": "휴, 주문 하나로 꼬리 진동을 딱 잡아냈어! 힘으로만 타는 게 능사가 아니라니까!"
-      },
-      {
-        "cmd": "wait_for_dialog_touch"
-      },
-      {
-        "cmd": "set_system_var",
-        "var": "_mag",
-        "val": "_mag + 8"
-      },
-      {
-        "cmd": "set_var",
-        "var": "next_quid_snitch_bonus",
-        "val": 10
-      },
-      {
-        "cmd": "run",
-        "trigger_id": "class_acc_wild_broom_end"
-      }
+      {"cmd": "set_system_var", "var": "_mood", "val": "'smile'"},
+      {"cmd": "show_dialog"},
+      {"cmd": "set_dialog", "name": "카리나 말포이", "mug": "karina_smile", "text": "휴, 주문 하나로 꼬리 진동을 딱 잡아냈어! 힘으로만 타는 게 능사가 아니라니까!"},
+      {"cmd": "wait_for_dialog_touch"},
+      {"cmd": "set_system_var", "var": "_mag", "val": "_mag + 8"},
+      {"cmd": "set_var", "var": "next_quid_snitch_bonus", "val": 10},
+      {"cmd": "run", "trigger_id": "class_acc_wild_broom_end"}
     ]
   },
   {
     "id": "class_acc_wild_broom_fail",
     "action": [
-      {
-        "cmd": "show_dialog"
-      },
-      {
-        "cmd": "set_dialog",
-        "name": "카리나 말포이",
-        "mug": "karina_angry",
-        "text": "아야야… 잔디밭에 구르다니 평생의 수치야! 오늘 목격자들 기억 다 지워버리고 싶어!"
-      },
-      {
-        "cmd": "wait_for_dialog_touch"
-      },
-      {
-        "cmd": "set_system_var",
-        "var": "_fatigue",
-        "val": "_fatigue + 10"
-      },
-      {
-        "cmd": "set_system_var",
-        "var": "_stress",
-        "val": "_stress + 10"
-      },
-      {
-        "cmd": "run",
-        "trigger_id": "class_acc_wild_broom_end"
-      }
+      {"cmd": "show_dialog"},
+      {"cmd": "set_dialog", "name": "카리나 말포이", "mug": "karina_angry", "text": "아야야… 잔디밭에 구르다니 평생의 수치야! 오늘 목격자들 기억 다 지워버리고 싶어!"},
+      {"cmd": "wait_for_dialog_touch"},
+      {"cmd": "set_system_var", "var": "_fatigue", "val": "_fatigue + 10"},
+      {"cmd": "set_system_var", "var": "_stress", "val": "_stress + 10"},
+      {"cmd": "run", "trigger_id": "class_acc_wild_broom_end"}
     ]
   },
   {
     "id": "class_acc_wild_broom_end",
     "action": [
-      {
-        "cmd": "close_modal_slide"
-      },
-      {
-        "cmd": "hide_dialog"
-      },
-      {
-        "cmd": "run",
-        "trigger_id": "set_idle"
-      }
+      {"cmd": "close_modal_slide"},
+      {"cmd": "hide_dialog"},
+      {"cmd": "run", "trigger_id": "set_idle"}
     ]
   },
   {
     "id": "class_acc_niffler",
     "action": [
-      {
-        "cmd": "hide_control"
-      },
-      {
-        "cmd": "set_background",
-        "background": "school_front"
-      },
-      {
-        "cmd": "set_system_var",
-        "var": "_mood",
-        "val": "'angry'"
-      },
-      {
-        "cmd": "show_stand"
-      },
-      {
-        "cmd": "show_hub"
-      },
-      {
-        "cmd": "set_slide",
-        "slide": "ev_acc_niffler_chase",
-        "comment": "반짝이는 에메랄드 브로치를 배 주머니에 쑤셔 넣고 도망가는 검은 털뭉치 니플러와 이를 쫓아 잔디밭을 달리는 카리나와 해리."
-      },
-      {
-        "cmd": "open_modal_slide"
-      },
-      {
-        "cmd": "show_dialog"
-      },
-      {
-        "cmd": "set_dialog",
-        "name": "카리나 말포이",
-        "mug": "karina_angry",
-        "text": "거기 서!! 이 조그만 털뭉치 도둑놈아! 그 브로치가 얼마짜린 줄 알고 뱃속에 집어넣는 거야?! 포터, 저쪽 길목 막아!!"
-      },
-      {
-        "cmd": "wait_for_dialog_touch"
-      },
-      {
-        "cmd": "add_dialog_button",
-        "text": "재빠르게 포위해 거꾸로 흔든다 (체력)",
-        "trigger_id": "class_acc_niffler_chase"
-      },
-      {
-        "cmd": "add_dialog_button",
-        "text": "금화(50G)를 굴려 은신처로 유인 (지력)",
-        "trigger_id": "class_acc_niffler_lure"
-      }
+      {"cmd": "hide_control"},
+      {"cmd": "set_background", "background": "school_front"},
+      {"cmd": "set_system_var", "var": "_mood", "val": "'angry'"},
+      {"cmd": "show_stand"},
+      {"cmd": "show_hub"},
+      {"cmd": "set_slide", "slide": "ev_acc_niffler_chase", "comment": "반짝이는 에메랄드 브로치를 배 주머니에 쑤셔 넣고 도망가는 검은 털뭉치 니플러와 이를 쫓아 잔디밭을 달리는 카리나와 해리."},
+      {"cmd": "open_modal_slide"},
+      {"cmd": "show_dialog"},
+      {"cmd": "set_dialog", "name": "카리나 말포이", "mug": "karina_angry", "text": "거기 서!! 이 조그만 털뭉치 도둑놈아! 그 브로치가 얼마짜린 줄 알고 뱃속에 집어넣는 거야?! 포터, 저쪽 길목 막아!!"},
+      {"cmd": "wait_for_dialog_touch"},
+      {"cmd": "add_dialog_button", "text": "재빠르게 포위해 거꾸로 흔든다 (체력)", "trigger_id": "class_acc_niffler_chase"},
+      {"cmd": "add_dialog_button", "text": "금화(50G)를 굴려 은신처로 유인 (지력)", "trigger_id": "class_acc_niffler_lure"}
     ]
   },
   {
     "id": "class_acc_niffler_chase",
     "action": [
-      {
-        "cmd": "run_if",
-        "condition": "_sta >= 65",
-        "trigger_id_true": "class_acc_niffler_ok",
-        "trigger_id_false": "class_acc_niffler_fail"
-      }
+      {"cmd": "run_if", "condition": "_sta >= 65", "trigger_id_true": "class_acc_niffler_ok", "trigger_id_false": "class_acc_niffler_fail"}
     ]
   },
   {
     "id": "class_acc_niffler_lure",
     "action": [
-      {
-        "cmd": "set_system_var",
-        "var": "_coin",
-        "val": "_coin - 50"
-      },
-      {
-        "cmd": "run_if",
-        "condition": "_int >= 65",
-        "trigger_id_true": "class_acc_niffler_ok",
-        "trigger_id_false": "class_acc_niffler_fail"
-      }
+      {"cmd": "set_system_var", "var": "_coin", "val": "_coin - 50"},
+      {"cmd": "run_if", "condition": "_int >= 65", "trigger_id_true": "class_acc_niffler_ok", "trigger_id_false": "class_acc_niffler_fail"}
     ]
   },
   {
     "id": "class_acc_niffler_ok",
     "action": [
-      {
-        "cmd": "set_system_var",
-        "var": "_mood",
-        "val": "'smile'"
-      },
-      {
-        "cmd": "set_slide",
-        "slide": "ev_acc_niffler_loot",
-        "comment": "도비가 거꾸로 들어 탈탈 터는 니플러의 배 주머니에서 금화와 보석 브로치들이 우수수 쏟아져 내리는 코믹하고 유쾌한 장면."
-      },
-      {
-        "cmd": "show_dialog"
-      },
-      {
-        "cmd": "set_dialog",
-        "name": "도비",
-        "mug": "dobby_01",
-        "text": "잡았어요!! 니플러를 거꾸로 들어 털었더니 아가씨 브로치뿐 아니라, 녀석이 숲에 숨겨 둔 눈먼 금화랑 진기한 유물 조각까지 우르르 쏟아졌어요!!"
-      },
-      {
-        "cmd": "wait_for_dialog_touch"
-      },
-      {
-        "cmd": "set_system_var",
-        "var": "_coin",
-        "val": "_coin + 200"
-      },
-      {
-        "cmd": "set_var",
-        "var": "random_common_relic_gain",
-        "val": 1
-      },
-      {
-        "cmd": "run",
-        "trigger_id": "class_acc_niffler_end"
-      }
+      {"cmd": "set_system_var", "var": "_mood", "val": "'smile'"},
+      {"cmd": "set_slide", "slide": "ev_acc_niffler_loot", "comment": "도비가 거꾸로 들어 탈탈 터는 니플러의 배 주머니에서 금화와 보석 브로치들이 우수수 쏟아져 내리는 코믹하고 유쾌한 장면."},
+      {"cmd": "show_dialog"},
+      {"cmd": "set_dialog", "name": "도비", "mug": "dobby_01", "text": "잡았어요!! 니플러를 거꾸로 들어 털었더니 아가씨 브로치뿐 아니라, 녀석이 숲에 숨겨 둔 눈먼 금화랑 진기한 유물 조각까지 우르르 쏟아졌어요!!"},
+      {"cmd": "wait_for_dialog_touch"},
+      {"cmd": "set_system_var", "var": "_coin", "val": "_coin + 200"},
+      {"cmd": "set_var", "var": "random_common_relic_gain", "val": 1},
+      {"cmd": "run", "trigger_id": "class_acc_niffler_end"}
     ]
   },
   {
     "id": "class_acc_niffler_fail",
     "action": [
-      {
-        "cmd": "show_dialog"
-      },
-      {
-        "cmd": "set_dialog",
-        "name": "카리나 말포이",
-        "mug": "karina_angry",
-        "text": "으아악! 땅굴 속으로 쏙 들어가 버렸잖아! 내 용돈 주머니까지 털렸어, 분해 죽겠네!!"
-      },
-      {
-        "cmd": "wait_for_dialog_touch"
-      },
-      {
-        "cmd": "set_system_var",
-        "var": "_coin",
-        "val": "_coin - 100"
-      },
-      {
-        "cmd": "set_system_var",
-        "var": "_stress",
-        "val": "_stress + 10"
-      },
-      {
-        "cmd": "run",
-        "trigger_id": "class_acc_niffler_end"
-      }
+      {"cmd": "show_dialog"},
+      {"cmd": "set_dialog", "name": "카리나 말포이", "mug": "karina_angry", "text": "으아악! 땅굴 속으로 쏙 들어가 버렸잖아! 내 용돈 주머니까지 털렸어, 분해 죽겠네!!"},
+      {"cmd": "wait_for_dialog_touch"},
+      {"cmd": "set_system_var", "var": "_coin", "val": "_coin - 100"},
+      {"cmd": "set_system_var", "var": "_stress", "val": "_stress + 10"},
+      {"cmd": "run", "trigger_id": "class_acc_niffler_end"}
     ]
   },
   {
     "id": "class_acc_niffler_end",
     "action": [
-      {
-        "cmd": "close_modal_slide"
-      },
-      {
-        "cmd": "hide_dialog"
-      },
-      {
-        "cmd": "run",
-        "trigger_id": "set_idle"
-      }
+      {"cmd": "close_modal_slide"},
+      {"cmd": "hide_dialog"},
+      {"cmd": "run", "trigger_id": "set_idle"}
     ]
   },
   {
     "id": "class_acc_meteor_shower",
     "action": [
-      {
-        "cmd": "run_if",
-        "condition": "_affection < 50",
-        "trigger_id_true": "class_acc_meteor_skip",
-        "trigger_id_false": "class_acc_meteor_main"
-      }
+      {"cmd": "run_if", "condition": "_affection < 50", "trigger_id_true": "class_acc_meteor_skip", "trigger_id_false": "class_acc_meteor_main"}
     ]
   },
   {
     "id": "class_acc_meteor_skip",
     "action": [
-      {
-        "cmd": "hide_dialog"
-      }
+      {"cmd": "hide_dialog"}
     ]
   },
   {
     "id": "class_acc_meteor_main",
     "action": [
-      {
-        "cmd": "hide_control"
-      },
-      {
-        "cmd": "set_background",
-        "background": "school_front"
-      },
-      {
-        "cmd": "set_system_var",
-        "var": "_mood",
-        "val": "'neutral'"
-      },
-      {
-        "cmd": "show_stand"
-      },
-      {
-        "cmd": "show_hub"
-      },
-      {
-        "cmd": "set_slide",
-        "slide": "ev_acc_meteor_cloak",
-        "comment": "검은 호수 수면 위로 은빛 유성우가 비처럼 쏟아지는 밤하늘 아래, 해리의 외투 한 벌을 둘이 함께 덮어쓴 채 카리나가 해리의 어깨에 살며시 머리를 기대고 별똥별을 올려다보는 서정적인 일러스트."
-      },
-      {
-        "cmd": "open_modal_slide"
-      },
-      {
-        "cmd": "show_dialog"
-      },
-      {
-        "cmd": "set_dialog",
-        "name": "카리나 말포이",
-        "mug": "karina_default",
-        "text": "…어머, 저기 봐 포터. 별들이 호수 위로 떨어지고 있어."
-      },
-      {
-        "cmd": "wait_for_dialog_touch"
-      },
-      {
-        "cmd": "set_system_var",
-        "var": "_mood",
-        "val": "'smile'"
-      },
-      {
-        "cmd": "set_dialog",
-        "name": "카리나 말포이",
-        "mug": "karina_smile",
-        "text": "(해리가 겉옷을 벗어 어깨에 걸쳐주자, 옷자락 한쪽을 잡아당겨 나란히 들어오게 한 뒤 살며시 어깨에 머리를 기댄다.) 혼자 추운 척 서 있지 말고 이리 와서 같이 덮어. 전속 서기가 감기 걸리면 내일 내 일정은 누가 챙기라고…"
-      },
-      {
-        "cmd": "wait_for_dialog_touch"
-      },
-      {
-        "cmd": "set_dialog",
-        "name": "카리나 말포이",
-        "mug": "karina_smile",
-        "text": "…있잖아, 별똥별 보면서 무슨 소원 빌었는지 물어보지 마. 말포이는 원래 욕심이 많아서, 지금 이 시간도 내일도 전부 다 내 걸로 해달라고 빌었으니까."
-      },
-      {
-        "cmd": "wait_for_dialog_touch"
-      },
-      {
-        "cmd": "set_system_var",
-        "var": "_stress",
-        "val": "_stress - 20"
-      },
-      {
-        "cmd": "set_system_var",
-        "var": "_fatigue",
-        "val": "_fatigue - 10"
-      },
-      {
-        "cmd": "set_system_var",
-        "var": "_chm",
-        "val": "_chm + 10"
-      },
-      {
-        "cmd": "set_system_var",
-        "var": "_affection",
-        "val": "_affection + 8"
-      },
-      {
-        "cmd": "close_modal_slide"
-      },
-      {
-        "cmd": "hide_dialog"
-      },
-      {
-        "cmd": "run",
-        "trigger_id": "set_idle"
-      }
+      {"cmd": "hide_control"},
+      {"cmd": "set_background", "background": "school_front"},
+      {"cmd": "set_system_var", "var": "_mood", "val": "'neutral'"},
+      {"cmd": "show_stand"},
+      {"cmd": "show_hub"},
+      {"cmd": "set_slide", "slide": "ev_acc_meteor_cloak", "comment": "검은 호수 수면 위로 은빛 유성우가 비처럼 쏟아지는 밤하늘 아래, 해리의 외투 한 벌을 둘이 함께 덮어쓴 채 카리나가 해리의 어깨에 살며시 머리를 기대고 별똥별을 올려다보는 서정적인 일러스트."},
+      {"cmd": "open_modal_slide"},
+      {"cmd": "show_dialog"},
+      {"cmd": "set_dialog", "name": "카리나 말포이", "mug": "karina_default", "text": "…어머, 저기 봐 포터. 별들이 호수 위로 떨어지고 있어."},
+      {"cmd": "wait_for_dialog_touch"},
+      {"cmd": "set_system_var", "var": "_mood", "val": "'smile'"},
+      {"cmd": "set_dialog", "name": "카리나 말포이", "mug": "karina_smile", "text": "(해리가 겉옷을 벗어 어깨에 걸쳐주자, 옷자락 한쪽을 잡아당겨 나란히 들어오게 한 뒤 살며시 어깨에 머리를 기댄다.) 혼자 추운 척 서 있지 말고 이리 와서 같이 덮어. 전속 서기가 감기 걸리면 내일 내 일정은 누가 챙기라고…"},
+      {"cmd": "wait_for_dialog_touch"},
+      {"cmd": "set_dialog", "name": "카리나 말포이", "mug": "karina_smile", "text": "…있잖아, 별똥별 보면서 무슨 소원 빌었는지 물어보지 마. 말포이는 원래 욕심이 많아서, 지금 이 시간도 내일도 전부 다 내 걸로 해달라고 빌었으니까."},
+      {"cmd": "wait_for_dialog_touch"},
+      {"cmd": "set_system_var", "var": "_stress", "val": "_stress - 20"},
+      {"cmd": "set_system_var", "var": "_fatigue", "val": "_fatigue - 10"},
+      {"cmd": "set_system_var", "var": "_chm", "val": "_chm + 10"},
+      {"cmd": "set_system_var", "var": "_affection", "val": "_affection + 8"},
+      {"cmd": "close_modal_slide"},
+      {"cmd": "hide_dialog"},
+      {"cmd": "run", "trigger_id": "set_idle"}
     ]
   },
   {
     "id": "class_acc_truancy",
     "action": [
-      {
-        "cmd": "run_if",
-        "condition": "_madness < 30",
-        "trigger_id_true": "class_acc_truancy_skip",
-        "trigger_id_false": "class_acc_truancy_main"
-      }
+      {"cmd": "run_if", "condition": "_madness < 30", "trigger_id_true": "class_acc_truancy_skip", "trigger_id_false": "class_acc_truancy_main"}
     ]
   },
   {
     "id": "class_acc_truancy_skip",
     "action": [
-      {
-        "cmd": "hide_dialog"
-      }
+      {"cmd": "hide_dialog"}
     ]
   },
   {
     "id": "class_acc_truancy_main",
     "action": [
-      {
-        "cmd": "hide_control"
-      },
-      {
-        "cmd": "set_background",
-        "background": "school_front"
-      },
-      {
-        "cmd": "set_system_var",
-        "var": "_mood",
-        "val": "'angry'"
-      },
-      {
-        "cmd": "show_stand"
-      },
-      {
-        "cmd": "show_hub"
-      },
-      {
-        "cmd": "set_slide",
-        "slide": "ev_acc_truancy_tree",
-        "comment": "수업 시간 중 텅 빈 호숫가 느티나무 그늘 벤치에 넥타이를 느슨하게 풀고 삐딱하게 앉아 반항적인 눈빛을 보내는 카리나 말포이와 찾아온 해리."
-      },
-      {
-        "cmd": "open_modal_slide"
-      },
-      {
-        "cmd": "show_dialog"
-      },
-      {
-        "cmd": "set_dialog",
-        "name": "도비",
-        "mug": "dobby_01",
-        "text": "서, 서기님 큰일이에요! 요즘 아가씨 마음에 반항심이랑 광기가 쌓였는지 수업을 도중에 빼먹고 나와 버리셨어요!"
-      },
-      {
-        "cmd": "wait_for_dialog_touch"
-      },
-      {
-        "cmd": "set_dialog",
-        "name": "카리나 말포이",
-        "mug": "karina_angry",
-        "text": "흥! 맨날 똑같은 칠판 글씨에 숨 막히는 모범생 노릇, 지겨워서 못 해 먹겠어! 말포이든 뭐든 오늘 하루쯤 내 맘대로 삐뚤어지면 안 돼?!"
-      },
-      {
-        "cmd": "wait_for_dialog_touch"
-      },
-      {
-        "cmd": "add_dialog_button",
-        "text": "교과서를 집어 들며 엄격하게 훈계한다",
-        "trigger_id": "class_acc_truancy_scold"
-      },
-      {
-        "cmd": "add_dialog_button",
-        "text": "옆자리에 앉아 오늘 하루만 눈감아준다",
-        "trigger_id": "class_acc_truancy_forgive"
-      }
+      {"cmd": "hide_control"},
+      {"cmd": "set_background", "background": "school_front"},
+      {"cmd": "set_system_var", "var": "_mood", "val": "'angry'"},
+      {"cmd": "show_stand"},
+      {"cmd": "show_hub"},
+      {"cmd": "set_slide", "slide": "ev_acc_truancy_tree", "comment": "수업 시간 중 텅 빈 호숫가 느티나무 그늘 벤치에 넥타이를 느슨하게 풀고 삐딱하게 앉아 반항적인 눈빛을 보내는 카리나 말포이와 찾아온 해리."},
+      {"cmd": "open_modal_slide"},
+      {"cmd": "show_dialog"},
+      {"cmd": "set_dialog", "name": "도비", "mug": "dobby_01", "text": "서, 서기님 큰일이에요! 요즘 아가씨 마음에 반항심이랑 광기가 쌓였는지 수업을 도중에 빼먹고 나와 버리셨어요!"},
+      {"cmd": "wait_for_dialog_touch"},
+      {"cmd": "set_dialog", "name": "카리나 말포이", "mug": "karina_angry", "text": "흥! 맨날 똑같은 칠판 글씨에 숨 막히는 모범생 노릇, 지겨워서 못 해 먹겠어! 말포이든 뭐든 오늘 하루쯤 내 맘대로 삐뚤어지면 안 돼?!"},
+      {"cmd": "wait_for_dialog_touch"},
+      {"cmd": "add_dialog_button", "text": "교과서를 집어 들며 엄격하게 훈계한다", "trigger_id": "class_acc_truancy_scold"},
+      {"cmd": "add_dialog_button", "text": "옆자리에 앉아 오늘 하루만 눈감아준다", "trigger_id": "class_acc_truancy_forgive"}
     ]
   },
   {
     "id": "class_acc_truancy_scold",
     "action": [
-      {
-        "cmd": "show_dialog"
-      },
-      {
-        "cmd": "set_dialog",
-        "name": "카리나 말포이",
-        "mug": "karina_angry",
-        "text": "…칫! 전속 서기 주제에 아버지처럼 무서운 얼굴 하기는…! 알았어, 들어간다고! 들어가면 될 거 아니야! 흥!"
-      },
-      {
-        "cmd": "wait_for_dialog_touch"
-      },
-      {
-        "cmd": "set_system_var",
-        "var": "_madness",
-        "val": "_madness - 10"
-      },
-      {
-        "cmd": "set_system_var",
-        "var": "_mor",
-        "val": "_mor + 5"
-      },
-      {
-        "cmd": "set_system_var",
-        "var": "_stress",
-        "val": "_stress + 10"
-      },
-      {
-        "cmd": "set_system_var",
-        "var": "_affection",
-        "val": "_affection - 3"
-      },
-      {
-        "cmd": "run",
-        "trigger_id": "class_acc_truancy_end"
-      }
+      {"cmd": "show_dialog"},
+      {"cmd": "set_dialog", "name": "카리나 말포이", "mug": "karina_angry", "text": "…칫! 전속 서기 주제에 아버지처럼 무서운 얼굴 하기는…! 알았어, 들어간다고! 들어가면 될 거 아니야! 흥!"},
+      {"cmd": "wait_for_dialog_touch"},
+      {"cmd": "set_system_var", "var": "_madness", "val": "_madness - 10"},
+      {"cmd": "set_system_var", "var": "_mor", "val": "_mor + 5"},
+      {"cmd": "set_system_var", "var": "_stress", "val": "_stress + 10"},
+      {"cmd": "set_system_var", "var": "_affection", "val": "_affection - 3"},
+      {"cmd": "run", "trigger_id": "class_acc_truancy_end"}
     ]
   },
   {
     "id": "class_acc_truancy_forgive",
     "action": [
-      {
-        "cmd": "set_system_var",
-        "var": "_mood",
-        "val": "'smile'"
-      },
-      {
-        "cmd": "set_slide",
-        "slide": "ev_acc_truancy_candy",
-        "comment": "벤치 옆자리에 앉은 해리가 주머니에서 알사탕을 건네자 날 선 표정이 눈 녹듯 풀리며 해사하게 웃음 짓는 카리나 말포이."
-      },
-      {
-        "cmd": "show_dialog"
-      },
-      {
-        "cmd": "set_dialog",
-        "name": "카리나 말포이",
-        "mug": "karina_smile",
-        "text": "(해리가 혼내는 대신 주머니에서 사탕 하나를 꺼내 내밀자, 잔뜩 날을 세웠던 눈매가 사르르 풀리며 웃음을 터뜨린다.) …푸훗, 뭐야 너. 전속 서기가 주인 탈선을 이렇게 공범처럼 덮어줘도 되는 거야? …고마워, 포터. 딱 한 시간만 여기서 바람 쐬고 들어가자."
-      },
-      {
-        "cmd": "wait_for_dialog_touch"
-      },
-      {
-        "cmd": "set_system_var",
-        "var": "_stress",
-        "val": "_stress - 15"
-      },
-      {
-        "cmd": "set_system_var",
-        "var": "_madness",
-        "val": "_madness + 5"
-      },
-      {
-        "cmd": "set_system_var",
-        "var": "_affection",
-        "val": "_affection + 5"
-      },
-      {
-        "cmd": "run",
-        "trigger_id": "class_acc_truancy_end"
-      }
+      {"cmd": "set_system_var", "var": "_mood", "val": "'smile'"},
+      {"cmd": "set_slide", "slide": "ev_acc_truancy_candy", "comment": "벤치 옆자리에 앉은 해리가 주머니에서 알사탕을 건네자 날 선 표정이 눈 녹듯 풀리며 해사하게 웃음 짓는 카리나 말포이."},
+      {"cmd": "show_dialog"},
+      {"cmd": "set_dialog", "name": "카리나 말포이", "mug": "karina_smile", "text": "(해리가 혼내는 대신 주머니에서 사탕 하나를 꺼내 내밀자, 잔뜩 날을 세웠던 눈매가 사르르 풀리며 웃음을 터뜨린다.) …푸훗, 뭐야 너. 전속 서기가 주인 탈선을 이렇게 공범처럼 덮어줘도 되는 거야? …고마워, 포터. 딱 한 시간만 여기서 바람 쐬고 들어가자."},
+      {"cmd": "wait_for_dialog_touch"},
+      {"cmd": "set_system_var", "var": "_stress", "val": "_stress - 15"},
+      {"cmd": "set_system_var", "var": "_madness", "val": "_madness + 5"},
+      {"cmd": "set_system_var", "var": "_affection", "val": "_affection + 5"},
+      {"cmd": "run", "trigger_id": "class_acc_truancy_end"}
     ]
   },
   {
     "id": "class_acc_truancy_end",
     "action": [
-      {
-        "cmd": "close_modal_slide"
-      },
-      {
-        "cmd": "hide_dialog"
-      },
-      {
-        "cmd": "run",
-        "trigger_id": "set_idle"
-      }
+      {"cmd": "close_modal_slide"},
+      {"cmd": "hide_dialog"},
+      {"cmd": "run", "trigger_id": "set_idle"}
     ]
   }
 ]

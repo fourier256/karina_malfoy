@@ -2,885 +2,317 @@
   {
     "id": "vac_rest",
     "action": [
-      {
-        "cmd": "set_background",
-        "background": "dorm"
-      },
-      {
-        "cmd": "set_slide",
-        "slide": "vac_rest_slide"
-      },
-      {
-        "cmd": "open_modal_slide"
-      },
-      {
-        "cmd": "show_dialog"
-      },
-      {
-        "cmd": "all_fade_in",
-        "color": "black"
-      },
-      {
-        "cmd": "set_dialog",
-        "name": "도비",
-        "mug": "dobby_01",
-        "text": "기숙사에서 열흘을 보내게 되었어요! 푹 쉬어도 되고, 퀴디치 연습 경기로 몸을 풀어도 좋아요. 어떻게 할까요?"
-      },
-      {
-        "cmd": "wait_for_dialog_touch"
-      },
-      {
-        "cmd": "add_dialog_button",
-        "text": "퀴디치 연습 경기",
-        "trigger_id": "vac_rest_prac_pick"
-      },
-      {
-        "cmd": "add_dialog_button",
-        "text": "그냥 푹 쉬기",
-        "trigger_id": "vac_rest_days"
-      },
-      {
-        "cmd": "wait_for_dialog_choice"
-      }
+      {"cmd": "set_background", "background": "dorm"},
+      {"cmd": "set_slide", "slide": "vac_rest_slide"},
+      {"cmd": "open_modal_slide"},
+      {"cmd": "show_dialog"},
+      {"cmd": "all_fade_in", "color": "black"},
+      {"cmd": "set_dialog", "name": "도비", "mug": "dobby_01", "text": "기숙사에서 열흘을 보내게 되었어요! 푹 쉬어도 되고, 퀴디치 연습 경기로 몸을 풀어도 좋아요. 어떻게 할까요?"},
+      {"cmd": "wait_for_dialog_touch"},
+      {"cmd": "add_dialog_button", "text": "퀴디치 연습 경기", "trigger_id": "vac_rest_prac_pick"},
+      {"cmd": "add_dialog_button", "text": "그냥 푹 쉬기", "trigger_id": "vac_rest_days"},
+      {"cmd": "wait_for_dialog_choice"}
     ]
   },
   {
     "id": "vac_rest_day",
     "action": [
-      {
-        "cmd": "run_if",
-        "condition": "d_idx % 2 == 1",
-        "trigger_id_true": "vac_rest_day_odd",
-        "trigger_id_false": "vac_rest_day_even"
-      },
-      {
-        "cmd": "set_system_var",
-        "var": "_fatigue",
-        "val": "_fatigue - 18"
-      },
-      {
-        "cmd": "set_system_var",
-        "var": "_stress",
-        "val": "_stress - 12"
-      },
-      {
-        "cmd": "run",
-        "trigger_id": "sys_pass_one_day"
-      },
-      {
-        "cmd": "run",
-        "trigger_id": "sys_pass_one_day"
-      },
-      {
-        "cmd": "run",
-        "trigger_id": "sys_pass_one_day"
-      }
+      {"cmd": "run_if", "condition": "d_idx % 2 == 1", "trigger_id_true": "vac_rest_day_odd", "trigger_id_false": "vac_rest_day_even"},
+      {"cmd": "set_system_var", "var": "_fatigue", "val": "_fatigue - 18"},
+      {"cmd": "set_system_var", "var": "_stress", "val": "_stress - 12"},
+      {"cmd": "run", "trigger_id": "sys_pass_one_day"},
+      {"cmd": "run", "trigger_id": "sys_pass_one_day"},
+      {"cmd": "run", "trigger_id": "sys_pass_one_day"}
     ]
   },
   {
     "id": "vac_rest_day_odd",
     "action": [
-      {
-        "cmd": "set_dialog",
-        "name": "카리나 말포이",
-        "mug": "karina_smile",
-        "text": "흐아암… 알람 없이 늦잠 자고 따뜻한 홍차까지 마시니까 이제야 살 것 같네."
-      },
-      {
-        "cmd": "wait",
-        "time": 3
-      },
-      {
-        "cmd": "set_dialog",
-        "name": "도비",
-        "mug": "dobby_01",
-        "text": "푹 쉬세요, 아가씨! 도비가 갓 구운 스콘과 푹신한 담요를 가져왔어요."
-      },
-      {
-        "cmd": "wait",
-        "time": 3
-      }
+      {"cmd": "set_dialog", "name": "카리나 말포이", "mug": "karina_smile", "text": "흐아암… 알람 없이 늦잠 자고 따뜻한 홍차까지 마시니까 이제야 살 것 같네."},
+      {"cmd": "wait", "time": 3},
+      {"cmd": "set_dialog", "name": "도비", "mug": "dobby_01", "text": "푹 쉬세요, 아가씨! 도비가 갓 구운 스콘과 푹신한 담요를 가져왔어요."},
+      {"cmd": "wait", "time": 3}
     ]
   },
   {
     "id": "vac_rest_day_even",
     "action": [
-      {
-        "cmd": "set_dialog",
-        "name": "카리나 말포이",
-        "mug": "karina_neutral",
-        "text": "벽난로 불꽃 보면서 가벼운 소설책을 읽는 시간도 나쁘지 않구나. 포터, 차 한 잔 더 따라봐."
-      },
-      {
-        "cmd": "wait",
-        "time": 3
-      },
-      {
-        "cmd": "set_dialog",
-        "name": "도비",
-        "mug": "dobby_01",
-        "text": "아가씨 안색이 한결 밝아졌어요! 피로가 눈 녹듯 풀리고 있어요."
-      },
-      {
-        "cmd": "wait",
-        "time": 3
-      }
+      {"cmd": "set_dialog", "name": "카리나 말포이", "mug": "karina_neutral", "text": "벽난로 불꽃 보면서 가벼운 소설책을 읽는 시간도 나쁘지 않구나. 포터, 차 한 잔 더 따라봐."},
+      {"cmd": "wait", "time": 3},
+      {"cmd": "set_dialog", "name": "도비", "mug": "dobby_01", "text": "아가씨 안색이 한결 밝아졌어요! 피로가 눈 녹듯 풀리고 있어요."},
+      {"cmd": "wait", "time": 3}
     ]
   },
   {
     "id": "vac_outing",
     "action": [
-      {
-        "cmd": "set_background",
-        "background": "diagon_alley"
-      },
-      {
-        "cmd": "set_slide",
-        "slide": "vac_outing_slide"
-      },
-      {
-        "cmd": "open_modal_slide"
-      },
-      {
-        "cmd": "show_dialog"
-      },
-      {
-        "cmd": "all_fade_in",
-        "color": "black"
-      },
-      {
-        "cmd": "run_if",
-        "condition": "_coin >= 100",
-        "trigger_id_true": "vac_outing_pay",
-        "trigger_id_false": "vac_outing_free_fallback"
-      },
-      {
-        "cmd": "set_var",
-        "var": "vac_days",
-        "val": "[1, 2, 3]"
-      },
-      {
-        "cmd": "set_var",
-        "var": "term_succ_count",
-        "val": 8
-      },
-      {
-        "cmd": "run_foreach",
-        "var": "d_idx",
-        "list": "vac_days",
-        "trigger_id": "vac_outing_day"
-      },
-      {
-        "cmd": "set_system_var",
-        "var": "_fatigue",
-        "val": "_fatigue - 5"
-      },
-      {
-        "cmd": "set_system_var",
-        "var": "_stress",
-        "val": "_stress - 8"
-      },
-      {
-        "cmd": "set_system_var",
-        "var": "_day",
-        "val": "_day + 1"
-      },
-      {
-        "cmd": "set_system_var",
-        "var": "_chm",
-        "val": "_chm + 2"
-      },
-      {
-        "cmd": "set_system_var",
-        "var": "_affection",
-        "val": "_affection + 2"
-      },
-      {
-        "cmd": "toast",
-        "text": "유람 완료! 스트레스 해소 및 매력·호감도 상승!",
-        "duration": 2.2
-      }
+      {"cmd": "set_background", "background": "diagon_alley"},
+      {"cmd": "set_slide", "slide": "vac_outing_slide"},
+      {"cmd": "open_modal_slide"},
+      {"cmd": "show_dialog"},
+      {"cmd": "all_fade_in", "color": "black"},
+      {"cmd": "run_if", "condition": "_coin >= 100", "trigger_id_true": "vac_outing_pay", "trigger_id_false": "vac_outing_free_fallback"},
+      {"cmd": "set_var", "var": "vac_days", "val": "[1, 2, 3]"},
+      {"cmd": "set_var", "var": "term_succ_count", "val": 8},
+      {"cmd": "run_foreach", "var": "d_idx", "list": "vac_days", "trigger_id": "vac_outing_day"},
+      {"cmd": "set_system_var", "var": "_fatigue", "val": "_fatigue - 5"},
+      {"cmd": "set_system_var", "var": "_stress", "val": "_stress - 8"},
+      {"cmd": "set_system_var", "var": "_day", "val": "_day + 1"},
+      {"cmd": "set_system_var", "var": "_chm", "val": "_chm + 2"},
+      {"cmd": "set_system_var", "var": "_affection", "val": "_affection + 2"},
+      {"cmd": "toast", "text": "유람 완료! 스트레스 해소 및 매력·호감도 상승!", "duration": 2.2}
     ]
   },
   {
     "id": "vac_outing_pay",
     "action": [
-      {
-        "cmd": "set_system_var",
-        "var": "_coin",
-        "val": "_coin - 100"
-      },
-      {
-        "cmd": "toast",
-        "text": "유람 경비 100 G 지출",
-        "duration": 1.8
-      }
+      {"cmd": "set_system_var", "var": "_coin", "val": "_coin - 100"},
+      {"cmd": "toast", "text": "유람 경비 100 G 지출", "duration": 1.8}
     ]
   },
   {
     "id": "vac_outing_free_fallback",
     "action": [
-      {
-        "cmd": "toast",
-        "text": "경비가 부족해 근교 호숫가 산책으로 대체합니다.",
-        "duration": 2
-      }
+      {"cmd": "toast", "text": "경비가 부족해 근교 호숫가 산책으로 대체합니다.", "duration": 2}
     ]
   },
   {
     "id": "vac_outing_day",
     "action": [
-      {
-        "cmd": "run_if",
-        "condition": "d_idx % 2 == 1",
-        "trigger_id_true": "vac_outing_day_odd",
-        "trigger_id_false": "vac_outing_day_even"
-      },
-      {
-        "cmd": "set_system_var",
-        "var": "_fatigue",
-        "val": "_fatigue - 15"
-      },
-      {
-        "cmd": "set_system_var",
-        "var": "_stress",
-        "val": "_stress - 24"
-      },
-      {
-        "cmd": "run",
-        "trigger_id": "sys_pass_one_day"
-      },
-      {
-        "cmd": "run",
-        "trigger_id": "sys_pass_one_day"
-      },
-      {
-        "cmd": "run",
-        "trigger_id": "sys_pass_one_day"
-      }
+      {"cmd": "run_if", "condition": "d_idx % 2 == 1", "trigger_id_true": "vac_outing_day_odd", "trigger_id_false": "vac_outing_day_even"},
+      {"cmd": "set_system_var", "var": "_fatigue", "val": "_fatigue - 15"},
+      {"cmd": "set_system_var", "var": "_stress", "val": "_stress - 24"},
+      {"cmd": "run", "trigger_id": "sys_pass_one_day"},
+      {"cmd": "run", "trigger_id": "sys_pass_one_day"},
+      {"cmd": "run", "trigger_id": "sys_pass_one_day"}
     ]
   },
   {
     "id": "vac_outing_day_odd",
     "action": [
-      {
-        "cmd": "set_dialog",
-        "name": "카리나 말포이",
-        "mug": "karina_smile",
-        "text": "허니듀크의 특제 초콜릿이랑 따뜻한 버터맥주 향기…! 머릿속 복잡한 생각이 싹 날아가네!"
-      },
-      {
-        "cmd": "wait",
-        "time": 3
-      },
-      {
-        "cmd": "set_dialog",
-        "name": "도비",
-        "mug": "dobby_01",
-        "text": "아가씨가 이렇게 환하게 웃으시는 모습은 정말 오랜만이에요, 서기 나으리!"
-      },
-      {
-        "cmd": "wait",
-        "time": 3
-      }
+      {"cmd": "set_dialog", "name": "카리나 말포이", "mug": "karina_smile", "text": "허니듀크의 특제 초콜릿이랑 따뜻한 버터맥주 향기…! 머릿속 복잡한 생각이 싹 날아가네!"},
+      {"cmd": "wait", "time": 3},
+      {"cmd": "set_dialog", "name": "도비", "mug": "dobby_01", "text": "아가씨가 이렇게 환하게 웃으시는 모습은 정말 오랜만이에요, 서기 나으리!"},
+      {"cmd": "wait", "time": 3}
     ]
   },
   {
     "id": "vac_outing_day_even",
     "action": [
-      {
-        "cmd": "set_dialog",
-        "name": "카리나 말포이",
-        "mug": "karina_smile",
-        "text": "거기 멍하니 서 있지 말고 이리 와, 포터. 경치 좋은 테라스 자리 맡아뒀으니까."
-      },
-      {
-        "cmd": "wait",
-        "time": 3
-      },
-      {
-        "cmd": "set_dialog",
-        "name": "도비",
-        "mug": "dobby_01",
-        "text": "선선한 바람 덕분에 아가씨 스트레스도 말끔히 씻겨 내려가고 있어요!"
-      },
-      {
-        "cmd": "wait",
-        "time": 3
-      }
+      {"cmd": "set_dialog", "name": "카리나 말포이", "mug": "karina_smile", "text": "거기 멍하니 서 있지 말고 이리 와, 포터. 경치 좋은 테라스 자리 맡아뒀으니까."},
+      {"cmd": "wait", "time": 3},
+      {"cmd": "set_dialog", "name": "도비", "mug": "dobby_01", "text": "선선한 바람 덕분에 아가씨 스트레스도 말끔히 씻겨 내려가고 있어요!"},
+      {"cmd": "wait", "time": 3}
     ]
   },
   {
     "id": "adv_pass_10days_fast",
     "action": [
-      {
-        "cmd": "set_var",
-        "var": "adv_days",
-        "val": "[1, 2, 3, 4, 5, 6, 7, 8, 9, 10]"
-      },
-      {
-        "cmd": "run_foreach",
-        "var": "d_idx",
-        "list": "adv_days",
-        "trigger_id": "adv_tick_day"
-      }
+      {"cmd": "set_var", "var": "adv_days", "val": "[1, 2, 3, 4, 5, 6, 7, 8, 9, 10]"},
+      {"cmd": "run_foreach", "var": "d_idx", "list": "adv_days", "trigger_id": "adv_tick_day"}
     ]
   },
   {
     "id": "adv_tick_day",
     "action": [
-      {
-        "cmd": "wait",
-        "time": 0.15
-      },
-      {
-        "cmd": "run",
-        "trigger_id": "sys_pass_one_day"
-      }
+      {"cmd": "wait", "time": 0.15},
+      {"cmd": "run", "trigger_id": "sys_pass_one_day"}
     ]
   },
   {
     "id": "adv_forest",
     "action": [
-      {
-        "cmd": "set_background",
-        "background": "victory"
-      },
-      {
-        "cmd": "set_slide",
-        "slide": "adv_forest_slide"
-      },
-      {
-        "cmd": "open_modal_slide"
-      },
-      {
-        "cmd": "show_dialog"
-      },
-      {
-        "cmd": "all_fade_in",
-        "color": "black"
-      },
-      {
-        "cmd": "set_dialog",
-        "name": "카리나 말포이",
-        "mug": "karina_neutral",
-        "text": "금지된 숲 외곽 구역에 진입했어. 지팡이 단단히 쥐고 내 뒤에서 시야 확보해, 포터!"
-      },
-      {
-        "cmd": "wait",
-        "time": 3
-      },
-      {
-        "cmd": "run",
-        "trigger_id": "adv_pass_10days_fast"
-      },
-      {
-        "cmd": "open_full_modal_adventure"
-      },
-      {
-        "cmd": "run_if",
-        "condition": "_adventure_result == 1",
-        "trigger_id_true": "adv_forest_win",
-        "trigger_id_false": "adv_forest_lose"
-      }
+      {"cmd": "set_background", "background": "victory"},
+      {"cmd": "set_slide", "slide": "adv_forest_slide"},
+      {"cmd": "open_modal_slide"},
+      {"cmd": "show_dialog"},
+      {"cmd": "all_fade_in", "color": "black"},
+      {"cmd": "set_dialog", "name": "카리나 말포이", "mug": "karina_neutral", "text": "금지된 숲 외곽 구역에 진입했어. 지팡이 단단히 쥐고 내 뒤에서 시야 확보해, 포터!"},
+      {"cmd": "wait", "time": 3},
+      {"cmd": "run", "trigger_id": "adv_pass_10days_fast"},
+      {"cmd": "open_full_modal_adventure"},
+      {"cmd": "run_if", "condition": "_adventure_result == 1", "trigger_id_true": "adv_forest_win", "trigger_id_false": "adv_forest_lose"}
     ]
   },
   {
     "id": "adv_forest_win",
     "action": [
-      {
-        "cmd": "set_var",
-        "var": "term_succ_count",
-        "val": 8
-      },
-      {
-        "cmd": "set_system_var",
-        "var": "_mag",
-        "val": "_mag + 4"
-      },
-      {
-        "cmd": "set_system_var",
-        "var": "_sta",
-        "val": "_sta + 3"
-      },
-      {
-        "cmd": "set_system_var",
-        "var": "_coin",
-        "val": "_coin + 180"
-      },
-      {
-        "cmd": "set_system_var",
-        "var": "_fatigue",
-        "val": "_fatigue + 18"
-      },
-      {
-        "cmd": "set_dialog",
-        "name": "카리나 말포이",
-        "mug": "karina_smile",
-        "text": "실전 마법 감각이 한층 날카로워졌어! 수확한 희귀 마법 재료들도 꽤 비싸게 팔리겠는데?"
-      },
-      {
-        "cmd": "wait",
-        "time": 3
-      },
-      {
-        "cmd": "toast",
-        "text": "탐색 성공! 마력 +4 / 체력 +3 / 전리품 +180 G",
-        "duration": 2.4
-      }
+      {"cmd": "set_var", "var": "term_succ_count", "val": 8},
+      {"cmd": "set_system_var", "var": "_mag", "val": "_mag + 4"},
+      {"cmd": "set_system_var", "var": "_sta", "val": "_sta + 3"},
+      {"cmd": "set_system_var", "var": "_coin", "val": "_coin + 180"},
+      {"cmd": "set_system_var", "var": "_fatigue", "val": "_fatigue + 18"},
+      {"cmd": "set_dialog", "name": "카리나 말포이", "mug": "karina_smile", "text": "실전 마법 감각이 한층 날카로워졌어! 수확한 희귀 마법 재료들도 꽤 비싸게 팔리겠는데?"},
+      {"cmd": "wait", "time": 3},
+      {"cmd": "toast", "text": "탐색 성공! 마력 +4 / 체력 +3 / 전리품 +180 G", "duration": 2.4}
     ]
   },
   {
     "id": "adv_forest_lose",
     "action": [
-      {
-        "cmd": "set_var",
-        "var": "term_succ_count",
-        "val": 2
-      },
-      {
-        "cmd": "set_system_var",
-        "var": "_mag",
-        "val": "_mag + 1"
-      },
-      {
-        "cmd": "set_system_var",
-        "var": "_fatigue",
-        "val": "_fatigue + 25"
-      },
-      {
-        "cmd": "set_system_var",
-        "var": "_stress",
-        "val": "_stress + 12"
-      },
-      {
-        "cmd": "set_dialog",
-        "name": "카리나 말포이",
-        "mug": "karina_angry",
-        "text": "으으… 안개가 너무 짙어서 퇴각할 수밖에 없었어. 다음번엔 철저히 준비해서 다시 올 거야!"
-      },
-      {
-        "cmd": "wait",
-        "time": 3
-      },
-      {
-        "cmd": "toast",
-        "text": "탐색 철수… 마력 +1 / 피로·스트레스 증가",
-        "duration": 2.2
-      }
+      {"cmd": "set_var", "var": "term_succ_count", "val": 2},
+      {"cmd": "set_system_var", "var": "_mag", "val": "_mag + 1"},
+      {"cmd": "set_system_var", "var": "_fatigue", "val": "_fatigue + 25"},
+      {"cmd": "set_system_var", "var": "_stress", "val": "_stress + 12"},
+      {"cmd": "set_dialog", "name": "카리나 말포이", "mug": "karina_angry", "text": "으으… 안개가 너무 짙어서 퇴각할 수밖에 없었어. 다음번엔 철저히 준비해서 다시 올 거야!"},
+      {"cmd": "wait", "time": 3},
+      {"cmd": "toast", "text": "탐색 철수… 마력 +1 / 피로·스트레스 증가", "duration": 2.2}
     ]
   },
   {
     "id": "adv_duel",
     "action": [
-      {
-        "cmd": "set_background",
-        "background": "classroom"
-      },
-      {
-        "cmd": "set_slide",
-        "slide": "adv_duel_slide"
-      },
-      {
-        "cmd": "open_modal_slide"
-      },
-      {
-        "cmd": "show_dialog"
-      },
-      {
-        "cmd": "all_fade_in",
-        "color": "black"
-      },
-      {
-        "cmd": "set_dialog",
-        "name": "카리나 말포이",
-        "mug": "karina_smile",
-        "text": "교내 결투 클럽 단상 위에 섰으니 물러설 생각은 없어. 말포이의 실력을 똑똑히 각인시켜 주지!"
-      },
-      {
-        "cmd": "wait",
-        "time": 3
-      },
-      {
-        "cmd": "run",
-        "trigger_id": "adv_pass_10days_fast"
-      },
-      {
-        "cmd": "open_full_modal_adventure"
-      },
-      {
-        "cmd": "run_if",
-        "condition": "_adventure_result == 1",
-        "trigger_id_true": "adv_duel_win",
-        "trigger_id_false": "adv_duel_lose"
-      }
+      {"cmd": "set_background", "background": "classroom"},
+      {"cmd": "set_slide", "slide": "adv_duel_slide"},
+      {"cmd": "open_modal_slide"},
+      {"cmd": "show_dialog"},
+      {"cmd": "all_fade_in", "color": "black"},
+      {"cmd": "set_dialog", "name": "카리나 말포이", "mug": "karina_smile", "text": "교내 결투 클럽 단상 위에 섰으니 물러설 생각은 없어. 말포이의 실력을 똑똑히 각인시켜 주지!"},
+      {"cmd": "wait", "time": 3},
+      {"cmd": "run", "trigger_id": "adv_pass_10days_fast"},
+      {"cmd": "open_full_modal_adventure"},
+      {"cmd": "run_if", "condition": "_adventure_result == 1", "trigger_id_true": "adv_duel_win", "trigger_id_false": "adv_duel_lose"}
     ]
   },
   {
     "id": "adv_duel_win",
     "action": [
-      {
-        "cmd": "set_var",
-        "var": "term_succ_count",
-        "val": 9
-      },
-      {
-        "cmd": "set_system_var",
-        "var": "_mag",
-        "val": "_mag + 3"
-      },
-      {
-        "cmd": "set_system_var",
-        "var": "_cha",
-        "val": "_cha + 4"
-      },
-      {
-        "cmd": "set_system_var",
-        "var": "_coin",
-        "val": "_coin + 220"
-      },
-      {
-        "cmd": "set_system_var",
-        "var": "_fatigue",
-        "val": "_fatigue + 16"
-      },
-      {
-        "cmd": "set_system_var",
-        "var": "_stress",
-        "val": "_stress - 5"
-      },
-      {
-        "cmd": "set_dialog",
-        "name": "카리나 말포이",
-        "mug": "karina_smile",
-        "text": "완승이야, 포터! 상급생들까지 내 방어 주문 앞에 꼼짝 못 하는 거 봤지?"
-      },
-      {
-        "cmd": "wait",
-        "time": 3
-      },
-      {
-        "cmd": "toast",
-        "text": "결투 우승! 품위 +4 / 마력 +3 / 상금 +220 G",
-        "duration": 2.4
-      }
+      {"cmd": "set_var", "var": "term_succ_count", "val": 9},
+      {"cmd": "set_system_var", "var": "_mag", "val": "_mag + 3"},
+      {"cmd": "set_system_var", "var": "_cha", "val": "_cha + 4"},
+      {"cmd": "set_system_var", "var": "_coin", "val": "_coin + 220"},
+      {"cmd": "set_system_var", "var": "_fatigue", "val": "_fatigue + 16"},
+      {"cmd": "set_system_var", "var": "_stress", "val": "_stress - 5"},
+      {"cmd": "set_dialog", "name": "카리나 말포이", "mug": "karina_smile", "text": "완승이야, 포터! 상급생들까지 내 방어 주문 앞에 꼼짝 못 하는 거 봤지?"},
+      {"cmd": "wait", "time": 3},
+      {"cmd": "toast", "text": "결투 우승! 품위 +4 / 마력 +3 / 상금 +220 G", "duration": 2.4}
     ]
   },
   {
     "id": "adv_duel_lose",
     "action": [
-      {
-        "cmd": "set_var",
-        "var": "term_succ_count",
-        "val": 2
-      },
-      {
-        "cmd": "set_system_var",
-        "var": "_mag",
-        "val": "_mag + 1"
-      },
-      {
-        "cmd": "set_system_var",
-        "var": "_fatigue",
-        "val": "_fatigue + 22"
-      },
-      {
-        "cmd": "set_system_var",
-        "var": "_stress",
-        "val": "_stress + 15"
-      },
-      {
-        "cmd": "set_dialog",
-        "name": "카리나 말포이",
-        "mug": "karina_angry",
-        "text": "분해…! 카운터 타이밍이 한 끗 늦었어. 포터, 상대 주문 패턴 전부 기록해 뒀지?!"
-      },
-      {
-        "cmd": "wait",
-        "time": 3
-      },
-      {
-        "cmd": "toast",
-        "text": "결투 패배… 마력 +1 / 피로·스트레스 증가",
-        "duration": 2.2
-      }
+      {"cmd": "set_var", "var": "term_succ_count", "val": 2},
+      {"cmd": "set_system_var", "var": "_mag", "val": "_mag + 1"},
+      {"cmd": "set_system_var", "var": "_fatigue", "val": "_fatigue + 22"},
+      {"cmd": "set_system_var", "var": "_stress", "val": "_stress + 15"},
+      {"cmd": "set_dialog", "name": "카리나 말포이", "mug": "karina_angry", "text": "분해…! 카운터 타이밍이 한 끗 늦었어. 포터, 상대 주문 패턴 전부 기록해 뒀지?!"},
+      {"cmd": "wait", "time": 3},
+      {"cmd": "toast", "text": "결투 패배… 마력 +1 / 피로·스트레스 증가", "duration": 2.2}
     ]
   },
   {
     "id": "vac_rest_days",
     "action": [
-      {
-        "cmd": "hide_dialog"
-      },
-      {
-        "cmd": "set_var",
-        "var": "vac_days",
-        "val": "[1, 2, 3]"
-      },
-      {
-        "cmd": "set_var",
-        "var": "term_succ_count",
-        "val": 5
-      },
-      {
-        "cmd": "run_foreach",
-        "var": "d_idx",
-        "list": "vac_days",
-        "trigger_id": "vac_rest_day"
-      },
-      {
-        "cmd": "set_system_var",
-        "var": "_fatigue",
-        "val": "_fatigue - 6"
-      },
-      {
-        "cmd": "set_system_var",
-        "var": "_stress",
-        "val": "_stress - 4"
-      },
-      {
-        "cmd": "set_system_var",
-        "var": "_day",
-        "val": "_day + 1"
-      },
-      {
-        "cmd": "toast",
-        "text": "기숙사에서 충분한 휴식을 취했습니다!",
-        "duration": 2
-      }
+      {"cmd": "hide_dialog"},
+      {"cmd": "set_var", "var": "vac_days", "val": "[1, 2, 3]"},
+      {"cmd": "set_var", "var": "term_succ_count", "val": 5},
+      {"cmd": "run_foreach", "var": "d_idx", "list": "vac_days", "trigger_id": "vac_rest_day"},
+      {"cmd": "set_system_var", "var": "_fatigue", "val": "_fatigue - 6"},
+      {"cmd": "set_system_var", "var": "_stress", "val": "_stress - 4"},
+      {"cmd": "set_system_var", "var": "_day", "val": "_day + 1"},
+      {"cmd": "toast", "text": "기숙사에서 충분한 휴식을 취했습니다!", "duration": 2}
     ]
   },
   {
     "id": "vac_rest_prac_pick",
     "action": [
-      {
-        "cmd": "hide_dialog"
-      },
-      {
-        "cmd": "show_dialog"
-      },
-      {
-        "cmd": "set_dialog",
-        "name": "도비",
-        "mug": "dobby_01",
-        "text": "어느 기숙사와 붙어 볼까요? 3판 2선승제예요. 이긴 기숙사는 다음에 붙을 때 더 강해져 있으니, 세 기숙사를 돌아가며 쓰는 게 슬리데린에겐 유리해요!"
-      },
-      {
-        "cmd": "wait_for_dialog_touch"
-      },
-      {
-        "cmd": "add_dialog_button",
-        "text": "그리핀도르",
-        "trigger_id": "vac_rest_prac_G"
-      },
-      {
-        "cmd": "add_dialog_button",
-        "text": "래번클로",
-        "trigger_id": "vac_rest_prac_R"
-      },
-      {
-        "cmd": "add_dialog_button",
-        "text": "후플푸프",
-        "trigger_id": "vac_rest_prac_H"
-      },
-      {
-        "cmd": "wait_for_dialog_choice"
-      }
+      {"cmd": "hide_dialog"},
+      {"cmd": "show_dialog"},
+      {"cmd": "set_dialog", "name": "도비", "mug": "dobby_01", "text": "어느 기숙사와 붙어 볼까요? 3판 2선승제예요. 이긴 기숙사는 다음에 붙을 때 더 강해져 있으니, 세 기숙사를 돌아가며 쓰는 게 슬리데린에겐 유리해요!"},
+      {"cmd": "wait_for_dialog_touch"},
+      {"cmd": "add_dialog_button", "text": "그리핀도르", "trigger_id": "vac_rest_prac_G"},
+      {"cmd": "add_dialog_button", "text": "래번클로", "trigger_id": "vac_rest_prac_R"},
+      {"cmd": "add_dialog_button", "text": "후플푸프", "trigger_id": "vac_rest_prac_H"},
+      {"cmd": "wait_for_dialog_choice"}
     ]
   },
   {
     "id": "vac_rest_prac_G",
     "action": [
-      {
-        "cmd": "set_system_var",
-        "var": "_qd_prac_opp",
-        "val": "'G'"
-      },
-      {
-        "cmd": "run",
-        "trigger_id": "vac_rest_prac_go"
-      }
+      {"cmd": "set_system_var", "var": "_qd_prac_opp", "val": "'G'"},
+      {"cmd": "run", "trigger_id": "vac_rest_prac_go"}
     ]
   },
   {
     "id": "vac_rest_prac_R",
     "action": [
-      {
-        "cmd": "set_system_var",
-        "var": "_qd_prac_opp",
-        "val": "'R'"
-      },
-      {
-        "cmd": "run",
-        "trigger_id": "vac_rest_prac_go"
-      }
+      {"cmd": "set_system_var", "var": "_qd_prac_opp", "val": "'R'"},
+      {"cmd": "run", "trigger_id": "vac_rest_prac_go"}
     ]
   },
   {
     "id": "vac_rest_prac_H",
     "action": [
-      {
-        "cmd": "set_system_var",
-        "var": "_qd_prac_opp",
-        "val": "'H'"
-      },
-      {
-        "cmd": "run",
-        "trigger_id": "vac_rest_prac_go"
-      }
+      {"cmd": "set_system_var", "var": "_qd_prac_opp", "val": "'H'"},
+      {"cmd": "run", "trigger_id": "vac_rest_prac_go"}
     ]
   },
   {
     "id": "vac_rest_prac_go",
     "action": [
-      {
-        "cmd": "hide_dialog"
-      },
-      {
-        "cmd": "set_system_var",
-        "var": "_qd_series_opp",
-        "val": "_qd_prac_opp"
-      },
-      {
-        "cmd": "open_full_modal_quididch"
-      },
-      {
-        "cmd": "run_if",
-        "condition": "_quididch_result == 1",
-        "trigger_id_true": "vac_rest_prac_win",
-        "trigger_id_false": "vac_rest_prac_lose"
-      }
+      {"cmd": "hide_dialog"},
+      {"cmd": "set_system_var", "var": "_qd_series_opp", "val": "_qd_prac_opp"},
+      {"cmd": "open_full_modal_quididch"},
+      {"cmd": "run_if", "condition": "_quididch_result == 1", "trigger_id_true": "vac_rest_prac_win", "trigger_id_false": "vac_rest_prac_lose"}
     ]
   },
   {
     "id": "vac_rest_prac_win",
     "action": [
-      {
-        "cmd": "run",
-        "trigger_id": "vac_rest_prac_apply"
-      }
+      {"cmd": "run", "trigger_id": "vac_rest_prac_apply"}
     ]
   },
   {
     "id": "vac_rest_prac_lose",
     "action": [
-      {
-        "cmd": "run",
-        "trigger_id": "vac_rest_prac_apply"
-      }
+      {"cmd": "run", "trigger_id": "vac_rest_prac_apply"}
     ]
   },
   {
     "id": "vac_rest_prac_apply",
     "action": [
-      {
-        "cmd": "run_if",
-        "condition": "_qd_prac_opp == 'G'",
-        "trigger_id_true": "vac_rest_prac_apply_G",
-        "trigger_id_false": "vac_rest_prac_apply_chk2"
-      }
+      {"cmd": "run_if", "condition": "_qd_prac_opp == 'G'", "trigger_id_true": "vac_rest_prac_apply_G", "trigger_id_false": "vac_rest_prac_apply_chk2"}
     ]
   },
   {
     "id": "vac_rest_prac_apply_chk2",
     "action": [
-      {
-        "cmd": "run_if",
-        "condition": "_qd_prac_opp == 'R'",
-        "trigger_id_true": "vac_rest_prac_apply_R",
-        "trigger_id_false": "vac_rest_prac_apply_H"
-      }
+      {"cmd": "run_if", "condition": "_qd_prac_opp == 'R'", "trigger_id_true": "vac_rest_prac_apply_R", "trigger_id_false": "vac_rest_prac_apply_H"}
     ]
   },
   {
     "id": "vac_rest_prac_apply_G",
     "action": [
-      {
-        "cmd": "set_var",
-        "var": "qd_house_G",
-        "val": "qd_house_G + 1"
-      },
-      {
-        "cmd": "run",
-        "trigger_id": "vac_rest_prac_done"
-      }
+      {"cmd": "set_var", "var": "qd_house_G", "val": "qd_house_G + 1"},
+      {"cmd": "run", "trigger_id": "vac_rest_prac_done"}
     ]
   },
   {
     "id": "vac_rest_prac_apply_R",
     "action": [
-      {
-        "cmd": "set_var",
-        "var": "qd_house_R",
-        "val": "qd_house_R + 1"
-      },
-      {
-        "cmd": "run",
-        "trigger_id": "vac_rest_prac_done"
-      }
+      {"cmd": "set_var", "var": "qd_house_R", "val": "qd_house_R + 1"},
+      {"cmd": "run", "trigger_id": "vac_rest_prac_done"}
     ]
   },
   {
     "id": "vac_rest_prac_apply_H",
     "action": [
-      {
-        "cmd": "set_var",
-        "var": "qd_house_H",
-        "val": "qd_house_H + 1"
-      },
-      {
-        "cmd": "run",
-        "trigger_id": "vac_rest_prac_done"
-      }
+      {"cmd": "set_var", "var": "qd_house_H", "val": "qd_house_H + 1"},
+      {"cmd": "run", "trigger_id": "vac_rest_prac_done"}
     ]
   },
   {
     "id": "vac_rest_prac_done",
     "action": [
-      {
-        "cmd": "set_var",
-        "var": "prac_done",
-        "val": 1
-      },
-      {
-        "cmd": "set_var",
-        "var": "prac_month",
-        "val": "_month"
-      },
-      {
-        "cmd": "set_var",
-        "var": "qd_trained",
-        "val": "qd_trained + 1"
-      },
-      {
-        "cmd": "set_system_var",
-        "var": "_stress",
-        "val": "_stress - 12"
-      },
-      {
-        "cmd": "set_system_var",
-        "var": "_fatigue",
-        "val": "_fatigue + 18"
-      },
-      {
-        "cmd": "set_system_var",
-        "var": "_int",
-        "val": "_int + 1"
-      },
-      {
-        "cmd": "set_system_var",
-        "var": "_sta",
-        "val": "_sta + 1"
-      },
-      {
-        "cmd": "toast",
-        "text": "연습 경기 종료 — 전원의 속도·안정·기술이 조금 올랐어요!",
-        "duration": 2.6
-      },
-      {
-        "cmd": "run",
-        "trigger_id": "vac_rest_days"
-      }
+      {"cmd": "set_var", "var": "prac_done", "val": 1},
+      {"cmd": "set_var", "var": "prac_month", "val": "_month"},
+      {"cmd": "set_var", "var": "qd_trained", "val": "qd_trained + 1"},
+      {"cmd": "set_system_var", "var": "_stress", "val": "_stress - 12"},
+      {"cmd": "set_system_var", "var": "_fatigue", "val": "_fatigue + 18"},
+      {"cmd": "set_system_var", "var": "_int", "val": "_int + 1"},
+      {"cmd": "set_system_var", "var": "_sta", "val": "_sta + 1"},
+      {"cmd": "toast", "text": "연습 경기 종료 — 전원의 속도·안정·기술이 조금 올랐어요!", "duration": 2.6},
+      {"cmd": "run", "trigger_id": "vac_rest_days"}
     ]
   }
 ]

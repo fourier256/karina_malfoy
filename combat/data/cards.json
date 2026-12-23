@@ -1102,6 +1102,166 @@
    ]
   },
   {
+   "id": "starlight_arrow_card",
+   "name": "별빛 화살",
+   "short": "별빛 화살",
+   "symbol": "T",
+   "type": "A",
+   "rarity": "U",
+   "school": "trans",
+   "effects": [
+    {
+     "kind": "damage",
+     "amount": 9,
+     "upAmount": 13,
+     "target": "single"
+    },
+    {
+     "kind": "draw",
+     "amount": 1,
+     "upAmount": 1
+    }
+   ]
+  },
+  {
+   "id": "ancient_rune_ward_card",
+   "name": "고대 룬 수호",
+   "short": "룬 수호",
+   "symbol": "RRRC",
+   "type": "S",
+   "rarity": "R",
+   "school": "charm",
+   "effects": [
+    {
+     "kind": "block",
+     "amount": 32,
+     "upAmount": 42
+    },
+    {
+     "kind": "power",
+     "id": "barricade",
+     "amount": 1,
+     "upAmount": 1
+    }
+   ]
+  },
+  {
+   "id": "expecto_patronum_card",
+   "name": "익스펙토 패트로눔",
+   "short": "패트로눔",
+   "symbol": "RRRC",
+   "type": "S",
+   "rarity": "R",
+   "school": "charm",
+   "effects": [
+    {
+     "kind": "block",
+     "amount": 30,
+     "upAmount": 40
+    },
+    {
+     "kind": "debuff",
+     "stat": "weak",
+     "amount": 2,
+     "upAmount": 3,
+     "target": "all"
+    }
+   ]
+  },
+  {
+   "id": "basilisk_gaze_card",
+   "name": "바실리스크의 시선",
+   "short": "바실리스크",
+   "symbol": "TTTC",
+   "type": "A",
+   "rarity": "R",
+   "school": "dark",
+   "effects": [
+    {
+     "kind": "damage",
+     "amount": 36,
+     "upAmount": 48,
+     "target": "all"
+    },
+    {
+     "kind": "debuff",
+     "stat": "vuln",
+     "amount": 2,
+     "upAmount": 3,
+     "target": "all"
+    }
+   ]
+  },
+  {
+   "id": "greed_curse_card",
+   "name": "탐욕의 저주",
+   "short": "탐욕의 저주",
+   "symbol": "TTC",
+   "type": "S",
+   "rarity": "U",
+   "school": "dark",
+   "curse": true,
+   "effects": [
+    {
+     "kind": "selfDamage",
+     "amount": 3,
+     "upAmount": 3
+    },
+    {
+     "kind": "buff",
+     "stat": "str",
+     "amount": 3,
+     "upAmount": 4
+    }
+   ]
+  },
+  {
+   "id": "hippogriff_strike_card",
+   "name": "히포그리프 강습",
+   "short": "히포그리프",
+   "symbol": "TTTC",
+   "type": "A",
+   "rarity": "R",
+   "school": "nature",
+   "effects": [
+    {
+     "kind": "damage",
+     "amount": 50,
+     "upAmount": 65,
+     "target": "single"
+    },
+    {
+     "kind": "debuff",
+     "stat": "vuln",
+     "amount": 2,
+     "upAmount": 3,
+     "target": "single"
+    }
+   ]
+  },
+  {
+   "id": "reapers_gaze_card",
+   "name": "사신의 시선",
+   "short": "사신의 시선",
+   "symbol": "TTTC",
+   "type": "A",
+   "rarity": "R",
+   "school": "dark",
+   "effects": [
+    {
+     "kind": "damage",
+     "amount": 44,
+     "upAmount": 57,
+     "target": "single"
+    },
+    {
+     "kind": "heal",
+     "amount": 6,
+     "upAmount": 9
+    }
+   ]
+  },
+  {
    "id": "aeternum_inf",
    "name": "프로테고 아에테르눔 인피니툼",
    "short": "프로테고 아에테르눔∞",

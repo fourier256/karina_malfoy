@@ -40,6 +40,7 @@
         e: cloneEffects(c.effects),
         tx: t.tooltip != null ? t.tooltip : (c.tooltip || ''),
         txu: t.tooltipUp != null ? t.tooltipUp : (t.tooltip != null ? t.tooltip : (c.tooltipUp || c.tooltip || '')),
+        curse: !!c.curse,
         up: false
       };
     });
@@ -112,21 +113,44 @@
     POTION_BELT: { k: 'slot', v: 1, t: '물약 슬롯 +1' }
   };
 
+  /* ── 모험 '?' 이벤트 유물(본편 items.json relic) → 전투 유물 효과 ──
+   * 모험 이벤트가 add_item(relic) 로 주는 유물 8종은 STS 유물 목록에 없어
+   * 전투에서 아무 효과가 없었다. 런 안에서 쓸 수 있는 최소 효과를 매핑한다. */
+  const RELIC_EXTRA = {
+    acromantula_venom_gland: { k: 'str', v: 1, t: '전투 시작 시 힘 +1', n: '아크로만툴라 독샘', tier: 'Uncommon' },
+    basilisk_fang: { k: 'thorns', v: 4, t: '전투 시작 시 가시 4', n: '바실리스크 송곳니', tier: 'Rare' },
+    bowtruckle_twig: { k: 'block', v: 6, t: '전투 시작 시 방어도 6', n: '보우트러클 가지', tier: 'Common' },
+    enchanted_plate_shard: { k: 'block', v: 8, t: '전투 시작 시 방어도 8', n: '마법 갑주 파편', tier: 'Common' },
+    redcap_iron_stud: { k: 'str', v: 1, t: '전투 시작 시 힘 +1', n: '레드캡 철못', tier: 'Common' },
+    silver_patronus_crystal: { k: 'dex', v: 1, t: '전투 시작 시 민첩 +1', n: '은빛 수호신 수정', tier: 'Uncommon' },
+    troll_lord_totem: { k: 'maxhp', v: 10, t: '최대 체력 +10', n: '트롤 군주 토템', tier: 'Rare' },
+    unicorn_silver_hair: { k: 'healstart', v: 4, t: '전투 시작 시 체력 4 회복', n: '유니콘 은빛 갈기', tier: 'Rare' }
+  };
+  E.EXTRA_RELICS = {};
+  Object.keys(RELIC_EXTRA).forEach(id => {
+    const x = RELIC_EXTRA[id];
+    E.EXTRA_RELICS[id] = { n: x.n, desc: x.t, tier: x.tier };
+  });
+
   E.RELIC_EFFECTS = {};
   Object.keys(RELIC_CURATED).forEach(id => {
     if (window.STS && STS.relics && STS.relics[id]) E.RELIC_EFFECTS[id] = RELIC_CURATED[id];
   });
+  Object.keys(RELIC_EXTRA).forEach(id => {
+    E.RELIC_EFFECTS[id] = { k: RELIC_EXTRA[id].k, v: RELIC_EXTRA[id].v, t: RELIC_EXTRA[id].t };
+  });
 
   E.relicInfo = function (id) {
-    const base = (window.STS && STS.relics && STS.relics[id]) || { n: id, desc: '' };
+    const ex = E.EXTRA_RELICS && E.EXTRA_RELICS[id];
+    const base = (window.STS && STS.relics && STS.relics[id]) || (ex ? { n: ex.n, desc: ex.desc, tier: ex.tier } : { n: id, desc: '' });
     const fx = E.RELIC_EFFECTS[id];
     return {
       id: id,
       n: base.n,
       img: base.img,
-      desc: fx ? (fx.t + (base.desc ? '\n(원본: ' + base.desc + ')' : '')) : base.desc
+      desc: fx ? (fx.t + (base.desc && base.desc !== fx.t ? '\n(원본: ' + base.desc + ')' : '')) : base.desc
     };
-  };
+  }; 
 
   /* ── 새 런 ── */
   E.newRun = function () {

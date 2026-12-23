@@ -6,6 +6,7 @@
       "tab": "cloth",
       "slot": "cloth",
       "sheetIndex": 0,
+      "icon": "items/cloth_uniform.png",
       "price": 200,
       "modifiers": {
         "charisma": 2
@@ -17,6 +18,7 @@
       "tab": "cloth",
       "slot": "cloth",
       "sheetIndex": 1,
+      "icon": "items/cloth_dress.png",
       "price": 1200,
       "modifiers": {
         "charm": 5
@@ -33,7 +35,7 @@
         "magic": 4
       },
       "tier": 1,
-      "desc": "핵심 주문 공식이 빽빽이 정리된 마법서. 옆에 끼고 다니면 마력 운용 효율이 확 올라간다.",
+      "desc": "핵심 주문이 빽빽이 정리된 마법서. 옆에 끼고 다니면 주문을 펼치는 솜씨가 확 늘어난다.",
       "icon": "ui/spell_hex/spell_magicbook.png"
     },
     {
@@ -42,6 +44,7 @@
       "tab": "relic",
       "slot": "relic",
       "sheetIndex": 3,
+      "icon": "items/relic_old_artifact.png",
       "price": 500,
       "modifiers": {
         "intellect": 3
@@ -52,6 +55,7 @@
       "name": "보석",
       "tab": "valuable",
       "sheetIndex": 4,
+      "icon": "items/valuable_gem.png",
       "price": 3000
     },
     {
@@ -59,6 +63,7 @@
       "name": "금화 주머니",
       "tab": "valuable",
       "sheetIndex": 5,
+      "icon": "items/valuable_coin_pouch.png",
       "price": 1000
     },
     {
@@ -1033,6 +1038,7 @@
       "tab": "relic",
       "slot": "relic",
       "sheetIndex": 3,
+      "icon": "items/rivals_flying_gloves.png",
       "price": 300,
       "modifiers": {}
     },
@@ -1046,7 +1052,7 @@
       "modifiers": {},
       "tier": 4,
       "school": "trans",
-      "desc": "세드릭이 연구하던 비전 오의. 호그와트 최강의 결투사가 인정한 일격이다.",
+      "desc": "세드릭이 연구하던 비전 주문. 호그와트 최강의 결투사가 인정한 일격이다.",
       "symbol": "TTTC",
       "icon": "ui/spell_hex/spell_champions_strike_card.png"
     },
@@ -1056,6 +1062,7 @@
       "tab": "relic",
       "slot": "relic",
       "sheetIndex": 3,
+      "icon": "items/yule_queen_crown.png",
       "price": 300,
       "modifiers": {}
     },
@@ -1065,6 +1072,7 @@
       "tab": "relic",
       "slot": "relic",
       "sheetIndex": 3,
+      "icon": "items/felix_felicis_drop.png",
       "price": 300,
       "modifiers": {}
     },
@@ -1088,6 +1096,7 @@
       "tab": "relic",
       "slot": "relic",
       "sheetIndex": 3,
+      "icon": "items/fawkes_golden_feather.png",
       "price": 300,
       "modifiers": {}
     },
@@ -1097,6 +1106,7 @@
       "tab": "relic",
       "slot": "relic",
       "sheetIndex": 3,
+      "icon": "items/prankster_hat_brooch.png",
       "price": 300,
       "modifiers": {}
     },
@@ -1106,6 +1116,7 @@
       "tab": "relic",
       "slot": "relic",
       "sheetIndex": 3,
+      "icon": "items/gryffindor_training_dagger.png",
       "price": 300,
       "modifiers": {}
     },
@@ -1129,6 +1140,7 @@
       "tab": "relic",
       "slot": "relic",
       "sheetIndex": 3,
+      "icon": "items/ravenclaw_wisdom_circlet.png",
       "price": 300,
       "modifiers": {}
     },
@@ -1152,6 +1164,7 @@
       "tab": "relic",
       "slot": "relic",
       "sheetIndex": 3,
+      "icon": "items/salazar_alluring_perfume.png",
       "price": 300,
       "modifiers": {}
     },
@@ -1161,6 +1174,7 @@
       "tab": "relic",
       "slot": "relic",
       "sheetIndex": 3,
+      "icon": "items/helga_golden_teapot.png",
       "price": 300,
       "modifiers": {}
     },
@@ -1296,6 +1310,7 @@
       "tab": "relic",
       "slot": "relic",
       "sheetIndex": 3,
+      "icon": "items/transfig_golden_goblet.png",
       "price": 300,
       "modifiers": {}
     },
@@ -1305,6 +1320,7 @@
       "tab": "relic",
       "slot": "relic",
       "sheetIndex": 3,
+      "icon": "items/unicorn_silver_hair.png",
       "price": 300,
       "modifiers": {}
     },
@@ -1316,10 +1332,10 @@
       "sheetIndex": 2,
       "price": 300,
       "modifiers": {},
-      "tier": 3,
+      "tier": 1,
       "school": "trans",
       "desc": "켄타우로스가 전한 별자리 궤도. 기초 타격 주문이 영롱한 별빛 주문으로 다시 태어난다.",
-      "symbol": "TTC",
+      "symbol": "T",
       "icon": "ui/spell_hex/spell_starlight_arrow_card.png"
     },
     {
@@ -1342,6 +1358,7 @@
       "tab": "relic",
       "slot": "relic",
       "sheetIndex": 3,
+      "icon": "items/bowtruckle_twig.png",
       "price": 300,
       "modifiers": {}
     },
@@ -1351,6 +1368,7 @@
       "tab": "relic",
       "slot": "relic",
       "sheetIndex": 3,
+      "icon": "items/acromantula_venom_gland.png",
       "price": 300,
       "modifiers": {}
     },
@@ -1360,6 +1378,7 @@
       "tab": "relic",
       "slot": "relic",
       "sheetIndex": 3,
+      "icon": "items/redcap_iron_stud.png",
       "price": 300,
       "modifiers": {}
     },
@@ -1369,6 +1388,7 @@
       "tab": "relic",
       "slot": "relic",
       "sheetIndex": 3,
+      "icon": "items/troll_lord_totem.png",
       "price": 300,
       "modifiers": {}
     },
@@ -1392,6 +1412,7 @@
       "tab": "cloth",
       "slot": "cloth",
       "sheetIndex": 0,
+      "icon": "items/dragon_scale_dress.png",
       "price": 300,
       "modifiers": {}
     },
@@ -1415,6 +1436,7 @@
       "tab": "relic",
       "slot": "relic",
       "sheetIndex": 3,
+      "icon": "items/enchanted_plate_shard.png",
       "price": 300,
       "modifiers": {}
     },
@@ -1424,6 +1446,7 @@
       "tab": "relic",
       "slot": "relic",
       "sheetIndex": 3,
+      "icon": "items/basilisk_fang.png",
       "price": 300,
       "modifiers": {}
     },
@@ -1433,6 +1456,7 @@
       "tab": "relic",
       "slot": "relic",
       "sheetIndex": 3,
+      "icon": "items/silver_patronus_crystal.png",
       "price": 300,
       "modifiers": {}
     },
@@ -1470,6 +1494,7 @@
       "tab": "valuable",
       "slot": "valuable",
       "sheetIndex": 3,
+      "icon": "items/venom_flask.png",
       "price": 300,
       "modifiers": {}
     },
@@ -1479,6 +1504,7 @@
       "tab": "valuable",
       "slot": "valuable",
       "sheetIndex": 3,
+      "icon": "items/weasley_swamp_firework.png",
       "price": 300,
       "modifiers": {}
     },
@@ -1488,6 +1514,7 @@
       "tab": "relic",
       "slot": "relic",
       "sheetIndex": 3,
+      "icon": "items/wraith_knight_lantern.png",
       "price": 300,
       "modifiers": {}
     },
@@ -1497,6 +1524,7 @@
       "tab": "relic",
       "slot": "relic",
       "sheetIndex": 3,
+      "icon": "items/clerk_fountain_pen.png",
       "price": 300,
       "modifiers": {}
     },
@@ -1506,6 +1534,7 @@
       "tab": "relic",
       "slot": "relic",
       "sheetIndex": 3,
+      "icon": "items/quidditch_cup_trophy.png",
       "price": 300,
       "modifiers": {}
     },
@@ -1515,6 +1544,7 @@
       "tab": "relic",
       "slot": "relic",
       "sheetIndex": 3,
+      "icon": "items/golden_snitch_badge.png",
       "price": 300,
       "modifiers": {}
     },
@@ -1556,6 +1586,7 @@
       "tab": "relic",
       "slot": "relic",
       "sheetIndex": 3,
+      "icon": "items/hawthorn_wand.png",
       "price": 0,
       "sellPrice": 0,
       "modifiers": {
@@ -1755,6 +1786,7 @@
       "tab": "relic",
       "slot": "relic",
       "sheetIndex": 2,
+      "icon": "items/ancient_runes_tome.png",
       "price": 780,
       "sellPrice": 390,
       "modifiers": {
@@ -1768,6 +1800,7 @@
       "tab": "relic",
       "slot": "relic",
       "sheetIndex": 2,
+      "icon": "items/noble_etiquette_book.png",
       "price": 700,
       "sellPrice": 350,
       "modifiers": {
@@ -1781,12 +1814,13 @@
       "tab": "relic",
       "slot": "relic",
       "sheetIndex": 3,
+      "icon": "items/silver_focus_ring.png",
       "price": 950,
       "sellPrice": 475,
       "modifiers": {
         "magic": 4
       },
-      "desc": "마력 파장을 한 점으로 모아 주는 은빛 반지"
+      "desc": "마력의 흐름을 한 점으로 모아 주는 은빛 반지"
     },
     {
       "id": "wand_polish_kit",
@@ -1794,6 +1828,7 @@
       "tab": "relic",
       "slot": "relic",
       "sheetIndex": 3,
+      "icon": "items/wand_polish_kit.png",
       "price": 600,
       "sellPrice": 300,
       "modifiers": {
@@ -1824,6 +1859,54 @@
       "desc": "마시면 피로도 -25 (소모품)",
       "modifiers": {},
       "icon": "item/pepperup_potion.png"
+    },
+    {
+      "id": "relic_echo_hourglass",
+      "name": "메아리 모래시계",
+      "tab": "relic",
+      "slot": "relic",
+      "sheetIndex": 3,
+      "icon": "items/relic_echo_hourglass.png",
+      "price": 0,
+      "sellPrice": 0,
+      "modifiers": {},
+      "desc": "트롤 군주의 마력이 깃든 낡은 모래시계. 모래가 다 떨어져도 다시 위로 차오르며, 이미 한 번 걸어 본 이 하루가 어딘가에서 또 반복되고 있음을 속삭인다."
+    },
+    {
+      "id": "relic_veil_compass",
+      "name": "베일 너머 나침반",
+      "tab": "relic",
+      "slot": "relic",
+      "sheetIndex": 3,
+      "icon": "items/relic_veil_compass.png",
+      "price": 0,
+      "sellPrice": 0,
+      "modifiers": {},
+      "desc": "거미줄에 감겨 있던 고대의 나침반. 바늘은 북쪽이 아니라 이 세계 어느 지도에도 없는 차원의 틈을 가리키며, 그 너머에서 누군가의 목소리가 들려온다."
+    },
+    {
+      "id": "relic_rift_mirror",
+      "name": "균열의 거울",
+      "tab": "relic",
+      "slot": "relic",
+      "sheetIndex": 3,
+      "icon": "items/relic_rift_mirror.png",
+      "price": 0,
+      "sellPrice": 0,
+      "modifiers": {},
+      "desc": "천 년의 성역을 지키던 거울 조각. 비친 모습은 언제나 한 박자 늦게 움직이고, 이따금 아직 오지 않은 미래의 내가 먼저 뒤돌아 서 있다."
+    },
+    {
+      "id": "relic_returning_vow",
+      "name": "돌아오는 서약",
+      "tab": "relic",
+      "slot": "relic",
+      "sheetIndex": 3,
+      "icon": "items/relic_returning_vow.png",
+      "price": 0,
+      "sellPrice": 0,
+      "modifiers": {},
+      "desc": "바실리스크의 비늘로 벼려낸 뱀 고리. 시간을 넘고 차원의 문을 지나도 주인을 찾아 돌아오겠다는 서약이 뱀의 몸통처럼 끝없이 이어져 있다."
     }
   ]
 }

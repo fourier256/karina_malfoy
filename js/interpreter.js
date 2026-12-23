@@ -12,7 +12,104 @@
   let instant = false;   // 텀 건너뛰기: 대기/타이핑을 즉시 통과
   let heldDepth = -1;    // 지역 런(open_adv_region) 진행 중: 이 스택 깊이로 돌아오면 다시 붙잡아 둔다
 
-  function frame(actions, scope){ return { actions: actions||[], pc:0, _hasScope: !!scope }; }
+  function frame(actions, scope, id){ return { actions: actions||[], pc:0, _hasScope: !!scope, id: id||null }; }
+
+  /* ── set_idle 안전 가드 ────────────────────────────────────────────────
+   * set_idle 은 본편 idle 화면(스탠드·허브/상단 UI·콘솔, 배경 dorm)을 켜는 트리거다.
+   * 그런데 이벤트씬(모험 이벤트·퀴디치/결투 미니게임·슬라이드 이벤트·연속 이벤트 체인)의
+   * 끝자락에서 이 트리거를 그대로 부르는 스크립트가 있어, 미니게임/이벤트씬 도중 또는
+   * 그 직후에 스탠드·콘솔·상단 UI 가 의도치 않게 노출된다.
+   * 그래서 set_idle 실행 시점이 아래 보호 컨텍스트에 해당하면:
+   *   · 슬라이드 이벤트(이벤트씬)는 닫지 않고 그대로 두고
+   *   · 스탠드·허브·콘솔을 숨긴 채 배경을 검게 유지한다(어둠 고정).
+   * 정상 본편 이벤트 종료(다른 컨텍스트 없음)는 예전처럼 그대로 idle 로 복귀한다. */
+  const IDLE_CHAIN_PARENTS = {
+    sys_check_special_milestones: 1,    // 월간 특수 이벤트 연쇄(뒤이어 sys_check_calendar_events 가 set_idle 로 정리)
+    sys_run_yule_ball_sequence: 1,      // 율무도회 4단계 연쇄
+    sys_post_term_check_promo: 1,       // 학기 말 승급 이벤트 연쇄
+    sys_dispatch_term_random_event: 1,  // 학기 말 랜덤 이벤트 연쇄
+    sys_post_term_sub_events: 1,        // 학기 말 후속 이벤트(입원 등) — 뒤이어 sys_month_execute 가 페이드/타이틀로 넘김
+  };
+  let idleEpoch = 0;         // 정상 set_idle 이 실행될 때마다 증가 (어둠 고정 해제 신호)
+  let idleHoldUntil = 0;     // 가드된 set_idle 이후 이 시각까지는 어둠 상태 재확인
+  let idleHoldTimer = null;
+  let idleGuardLog = [];
+
+  function idleGuardReason(){
+    if(!L) return null;
+    if(L.visible && L.visible.full_modal) return 'full_modal';
+    if(L.fullModalKind) return 'full_modal:' + L.fullModalKind;
+    const FM = global.FullModalAdventure;
+    if(FM){
+      if(typeof FM.isRegionRun === 'function' && FM.isRegionRun()) return 'adv_region_run';
+      if(typeof FM.isTransitioning === 'function' && FM.isTransitioning()) return 'adv_transition';
+    }
+    const CG = global.CombatGame;
+    if(CG && typeof CG.isOpen === 'function' && CG.isOpen()) return 'combat_open';
+    const QG = global.QuidditchGame;
+    if(QG && QG.isOpen) return 'quidditch_open';
+    if(heldDepth >= 0) return 'adv_held';
+    try { if(Number(D.getSystemVar('_tourney_active')) === 1) return 'tourney'; } catch(e){}
+    if(L.modalKind === 'slideshow') return 'slideshow';
+    for(let i = stack.length - 1; i >= 0; i--){
+      const id = stack[i] && stack[i].id;
+      if(!id || id === 'set_idle') continue;
+      if(IDLE_CHAIN_PARENTS[id]) return 'chain:' + id;
+      if(id.indexOf('adv_') === 0) return 'adv_stack:' + id;
+    }
+    return null;
+  }
+
+  function applyDarkIdle(){
+    if(!L || !L.visible) return;
+    /* hideFx 고스트가 생기지 않도록 visible 플래그를 직접 내린다 */
+    L.visible.stand = false;
+    L.visible.hub = false;
+    L.visible.control = false;
+    const BG = global.DrawBackground;
+    if(BG && BG.key !== 'black'){ try { BG.setKey('black'); } catch(e){} }
+  }
+
+  /* 가드된 set_idle 후 잠시(1200ms) 어둠을 유지한다.
+   * 슬라이드 이벤트씬 훅(restoreEventScene)이 종료 페이드 후 직전 스냅샷(스탠드/허브/배경)을
+   * 되살리는 경우가 있어, 한 번 숨기고 바로 끝내지 않고 짧게 재확인한다.
+   * 그 사이 정상 set_idle 이 실행되면(idleEpoch 변화) 즉시 물러난다. */
+  function holdDarkIdle(ms){
+    const until = performance.now() + (ms || 1200);
+    if(until > idleHoldUntil) idleHoldUntil = until;
+    if(idleHoldTimer) return;
+    const ep = idleEpoch;
+    const step = () => {
+      idleHoldTimer = null;
+      if(ep !== idleEpoch || performance.now() > idleHoldUntil) return;
+      applyDarkIdle();
+      idleHoldTimer = setTimeout(step, 60);
+    };
+    idleHoldTimer = setTimeout(step, 0);
+  }
+
+  function runGuardedIdle(reason){
+    try {
+      L.closeModalKind('inventory'); L.closeModalKind('shop'); L.closeModalKind('schedule');
+    } catch(e){}
+    /* 슬라이드 이벤트(이벤트씬) 도중이면 슬라이드·대화는 이벤트 연출 소유이므로 건드리지 않는다 */
+    if(L.modalKind !== 'slideshow'){
+      try {
+        if(L.isVisible('text_crawl')) L.setVisible('text_crawl', false);
+        global.DrawTextCrawl.clear();
+      } catch(e){}
+      try {
+        L.setVisible('dialog', false);
+        global.DrawDialog.clear();
+        global.DrawDialog.clearButtons();
+      } catch(e){}
+    }
+    try { D.setSystemVar('_mood', 'auto'); } catch(e){}
+    applyDarkIdle();
+    holdDarkIdle(1200);
+    idleGuardLog.push({ t: Math.round(performance.now()), reason, stack: stack.map(fr => fr && fr.id) });
+    if(idleGuardLog.length > 300) idleGuardLog.splice(0, idleGuardLog.length - 200);
+  }
 
   function pickRaw(act, keys){
     for(const k of keys){ if(act[k] !== undefined) return act[k]; }
@@ -42,10 +139,15 @@
   }
 
   function run(triggerId){
+    if(triggerId === 'set_idle'){
+      const why = idleGuardReason();
+      if(why){ runGuardedIdle(why); return; }
+      idleEpoch++; idleHoldUntil = 0;
+    }
     const actions = D.trigger(triggerId);
     if(!actions){ console.warn('트리거 없음:', triggerId); return; }
     D.clearScopes();
-    stack = [ frame(actions, false) ];
+    stack = [ frame(actions, false, triggerId) ];
     waiting = null;
     heldDepth = -1;
     running = true;
@@ -54,10 +156,15 @@
 
   function callSub(triggerId, scope){
     if(!triggerId) return false;
+    if(triggerId === 'set_idle'){
+      const why = idleGuardReason();
+      if(why){ runGuardedIdle(why); return true; }
+      idleEpoch++; idleHoldUntil = 0;
+    }
     const actions = D.trigger(triggerId);
     if(!actions){ console.warn('서브 트리거 없음:', triggerId); return false; }
     if(scope) D.pushScope(scope);
-    stack.push(frame(actions, !!scope));
+    stack.push(frame(actions, !!scope, triggerId));
     return true;
   }
 
@@ -543,6 +650,8 @@
     run, callSub, touch, update, chooseButton,
     resumeFromFullModal,
     holdAtCurrentDepth, isHolding, isHeldAtRest, runHeld, releaseHold,
+    /* set_idle 안전 가드 상태(디버그/검증용) */
+    idleGuardReason, get idleGuardLog(){ return idleGuardLog; },
     skipTerm(){
       instant = true;
       if(waiting && waiting.kind === 'choice'){

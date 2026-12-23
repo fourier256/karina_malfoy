@@ -1,38 +1,83 @@
 /* ════════ 전투 화면 (1080x1920 세로 5행 레이아웃) ════════
    1행 (y   0~130) : 상단 HUD + 유물 횡배열
    2행 (y 136~242) : 코덱스 횡배열
-   3행 (y 250~786) : 아이언클래드 vs 적 대치 화면
+   3행 (y 250~786) : 카리나 말포이 vs 위저딩월드 적 대치 화면
    4행 (y 800~1564): 남은카드더미(10%) | 4x4 2048 보드(80%) | 사용한카드더미(10%)
    5행 (y 1580~1920): 손패 + 턴 종료 버튼
 */
+/* ── 위저딩월드 적 아트 매핑 (encounters.json 실제 등장 키 57종 전부 포함) ──
+ *  img: 좌측을 바라보는 512x512 투명 RGBA 스프라이트
+ *  s  : 표시 크기 배율 (1.0 = 박스에 꽉 참, 원작 슬더스 스프라이트의 상대 크기감을 유지) */
+const WORLD_ART = 'assets/image/enemies/world/';
 const ENEMY_ART = {
-  CULTIST: { img: 'assets/image/enemies/normal/Cultist-pretty.png' },
-  JAWWORM: { img: 'assets/image/enemies/normal/Jaw-worm-pretty.png' },
-  ACIDSLIME_S: { img: 'assets/image/enemies/normal/Acid-slime-s-pretty.png' },
-  ACIDSLIME_M: { img: 'assets/image/enemies/normal/Acid-slime-m-pretty.png' },
-  ACIDSLIME_L: { img: 'assets/image/enemies/normal/Acid-slime-l-pretty.png' },
-  SPIKESLIME_S: { img: 'assets/image/enemies/normal/Spike-slime-l-pretty.png' },
-  SPIKESLIME_M: { img: 'assets/image/enemies/normal/Spike-slime-l-pretty.png' },
-  SPIKESLIME_L: { img: 'assets/image/enemies/normal/Spike-slime-l-pretty.png' },
-  FUZZYLOUSENORMAL: { img: 'assets/image/enemies/normal/Louse-red-pretty.png' },
-  FUZZYLOUSEDEFENSIVE: { img: 'assets/image/enemies/normal/Louse-green-pretty.png' },
-  GREMLINFAT: { img: 'assets/image/enemies/normal/Fat-gremlin-pretty.png' },
-  GREMLINWARRIOR: { img: 'assets/image/enemies/normal/Mad-gremlin-pretty.png' },
-  GREMLINTHIEF: { img: 'assets/image/enemies/normal/Sneaky-gremlin-pretty.png' },
-  GREMLINWIZARD: { img: 'assets/image/enemies/normal/Wizard-gremlin-pretty.png' },
-  GREMLINNOB: { img: 'assets/image/enemies/elite/Gremlin Nob.png' },
-  LAGAVULIN: { img: 'assets/image/enemies/normal/Lagavulin-zzz-pretty.png', awake: 'assets/image/enemies/normal/Lagavulin-awake-pretty.png' },
-  SENTRY: { img: 'assets/image/enemies/normal/Sentry-pretty.png' },
-  SLAVERBLUE: { img: 'assets/image/enemies/normal/Slaver-blue-pretty.png' },
-  SLAVERRED: { img: 'assets/image/enemies/normal/Slaver-red-pretty.png' },
-  LOOTER: { img: 'assets/image/enemies/normal/Looter-pretty.png' },
-  FUNGIBEAST: { img: 'assets/image/enemies/normal/Fungi-beast-pretty.png' },
-  THEGUARDIAN: { img: 'assets/image/enemies/normal/The-guardian-atk-pretty.png', def: 'assets/image/enemies/normal/The-guardian-def-pretty.png' },
-  HEXAGHOST: { img: 'assets/image/bosses/Hexaghost.png' },
-  SLIMEBOSS: { img: 'assets/image/enemies/normal/Slime-boss-pretty.png' }
+  /* 1막 — 엑소디움 */
+  CULTIST:             { img: WORLD_ART + 'death_eater_acolyte.png', s: 0.95 },
+  JAWWORM:             { img: WORLD_ART + 'grindylow.png',           s: 0.72 },
+  ACIDSLIME_S:         { img: WORLD_ART + 'bundimun.png',           s: 0.40 },
+  ACIDSLIME_M:         { img: WORLD_ART + 'bundimun.png',           s: 0.56 },
+  ACIDSLIME_L:         { img: WORLD_ART + 'bundimun.png',           s: 0.74 },
+  SPIKESLIME_S:        { img: WORLD_ART + 'fire_crab.png',          s: 0.45 },
+  SPIKESLIME_M:        { img: WORLD_ART + 'fire_crab.png',          s: 0.60 },
+  SPIKESLIME_L:        { img: WORLD_ART + 'fire_crab.png',          s: 0.78 },
+  FUZZYLOUSENORMAL:    { img: WORLD_ART + 'cornish_pixie.png',      s: 0.58 },
+  FUZZYLOUSEDEFENSIVE: { img: WORLD_ART + 'bowtruckle.png',         s: 0.58 },
+  GREMLINFAT:          { img: WORLD_ART + 'gnome.png',              s: 0.70 },
+  GREMLINTHIEF:        { img: WORLD_ART + 'doxy.png',               s: 0.52 },
+  GREMLINWIZARD:       { img: WORLD_ART + 'goblin_shaman.png',      s: 0.68 },
+  GREMLINTSUNDERE:     { img: WORLD_ART + 'goblin_guard.png',       s: 0.68 },
+  GREMLINWARRIOR:      { img: WORLD_ART + 'red_cap.png',            s: 0.72 },
+  GREMLINNOB:          { img: WORLD_ART + 'werewolf.png',           s: 0.97 },
+  GREMLIN_LEADER:      { img: WORLD_ART + 'goblin_warlord.png',     s: 1.00 },
+  LAGAVULIN:           { img: WORLD_ART + 'mountain_troll_sleep.png', awake: WORLD_ART + 'mountain_troll_awake.png', s: 0.80 },
+  SENTRY:              { img: WORLD_ART + 'enchanted_armor.png',    s: 0.95 },
+  SLAVERBLUE:          { img: WORLD_ART + 'snatcher_blue.png',      s: 0.86 },
+  SLAVERRED:           { img: WORLD_ART + 'snatcher_red.png',       s: 0.86 },
+  LOOTER:              { img: WORLD_ART + 'niffler.png',            s: 0.55 },
+  FUNGIBEAST:          { img: WORLD_ART + 'mandrake.png',           s: 0.62 },
+  THEGUARDIAN:         { img: WORLD_ART + 'gargoyle_atk.png', def: WORLD_ART + 'gargoyle_def.png', s: 0.82 },
+  HEXAGHOST:           { img: WORLD_ART + 'ghost_knight.png',       s: 1.00 },
+  SLIMEBOSS:           { img: WORLD_ART + 'giant_bundimun.png',     s: 0.74 },
+  /* 2막 — 더 시티 */
+  SPHERIC_GUARDIAN:    { img: WORLD_ART + 'orb_guardian.png',       s: 0.78 },
+  CHOSEN:              { img: WORLD_ART + 'death_eater_zealot.png', s: 0.96 },
+  SHELL_PARASITE:      { img: WORLD_ART + 'acromantula.png',        s: 0.64 },
+  BYRD:                { img: WORLD_ART + 'swooping_evil.png',      s: 0.60 },
+  MUGGER:              { img: WORLD_ART + 'snatcher_thug.png',      s: 0.86 },
+  SNAKE_PLANT:         { img: WORLD_ART + 'devils_snare.png',       s: 0.78 },
+  SNECKO:              { img: WORLD_ART + 'basilisk.png',           s: 0.86 },
+  CENTURION:           { img: WORLD_ART + 'centaur_warrior.png',    s: 0.95 },
+  MYSTIC:              { img: WORLD_ART + 'centaur_shaman.png',     s: 0.95 },
+  TASKMASTER:          { img: WORLD_ART + 'snatcher_captain.png',   s: 0.95 },
+  BOOK_OF_STABBING:    { img: WORLD_ART + 'monster_book.png',       s: 1.00 },
+  BRONZE_AUTOMATON:    { img: WORLD_ART + 'armored_colossus.png',   s: 1.00 },
+  THE_COLLECTOR:       { img: WORLD_ART + 'dark_collector.png',     s: 0.96 },
+  CHAMP:               { img: WORLD_ART + 'dueling_champion.png',   s: 0.98 },
+  /* 3막 — 더 비욘드 */
+  DARKLING:            { img: WORLD_ART + 'inferius.png',           s: 0.76 },
+  ORB_WALKER:          { img: WORLD_ART + 'dementor.png',           s: 0.90 },
+  REPULSOR:            { img: WORLD_ART + 'hinkypunk.png',          s: 0.66 },
+  SPIKER:              { img: WORLD_ART + 'manticore.png',          s: 0.66 },
+  EXPLODER:            { img: WORLD_ART + 'blast_ended_skrewt.png', s: 0.66 },
+  SPIRE_GROWTH:        { img: WORLD_ART + 'whomping_willow.png',    s: 0.95 },
+  TRANSIENT:           { img: WORLD_ART + 'apparition.png',         s: 0.90 },
+  MAW:                 { img: WORLD_ART + 'giant_squid.png',        s: 0.90 },
+  WRITHING_MASS:       { img: WORLD_ART + 'giant_tentacula.png',    s: 0.95 },
+  GIANT_HEAD:          { img: WORLD_ART + 'giant_stone_head.png',   s: 1.00 },
+  NEMESIS:             { img: WORLD_ART + 'dementor_lord.png',      s: 1.00 },
+  REPTOMANCER:         { img: WORLD_ART + 'serpent_sorcerer.png',   s: 0.98 },
+  DAGGER:              { img: WORLD_ART + 'cursed_blade.png',       s: 0.52 },
+  AWAKENED_ONE:        { img: WORLD_ART + 'dark_lord.png',          s: 1.00 },
+  TIME_EATER:          { img: WORLD_ART + 'chronomancer_wraith.png', s: 1.00 },
+  DONU:                { img: WORLD_ART + 'death_eater_twin_a.png', s: 0.95 },
+  DECA:                { img: WORLD_ART + 'death_eater_twin_b.png', s: 0.95 },
+  /* 4막 — 디 엔딩 */
+  SPIRE_SHIELD:        { img: WORLD_ART + 'shield_knight.png',      s: 1.00 },
+  SPIRE_SPEAR:         { img: WORLD_ART + 'spear_knight.png',       s: 1.00 },
+  CORRUPT_HEART:       { img: WORLD_ART + 'corrupt_heart.png',      s: 1.00 }
 };
 
-const PLAYER_ART = 'assets/image/characters/illustration/Ironclad.png';
+const PLAYER_ART = 'assets/image/characters/illustration/karina_malfoy.png';
+const PLAYER_SCALE = 0.86;
 const TIER_COL = { 1: 0x6b6096, 2: 0x7dd3fc, 3: 0xc084fc, 4: 0xffd166, 5: 0xfff3c4 };
 
 class CombatScene extends Phaser.Scene {
@@ -45,10 +90,17 @@ class CombatScene extends Phaser.Scene {
     this.hiddenUids = new Set();
     this.handPos = [];
     this.targetEnemy = null;
+    /* 전투 액터(카리나·적)는 uiRoot 와 별도 컨테이너에 두어, render()→draw() 가 UI 를 다시 그려도
+       공격 돌진·피격 점등/떨림 트윈이 끊기지 않게 한다. */
+    this.actorRoot = this.add.container(0, 0).setDepth(10);
+    this.actorPlayer = null;
+    this.actorEnemies = {};
+    this._anim = {};
+    this._fxSeq = 0;
     this._dustTex();
 
     this.drawBg();
-    this.uiRoot = this.add.container(0, 0);
+    this.uiRoot = this.add.container(0, 0).setDepth(20);
     this.tileRoot = this.add.container(0, 0).setDepth(500);
     this.dragGfx = this.add.graphics().setDepth(9000);
 
@@ -72,12 +124,26 @@ class CombatScene extends Phaser.Scene {
   }
 
   drawBg() {
-    const g = this.add.graphics();
-    g.fillGradientStyle(0x131926, 0x131926, 0x070a12, 0x070a12, 1);
-    g.fillRect(0, 0, GW, GH);
-    g.fillStyle(0x1b2232, 0.85); g.fillEllipse(GW / 2, 700, 1000, 170);
-    g.lineStyle(2, 0x2c354a, 0.8); g.lineBetween(0, 790, GW, 790);
-    g.fillStyle(0x0d1120, 0.7); g.fillRect(0, 1564, GW, 20);
+    const bg = this.add.graphics();
+    bg.fillStyle(0x04070a, 1); bg.fillRect(0, 0, GW, GH);
+    /* 4개 지역(남/동/북/서) 전용 가로형 아레나 배경 — 3행(대치 화면) 비율 1080×560 */
+    const q = window.COMBAT_PARAMS || {};
+    const reg = window.__ARENA_REGION || q.region || 'south';
+    const key = 'assets/image/arena/arena_' + reg + '.png';
+    this.regionKey = reg;
+    if (this.textures.exists(key)) {
+      const im = this.add.image(0, 240, key).setOrigin(0, 0).setDisplaySize(GW, 560);
+      this.arenaImg = im;
+      /* 발판 아래 살짝 진한 어둠 그라데이션을 덧대 보드 프레임과 자연스럽게 이어지게 */
+      const sh = this.add.graphics();
+      sh.fillGradientStyle(0x04070a, 0x04070a, 0x04070a, 0x04070a, 0, 0, 0.55, 0.55);
+      sh.fillRect(0, 742, GW, 58);
+    } else {
+      bg.fillGradientStyle(0x131926, 0x131926, 0x070a12, 0x070a12, 1);
+      bg.fillRect(0, 0, GW, GH);
+      bg.fillStyle(0x1b2232, 0.85); bg.fillEllipse(GW / 2, 700, 1000, 170);
+      bg.lineStyle(2, 0x2c354a, 0.8); bg.lineBetween(0, 790, GW, 790);
+    }
   }
 
   render() { this.draw(); }
@@ -112,9 +178,10 @@ class CombatScene extends Phaser.Scene {
   draw() {
     if (!this.c) return;
     UI.hideTip();
+    this.closeDeckPopup();
     if (this.uiRoot) { this.uiRoot.destroy(true); this.uiRoot = null; }
     if (this.tileRoot) { this.tileRoot.destroy(true); this.tileRoot = null; }
-    this.uiRoot = this.add.container(0, 0);
+    this.uiRoot = this.add.container(0, 0).setDepth(20);
     this.tileRoot = this.add.container(0, 0).setDepth(500);
     this.tiles = {};
 
@@ -132,23 +199,50 @@ class CombatScene extends Phaser.Scene {
     }
   }
 
-  /* ── 타일 비주얼 ── */
+  /* ── 타일 비주얼 — 본게임 UI 디자인 언어(금장 테두리 + 짙은 에메랄드 바탕 + 룬 심볼) ── */
+  tileTextureFor(key) {
+    if (key === 'R' || key === 'T' || key === 'C') return 'assets/image/ui/tile_' + key + '.png';
+    if (key === 'X') return 'assets/image/ui/tile_X.png';
+    if (key === 'O') return 'assets/image/ui/tile_O.png';
+    return 'assets/image/ui/tile_frame_gold.png';
+  }
+
   makeTile(key, size) {
     const c = this.add.container(0, 0);
-    const g = this.add.graphics();
     const tier = ENG.tierOf(key);
-    const border = ENG.isBlockTile(key) ? (key === 'O' ? 0xffe9a8 : 0xb91c1c) : (TIER_COL[tier] || TIER_COL[1]);
-    g.fillStyle(0x2a1f4d, 1);
-    g.fillRoundedRect(-size / 2 + 3, -size / 2 + 3, size - 6, size - 6, 16);
-    g.lineStyle(3, border, 1);
-    g.strokeRoundedRect(-size / 2 + 3, -size / 2 + 3, size - 6, size - 6, 16);
-    const skT = this.c.codex[key];
-    UI.drawRune(g, key, 0, -12, size * 0.6, skT ? ENG.schoolOf(skT.sc) : null);
-    c.add(g);
-    c.add(UI.label(this, -size / 2 + 12, -size / 2 + 8, ENG.isInfinitum(key) ? '✦ ' + String(key).replace('!', ' ∞') : String(key), 13,
-      ENG.isInfinitum(key) ? '#ffe9a8' : '#cfc3ff', { bold: true }));
-    const sk = skT;
     const obs = ENG.isBlockTile(key);
+    const single = (key === 'R' || key === 'T' || key === 'C');
+    const tex = this.tileTextureFor(key);
+    const skT = this.c.codex[key];
+    const border = obs ? (key === 'O' ? 0xffe9a8 : 0xb91c1c) : (TIER_COL[tier] || TIER_COL[1]);
+    if (this.textures.exists(tex)) {
+      const im = this.add.image(0, 0, tex);
+      im.setDisplaySize(size, size);
+      c.add(im);
+      /* 상위 티어·장애물 타일은 기존 티어 색 링을 유지해 한눈에 구분 */
+      if (tier > 1 || obs) {
+        const rg = this.add.graphics();
+        rg.lineStyle(3, border, 0.95);
+        rg.strokeRoundedRect(-size / 2 + 3, -size / 2 + 3, size - 6, size - 6, 14);
+        c.add(rg);
+      }
+      if (!single && !obs) {
+        const rg = this.add.graphics();
+        UI.drawRune(rg, key, 0, -14, size * 0.58, skT ? ENG.schoolOf(skT.sc) : null);
+        c.add(rg);
+      }
+    } else {
+      const g = this.add.graphics();
+      g.fillStyle(0x2a1f4d, 1);
+      g.fillRoundedRect(-size / 2 + 3, -size / 2 + 3, size - 6, size - 6, 16);
+      g.lineStyle(3, border, 1);
+      g.strokeRoundedRect(-size / 2 + 3, -size / 2 + 3, size - 6, size - 6, 16);
+      UI.drawRune(g, key, 0, -12, size * 0.6, skT ? ENG.schoolOf(skT.sc) : null);
+      c.add(g);
+    }
+    c.add(UI.label(this, -size / 2 + 12, -size / 2 + 8, ENG.isInfinitum(key) ? '✦ ' + String(key).replace('!', ' ∞') : String(key), 13,
+      ENG.isInfinitum(key) ? '#ffe9a8' : '#e8d49a', { bold: true, stroke: '#000', strokeW: 3 }));
+    const sk = skT;
     c.add(UI.label(this, 0, size / 2 - 22,
       sk ? (sk.sh || sk.n) + (sk.up ? '+' : '') : (obs ? (key === 'O' ? '봉인석' : '저주') : '미등록'),
       sk && sk.inf ? 14 : (obs ? 15 : 17),
@@ -157,19 +251,38 @@ class CombatScene extends Phaser.Scene {
     return c;
   }
 
+  /* ── 적 텍스처 키·배율 헬퍼 ── */
+  enemyTexKey(e) {
+    const art = ENEMY_ART[e.key] || {};
+    let key = art.img;
+    if (e.key === 'LAGAVULIN' && !e.asleep) key = art.awake || art.img;
+    if (e.key === 'THEGUARDIAN' && e.mode === 'def') key = art.def || art.img;
+    return key || null;
+  }
+
+  enemyScaleFallback(e) { return (ENEMY_ART[e.key] || {}).s || 1; }
+
   /* ── 3행: 대치 화면 ── */
   drawArena() {
     const C = this.c, P = C.player;
 
     if (C.logs.length) {
-      this.uiRoot.add(UI.label(this, GW / 2, 258, C.logs[C.logs.length - 1], 19, '#c9d4e8', { origin: [0.5, 0], wrap: 1000, align: 'center' }));
+      this.uiRoot.add(UI.label(this, GW / 2, 258, C.logs[C.logs.length - 1], 19, '#f2ead2', { origin: [0.5, 0], wrap: 1000, align: 'center', stroke: '#000', strokeW: 4 }));
     }
 
     const px = 205, py = 552;
     if (this.textures.exists(PLAYER_ART)) {
-      const im = this.add.image(px, py, PLAYER_ART);
-      im.setScale(Math.min(250 / im.width, 300 / im.height));
-      this.uiRoot.add(im);
+      if (!this.actorPlayer || this.actorPlayer.texture.key !== PLAYER_ART) {
+        if (this.actorPlayer) this.actorPlayer.destroy();
+        this.actorPlayer = this.add.image(px, py, PLAYER_ART);
+        this.actorRoot.add(this.actorPlayer);
+      }
+      if (!this._anim.player) {
+        this.actorPlayer.setPosition(px, py);
+        this.actorPlayer.setScale(Math.min(250 / this.actorPlayer.width, 300 / this.actorPlayer.height) * PLAYER_SCALE);
+        this.actorPlayer.clearTint().setAlpha(1).setAngle(0);
+      }
+      this.actorPlayer._baseX = px; this.actorPlayer._baseY = py;
     } else {
       const g = this.add.graphics();
       g.fillStyle(0x4a2a2a, 1); g.fillRoundedRect(px - 80, py - 110, 160, 220, 14);
@@ -191,18 +304,37 @@ class CombatScene extends Phaser.Scene {
     const areaLeft = 430, areaRight = GW - 34;
     const step = (areaRight - areaLeft) / n;
 
+    /* 죽은 적의 스프라이트 정리 */
+    const aliveUid = {};
+    alive.forEach(e => { aliveUid[e.uid] = 1; });
+    Object.keys(this.actorEnemies).forEach(uid => {
+      if (!aliveUid[uid]) {
+        const sp = this.actorEnemies[uid];
+        if (sp) sp.destroy();
+        delete this.actorEnemies[uid];
+        delete this._anim[uid];
+      }
+    });
+
     alive.forEach((e, i) => {
       const ex = areaLeft + step * (i + 0.5);
       const ey = 528;
       e._x = ex; e._y = ey;
-      const art = ENEMY_ART[e.key] || {};
-      let key = art.img;
-      if (e.key === 'LAGAVULIN' && !e.asleep) key = art.awake || art.img;
-      if (e.key === 'THEGUARDIAN' && e.mode === 'def') key = art.def || art.img;
+      const key = this.enemyTexKey(e);
       if (key && this.textures.exists(key)) {
-        const im = this.add.image(ex, ey, key);
-        im.setScale(Math.min((n > 1 ? 180 : 240) / im.width, 230 / im.height));
-        this.uiRoot.add(im);
+        let im = this.actorEnemies[e.uid];
+        if (im && im.texture.key !== key) { im.destroy(); delete this.actorEnemies[e.uid]; im = null; }
+        if (!im) {
+          im = this.add.image(ex, ey, key);
+          this.actorRoot.add(im);
+          this.actorEnemies[e.uid] = im;
+        }
+        if (!this._anim[e.uid]) {
+          im.setPosition(ex, ey);
+          im.setScale(Math.min((n > 1 ? 180 : 240) / im.width, 230 / im.height) * this.enemyScaleFallback(e));
+          im.clearTint().setAlpha(1).setAngle(0);
+        }
+        im._baseX = ex; im._baseY = ey;
       } else {
         const g = this.add.graphics();
         g.fillStyle(0x4a2a2a, 1); g.fillRoundedRect(ex - 55, ey - 75, 110, 150, 12);
@@ -267,46 +399,75 @@ class CombatScene extends Phaser.Scene {
     });
   }
 
-  /* ── 4행: 더미 | 2048 보드 | 더미 ── */
+  /* ── 4행: 더미(보드 하단 정렬) | 4x4 2048 보드 | 더미 ── */
+  pileGeom() {
+    const B = this.boardGeom();
+    const w = 100, h = 140;
+    /* 카드더미를 보드 중앙이 아니라 보드의 최하단부에 얼라인(bottom-align) */
+    return { w: w, h: h, leftCx: 72, rightCx: GW - 72, cy: B.y + B.size - h / 2, bottom: B.y + B.size };
+  }
+
   drawBoardRow() {
     const C = this.c;
     const B = this.boardGeom();
+    const P = this.pileGeom();
 
-    const pile = (cx, cy, count, title, col, onClick) => {
-      const g = this.add.graphics();
-      g.fillStyle(0x161b28, 1); g.fillRoundedRect(cx - 46, cy - 64, 92, 128, 14);
-      g.lineStyle(2.5, col, 1); g.strokeRoundedRect(cx - 46, cy - 64, 92, 128, 14);
-      this.uiRoot.add(g);
-      this.uiRoot.add(UI.label(this, cx, cy - 12, String(count), 32, '#fff', { origin: [0.5, 0.5], bold: true }));
-      this.uiRoot.add(UI.label(this, cx, cy + 30, title, 16, '#a9b6cc', { origin: [0.5, 0.5], bold: true }));
-      if (onClick) {
-        const z = this.add.zone(cx, cy, 92, 128).setInteractive({ useHandCursor: true });
-        z.on('pointerdown', onClick);
-        this.uiRoot.add(z);
+    /* 통짜 보드+손패 프레임 (1080×1128 = 논리 y 792..1920, 4×4 셀·6손패 슬롯 좌표 정확히 일치) */
+    if (this.textures.exists('assets/image/ui/board_hand_frame.png')) {
+      this.uiRoot.add(this.add.image(0, 792, 'assets/image/ui/board_hand_frame.png').setOrigin(0, 0));
+    } else {
+      const bg = this.add.graphics();
+      bg.fillStyle(0x131024, 0.96); bg.fillRoundedRect(B.x, B.y, B.size, B.size, 22);
+      bg.lineStyle(3, 0x5a4c8a, 1); bg.strokeRoundedRect(B.x, B.y, B.size, B.size, 22);
+      this.uiRoot.add(bg);
+    }
+
+    const frameKey = 'assets/image/ui/card_frame.png';
+    const pile = (cx, cy, cards, title, col, kind) => {
+      const cnt = { R: 0, T: 0, C: 0, X: 0 };
+      (cards || []).forEach(cd => { const s = cd && cd.s != null ? String(cd.s) : 'R'; cnt[s] = (cnt[s] || 0) + 1; });
+      const total = (cards || []).length;
+      const gl = this.add.graphics();
+      gl.fillStyle(col, 0.16); gl.fillRoundedRect(cx - P.w / 2 - 8, cy - P.h / 2 - 8, P.w + 16, P.h + 16, 18);
+      this.uiRoot.add(gl);
+      if (this.textures.exists(frameKey)) {
+        for (let i = 2; i >= 1; i--) {
+          const bk = this.add.image(cx - i * 4, cy - i * 5, frameKey).setDisplaySize(P.w, P.h).setAlpha(0.66).setTint(0x9aa6b8);
+          this.uiRoot.add(bk);
+        }
+        this.uiRoot.add(this.add.image(cx, cy, frameKey).setDisplaySize(P.w, P.h));
+      } else {
+        const g2 = this.add.graphics();
+        g2.fillStyle(0x161b28, 1); g2.fillRoundedRect(cx - P.w / 2, cy - P.h / 2, P.w, P.h, 14);
+        g2.lineStyle(2.5, col, 1); g2.strokeRoundedRect(cx - P.w / 2, cy - P.h / 2, P.w, P.h, 14);
+        this.uiRoot.add(g2);
       }
-    };
-    pile(72, B.y + B.size / 2, C.drawPile.length, '남은더미', 0x5a8ac4, () => {
-      UI.tip(this, 20, B.y, '남은 카드: ' + C.drawPile.length + '장', '턴 시작 시 6장을 뽑습니다.');
-    });
-    pile(GW - 72, B.y + B.size / 2, C.discardPile.length, '사용더미', 0x8a649a, () => {
-      UI.tip(this, GW - 420, B.y, '사용 카드: ' + C.discardPile.length + '장',
-        '타일을 발동하면 합쳐져 있던 기본 원소 카드들이 모두 여기로 돌아옵니다.\n턴 종료 시 남은 손패도 여기로 가며, 남은더미가 비면 섞어 다시 채웁니다.');
-    });
+      const ring = this.add.graphics();
+      ring.lineStyle(2.5, col, 0.95); ring.strokeRoundedRect(cx - P.w / 2 + 3, cy - P.h / 2 + 3, P.w - 6, P.h - 6, 12);
+      this.uiRoot.add(ring);
 
-    const bg = this.add.graphics();
-    bg.fillStyle(0x131024, 0.96); bg.fillRoundedRect(B.x, B.y, B.size, B.size, 22);
-    bg.lineStyle(3, 0x5a4c8a, 1); bg.strokeRoundedRect(B.x, B.y, B.size, B.size, 22);
-    this.uiRoot.add(bg);
+      this.uiRoot.add(UI.label(this, cx, cy - 48, title, 15, '#e8d49a', { origin: [0.5, 0.5], bold: true, stroke: '#000', strokeW: 3 }));
+      this.uiRoot.add(UI.label(this, cx, cy - 10, String(total), 40, '#fff6dc', { origin: [0.5, 0.5], bold: true, stroke: '#1a1206', strokeW: 4 }));
+
+      /* 심볼별 미니 카운트: □ R · △ T · ○ C (탭하면 전체 팝업) */
+      const symList = [['R', 0x7dd3fc], ['T', 0xffb27a], ['C', 0xd8b4ff]];
+      symList.forEach((sp, i) => {
+        const sx = cx - 28 + i * 28, sy = cy + 30;
+        const mg = this.add.graphics();
+        UI.drawRune(mg, sp[0], sx, sy, 18, { c: sp[1], hi: 0xffffff });
+        this.uiRoot.add(mg);
+        this.uiRoot.add(UI.label(this, sx, sy + 17, String(cnt[sp[0]] || 0), 13, '#e8e2d0', { origin: [0.5, 0.5], bold: true, stroke: '#000', strokeW: 3 }));
+      });
+
+      const z = this.add.zone(cx, cy, P.w + 8, P.h + 8).setInteractive({ useHandCursor: true });
+      z.on('pointerdown', () => this.openDeckPopup(kind));
+      this.uiRoot.add(z);
+    };
+    pile(P.leftCx, P.cy, C.drawPile, '남은더미', 0x5a8ac4, 'draw');
+    pile(P.rightCx, P.cy, C.discardPile, '사용더미', 0x9a74b0, 'discard');
 
     for (let i = 0; i < 16; i++) {
       const R = this.cellRect(i);
-      const g = this.add.graphics();
-      g.fillStyle(0x1a1728, 1);
-      g.fillRoundedRect(R.x + 3, R.y + 3, R.w - 6, R.h - 6, 16);
-      g.lineStyle(3, 0x272340, 1);
-      g.strokeRoundedRect(R.x + 3, R.y + 3, R.w - 6, R.h - 6, 16);
-      this.uiRoot.add(g);
-
       const tile = C.board[i];
       if (!tile) continue;
       if (this.hiddenUids.has(tile.uid)) continue;
@@ -316,7 +477,83 @@ class CombatScene extends Phaser.Scene {
       this.tiles[tile.uid] = t;
     }
 
-    this.uiRoot.add(UI.label(this, B.x, B.y - 6, '스와이프 = 슬라이드 · 타일 탭 = 설명 · 보드 위쪽 밖으로 드래그 = 발동', 16, '#8f9bb0', { origin: [0, 1] }));
+    this.uiRoot.add(UI.label(this, B.x, B.y - 16, '스와이프 = 슬라이드 · 타일 탭 = 설명 · 보드 위쪽 밖으로 드래그 = 발동', 16, '#d8c9a0', { origin: [0, 1], stroke: '#000', strokeW: 3 }));
+  }
+
+  /* ── 카드더미 클릭 팝업: 실제 drawPile / discardPile 데이터에서 심볼별 잔여 장수를 센다 ── */
+  closeDeckPopup() {
+    if (this._deckPopup) { this._deckPopup.destroy(true); this._deckPopup = null; }
+  }
+
+  openDeckPopup(kind) {
+    this.closeDeckPopup();
+    UI.hideTip();
+    const C = this.c;
+    if (!C) return;
+    const cards = kind === 'draw' ? C.drawPile : C.discardPile;
+    const counts = { R: 0, T: 0, C: 0, X: 0 };
+    (cards || []).forEach(cd => {
+      const s = cd && cd.s != null ? String(cd.s) : 'R';
+      counts[s] = (counts[s] || 0) + 1;
+    });
+    const total = (cards || []).length;
+    const root = this.add.container(0, 0).setDepth(9500);
+    const backdrop = this.add.rectangle(GW / 2, GH / 2, GW, GH, 0x000000, 0.74).setInteractive();
+    backdrop.on('pointerdown', () => this.closeDeckPopup());
+    root.add(backdrop);
+
+    const px = GW / 2, py = 1130;
+    const PW = 800, PH = 700;
+    const popKey = 'assets/image/ui/deck_popup.png';
+    if (this.textures.exists(popKey)) {
+      root.add(this.add.image(px, py, popKey).setDisplaySize(PW + 60, PH + 60));
+    } else {
+      const pg = this.add.graphics();
+      pg.fillStyle(0x0a1710, 0.98); pg.fillRoundedRect(px - PW / 2, py - PH / 2, PW, PH, 20);
+      pg.lineStyle(3, 0xd8b45a, 0.95); pg.strokeRoundedRect(px - PW / 2, py - PH / 2, PW, PH, 20);
+      root.add(pg);
+    }
+
+    const top = py - PH / 2;
+    const isDraw = kind === 'draw';
+    root.add(UI.label(this, px, top + 62, isDraw ? '남은 카드 더미' : '사용한 카드 더미', 38, '#f0d489', { origin: [0.5, 0.5], bold: true, serif: true, stroke: '#1a1206', strokeW: 4 }));
+    root.add(UI.label(this, px, top + 104, isDraw ? '아래에서 뽑을 카드의 심볼별 장수' : '사용·버려진 카드의 심볼별 장수', 19, '#b9c2cf', { origin: [0.5, 0.5] }));
+    const dv = this.add.graphics();
+    dv.lineStyle(1.5, 0x8a6a2c, 0.8); dv.lineBetween(px - 320, top + 132, px + 320, top + 132);
+    root.add(dv);
+
+    const order = [['R', '사각 룬'], ['T', '삼각 룬'], ['C', '원 룬'], ['X', '저주 카드']];
+    const rows = order.filter(o => o[0] !== 'X' || counts.X > 0);
+    if (!total) {
+      root.add(UI.label(this, px, py - 10, '더미가 비어 있습니다', 28, '#9aa6b8', { origin: [0.5, 0.5], bold: true }));
+    } else {
+      const rowH = 88, gap = 12;
+      const totalRowsH = rows.length * rowH + (rows.length - 1) * gap;
+      let ry = py - 8 - totalRowsH / 2 + rowH / 2;
+      rows.forEach((o) => {
+        const sym = o[0];
+        const n = counts[sym] || 0;
+        const rg = this.add.graphics();
+        rg.fillStyle(0x07130c, 0.9); rg.fillRoundedRect(px - 328, ry - rowH / 2, 656, rowH, 14);
+        rg.lineStyle(1.5, 0x8a6a2c, 0.85); rg.strokeRoundedRect(px - 328, ry - rowH / 2, 656, rowH, 14);
+        root.add(rg);
+        const tkey = this.tileTextureFor(sym);
+        if (this.textures.exists(tkey)) root.add(this.add.image(px - 272, ry, tkey).setDisplaySize(70, 70));
+        root.add(UI.label(this, px - 212, ry - 15, sym, 30, n ? '#f6d98a' : '#6f7a86', { origin: [0, 0.5], bold: true }));
+        root.add(UI.label(this, px - 212, ry + 17, o[1], 17, n ? '#b9c2cf' : '#5d6873', { origin: [0, 0.5] }));
+        root.add(UI.label(this, px + 300, ry, String(n), 44, n ? '#fff6dc' : '#5d6873', { origin: [1, 0.5], bold: true, stroke: '#1a1206', strokeW: 4 }));
+        root.add(UI.label(this, px + 310, ry + 12, '장', 18, '#b9c2cf', { origin: [0, 0.5] }));
+        ry += rowH + gap;
+      });
+    }
+
+    root.add(UI.label(this, px, py + 232, '총 ' + total + '장', 28, '#f0d489', { origin: [0.5, 0.5], bold: true, stroke: '#1a1206', strokeW: 4 }));
+
+    /* 닫기: 원형 X 버튼(btn_circle) + 하단 닫기 버튼 + 바깥 탭 */
+    root.add(UI.circleBtn(this, px + PW / 2 - 46, top + 46, 68, '✕', () => this.closeDeckPopup(), { size: 30 }));
+    root.add(UI.btn(this, px - 110, py + PH / 2 - 82, 220, 56, '닫기', () => this.closeDeckPopup(), { size: 22, variant: 'text' }));
+
+    this._deckPopup = root;
   }
 
   /* ── 5행: 손패 + 턴 종료 ── */
@@ -326,17 +563,17 @@ class CombatScene extends Phaser.Scene {
     const y = 1600;
     this.handPos = [];
 
-    this.uiRoot.add(UI.label(this, 26, y - 10, '손패 ' + hand.length + '장 · 슬라이드할 때마다 맨 왼쪽 카드가 보드에 놓입니다', 19, '#ffd98a', { bold: true }));
+    this.uiRoot.add(UI.label(this, 26, y - 10, '손패 ' + hand.length + '장 · 슬라이드할 때마다 맨 왼쪽 카드가 보드에 놓입니다', 19, '#f0d489', { bold: true, stroke: '#000', strokeW: 3 }));
 
     if (C.phase === 'player' && !C.over) {
-      const eb = UI.btn(this, GW - 244, y - 26, 218, 60, '턴 종료 [E]', () => this.onEndTurn(), { size: 22, fill: 0x5c231c, stroke: 0xff9a8a });
+      const eb = UI.btn(this, GW - 252, 1552, 238, 62, '턴 종료 [E]', () => this.onEndTurn(), { size: 22, variant: 'long' });
       this.uiRoot.add(eb);
     }
 
     const cardY = y + 148;
     const n = hand.length;
     if (!n) {
-      this.uiRoot.add(UI.label(this, GW / 2, cardY, '손패가 비었습니다 — 보드 위쪽으로 타일을 끌어 발동하거나 턴을 종료하세요', 21, '#7e8ba0', { origin: [0.5, 0.5] }));
+      this.uiRoot.add(UI.label(this, GW / 2, cardY, '손패가 비었습니다 — 보드 위쪽으로 타일을 끌어 발동하거나 턴을 종료하세요', 21, '#9aa6b8', { origin: [0.5, 0.5] }));
       return;
     }
 
@@ -344,23 +581,38 @@ class CombatScene extends Phaser.Scene {
     const ch = 182;
     const totalW = n * cw + (n - 1) * 10;
     const startX = (GW - totalW) / 2 + cw / 2;
+    const frameKey = 'assets/image/ui/card_frame.png';
 
     hand.forEach((h, i) => {
       const x = startX + i * (cw + 10);
       this.handPos.push({ x: x, y: cardY, w: cw });
-      const g = this.add.graphics();
       const hsk = this.c.codex[h.s];
       const hsc = hsk ? ENG.schoolOf(hsk.sc) : null;
-      const stroke = h.s === 'X' ? 0xb91c1c : (hsc ? hsc.c : (h.s === 'R' ? UI.col.symR : h.s === 'T' ? UI.col.symT : UI.col.symC));
-      g.fillStyle(0x1b1630, 1); g.fillRoundedRect(x - cw / 2, cardY - ch / 2, cw, ch, 14);
-      g.lineStyle(i === 0 ? 3.5 : 2.5, i === 0 ? 0xf0d489 : stroke, 1);
-      g.strokeRoundedRect(x - cw / 2, cardY - ch / 2, cw, ch, 14);
-      UI.drawRune(g, h.s, x, cardY - 16, Math.min(cw * 0.62, 84), hsc);
-      this.uiRoot.add(g);
-      if (i === 0) {
-        this.uiRoot.add(UI.label(this, x, cardY - ch / 2 + 16, '다음', 13, '#f0d489', { origin: [0.5, 0.5], bold: true }));
+      const singleSym = (h.s === 'R' || h.s === 'T' || h.s === 'C' || h.s === 'X');
+      if (this.textures.exists(frameKey)) {
+        this.uiRoot.add(this.add.image(x, cardY, frameKey).setDisplaySize(cw, ch));
+      } else {
+        const g = this.add.graphics();
+        g.fillStyle(0x1b1630, 1); g.fillRoundedRect(x - cw / 2, cardY - ch / 2, cw, ch, 14);
+        g.lineStyle(2.5, 0x5a4c8a, 1); g.strokeRoundedRect(x - cw / 2, cardY - ch / 2, cw, ch, 14);
+        this.uiRoot.add(g);
       }
-      this.uiRoot.add(UI.label(this, x, cardY + 62, h.s === 'X' ? '저주(X)' : h.s, 17, h.s === 'X' ? '#ff9a8a' : '#cfd8e6', { origin: [0.5, 0.5], bold: true }));
+      const tkey = this.tileTextureFor(h.s);
+      if (singleSym && this.textures.exists(tkey)) {
+        const rs = Math.min(cw - 16, 98);
+        this.uiRoot.add(this.add.image(x, cardY - 18, tkey).setDisplaySize(rs, rs));
+      } else {
+        const g2 = this.add.graphics();
+        UI.drawRune(g2, h.s, x, cardY - 18, Math.min(cw * 0.62, 84), hsc);
+        this.uiRoot.add(g2);
+      }
+      if (i === 0) {
+        const hl = this.add.graphics();
+        hl.lineStyle(4, 0xf0d489, 0.95); hl.strokeRoundedRect(x - cw / 2 + 2, cardY - ch / 2 + 2, cw - 4, ch - 4, 12);
+        this.uiRoot.add(hl);
+        this.uiRoot.add(UI.label(this, x, cardY - ch / 2 + 16, '다음', 13, '#f0d489', { origin: [0.5, 0.5], bold: true, stroke: '#000', strokeW: 3 }));
+      }
+      this.uiRoot.add(UI.label(this, x, cardY + 66, h.s === 'X' ? '저주(X)' : h.s, 17, h.s === 'X' ? '#ff9a8a' : '#e8d49a', { origin: [0.5, 0.5], bold: true, stroke: '#000', strokeW: 3 }));
 
       const z = this.add.zone(x, cardY, cw, ch).setInteractive({ useHandCursor: true });
       z.on('pointerdown', () => this.tapHand(i));
@@ -410,7 +662,7 @@ class CombatScene extends Phaser.Scene {
           onComplete: () => {
             shadow.destroy();
             this.dust(R.cx, R.cy + size * 0.42, 0x9fd8ff, 14);
-            this.cameras.main.shake(90, 0.0032);
+            /* 손패 → 보드 착지에는 화면 진동을 넣지 않는다 (진동은 20+ 피해·인피니툼 합성에서만) */
             this.hiddenUids.delete(sp.uid);
             this.tiles[sp.uid] = card;
             if (done) done();
@@ -461,10 +713,10 @@ class CombatScene extends Phaser.Scene {
 
   /* ── 사용한 카드더미 → 남은 카드더미 재셔플 연출 ── */
   onReshuffle(n) {
-    const B = this.boardGeom();
-    const y = B.y + B.size / 2;
+    const P = this.pileGeom();
+    const y = P.cy;
     const t = UI.label(this, GW / 2, y - 40,
-      '카드더미 재셔플 · ' + n + '장', 26, '#e9d7a8', { origin: [0.5, 0.5], bold: true });
+      '카드더미 재셔플 · ' + n + '장', 26, '#e9d7a8', { origin: [0.5, 0.5], bold: true, stroke: '#000', strokeW: 4 });
     t.setAlpha(0);
     this.tweens.add({ targets: t, alpha: 1, y: y - 70, duration: 220, ease: 'Cubic.easeOut' });
     this.tweens.add({ targets: t, alpha: 0, delay: 900, duration: 320, onComplete: () => t.destroy() });
@@ -474,10 +726,10 @@ class CombatScene extends Phaser.Scene {
       g.fillRoundedRect(-26, -34, 52, 68, 8);
       g.lineStyle(2, 0xd8c7f0, 1);
       g.strokeRoundedRect(-26, -34, 52, 68, 8);
-      g.x = GW - 72; g.y = y;
+      g.x = P.rightCx; g.y = y;
       this.uiRoot.add(g);
       this.tweens.add({
-        targets: g, x: 72, delay: i * 90, duration: 520, ease: 'Cubic.easeInOut',
+        targets: g, x: P.leftCx, delay: i * 90, duration: 520, ease: 'Cubic.easeInOut',
         onComplete: () => g.destroy()
       });
     }
@@ -529,7 +781,6 @@ class CombatScene extends Phaser.Scene {
     if (this.c.slideBlock === 'hand' || !this.c.hand.length) {
       UI.tip(this, GW / 2 - 230, B.y + 120, '손패가 비었습니다',
         '심볼을 밀어 넣을 카드가 손에 없습니다.\n보드 타일을 위쪽 밖으로 끌어 발동하거나 턴을 종료하세요.');
-      this.cameras.main.shake(110, 0.004);
       return;
     }
     const blocked = ((plan && plan.blocked) || this.c.lastBlocked || []).filter(Boolean);
@@ -539,7 +790,6 @@ class CombatScene extends Phaser.Scene {
     } else {
       UI.tip(this, GW / 2 - 200, B.y + 120, '이동할 수 없습니다', '이 방향으로는 밀 공간도, 합칠 조합도 없습니다.');
     }
-    this.cameras.main.shake(110, 0.004);
   }
 
   blockedHint(plan) {
@@ -571,7 +821,8 @@ class CombatScene extends Phaser.Scene {
     const count = tier >= 5 ? 70 : tier >= 4 ? 44 : tier === 3 ? 28 : 16;
     this.dust(R.cx, R.cy, pal, count, tier);
     this.ring(R.cx, R.cy, pal[0], R.w * (tier >= 4 ? 0.95 : 0.72), tier);
-    this.cameras.main.shake(90 + tier * 30, 0.004 + tier * 0.0025);
+    /* 화면 진동은 인피니툼 합성 시에만 */
+    if (ENG.isInfinitum(mg.key)) this.cameras.main.shake(90 + tier * 30, 0.004 + tier * 0.0025);
 
     if (tier >= 4) {
       const fl = this.add.rectangle(GW / 2, GH / 2, GW, GH, tier >= 5 ? 0xffffff : 0xfff0c0, tier >= 5 ? 0.24 : 0.16).setDepth(8800);
@@ -640,12 +891,14 @@ class CombatScene extends Phaser.Scene {
     let down = null;
 
     this.input.on('pointerdown', (p) => {
+      if (this._deckPopup) { down = null; return; }
       if (!this.c || this.c.over || this.c.phase !== 'player' || this.busy) { down = null; return; }
       const idx = this.cellAt(p.x, p.y);
       down = { x: p.x, y: p.y, t: Date.now(), idx: idx };
     });
 
     this.input.on('pointermove', (p) => {
+      if (this._deckPopup) { down = null; return; }
       if (!down) return;
       this.dragGfx.clear();
       if (down.idx < 0) return;
@@ -674,6 +927,7 @@ class CombatScene extends Phaser.Scene {
 
     this.input.on('pointerup', (p) => {
       this.dragGfx.clear();
+      if (this._deckPopup) { down = null; return; }
       if (!down) return;
       const d = down; down = null;
       const C = this.c;
@@ -730,7 +984,6 @@ class CombatScene extends Phaser.Scene {
       targets: ghost, y: R.cy - 220, scale: 0.55, alpha: 0, angle: 12,
       duration: 260, ease: 'Cubic.easeIn', onComplete: () => ghost.destroy()
     });
-    this.cameras.main.shake(70, 0.0025);
     C.fire(idx, tgt);
   }
 
@@ -742,35 +995,176 @@ class CombatScene extends Phaser.Scene {
     if (this.c && this.c.phase === 'player' && !this.c.over && !this.busy) this.c.endTurn();
   }
 
-  /* ── 이펙트 ── */
-  fxPlayerCast() {
-    if (!this.textures.exists(PLAYER_ART)) return;
-    const lunge = this.add.image(205, 552, PLAYER_ART).setDepth(8997);
-    lunge.setScale(Math.min(250 / lunge.width, 300 / lunge.height));
-    this.tweens.add({ targets: lunge, x: 330, alpha: 0.2, duration: 110, yoyo: true, onComplete: () => lunge.destroy() });
+  /* ── 이펙트: 고전 포켓몬식 공격 돌진 · 피격 점등/떨림 · 파티클 ── */
+  /* 제자리에서 상대 방향으로 짧게(≈34px) 튀어나갔다가 부드럽게 원위치로 복귀 */
+  _lunge(im, flag, dir, dist) {
+    if (!im || !im.active) return;
+    const token = (this._fxSeq = (this._fxSeq || 0) + 1);
+    this._anim[flag] = token;
+    const bx = im._baseX != null ? im._baseX : im.x;
+    const by = im._baseY != null ? im._baseY : im.y;
+    im.x = bx; im.y = by;
+    this.tweens.add({
+      targets: im, x: bx + dir * (dist || 34), duration: 90, ease: 'Cubic.easeOut',
+      onComplete: () => {
+        if (!im.active) { if (this._anim[flag] === token) delete this._anim[flag]; return; }
+        this.tweens.add({
+          targets: im, x: bx, duration: 155, ease: 'Cubic.easeIn',
+          onComplete: () => {
+            if (im.active) { im.x = bx; im.y = by; }
+            if (this._anim[flag] === token) delete this._anim[flag];
+          }
+        });
+      }
+    });
+  }
+
+  /* 피격: 붉은 점등(≈165ms) + 좌우 떨림(≈8px, 4회 왕복) */
+  _hitReact(im, flag, color) {
+    if (!im || !im.active) return;
+    const token = (this._fxSeq = (this._fxSeq || 0) + 1);
+    this._anim[flag] = token;
+    const col = color || 0xff4d4d;
+    const bx = im._baseX != null ? im._baseX : im.x;
+    const by = im._baseY != null ? im._baseY : im.y;
+    this.tweens.killTweensOf(im);
+    im.x = bx; im.y = by;
+    im.setTint(col);
+    this.tweens.add({
+      targets: im, x: bx + 8, duration: 32, yoyo: true, repeat: 3, ease: 'Sine.easeInOut',
+      onComplete: () => { if (im.active) { im.x = bx; im.y = by; } }
+    });
+    this.tweens.addCounter({
+      from: 0, to: 1, duration: 165,
+      onUpdate: (tw) => {
+        if (!im.active) return;
+        const p = tw.getValue();
+        im.setTint(p < 0.35 ? 0xff8080 : (p < 0.68 ? 0xffd2c4 : col));
+      },
+      onComplete: () => {
+        if (im.active) im.clearTint();
+        if (this._anim[flag] === token) delete this._anim[flag];
+      }
+    });
+  }
+
+  /* 20 이상 피해에만 화면 진동 */
+  _shakeByDamage(un) {
+    if (un < 20) return;
+    const mag = Math.min(0.012, 0.005 + un * 0.00016);
+    this.cameras.main.shake(150, mag);
+  }
+
+  fxRing(x, y, col, r0, r1, dur) {
+    const g = this.add.graphics().setDepth(8720);
+    const st = { r: r0, a: 0.95 };
+    const draw = () => {
+      g.clear();
+      g.lineStyle(6, col, st.a); g.strokeCircle(x, y, st.r);
+      g.lineStyle(2, 0xffffff, st.a * 0.8); g.strokeCircle(x, y, st.r * 0.82);
+    };
+    draw();
+    this.tweens.add({
+      targets: st, r: r1, a: 0, duration: dur || 380, ease: 'Cubic.easeOut',
+      onUpdate: draw, onComplete: () => g.destroy()
+    });
+  }
+
+  /* 마법 파편 파티클 버스트 (10~18개, 300~500ms 페이드아웃) */
+  fxBurst(x, y, col, count) {
+    const c = col || 0xffd27a;
+    const em = this.add.particles(x, y, 'dust', {
+      speed: { min: 90, max: 270 },
+      angle: { min: 0, max: 360 },
+      lifespan: { min: 280, max: 480 },
+      scale: { start: 0.52, end: 0 },
+      alpha: { start: 1, end: 0 },
+      tint: [c, 0xffffff, c],
+      blendMode: 'ADD',
+      emitting: false
+    }).setDepth(8750);
+    em.explode(count || 14);
+    this.fxRing(x, y, c, 22, 92, 330);
+    this.time.delayedCall(620, () => { if (em && em.active) em.destroy(); });
+  }
+
+  /* 공격 주문 궤적: 지팡이끝 → 대상으로 짧은 마법 섬광이 날아간다 */
+  fxBolt(x1, y1, x2, y2, col) {
+    const c = col || 0xffe08a;
+    const g = this.add.graphics().setDepth(8740);
+    const dot = this.add.circle(x1, y1, 11, c, 0.95).setDepth(8741).setBlendMode(Phaser.BlendModes.ADD);
+    const st = { t: 0 };
+    this.tweens.add({
+      targets: st, t: 1, duration: 150, ease: 'Cubic.easeIn',
+      onUpdate: () => {
+        const px = x1 + (x2 - x1) * st.t, py = y1 + (y2 - y1) * st.t;
+        dot.setPosition(px, py);
+        g.clear();
+        const t0 = Math.max(0, st.t - 0.45), t1 = Math.max(0, st.t - 0.30);
+        g.lineStyle(6, c, 0.85 * (1 - st.t * 0.25));
+        g.lineBetween(x1 + (x2 - x1) * t0, y1 + (y2 - y1) * t0, px, py);
+        g.lineStyle(2, 0xffffff, 0.9 * (1 - st.t * 0.25));
+        g.lineBetween(x1 + (x2 - x1) * t1, y1 + (y2 - y1) * t1, px, py);
+      },
+      onComplete: () => { g.destroy(); dot.destroy(); }
+    });
+  }
+
+  fxPlayerCast(tgt) {
+    const im = this.actorPlayer;
+    if (im && im.active) this._lunge(im, 'player', 1, 34);
+    const es = this.c && this.c.aliveEnemies ? this.c.aliveEnemies() : [];
+    const t = (tgt && !tgt.dead) ? tgt : es[0];
+    const tx = (t && t._x) || 760, ty = (t && t._y) || 528;
+    this.fxBolt(312, 500, tx, ty, 0xffe08a);
+  }
+
+  /* 방어 카드 사용: 은청색·금빛 보호막 링 확산 + 잔잔한 반짝임 */
+  fxPlayerGuard() {
+    const cx = 205, cy = 552;
+    this.fxRing(cx, cy, 0x9fd8ff, 42, 152, 430);
+    this.fxRing(cx, cy, 0xffe08a, 30, 126, 490);
+    const em = this.add.particles(cx, cy, 'dust', {
+      x: { min: -72, max: 72 }, y: { min: -130, max: 130 },
+      speed: { min: 10, max: 46 },
+      angle: { min: 250, max: 290 },
+      lifespan: { min: 300, max: 500 },
+      scale: { start: 0.24, end: 0 },
+      alpha: { start: 0.9, end: 0 },
+      tint: [0xbfe6ff, 0xffe9a8, 0xffffff],
+      blendMode: 'ADD',
+      emitting: false
+    }).setDepth(8730);
+    em.explode(12);
+    this.time.delayedCall(640, () => { if (em && em.active) em.destroy(); });
   }
 
   fxEnemyAttack(e) {
-    const art = ENEMY_ART[e.key] || {};
-    let key = art.img;
-    if (e.key === 'LAGAVULIN' && !e.asleep) key = art.awake || art.img;
-    if (!key || !this.textures.exists(key)) return;
-    const lunge = this.add.image(e._x || 700, e._y || 528, key).setDepth(8997);
-    lunge.setScale(Math.min(200 / lunge.width, 220 / lunge.height));
-    this.tweens.add({ targets: lunge, x: (e._x || 700) - 120, alpha: 0.25, duration: 110, yoyo: true, onComplete: () => lunge.destroy() });
+    const im = this.actorEnemies[e.uid];
+    if (!im || !im.active) return;
+    this._lunge(im, e.uid, -1, 34);
   }
 
   fxDamageEnemy(e, un, blocked) {
     const x = e._x || 700, y = e._y || 528;
-    if (un > 0) { EFX.float(this, x, y - 30, un, '#ff9a8a', 40); EFX.shake(this, 0.005, 90); }
+    if (un > 0) EFX.float(this, x, y - 30, un, '#ff9a8a', 40);
     if (blocked > 0) EFX.float(this, x + 54, y + 10, '방어', '#8fc8f0', 22);
-    EFX.flash(this, { x: x, y: y }, 0xff8844);
+    if (un > 0 || blocked > 0) {
+      this.fxBurst(x, y, un > 0 ? 0xffd27a : 0x8fc8f0, un > 0 ? 16 : 9);
+      const im = this.actorEnemies[e.uid];
+      this._hitReact(im, e.uid, un > 0 ? 0xff4d4d : 0x7fb8ff);
+    }
+    this._shakeByDamage(un);
   }
 
   fxDamagePlayer(un, blocked) {
-    if (un > 0) { EFX.float(this, 205, 500, un, '#ff6b5a', 42); EFX.shake(this, 0.008, 130); }
+    if (un > 0) EFX.float(this, 205, 500, un, '#ff6b5a', 42);
     if (blocked > 0) EFX.float(this, 280, 540, '방어', '#8fc8f0', 22);
-    EFX.flash(this, { x: 205, y: 552 }, 0xff4444);
+    if (un > 0 || blocked > 0) {
+      this.fxBurst(205, 552, un > 0 ? 0xff6b5a : 0x8fc8f0, un > 0 ? 14 : 8);
+      this._hitReact(this.actorPlayer, 'player', un > 0 ? 0xff4d4d : 0x7fb8ff);
+    }
+    this._shakeByDamage(un);
   }
 
   _report(win) {
@@ -803,6 +1197,13 @@ class CombatScene extends Phaser.Scene {
       const direct = !!rr.directFight;
       rr.fightKind = null;
       if (kind === 'boss') {
+        if (rr.bossEvent) {
+          /* 보스 adv 이벤트의 전투: 보상 화면을 거쳐 부모가 이벤트 승리 분기(보상·연출)를 이어 가게 한다 */
+          rr.directFight = false; rr.busy = true;
+          window.__rewardResumeRegion = true;
+          this.scene.start('Reward', { enc: this.enc });
+          return;
+        }
         rr.directFight = false; rr.busy = true;
         try {
           parent.postMessage({ type: 'combat_result', win: true, hp: RUN.hp, maxhp: RUN.maxhp,

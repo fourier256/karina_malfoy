@@ -202,6 +202,7 @@
 
   function done(win, payload) {
     launched = false;
+    sceneFade = false; sceneFadeSeq++;   // 전환 페이드 중 종료돼도 블랙아웃 플래그가 남지 않게
     if (payload && payload.abort) {
       global.GAME_LAYERS.showFullModal(null);
       if (regionRun) {
@@ -253,54 +254,213 @@
     global.GAME_INTERP.run('duel_club_tourney');
   }
 
+  /* ── 미니게임 ↔ 이벤트씬 전환 페이드 ──────────────────────────────
+   *  · 들어갈 때 : 전투 iframe 위 검은 오버레이 fade-out → iframe 숨김(본게임 캔버스는 black 배경
+   *                + 스탠드/HUD 숨김) → 이벤트 UI 세팅 → all 필터 fade-in
+   *  · 나올 때   : all 필터 fade-out → iframe 복귀 + 검은 오버레이 fade-in
+   *  · 스크립트가 이미 all_fade_out(all 필터 불투명)/fade 진행 중이면 이중 페이드를 건너뛴다. */
+  let sceneFade = false;     // 전환 페이드 중(본게임 캔버스는 검은 이벤트 배경 유지)
+  let sceneFadeSeq = 0;
+
+  function fadeWaiting() {
+    const J = global.GAME_INTERP;
+    return !!(J && J.waiting && J.waiting.kind === 'fade');
+  }
+  function allAlpha() {
+    const L = global.GAME_LAYERS;
+    return (L && L.filters && L.filters.all) ? (Number(L.filters.all.alpha) || 0) : 0;
+  }
+  function animateAll(to, ms, done) {
+    const L = global.GAME_LAYERS;
+    if (!L || !L.filters || !L.filters.all) { sceneFade = false; if (done) done(); return; }
+    const from = allAlpha();
+    const col = L.filters.all.color || '#000';
+    const seq = ++sceneFadeSeq;
+    const start = performance.now();
+    function step() {
+      if (seq !== sceneFadeSeq) return;
+      const p = Math.min(1, (performance.now() - start) / Math.max(1, ms));
+      const e = p * p * (3 - 2 * p);
+      L.setFilter('all', from + (to - from) * e, col);
+      if (p < 1) requestAnimationFrame(step);
+      else { L.setFilter('all', to, col); if (done) done(); }
+    }
+    step();
+  }
+  /* 이벤트 UI 세팅 직후 검은 화면에서 fade-in. 스크립트가 자체 fade_in 중이면 양보(이중 페이드 방지) */
+  function fadeMainIn(ms) {
+    if (fadeWaiting()) { sceneFade = false; return; }
+    if (allAlpha() <= 0.005) { sceneFade = false; return; }
+    animateAll(0, ms || 480, () => { sceneFade = false; });
+  }
+  /* 이벤트 종료 → 전투 iframe 복귀: 본게임을 검게 fade-out 후 복귀 + 오버레이 fade-in */
+  function leaveEventWithFade() {
+    const CG = global.CombatGame;
+    const go = () => {
+      if (CG) CG.resume();
+      const L = global.GAME_LAYERS;
+      if (L && L.setFilter) { sceneFadeSeq++; L.setFilter('all', 0, (L.filters.all && L.filters.all.color) || '#000'); }
+      /* 이벤트 보상(카드 변환·강화·회복·유물 등)을 먼저 런에 반영한 뒤 맵 복귀 신호를 보낸다 */
+      flushAdvRewards();
+      if (CG) CG.notifyAdvResolved();
+      if (CG && typeof CG.fadeOverlay === 'function') CG.fadeOverlay(1, 0, 340, () => { sceneFade = false; });
+      else sceneFade = false;
+    };
+    if (fadeWaiting() || allAlpha() >= 0.985) { go(); return; }
+    sceneFade = true;
+    animateAll(1, 260, go);
+  }
+
   /* 지역 런 이벤트는 전투 iframe 을 숨기고 본게임 캔버스에서 재생한다.
-   * 스케줄 실행(sys_month_execute)이 all_fade_out(검은 암전) 상태로 모험을 띄우므로
-   * 오버레이를 걷어낼 때 암전 필터/타이틀 카드를 함께 정리하지 않으면
-   * 이벤트가 검은 화면 뒤에서 입력 차단된 채 멈춘다. */
+   * 스케줄 실행(sys_month_execute)의 all_fade_out(검은 암전)은 여기서 즉시 지우지 않고
+   * 전환 페이드가 fade-in 으로 풀어 준다. 타이틀 카드만 정리한다. */
   function revealMainForEvent() {
     const L = global.GAME_LAYERS;
     if (!L) return;
-    if (L.filters && L.filters.all && L.filters.all.alpha > 0) L.setFilter('all', 0, 'black');
     if (global.DrawTitleCard && global.DrawTitleCard.active) {
       global.DrawTitleCard.hide();
       L.setVisible('title_card', false);
     }
   }
 
+  /* ── 모험 '?' 이벤트 보상 → 전투 런 반영 ─────────────────────────────
+   * 이벤트 스크립트는 set_var 플래그 / add_item / _coin 변경으로 보상을 표현하는데
+   * 전투 앱의 RUN(코덱스·체력·유물·포션)은 iframe 안에 따로 있어 아무도 읽지 않았다.
+   * 이벤트 시작 전후의 본편 상태를 비교해 전투 앱이 실행할 수 있는 op 목록으로 바꿔 보낸다. */
+  let advSnap = null;
+  function advSnapState() {
+    const st = D.state || {};
+    const inv = st.inventory || {};
+    return {
+      vars: Object.assign({}, st.vars || {}),
+      magic: (inv.magic || []).slice(),
+      relic: (inv.relic || []).slice(),
+      coin: Number(D.getSystemVar('_coin')) || 0,
+    };
+  }
+  function combatCardSet() {
+    const doc = (D.masters && D.masters.cards) || {};
+    const arr = Array.isArray(doc.cards) ? doc.cards : [];
+    const set = {};
+    arr.forEach(c => { if (c && c.id) set[String(c.id)] = 1; });
+    return set;
+  }
+  function diffAddedIds(before, after) {
+    const cnt = {};
+    (before || []).forEach(v => { if (v != null) cnt[v] = (cnt[v] || 0) + 1; });
+    const out = [];
+    (after || []).forEach(v => {
+      if (v == null) return;
+      if (cnt[v]) { cnt[v]--; return; }
+      out.push(v);
+    });
+    return out;
+  }
+  function buildAdvOps(before) {
+    const ops = [];
+    if (!before) return ops;
+    const now = advSnapState();
+    const v = now.vars, b = before.vars;
+    const rose = k => Number(b[k] || 0) !== 1 && Number(v[k] || 0) === 1;
+    if (rose('deck_transform_one_higher')) ops.push({ type: 'transform_one_higher' });
+    if (rose('transform_basic_strike_to_starlight')) ops.push({ type: 'transform_card', from: 'strike', to: 'starlight_arrow_card' });
+    if (rose('upgrade_all_basic_cards')) ops.push({ type: 'upgrade_all_basic' });
+    if (rose('remove_all_curse_cards')) ops.push({ type: 'remove_curses' });
+    if (rose('adv_heal_30_percent')) ops.push({ type: 'heal_pct', pct: 30 });
+    if (rose('adv_heal_full_hp')) ops.push({ type: 'heal_full' });
+    if (rose('gain_two_combat_potions')) ops.push({ type: 'grant_potions', n: 2 });
+    if (rose('random_common_relic_gain')) ops.push({ type: 'grant_relic', tier: 'common' });
+    if (rose('random_rare_relic_gain')) ops.push({ type: 'grant_relic', tier: 'rare' });
+    if (rose('catsith_turn1_draw_passive')) ops.push({ type: 'passive', id: 'catsith' });
+    if (rose('potion_capacity_plus_one')) ops.push({ type: 'potion_slot', n: 1 });
+    if (rose('warp_to_pre_boss')) ops.push({ type: 'warp', target: 'pre_boss' });
+    if (rose('warp_to_south_elite')) ops.push({ type: 'warp', target: 'elite' });
+
+    const cards = combatCardSet();
+    diffAddedIds(before.magic, now.magic).forEach(id => {
+      if (cards[id]) ops.push({ type: 'add_card', id: id });
+    });
+    diffAddedIds(before.relic, now.relic).forEach(id => {
+      ops.push({ type: 'add_relic', id: id });
+    });
+    const dcoin = Math.round(now.coin - before.coin);
+    if (dcoin !== 0) ops.push({ type: 'gold', delta: dcoin });
+    return ops;
+  }
+  function flushAdvRewards() {
+    const before = advSnap;
+    advSnap = null;
+    if (!before) return;
+    const ops = buildAdvOps(before);
+    if (!ops.length) return;
+    const CG = global.CombatGame;
+    if (CG && typeof CG.applyAdvRewards === 'function') CG.applyAdvRewards(ops);
+  }
+  /* 전투 앱이 보상을 런에 적용한 뒤 돌려보내는 요약(adv_rewards_ack)을 토스트로 보여 준다 */
+  global.addEventListener('message', function (e) {
+    const d = e.data;
+    if (!d || d.type !== 'adv_rewards_ack') return;
+    const res = Array.isArray(d.results) ? d.results.filter(Boolean) : [];
+    if (!res.length) return;
+    if (global.DrawToast && global.DrawToast.show) {
+      global.DrawToast.show('이벤트 보상 — ' + res.join(' · '), 4);
+    }
+  });
+
   function playAdv(nodeId, d, runner) {
     if (advBusy) return false;
     if (d && d.region === 'tourney') { startTournament(); return true; }
+    /* 모험 중 이벤트씬: 전투 iframe 을 숨기고 본게임 캔버스(배경 black · 스탠드/HUD 숨김)에서 재생한다 */
     const region = d && d.region ? d.region : null;
     const root = (nodeId && D.trigger(nodeId)) ? nodeId : pickRoot(region);
     curRegion = region; curRoot = root;
     if (!root) { if (global.CombatGame) global.CombatGame.notifyAdvResolved(); return false; }
     advBusy = true;
-    if (global.CombatGame) global.CombatGame.hide();
-    revealMainForEvent();
-    const I = global.GAME_INTERP;
-    /* 지역 런 중(스택 고정)이면 그 위에 이벤트 트리거를 얹는다. 아니면 runner/run 사용 */
-    if (I.isHolding && I.isHolding()) {
-      if (I.runHeld(root) === false) { advBusy = false; return false; }
-    } else if (typeof runner === 'function') {
-      if (runner(root) === false) { advBusy = false; return false; }
-    } else {
-      I.run(root);
-    }
+    sceneFade = true;   // 페이드 동안에도 본게임 캔버스는 검은 이벤트 배경 + 스탠드/HUD 숨김
+    const CG = global.CombatGame;
 
-    /* 이벤트가 끝나면(고정 상태로 돌아오거나 유휴) 2턴 뒤 지역 맵/전투 맵으로 복귀.
-     * 대화 선택지 버튼(add_dialog_button)이 떠 있는 동안에는 아직 선택을 기다리는 중이므로 끝난 게 아니다. */
-    let idle = 0;
-    const timer = setInterval(() => {
-      const J = global.GAME_INTERP;
-      const DD = global.DrawDialog;
-      const pendingChoice = !!(DD && DD.buttons && DD.buttons.length);
-      const atRest = !pendingChoice && (J.isHeldAtRest ? J.isHeldAtRest() : !J.running);
-      if (J.running && !atRest) { idle = 0; return; }
-      if (++idle < 2) return;
-      clearInterval(timer);
-      advBusy = false;
-      if (global.CombatGame) { global.CombatGame.resume(); global.CombatGame.notifyAdvResolved(); }
-    }, 150);
+    const begin = () => {
+      advSnap = advSnapState();   /* 이벤트 시작 전 본편 상태 스냅샷(보상 diff 기준) */
+      if (CG) CG.hide();
+      revealMainForEvent();
+      const I = global.GAME_INTERP;
+      /* 이벤트 UI 세팅 전에 화면을 검게 덮어 두고(이미 스크립트 fade 중이면 그대로 양보) → 세팅 후 fade-in */
+      const L = global.GAME_LAYERS;
+      if (L && L.setFilter && !fadeWaiting()) {
+        sceneFadeSeq++;
+        L.setFilter('all', 1, (L.filters.all && L.filters.all.color) || '#000');
+      }
+      /* 지역 런 중(스택 고정)이면 그 위에 이벤트 트리거를 얹는다. 아니면 runner/run 사용 */
+      if (I.isHolding && I.isHolding()) {
+        if (I.runHeld(root) === false) { advBusy = false; sceneFade = false; advSnap = null; return; }
+      } else if (typeof runner === 'function') {
+        if (runner(root) === false) { advBusy = false; sceneFade = false; advSnap = null; return; }
+      } else {
+        I.run(root);
+      }
+      /* 이벤트 UI 세팅 직후 검은 화면에서 fade-in */
+      requestAnimationFrame(() => requestAnimationFrame(() => fadeMainIn(480)));
+
+      /* 이벤트가 끝나면(고정 상태로 돌아오거나 유휴) 2턴 뒤 지역 맵/전투 맵으로 복귀.
+       * 대화 선택지 버튼(add_dialog_button)이 떠 있는 동안에는 아직 선택을 기다리는 중이므로 끝난 게 아니다. */
+      let idle = 0;
+      const timer = setInterval(() => {
+        const J = global.GAME_INTERP;
+        const DD = global.DrawDialog;
+        const pendingChoice = !!(DD && DD.buttons && DD.buttons.length);
+        const atRest = !pendingChoice && (J.isHeldAtRest ? J.isHeldAtRest() : !J.running);
+        if (!atRest) { idle = 0; return; }
+        if (++idle < 2) return;
+        clearInterval(timer);
+        advBusy = false;
+        leaveEventWithFade();
+      }, 150);
+    };
+
+    /* 가드: 스크립트가 이미 all_fade_out 로 검게 덮었거나 fade 중이면 페이드 아웃 생략 */
+    if (allAlpha() >= 0.985 || fadeWaiting()) { begin(); return true; }
+    if (CG && typeof CG.fadeOverlay === 'function') CG.fadeOverlay(0, 1, 300, begin);
+    else begin();
     return true;
   }
 
@@ -323,10 +483,19 @@
     if (regionRun.awaitFight) return true;
     const p = buildParams();
     regionRun.awaitFight = true;
-    if (global.CombatGame) {
-      global.CombatGame.resume();
-      global.CombatGame.startFight(p.enc);
-    }
+    const CG = global.CombatGame;
+    const go = () => {
+      if (!CG) { sceneFade = false; return; }
+      CG.resume();
+      const L = global.GAME_LAYERS;
+      if (L && L.setFilter) { sceneFadeSeq++; L.setFilter('all', 0, (L.filters.all && L.filters.all.color) || '#000'); }
+      CG.startFight(p.enc);
+      if (typeof CG.fadeOverlay === 'function') CG.fadeOverlay(1, 0, 340, () => { sceneFade = false; });
+      else sceneFade = false;
+    };
+    sceneFade = true;
+    if (fadeWaiting() || allAlpha() >= 0.985) { go(); return true; }
+    animateAll(1, 240, go);
     return true;
   }
   /* 일반 노드 전투 승리: 이벤트의 승리 연출을 본게임에서 이어 가도록 깨운다 */
@@ -335,12 +504,25 @@
     regionRun.awaitFight = false;
     if (d && d.hp != null) D.setSystemVar('_hp_left', Math.max(0, Math.round(d.hp)));
     D.setSystemVar('_adventure_result', d && d.win ? 1 : 0);
-    if (global.CombatGame) global.CombatGame.hide();
-    global.GAME_INTERP.resumeFromFullModal();
+    const CG = global.CombatGame;
+    sceneFade = true;
+    const begin = () => {
+      if (CG) CG.hide();
+      revealMainForEvent();
+      global.GAME_INTERP.resumeFromFullModal();
+      requestAnimationFrame(() => requestAnimationFrame(() => fadeMainIn(420)));
+    };
+    if (allAlpha() >= 0.985 || fadeWaiting()) { begin(); return; }
+    if (CG && typeof CG.fadeOverlay === 'function') CG.fadeOverlay(0, 1, 260, begin);
+    else begin();
   }
 
   global.FullModalAdventure = {
     color: 'rgba(255,180,120,0.9)',
+    /* 모험 이벤트 연출 재생 중 여부(전투 앱이 숨겨져 본게임 캔버스에 이벤트가 나오는 중) */
+    isEventActive() { return !!(global.CombatGame && typeof global.CombatGame.isOpen === 'function' && !global.CombatGame.isOpen()); },
+    /* 이벤트씬 전환 페이드 진행 중 여부(본게임 캔버스는 검은 이벤트 배경 유지) */
+    isTransitioning() { return !!sceneFade; },
     launch() {
       if (launched) return;
       if (!global.CombatGame) return;

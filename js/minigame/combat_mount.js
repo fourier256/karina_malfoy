@@ -8,6 +8,7 @@
 (function (global) {
   const HOST_ID = 'malfoy-combat-host';
   let host = null, frame = null, cb = null, advCb = null, fightCb = null, open = false, bound = false, hidden = false;
+  let fadeEl = null;   // 미니게임 ↔ 이벤트씬 전환 페이드용 검은 오버레이
 
   function ensureDom() {
     if (host) return;
@@ -24,6 +25,54 @@
     wrap.appendChild(frame);
     root.appendChild(wrap);
     document.body.appendChild(host);
+  }
+
+  function ensureFadeEl() {
+    ensureDom();
+    if (fadeEl && fadeEl.parentNode) return fadeEl;
+    const root = host.shadowRoot || host;
+    fadeEl = document.createElement('div');
+    fadeEl.style.cssText = 'position:absolute;inset:0;background:#000;opacity:0;display:none;pointer-events:none;z-index:9;';
+    root.appendChild(fadeEl);
+    return fadeEl;
+  }
+
+  /* 호스트(iframe) 위 검은 오버레이를 from→to 로 fade. 이벤트씬 전환 시 화면을 부드럽게 가린다. */
+  function fadeOverlay(from, to, ms, done) {
+    const el = ensureFadeEl();
+    el.style.display = 'block';
+    el.style.opacity = String(from);
+    void el.offsetWidth;
+    const dur = Math.max(0, Number(ms) || 0);
+    if (dur <= 0) {
+      el.style.opacity = String(to);
+      if (to <= 0.001) el.style.display = 'none';
+      if (done) done();
+      return;
+    }
+    const start = performance.now();
+    let finished = false;
+    const finish = () => {
+      if (finished) return;
+      finished = true;
+      el.style.opacity = String(to);
+      if (to <= 0.001) el.style.display = 'none';
+      if (done) done();
+    };
+    function step() {
+      if (finished) return;
+      if (host && host.style.display === 'none' && to > 0.5) {
+        /* 호스트가 숨겨지면(= 본게임 캔버스로 전환됨) 오버레이 트윈은 종료 */
+        finish();
+        return;
+      }
+      const p = Math.min(1, (performance.now() - start) / dur);
+      const e = p * p * (3 - 2 * p);
+      el.style.opacity = String(from + (to - from) * e);
+      if (p < 1) requestAnimationFrame(step);
+      else finish();
+    }
+    step();
   }
 
   function syncHostRect() {
@@ -124,6 +173,16 @@
     startFight(enc) {
       try { if (frame && frame.contentWindow) frame.contentWindow.postMessage({ type: 'region_combat', enc: enc || null }, '*'); } catch (e) {}
     },
+    /* 모험 '?' 이벤트 보상(카드 변환·강화·회복·유물 등)을 진행 중인 런에 반영 */
+    applyAdvRewards(ops) {
+      if (!ops || !ops.length) return false;
+      try {
+        if (frame && frame.contentWindow) frame.contentWindow.postMessage({ type: 'adv_rewards', ops: ops }, '*');
+        return true;
+      } catch (e) { return false; }
+    },
+    /* 이벤트씬 ↔ 미니게임 전환 페이드: 호스트 위 검은 오버레이 fade */
+    fadeOverlay,
     notifyAdvResolved() {
       try { frame.contentWindow.postMessage({ type: 'adv_resolved' }, '*'); } catch (e) {}
     },

@@ -84,10 +84,12 @@
     { cx: 245.12, cy: 286.25, r: 12.68 }, { cx: 259.50, cy: 338.87, r: 15.06 }, { cx: 82.87,  cy: 338.87, r: 14.98 },
     { cx: 302.38, cy: 339.00, r: 14.93 }, { cx: 216.88, cy: 339.00, r: 14.92 },
   ];
+  // 아이콘 시트(icon_status.png, 3열) 셀: 0 머리(지능) · 1 꽃(도덕) · 2 팔근육(체력) · 3 별(마법) · 4 하트(매력) · 5 왕관(카리스마)
+  //  카드 구멍 배치: hole 1 = 12시, hole 3 = 2시, hole 4 = 4시, hole 6 = 6시, hole 5 = 8시, hole 2 = 10시
   const SPRITE_MAP = [
-    { hole: 0, sheet: 'mug',  idx: 0 },  { hole: 1, sheet: 'icon', idx: 0 },  { hole: 2,  sheet: 'icon', idx: 1 },
-    { hole: 3, sheet: 'icon', idx: 2 },  { hole: 4, sheet: 'icon', idx: 3 },  { hole: 5,  sheet: 'icon', idx: 4 },
-    { hole: 6, sheet: 'icon', idx: 5 },  { hole: 8, sheet: 'icon', idx: 6 },  { hole: 10, sheet: 'icon', idx: 9 },
+    { hole: 0, sheet: 'mug',  idx: 0 },  { hole: 1, sheet: 'icon', idx: 0 },  { hole: 2,  sheet: 'icon', idx: 5 },
+    { hole: 3, sheet: 'icon', idx: 1 },  { hole: 4, sheet: 'icon', idx: 2 },  { hole: 5,  sheet: 'icon', idx: 4 },
+    { hole: 6, sheet: 'icon', idx: 3 },  { hole: 8, sheet: 'icon', idx: 6 },  { hole: 10, sheet: 'icon', idx: 9 },
     { hole: 7, sheet: 'icon', idx: 10 }, { hole: 9, sheet: 'icon', idx: 11 },
   ];
   const LABELS = [
@@ -96,10 +98,11 @@
   ];
   // 아이콘 구멍 ↔ 능력치 대응의 단일 진실 원천은 config.statsMeta 다.
   //  (구멍 번호는 아이콘 시트 레이아웃이므로 여기 기본값을 두고 config 로 덮어쓴다)
+  //  hex 순서 = 12시부터 시계방향(지→덕→체→마→매→카)
   const DEFAULT_HOLES = {
     hex: [
-      { key: '_int', hole: 1 }, { key: '_sta', hole: 2 }, { key: '_mor', hole: 3 },
-      { key: '_mag', hole: 4 }, { key: '_chm', hole: 5 }, { key: '_cha', hole: 6 },
+      { key: '_int', hole: 1, icon: 0 }, { key: '_mor', hole: 3, icon: 1 }, { key: '_sta', hole: 4, icon: 2 },
+      { key: '_mag', hole: 6, icon: 3 }, { key: '_chm', hole: 5, icon: 4 }, { key: '_cha', hole: 2, icon: 5 },
     ],
     aux: [ { key: '_affection', hole: 8, alert: true }, { key: '_stress', hole: 7, alert: true },
            { key: '_fatigue',   hole: 10, alert: true }, { key: '_madness', hole: 9, alert: true } ],
@@ -118,8 +121,14 @@
       ? metaCache.hex : DEFAULT_HOLES.hex;
     const aux = (metaCache && Array.isArray(metaCache.aux) && metaCache.aux.length)
       ? metaCache.aux : DEFAULT_HOLES.aux;
-    HEX_META = hex.filter(h => h && h.hole != null).map(h => ({ key: h.key, hole: h.hole }));
+    HEX_META = hex.filter(h => h && h.hole != null).map(h => ({ key: h.key, hole: h.hole, icon: h.icon }));
     HEX_IDX = HEX_META.map(h => h.hole);
+    /* 구멍에 그릴 아이콘 셀도 statsMeta.icon 을 따른다 (구멍↔아이콘 불일치 방지) */
+    HEX_META.forEach(h => {
+      if (h.icon == null) return;
+      const m = SPRITE_MAP.find(s => s.sheet === 'icon' && s.hole === h.hole);
+      if (m) m.idx = h.icon;
+    });
     BOTTOM_HOLES = aux.filter(a => a.hole != null).map(a => a.hole);
     ALERT_MAP = {};
     aux.forEach(a => { if (a.alert && a.hole != null) ALERT_MAP[a.hole] = a.key; });

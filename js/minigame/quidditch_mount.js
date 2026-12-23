@@ -16,66 +16,96 @@
 #fader.on{opacity:1;pointer-events:all}
 
 /* ---------- 선택 화면 ---------- */
-.sel-top{height:50%;padding:8px 8px 6px;position:relative}
-.pitch{position:relative;width:100%;height:100%;border-radius:42%/20%;overflow:hidden;
-  background:repeating-linear-gradient(0deg,#2b6a3b 0 24px,#2f7442 24px 48px);
-  border:2px solid rgba(255,255,255,.28);box-shadow:inset 0 0 50px rgba(0,0,0,.55)}
-.pitch .mid{position:absolute;left:0;right:0;top:50%;height:1px;background:rgba(255,255,255,.28)}
-.pitch .cc{position:absolute;left:50%;top:50%;width:70px;height:70px;border:1px solid rgba(255,255,255,.28);border-radius:50%;transform:translate(-50%,-50%)}
-.pitch .hoops{position:absolute;left:50%;top:5px;transform:translateX(-50%);display:flex;gap:12px}
-.pitch .hoops i{width:11px;height:11px;border:2px solid #f3c74a;border-radius:50%;display:block}
-.pitch .dir{position:absolute;right:10px;top:50%;transform:translateY(-50%);font-size:10px;opacity:.55;writing-mode:vertical-rl}
-.pitch .crest{position:absolute;left:10px;bottom:10px;font-size:10px;font-weight:800;letter-spacing:1px;color:#c9d1d3;opacity:.7}
-.slot{position:absolute;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;width:86px;cursor:pointer}
-.ring{width:52px;height:52px;border-radius:50%;background:rgba(8,24,16,.78);border:2px dashed rgba(255,255,255,.55);display:flex;align-items:center;justify-content:center;position:relative;transition:transform .15s}
-.ring img{width:30px;height:30px}
+.sel-top{height:52%;padding:8px 8px 4px;position:relative}
+.pitch{position:relative;width:100%;height:100%;border-radius:16px;overflow:hidden;
+  background:#0a2016 url("assets/image/ui/quidditch/quidditch_pitch_lineup.png") center/cover no-repeat;
+  border:1.5px solid #8a6b2c;box-shadow:inset 0 0 46px rgba(0,0,0,.5),0 2px 14px rgba(0,0,0,.55)}
+.pitch::after{content:'';position:absolute;inset:0;pointer-events:none;border-radius:15px;
+  box-shadow:inset 0 0 58px rgba(0,0,0,.42);background:radial-gradient(ellipse at 50% 45%,transparent 55%,rgba(0,0,0,.32) 100%)}
+.pitch .dir{position:absolute;right:9px;top:50%;transform:translateY(-50%);font-size:10px;font-weight:700;opacity:.8;writing-mode:vertical-rl;color:#f3e2b4;text-shadow:0 1px 3px #000;letter-spacing:1px}
+.slot{position:absolute;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;width:88px;cursor:pointer;z-index:2}
+.ring{width:54px;height:54px;border-radius:50%;background:rgba(4,18,12,.72);border:2px dashed rgba(243,215,150,.75);display:flex;align-items:center;justify-content:center;position:relative;transition:transform .15s;box-shadow:0 2px 8px rgba(0,0,0,.45)}
+.ring .ri{width:30px;height:30px}
+.ring .rf{position:absolute;left:0;top:0;width:100%;height:100%;border-radius:50%;object-fit:cover;object-position:50% 22%;display:none;pointer-events:none}
+.slot.filled .ring .ri{display:none}
+.slot.filled .ring .rf{display:block}
 .slot:active .ring{transform:scale(.92)}
-.slot.filled .ring{border:2.5px solid #d6dde0;background:radial-gradient(circle at 35% 30%,#5fe39d,#1f9d5f 55%,#0b4a2b)}
-.slot.sel .ring{border:2.5px solid #9dffc8;box-shadow:0 0 0 4px rgba(125,255,181,.3),0 0 20px #3dff9a;animation:pulse 1s infinite}
+.slot.filled .ring{border:2.5px solid #e8c16a;background:radial-gradient(circle at 35% 30%,#2f8f5f,#0f4a2d 60%,#072417);box-shadow:0 0 0 2px rgba(0,0,0,.35),0 2px 9px rgba(0,0,0,.55)}
+.slot.sel .ring{border:2.5px solid #ffe6a3;box-shadow:0 0 0 4px rgba(255,214,120,.3),0 0 20px #ffd56a;animation:pulse 1s infinite}
 @keyframes pulse{50%{transform:scale(1.08)}}
-.num{position:absolute;top:-5px;left:-5px;width:20px;height:20px;border-radius:50%;background:#0b0b0b;border:1.5px solid #d6dde0;font-size:11px;font-weight:900;display:flex;align-items:center;justify-content:center}
-.warn{position:absolute;top:-5px;right:-5px;width:17px;height:17px;border-radius:50%;background:#ffb020;color:#000;font-size:11px;font-weight:900;display:none;align-items:center;justify-content:center}
-.slot.mis .warn{display:flex}
-.sname{margin-top:4px;font-size:11px;font-weight:700;white-space:nowrap;background:rgba(0,0,0,.5);padding:2px 7px;border-radius:9px;text-shadow:0 1px 2px #000}
-.slot.filled .sname{background:rgba(15,80,48,.85);color:#fff}
+.num{position:absolute;top:-5px;left:-5px;width:21px;height:21px;border-radius:50%;background:#17130a;border:1.5px solid #e8c16a;color:#ffe9b0;font-size:11px;font-weight:900;display:flex;align-items:center;justify-content:center;box-shadow:0 1px 4px rgba(0,0,0,.6)}
+.sname{display:flex;align-items:center;gap:4px;margin-top:4px;font-size:10.5px;font-weight:800;white-space:nowrap;background:rgba(4,12,8,.72);padding:2px 8px;border-radius:9px;border:1px solid rgba(232,193,106,.35);text-shadow:0 1px 2px #000;color:#f6efdc;line-height:1.3}
+.slot.filled .sname{background:rgba(8,36,22,.92);color:#fff;border-color:rgba(232,193,106,.6)}
+.sname .rl{font-size:8.5px;font-weight:700;color:#f3d999;letter-spacing:0}
+.sname .rl:empty{display:none}
 
-.sel-bot{height:50%;display:flex;flex-direction:column;background:linear-gradient(#0c2017,#050d09);border-top:1px solid #1f4a33}
-.sel-head{display:flex;align-items:center;justify-content:space-between;padding:9px 14px 4px;gap:8px}
-#hint{font-size:13px;font-weight:600;color:#bfe9d0}
-.btn-s{flex:0 0 auto;font-size:12px;font-weight:700;color:#d6f5e3;background:#143a27;border:1px solid #2d6b4b;border-radius:14px;padding:5px 11px}
-#cards{flex:1;min-height:0;display:flex;gap:10px;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;padding:6px 16px 8px;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+.sel-bot{height:48%;display:flex;flex-direction:column;background:linear-gradient(#0c2017,#050d09);border-top:1px solid #1f4a33}
+.sel-head{display:flex;align-items:center;justify-content:space-between;padding:8px 14px 2px;gap:8px}
+#hint{font-size:13px;font-weight:700;color:#e2f4e8;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+
+/* ---------- 본 게임 버튼 에셋(btn_long / btn_text / btn_dialog / modal_close) ---------- */
+.gbtn{position:relative;display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;margin:0;padding:0;background-color:transparent;border-style:solid;border-color:transparent;border-width:0;cursor:pointer;font-family:"Cinzel","Trajan Pro","Noto Serif KR","Noto Sans KR",serif;font-weight:700;line-height:1;letter-spacing:.4px;white-space:nowrap;-webkit-tap-highlight-color:transparent;touch-action:manipulation;user-select:none;outline:none}
+.gbtn .lbl{display:block;pointer-events:none;background:linear-gradient(180deg,#fff3c4 0%,#f4d070 34%,#c99a3a 70%,#6e4a16 100%);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;filter:drop-shadow(0 1px 1.5px rgba(0,0,0,.8));padding:0 2px 1px}
+.gbtn:focus-visible{outline:2px solid rgba(244,208,112,.75);outline-offset:2px}
+.gbtn:active:not(:disabled){transform:scale(.985)}
+.gbtn:disabled{cursor:default}
+/* 긴 버튼: btn_long 512×128 — 9-slice(border-image)로 폭이 달라져도 모서리 장식이 찌그러지지 않는다 */
+.btn-long{border-width:12px;border-image-source:url("assets/image/ui/btn_long.png");border-image-slice:26 fill;border-image-width:12px;border-image-repeat:stretch}
+.btn-long:active:not(:disabled){border-image-source:url("assets/image/ui/btn_long_push.png");transform:scale(.985)}
+.btn-long:disabled{border-image-source:url("assets/image/ui/btn_long.png");filter:grayscale(.55) brightness(.68);opacity:.82}
+.btn-long:disabled .lbl{background:none;-webkit-text-fill-color:#9fb2a6;color:#9fb2a6;filter:none}
+/* 텍스트 버튼: btn_text 262×128 */
+.btn-text{border-width:9px;border-image-source:url("assets/image/ui/btn_text.png");border-image-slice:26 fill;border-image-width:9px;border-image-repeat:stretch}
+.btn-text:active:not(:disabled){border-image-source:url("assets/image/ui/btn_text_push.png")}
+/* 대화형 버튼: btn_dialog 1048×96 (좌우가 흐려지는 검은 띠 + 금색 텍스트) */
+.btn-dialog{background:url("assets/image/ui/btn_dialog.png") center/100% 100% no-repeat;border-radius:10px}
+.btn-dialog:active:not(:disabled){background-image:url("assets/image/ui/btn_dialog_push.png");filter:brightness(1.06)}
+/* 닫기 버튼: modal_close 64×64 */
+.btn-close{width:30px;height:30px;flex:0 0 auto;border:none;border-radius:4px;background:url("assets/image/ui/modal_close.png") center/100% 100% no-repeat;padding:0;cursor:pointer;font-size:0;line-height:0;color:transparent;overflow:hidden;-webkit-tap-highlight-color:transparent;transition:transform .08s ease,filter .1s ease}
+.btn-close:active{transform:scale(.9);filter:brightness(1.25)}
+.btn-s{flex:0 0 auto;width:92px;height:42px;font-size:12.5px;letter-spacing:0}
+#cards{flex:1;min-height:0;display:flex;align-items:center;gap:10px;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;padding:4px 16px 6px;-webkit-overflow-scrolling:touch;scrollbar-width:none}
 #cards::-webkit-scrollbar{display:none}
-.pcard{flex:0 0 44%;scroll-snap-align:center;border-radius:14px;padding:10px 10px 8px;position:relative;cursor:pointer;
-  background:linear-gradient(165deg,#1c4a33,#0d2519 60%,#0a1a12);border:1.5px solid #3c7a5a;display:flex;flex-direction:column;gap:4px;transition:transform .12s,opacity .2s}
+.pcard{flex:0 0 44%;aspect-ratio:4/5;max-height:100%;scroll-snap-align:center;border-radius:12px;position:relative;cursor:pointer;
+  background:#0a1a12 url("assets/image/ui/quidditch/card_house_S.png") center/100% 100% no-repeat;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;padding:14px 24px 16px;gap:4px;transition:transform .12s,filter .2s;box-shadow:0 3px 10px rgba(0,0,0,.5)}
 .pcard:active{transform:scale(.96)}
-.pcard.rec{border-color:#9dffc8;box-shadow:0 0 14px rgba(80,255,160,.35)}
-.pcard.assigned{opacity:.55;border-style:dashed}
-.pc-top{display:flex;align-items:center;gap:5px;font-size:11px;font-weight:700;color:#a9d8bd}
-.pc-top img{width:20px;height:20px}
-.pc-slot{margin-left:auto;font-style:normal;background:#d6dde0;color:#0b2a1a;border-radius:8px;padding:0 6px;font-size:10px;font-weight:900}
+.pcard.assigned{filter:brightness(.76) saturate(.82)}
+.pc-face{flex:0 0 auto;width:64px;height:64px;border-radius:50%;overflow:hidden;border:2px solid #e8c16a;background:#0a1a12;position:relative;box-shadow:0 2px 8px rgba(0,0,0,.55)}
+.pc-face .pc-pic{width:100%;height:100%;object-fit:cover;object-position:50% 20%;display:block}
+.pc-face .pc-pic.noimg{display:none}
+.pc-face .pc-ri{position:absolute;right:0;bottom:0;width:19px;height:19px;border-radius:50%;background:rgba(8,8,6,.88);border:1.5px solid #e8c16a;display:flex;align-items:center;justify-content:center;pointer-events:none}
+.pc-face .pc-ri img{width:13px;height:13px;display:block}
+.pc-name{font-size:13px;font-weight:900;color:#fff;line-height:1.15;text-align:center;word-break:keep-all;text-shadow:0 1px 3px #000}
+.pc-top{width:100%;display:flex;align-items:center;gap:4px;font-size:9.5px;font-weight:700;color:#cdb98a;line-height:1.25;min-height:14px}
+.pc-pref{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pc-slot{margin-left:auto;font-style:normal;background:linear-gradient(#f6d98b,#c99a3a);color:#241a05;border-radius:8px;padding:0 6px;font-size:9.5px;font-weight:900;line-height:1.45;box-shadow:0 1px 3px rgba(0,0,0,.5)}
 .pc-slot:empty{display:none}
-.pc-name{font-size:15px;font-weight:900;color:#fff;line-height:1.15;min-height:36px;display:flex;align-items:center}
-.st{display:flex;align-items:center;gap:5px;font-size:10px}
-.st label{width:26px;color:#9fc3ae}
-.st .bar{flex:1;height:5px;background:rgba(0,0,0,.45);border-radius:3px;overflow:hidden}
+.pc-stats{width:100%;display:flex;flex-direction:column;gap:4px;margin-top:1px}
+.st{display:flex;align-items:center;gap:4px;font-size:9.5px;color:#dfd4b8}
+.st label{width:22px;color:#c9b98f;font-weight:700;flex:0 0 auto}
+.st .bar{flex:1;height:6px;background:rgba(0,0,0,.55);border-radius:3px;overflow:hidden;box-shadow:inset 0 0 0 1px rgba(255,255,255,.06)}
 .st .bar i{display:block;height:100%;border-radius:3px}
-.st b{width:34px;text-align:right;font-size:10px}
-.sel-foot{padding:6px 14px calc(10px + env(safe-area-inset-bottom))}
-#startBtn{width:100%;height:48px;border:none;border-radius:14px;font-size:17px;font-weight:900;letter-spacing:1px;color:#fff;
-  background:linear-gradient(90deg,#167a48,#22b56b);box-shadow:0 4px 18px rgba(34,181,107,.35)}
-#startBtn:disabled{background:#26332c;color:#6b7d72;box-shadow:none}
+.st b{width:30px;text-align:right;font-size:9.5px;color:#f4ead2;flex:0 0 auto}
+.sel-foot{display:flex;align-items:center;gap:10px;padding:8px 14px calc(10px + env(safe-area-inset-bottom))}
+#startBtn{flex:1 1 auto;min-width:0;height:60px;font-size:17px;letter-spacing:1px}
 #toast{position:absolute;left:50%;top:48%;transform:translate(-50%,-50%);background:rgba(0,0,0,.85);padding:9px 16px;border-radius:12px;font-size:13px;opacity:0;pointer-events:none;transition:opacity .25s;z-index:60;white-space:nowrap}
 #toast.on{opacity:1}
 
 /* ---------- 경기 화면 ---------- */
-.cardrow{display:flex;gap:4px;padding:5px 5px;flex:0 0 auto;height:74px}
-#myCards{padding-bottom:calc(5px + env(safe-area-inset-bottom));height:calc(74px + env(safe-area-inset-bottom))}
-.mc{flex:1;min-width:0;position:relative;border-radius:9px;background:linear-gradient(160deg,var(--c1),var(--dk));border:1.5px solid var(--c2);
-  display:flex;flex-direction:column;align-items:center;overflow:hidden;color:var(--tx)}
-.mc-num{position:absolute;top:2px;left:4px;font-size:12px;font-weight:900}
-.mc img{width:22px;height:22px;margin-top:9px;filter:drop-shadow(0 1px 1px rgba(0,0,0,.6))}
-.mc-name{font-size:10px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%;padding:0 2px;margin-top:3px}
-.mc-bar{position:absolute;left:5px;right:5px;bottom:5px;height:3px;background:rgba(0,0,0,.45);border-radius:2px;overflow:hidden}
+.cardrow{display:flex;gap:4px;padding:5px;flex:0 0 auto;height:76px}
+#myCards{padding-bottom:calc(5px + env(safe-area-inset-bottom));height:calc(76px + env(safe-area-inset-bottom))}
+.mc{flex:1;min-width:0;position:relative;border-radius:8px;background-color:#0a1a12;background-position:center;background-size:100% 100%;background-repeat:no-repeat;
+  display:flex;flex-direction:column;align-items:center;overflow:hidden;color:#fff}
+.mc-num{position:absolute;top:2px;left:3px;font-size:9px;font-weight:900;z-index:2;color:#ffe9b0;background:rgba(0,0,0,.6);border-radius:5px;padding:0 2.5px;line-height:1.35;text-shadow:0 1px 2px #000}
+.mc-face{position:relative;width:30px;height:30px;margin-top:9px;border-radius:8px;overflow:hidden;border:1.5px solid #e8c16a;background:#0a1a12;flex:0 0 auto;box-shadow:0 1px 4px rgba(0,0,0,.55)}
+.mc-face .mc-pic{width:100%;height:100%;object-fit:cover;object-position:50% 20%;display:block}
+.mc-face .mc-ri{position:absolute;right:0;bottom:0;width:12px;height:12px;background:rgba(0,0,0,.66);border-radius:50%;padding:1px;display:block}
+.mc-face .mc-pic.noimg{display:none}
+.mc-face.noface{width:22px;height:22px;margin-top:11px;border:none;background:transparent;box-shadow:none;overflow:visible}
+.mc-face.noface .mc-ri{position:static;width:22px;height:22px;background:none;padding:0}
+.mc-name{font-size:9.5px;font-weight:800;line-height:1.1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:88%;padding:0 2px;margin-top:2px;color:#fff;text-shadow:0 1px 2px #000}
+.mc-bar{position:absolute;left:7px;right:7px;bottom:5px;height:3px;background:rgba(0,0,0,.55);border-radius:2px;overflow:hidden}
 .mc-bar i{display:block;height:100%;width:100%;background:#8dffbf}
 .mc-ball{position:absolute;top:3px;right:3px;width:12px;height:12px;border-radius:50%;
   background:radial-gradient(circle at 35% 35%,#ffb3a6,#ff2a1a 60%,#a00);box-shadow:0 0 8px #ff4a2a;transform:scale(0);transition:transform .15s}
@@ -94,7 +124,6 @@
 @keyframes shake2{0%,100%{transform:none}25%{transform:translate(-2px,0)}50%{transform:translate(2px,0)}75%{transform:translate(-1px,0)}}
 
 #scorebar{flex:0 0 auto;height:34px;display:flex;align-items:center;justify-content:space-between;padding:0 8px;background:linear-gradient(90deg,#0d3b24,#0a0f0c 50%,var(--oppdk,#3a0e0b));font-weight:800;font-size:13px;gap:6px}
-#exitBtn{width:26px;height:26px;border-radius:50%;border:1px solid rgba(255,255,255,.3);background:rgba(0,0,0,.35);color:#fff;font-size:12px}
 .sbt{display:flex;align-items:center;gap:6px;flex:1}
 .sbt.opp{justify-content:flex-end}
 .sbt b{font-size:18px;min-width:30px;text-align:center}
@@ -110,26 +139,14 @@
 #resTitle{font-size:40px;font-weight:900;text-shadow:0 0 20px rgba(80,255,160,.6)}
 #resScore{font-size:20px;font-weight:800}
 #resSub{font-size:13px;opacity:.8}
-.rbtns{display:flex;gap:10px;margin-top:8px}
-.rbtns button{height:44px;padding:0 20px;border-radius:12px;border:none;font-size:15px;font-weight:800;color:#fff;background:#1c8f55}
-.rbtns button.alt{background:#2b3a33}
+.rbtns{display:flex;flex-direction:column;align-items:center;gap:9px;margin-top:10px;width:100%}
+.rbtns button{width:min(330px,84vw);height:46px;font-size:15.5px;letter-spacing:.5px}
+#backBtn{order:1}
+#againBtn{order:2}
+#seriesQuitBtn{order:3}
 
-/* ---------- 복장/수정 반영분: 카리나 능력치 패널 ---------- */
-#kstat{display:flex;flex-direction:column;gap:3px;margin:4px 14px 0;padding:7px 10px 6px;border-radius:12px;border:1px solid #2d6b4b;background:linear-gradient(180deg,rgba(31,157,95,.16),rgba(0,0,0,.34));font-size:10px;color:#a9d8bd;pointer-events:none}
-#kstat .pc-top{justify-content:space-between;margin-bottom:2px}
-#kstat .kname{font-size:12px;font-weight:900;color:#eafff2}
-.sel-foot{display:flex;gap:8px}
-#startBtn{flex:1}
-.ks-exit{flex:0 0 auto;height:44px;padding:0 16px;border-radius:12px;border:1px solid #2d6b4b;background:rgba(0,0,0,.38);color:#a9d8bd;font-size:13px;font-weight:800}
-#kstat .ks{display:flex;align-items:center;gap:5px;flex:1;min-width:0}
-#kstat .ks label{white-space:nowrap;font-weight:700;color:#8fc9a8}
-#kstat input[type=range]{flex:1;min-width:0;height:16px;-webkit-appearance:none;appearance:none;background:transparent}
-#kstat input[type=range]::-webkit-slider-runnable-track{height:4px;border-radius:2px;background:rgba(255,255,255,.22)}
-#kstat input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:14px;height:14px;margin-top:-5px;border-radius:50%;background:#5fe39d;box-shadow:0 0 6px rgba(95,227,157,.7)}
-#kstat input[type=range]::-moz-range-track{height:4px;border-radius:2px;background:rgba(255,255,255,.22)}
-#kstat input[type=range]::-moz-range-thumb{width:14px;height:14px;border:none;border-radius:50%;background:#5fe39d}
-#kstat b{min-width:26px;text-align:right;font-variant-numeric:tabular-nums;color:#eafff2}
-#buffHint{flex:0 0 auto;font-weight:800;color:#9dffc8;background:rgba(31,157,95,.22);border:1px solid #2d6b4b;border-radius:9px;padding:2px 7px}
+/* ---------- 하단 버튼 ---------- */
+.ks-exit{flex:0 0 auto;width:92px;height:42px;font-size:12.5px;letter-spacing:0}
 
 /* ---------- 전투불능(다운) 상태 카드: 어둡게 + 회복 게이지가 천천히 차오름 ---------- */
 .mc.down img{opacity:.3;filter:grayscale(1)}
@@ -140,7 +157,7 @@
 .mc.down::before{content:none;display:none}
 .mc-rec{position:absolute;left:0;right:0;bottom:12px;display:none;justify-content:center;font-size:8.5px;font-weight:900;letter-spacing:.2px;color:#ffd08a;text-shadow:0 1px 3px #000;font-variant-numeric:tabular-nums;z-index:2}
 .mc.down .mc-rec{display:flex}
-.mc.down .mc-name{opacity:.5}
+.mc.down .mc-name{opacity:0}
 @keyframes recGlow{0%,100%{filter:brightness(1)}50%{filter:brightness(1.35)}}
 @keyframes recSweep{0%{transform:translateX(-100%)}100%{transform:translateX(100%)}}
 
@@ -155,23 +172,16 @@
     <div id="select" class="screen active">
       <div class="sel-top">
         <div class="pitch" id="pitch">
-          <div class="mid"></div><div class="cc"></div>
-          <div class="hoops"><i></i><i></i><i></i></div>
           <div class="dir">▲ 공격 방향</div>
-          <div class="crest">SLYTHERIN</div>
         </div>
       </div>
       <div class="sel-bot">
         <div class="sel-head">
-          <div id="hint">포지션 원을 눌러 선택하세요</div>
-          <button class="btn-s" id="autoBtn">자동 배치</button>
-        </div>
-        <div id="kstat">
-          <div class="pc-top"><span class="kname">카리나 말포이</span><em id="buffHint">팀 보정 +0%</em></div>
-          <div id="kstatRows"></div>
+          <div id="hint">경기장의 자리를 눌러 선택하세요</div>
+          <button class="gbtn btn-text btn-s" id="autoBtn"><span class="lbl">자동 배치</span></button>
         </div>
         <div id="cards"></div>
-        <div class="sel-foot"><button class="ks-exit" id="exitSelBtn">나가기</button><button id="startBtn" disabled>경기 시작 ▶</button></div>
+        <div class="sel-foot"><button class="gbtn btn-text ks-exit" id="exitSelBtn"><span class="lbl">나가기</span></button><button class="gbtn btn-long" id="startBtn" disabled><span class="lbl">경기 시작 ▶</span></button></div>
       </div>
       <div id="toast"></div>
     </div>
@@ -180,7 +190,7 @@
     <div id="match" class="screen">
       <div id="oppCards" class="cardrow"></div>
       <div id="scorebar">
-        <button id="exitBtn">✕</button>
+        <button class="btn-close" id="exitBtn" aria-label="닫기">✕</button>
         <div class="sbt"><span class="dot" style="background:#1f9d5f"></span>슬리데린<b id="s0">0</b></div>
         <div id="clock">00:00</div><div id="snInd">✦</div>
         <div class="sbt opp"><b id="s1">0</b><span id="oppName">상대</span><span class="dot" id="oppDot"></span></div>
@@ -190,7 +200,7 @@
           <div id="resTitle">승리!</div>
           <div id="resScore">0 : 0</div>
           <div id="resSub"></div>
-          <div class="rbtns"><button id="againBtn">재경기</button><button id="backBtn">본편으로</button><button class="alt" id="seriesQuitBtn" style="display:none">시리즈 그만두기</button></div>
+          <div class="rbtns"><button class="gbtn btn-dialog rbtn" id="againBtn"><span class="lbl">재경기</span></button><button class="gbtn btn-dialog rbtn" id="backBtn"><span class="lbl">본편으로</span></button><button class="gbtn btn-dialog rbtn alt" id="seriesQuitBtn" style="display:none"><span class="lbl">시리즈 그만두기</span></button></div>
         </div>
       </div>
       <div id="myCards" class="cardrow"></div>
@@ -255,13 +265,39 @@
   // 아이콘 생성
   const ICON = QD.makeIcons(() => mkc('canvas'));
 
+  // 선수 얼굴 이미지 — assets/image/ui/quidditch/player_<id>.png (256×256)
+  const FACE_DIR = 'assets/image/ui/quidditch/';
+  const faceOf = id => (id ? FACE_DIR + 'player_' + id + '.png' : '');
+  // 4기숙사 금장 카드 배경 — assets/image/ui/quidditch/card_house_{S,G,R,H}.png
+  const cardOf = hk => FACE_DIR + 'card_house_' + (hk || 'S') + '.png';
+  const shortOf = d => d.short || d.name.split(' ').pop();
+
   // ── 선택 화면 ──
-  let lineup = [null, null, null, null, null, null, null], selSlot = 0;
+  let lineup = [null, null, null, null, null, null, null], selSlot = null;
   const slotEls = [], pcardEls = [];
 
   function statRow(lb, v, pct, col, unit) {
     unit = unit || '';
     return `<div class="st"><label>${lb}</label><div class="bar"><i style="width:${Math.max(4, Math.min(100, pct))}%;background:${col}"></i></div><b>${v}${unit}</b></div>`;
+  }
+  /* 카리나도 일반 선수와 동일하게 선수 풀(POOL, id='karina')에 포함한다.
+   * 본편 스탯(체력·지능·카리스마)에서 나오는 보정 계수를 그대로 카리나의 4행 능력치로 환산해 넣고,
+   * 팀 보정 계산(QD.setKarina/computeBuff)은 cfg.karina 로 따로 유지한다 — 카리나가 벤치든 필드든 똑같이 적용. */
+  function syncKarinaPool() {
+    const k = cfg.karina || {};
+    const b = QD.setKarina(+k.sta || 30, +k.int || 30, +k.cha || 30);
+    const kp = POOL.find(p => p.id === 'karina');
+    if (kp) {
+      const sta = Math.max(1, Math.min(100, Math.round(+k.sta || 30)));
+      let tr = 0;
+      try { const G = global.GAME_DATA; if (G) tr = Math.max(0, Number(G.getVar('qd_trained')) || 0); } catch (e) {}
+      const g = v => Math.max(1, Math.min(99, Math.round(v + tr * 0.8)));
+      kp.spd = g(58 * b.move);
+      kp.wgt = Math.round(45 + sta * 0.55);
+      kp.stb = g(55 * b.staMax);
+      kp.skl = g(62 * b.skill);
+    }
+    return b;
   }
   function buildSelect() {
     const pitch = $('#pitch');
@@ -270,7 +306,7 @@
       el.className = 'slot';
       el.style.left = SLOT_POS[i][0] + '%';
       el.style.top = SLOT_POS[i][1] + '%';
-      el.innerHTML = `<div class="ring"><img src="${ICON[r]}"><span class="num">${i + 1}</span><span class="warn">!</span></div><div class="sname">${ROLE_NAME[r]}</div>`;
+      el.innerHTML = `<div class="ring"><img class="ri" src="${ICON[r]}"><img class="rf" alt=""><span class="num">${i + 1}</span></div><div class="sname"><span class="nm">${ROLE_NAME[r]}</span><span class="rl"></span></div>`;
       el.onclick = () => { selSlot = (selSlot === i) ? null : i; refreshSelect(); if (selSlot != null) focusRole(r); };
       pitch.appendChild(el); slotEls.push(el);
     });
@@ -278,39 +314,21 @@
     POOL.forEach((d, i) => {
       const el = mkc('div');
       el.className = 'pcard';
-      el.innerHTML = `<div class="pc-top"><img src="${ICON[d.pos]}"><span>${ROLE_NAME[d.pos]}</span><em class="pc-slot"></em></div>
+      el.dataset.id = d.id || '';
+      el.innerHTML = `<div class="pc-face">${d.id ? `<img class="pc-pic" src="${faceOf(d.id)}" alt="" onerror="this.classList.add('noimg')">` : ''}<span class="pc-ri"><img src="${ICON[d.pos]}" alt=""></span></div>
         <div class="pc-name">${d.name}</div>
+        <div class="pc-top"><span class="pc-pref">적성 · ${ROLE_NAME[d.pos]}</span><em class="pc-slot"></em></div>
+        <div class="pc-stats">
         ${statRow('속도', d.spd, (d.spd - 40) / 60 * 100, '#5ad1ff')}
         ${statRow('체급', d.wgt, (d.wgt - 45) / 75 * 100, '#ffb35a', 'kg')}
         ${statRow('안정', d.stb, d.stb, '#9dff8a')}
-        ${statRow('기술', d.skl, d.skl, '#e59cff')}`;
+        ${statRow('기술', d.skl, d.skl, '#e59cff')}
+        </div>`;
       el.onclick = () => pickCard(i);
       wrap.appendChild(el); pcardEls.push(el);
     });
     $('#autoBtn').onclick = autoFill;
     $('#startBtn').onclick = () => { if (lineup.every(v => v != null)) fadeTo(startMatch); };
-
-    // 카리나 능력치 — 본편 스탯에서 그대로 넘어온다(편집 불가, 표시 전용)
-    const k = cfg.karina || {};
-    /* 본편 능력치(1~100)는 선수 카드와 눈금이 달라 그대로 쓰면 비교가 안 된다.
-     * 실제 팀 보정 계수(buffInfo)로 환산해 다른 선수와 같은 4행(속도/체급/안정/기술)으로 표기한다. */
-    const sync = () => {
-      const b = QD.setKarina(+k.sta || 30, +k.int || 30, +k.cha || 30);
-      const sta = Math.max(1, Math.min(100, Math.round(+k.sta || 30)));
-      const spd = Math.round(58 * b.move);
-      const wgt = Math.round(45 + sta * 0.55);
-      const stb = Math.round(55 * b.staMax);
-      const skl = Math.round(62 * b.skill);
-      const R = $('#kstatRows');
-      if (R) R.innerHTML =
-        statRow('속도', spd, (spd - 40) / 60 * 100, '#5ad1ff') +
-        statRow('체급', wgt, (wgt - 45) / 75 * 100, '#ffb35a', 'kg') +
-        statRow('안정', stb, stb, '#9dff8a') +
-        statRow('기술', skl, skl, '#e59cff');
-      const H = $('#buffHint');
-      if (H) H.textContent = `팀 보정 속도 +${b.pct}%`;
-    };
-    sync();
     refreshSelect();
   }
   function focusRole(role) {
@@ -321,13 +339,15 @@
     wrap.scrollTo({ left: el.offsetLeft - (wrap.clientWidth - el.clientWidth) / 2, behavior: 'smooth' });
   }
   function pickCard(i) {
-    if (selSlot == null) { toast('먼저 위쪽 포지션 원을 눌러주세요'); return; }
-    const prev = lineup.indexOf(i);
+    if (selSlot == null) { toast('먼저 경기장의 자리를 눌러 선택하세요'); return; }
+    const cur = lineup[selSlot];        // 이 자리에 원래 있던 선수
+    const prev = lineup.indexOf(i);     // 누른 선수의 이전 자리
     if (prev === selSlot) { lineup[selSlot] = null; refreshSelect(); return; }
-    if (prev >= 0) lineup[prev] = null;
+    const slotNo = selSlot + 1, slotRole = SLOT_ROLES[selSlot];
+    /* 자유 포지션: 모든 선수를 모든 자리에. 다른 자리 선수를 누르면 서로 스왑 */
+    if (prev >= 0) lineup[prev] = cur;
     lineup[selSlot] = i;
-    /* 배치는 완전 자유 — 적성은 표시만 하고 점수 감점은 두지 않는다 */
-    if (POOL[i].pos !== SLOT_ROLES[selSlot]) toast('적성 외 배치 — 자유 배치라 불이익은 없어요');
+    toast(`${shortOf(POOL[i])} → ${slotNo}번 ${ROLE_NAME[slotRole]}`);
     let nx = null;
     for (let k = 1; k <= 7; k++) { const j = (selSlot + k) % 7; if (lineup[j] == null) { nx = j; break; } }
     selSlot = nx; refreshSelect(); if (nx != null) focusRole(SLOT_ROLES[nx]);
@@ -366,20 +386,28 @@
       const pi = lineup[i];
       el.classList.toggle('sel', selSlot === i);
       el.classList.toggle('filled', pi != null);
-      el.classList.toggle('mis', pi != null && POOL[pi].pos !== SLOT_ROLES[i]);
-      el.querySelector('.sname').textContent = pi != null ? POOL[pi].name.split(' ').pop() : ROLE_NAME[SLOT_ROLES[i]];
+      el.querySelector('.sname .nm').textContent = pi != null ? shortOf(POOL[pi]) : ROLE_NAME[SLOT_ROLES[i]];
+      const rl = el.querySelector('.sname .rl');
+      if (rl) rl.textContent = pi != null ? ROLE_NAME[SLOT_ROLES[i]] : '';
+      const rf = el.querySelector('.rf');
+      if (rf) {
+        if (pi != null) {
+          const src = faceOf(POOL[pi].id);
+          if (rf.getAttribute('src') !== src) rf.src = src;
+          rf.alt = POOL[pi].name;
+        } else if (rf.getAttribute('src')) { rf.removeAttribute('src'); rf.alt = ''; }
+      }
     });
     pcardEls.forEach((el, i) => {
       const s = lineup.indexOf(i);
       el.classList.toggle('assigned', s >= 0);
       el.querySelector('.pc-slot').textContent = s >= 0 ? (s + 1) + '번' : '';
-      el.classList.toggle('rec', selSlot != null && POOL[i].pos === SLOT_ROLES[selSlot] && s < 0);
     });
     const full = lineup.every(v => v != null);
     $('#startBtn').disabled = !full;
     $('#hint').textContent = selSlot != null
-      ? `${selSlot + 1}번 ${ROLE_NAME[SLOT_ROLES[selSlot]]} — 선수 카드를 누르세요`
-      : (full ? '준비 완료! 경기를 시작하세요' : '포지션 원을 눌러 선택하세요');
+      ? `${selSlot + 1}번 ${ROLE_NAME[SLOT_ROLES[selSlot]]} 자리 — 선수 카드를 누르세요`
+      : (full ? '준비 완료! 경기를 시작하세요' : '경기장의 자리를 눌러 선택하세요');
   }
   let toastT = 0;
   function toast(m) {
@@ -409,7 +437,9 @@
         el.className = 'mc';
         el.style.setProperty('--c1', Hh.c1); el.style.setProperty('--c2', Hh.c2);
         el.style.setProperty('--dk', Hh.dk); el.style.setProperty('--tx', Hh.tx);
-        el.innerHTML = `<div class="mc-num">${i + 1}</div><img src="${ICON[p.role]}"><div class="mc-name">${p.short}</div><div class="mc-rec"></div><div class="mc-bar"><i></i></div><div class="mc-ball"></div>`;
+        el.style.backgroundImage = `url("${cardOf(Hh.key || (t === 0 ? 'S' : 'G'))}")`;
+        const fid = p.d && p.d.id;
+        el.innerHTML = `<div class="mc-num">${i + 1}</div><div class="mc-face${fid ? '' : ' noface'}">${fid ? `<img class="mc-pic" src="${faceOf(fid)}" alt="" onerror="this.classList.add('noimg');this.parentNode.classList.add('noface')">` : ''}<img class="mc-ri" src="${ICON[p.role]}"></div><div class="mc-name">${p.short}</div><div class="mc-rec"></div><div class="mc-bar"><i></i></div><div class="mc-ball"></div>`;
         row.appendChild(el);
         cardEls[t].push({ el, bar: el.querySelector('.mc-bar i'), rec: el.querySelector('.mc-rec'), ball: false, down: false });
       });
@@ -489,7 +519,8 @@
     resultTimer = setTimeout(() => {
       /* 시리즈 진행 중이면 1차 버튼은 '다음 경기', 아니면 '본편으로' */
       const more = !!(seriesInfo && seriesInfo.active);
-      if ($('#backBtn')) $('#backBtn').textContent = more ? '다음 경기 ▶' : '본편으로';
+      const backLbl = $('#backBtn') && $('#backBtn').querySelector('.lbl');
+      if (backLbl) backLbl.textContent = more ? '다음 경기 ▶' : '본편으로';
       if ($('#seriesQuitBtn')) $('#seriesQuitBtn').style.display = more ? '' : 'none';
       $('#resTitle').textContent = r.win > 0 ? '승리!' : r.win < 0 ? '패배' : '무승부';
       $('#resScore').textContent = `슬리데린 ${r.score[0]} : ${r.score[1]} ${r.house[1].name}`;
@@ -506,7 +537,16 @@
   $('#seriesQuitBtn').onclick = () => { running = false; cancelAnimationFrame(rafId); finish(null); };
   $('#exitSelBtn').onclick = () => fadeTo(() => { running = false; cancelAnimationFrame(rafId); finish(null); });
 
+  syncKarinaPool();
   buildSelect();
+
+  // 일러스트 경기장 배경 로드 — 성공하면 코어가 통짜 이미지를 깔고, 실패하면 도형 경기장으로 fallback
+  (function loadPitch() {
+    const im = new Image();
+    im.onload = () => QD.setPitchImage(im);
+    im.onerror = () => QD.setPitchImage(null);
+    im.src = FACE_DIR + 'quidditch_pitch.png';
+  })();
 
   api = {
     show(){ showScreen('select'); },

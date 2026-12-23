@@ -59,6 +59,33 @@ class TitleScene extends Phaser.Scene {
     if (_mx) _cap = Math.min(_cap, Number(_mx[1]));
     if (/[?&]noload=1/.test(location.search)) _cap = 0;
     for (var _i = 0; _i < _cap; _i++) { var _k = _list[_i]; if (!this.textures.exists(_k)) this.load.image(_k, _k); }
+    /* ── 모험모드 비주얼 업그레이드 에셋: 본게임 UI 버튼 · 4지역 아레나 · 보드+손패 통짜 프레임 · 타일 ── */
+    var _uiNew = [
+      'assets/image/ui/board_hand_frame.png',
+      'assets/image/ui/card_frame.png', 'assets/image/ui/deck_popup.png',
+      'assets/image/ui/tile_R.png', 'assets/image/ui/tile_T.png', 'assets/image/ui/tile_C.png',
+      'assets/image/ui/tile_X.png', 'assets/image/ui/tile_O.png', 'assets/image/ui/tile_frame_gold.png',
+      'assets/image/ui/btn_long.png', 'assets/image/ui/btn_long_push.png',
+      'assets/image/ui/btn_text.png', 'assets/image/ui/btn_text_push.png',
+      'assets/image/ui/btn_dialog.png', 'assets/image/ui/btn_dialog_push.png',
+      'assets/image/ui/btn_circle.png', 'assets/image/ui/btn_circle_pushed.png',
+      'assets/image/arena/arena_south.png', 'assets/image/arena/arena_east.png',
+      'assets/image/arena/arena_north.png', 'assets/image/arena/arena_west.png'
+    ];
+    for (var _ui = 0; _ui < _uiNew.length; _ui++) {
+      var _uk = _uiNew[_ui];
+      if (!this.textures.exists(_uk)) this.load.image(_uk, _uk);
+    }
+    /* 버튼 3-슬라이스용 원본 텍스처 키(ui_btn_*)는 UI._ensureSlice 가 파일에서 직접 읽는다 */
+    var _uiKeys = {
+      ui_btn_long: 'assets/image/ui/btn_long.png', ui_btn_long_push: 'assets/image/ui/btn_long_push.png',
+      ui_btn_text: 'assets/image/ui/btn_text.png', ui_btn_text_push: 'assets/image/ui/btn_text_push.png',
+      ui_btn_dialog: 'assets/image/ui/btn_dialog.png', ui_btn_dialog_push: 'assets/image/ui/btn_dialog_push.png',
+      ui_btn_circle: 'assets/image/ui/btn_circle.png', ui_btn_circle_push: 'assets/image/ui/btn_circle_pushed.png'
+    };
+    for (var _bk in _uiKeys) {
+      if (!this.textures.exists(_bk)) this.load.image(_bk, _uiKeys[_bk]);
+    }
     /* 카드 효과·툴팁 JSON */
     this.load.json('cardsdata', 'data/cards.json');
     this.load.json('tipsdata', 'data/tooltips.json');
@@ -108,15 +135,15 @@ class TitleScene extends Phaser.Scene {
     g.fillGradientStyle(0x1a0e0c, 0x1a0e0c, 0x06070b, 0x06070b, 1);
     g.fillRect(0, 0, GW, GH);
 
-    const k = 'assets/image/characters/illustration/Ironclad.png';
+    const k = 'assets/image/characters/illustration/karina_malfoy.png';
     if (this.textures.exists(k)) {
-      const im = this.add.image(GW / 2, 920, k);
-      im.setScale(Math.min(640 / im.width, 660 / im.height));
+      const im = this.add.image(GW / 2, 900, k);
+      im.setScale(Math.min(560 / im.width, 600 / im.height));
     }
 
-    UI.label(this, GW / 2, 236, 'SLAY THE SPIRE', 72, '#e8d7b0', { origin: [0.5, 0.5], bold: true, serif: true, shadow: true });
-    UI.label(this, GW / 2, 322, 'CODEX · IRONCLAD', 30, '#b0673f', { origin: [0.5, 0.5], bold: true });
-    UI.label(this, GW / 2, 380, '2048 심볼 조합 × 첨탑 1막 등반', 22, '#98a4b8', { origin: [0.5, 0.5] });
+    UI.label(this, GW / 2, 236, 'KARINA MALFOY', 72, '#e8d7b0', { origin: [0.5, 0.5], bold: true, serif: true, shadow: true });
+    UI.label(this, GW / 2, 322, 'CODEX · SLYTHERIN DUELIST', 30, '#b0673f', { origin: [0.5, 0.5], bold: true });
+    UI.label(this, GW / 2, 380, '2048 심볼 조합 × 마법 결투', 22, '#98a4b8', { origin: [0.5, 0.5] });
 
     UI.btn(this, GW / 2 - 200, 1330, 400, 88, '게임 시작', () => {
       RUN = ENG.newRun();
@@ -345,8 +372,9 @@ class RewardScene extends Phaser.Scene {
       } else {
         const r = ENG.relicInfo(o.rid);
         const cg = this.add.graphics();
-        cg.fillStyle(0x161224, 1); cg.fillRoundedRect(x - w / 2, cy - 210, w, 420, 16);
-        cg.lineStyle(3, UI.col.rare, 0.95); cg.strokeRoundedRect(x - w / 2, cy - 210, w, 420, 16);
+        cg.fillStyle(0x08150f, 1); cg.fillRoundedRect(x - w / 2, cy - 210, w, 420, 16);
+        cg.lineStyle(2.5, 0xc8a45a, 0.95); cg.strokeRoundedRect(x - w / 2, cy - 210, w, 420, 16);
+        cg.lineStyle(1, 0x5a4520, 0.9); cg.strokeRoundedRect(x - w / 2 + 7, cy - 203, w - 14, 406, 11);
         root.add(cg);
         if (r.img && this.textures.exists(r.img)) {
           const im = this.add.image(x, cy - 100, r.img);
@@ -414,8 +442,8 @@ class ShopScene extends Phaser.Scene {
       const price = 150 + Math.floor(RUN.rng() * 60);
       const x = 300 + i * 300, y = 1100;
       const cg = this.add.graphics();
-      cg.fillStyle(0x161224, 1); cg.fillRoundedRect(x - 130, y - 110, 260, 220, 14);
-      cg.lineStyle(2.5, 0x7b6a48, 1); cg.strokeRoundedRect(x - 130, y - 110, 260, 220, 14);
+      cg.fillStyle(0x08150f, 1); cg.fillRoundedRect(x - 130, y - 110, 260, 220, 14);
+      cg.lineStyle(2.5, 0xc8a45a, 0.95); cg.strokeRoundedRect(x - 130, y - 110, 260, 220, 14);
       root.add(cg);
       if (r.img && this.textures.exists(r.img)) {
         const im = this.add.image(x, y - 44, r.img);
@@ -438,8 +466,8 @@ class ShopScene extends Phaser.Scene {
       const price = 50 + Math.floor(RUN.rng() * 30);
       const x = 640 + i * 220, y = 1330;
       const cg = this.add.graphics();
-      cg.fillStyle(0x161224, 1); cg.fillRoundedRect(x - 100, y - 80, 200, 160, 14);
-      cg.lineStyle(2, 0x5a6478, 1); cg.strokeRoundedRect(x - 100, y - 80, 200, 160, 14);
+      cg.fillStyle(0x08150f, 1); cg.fillRoundedRect(x - 100, y - 80, 200, 160, 14);
+      cg.lineStyle(2, 0x8a6a2c, 0.95); cg.strokeRoundedRect(x - 100, y - 80, 200, 160, 14);
       root.add(cg);
       root.add(UI.potionIcon(this, x, y - 24, pid, 62));
       root.add(UI.label(this, x, y + 30, ((STS.potions && STS.potions[pid] && STS.potions[pid].n) || pid).toString().slice(0, 10), 16, '#cfd8e6', { origin: [0.5, 0.5], bold: true }));
@@ -470,11 +498,11 @@ class RestScene extends Phaser.Scene {
 
     const heal = Math.floor(RUN.maxhp * 0.3);
     root.add(UI.btn(this, GW / 2 - 250, 400, 500, 150, '휴식\n체력 +' + heal + ' 회복', () => {      ENG.heal(heal); this.scene.start(window.__REGION_RUN ? 'RegionRun' : 'Map');
-    }, { size: 28 }));
+    }, { size: 30, variant: 'long' }));
 
     root.add(UI.btn(this, GW / 2 - 250, 610, 500, 150, '단련\n코덱스 스킬 1개 강화', () => {
       this.pickUpgrade();
-    }, { size: 28 }));
+    }, { size: 30, variant: 'long' }));
 
     root.add(UI.btn(this, GW / 2 - 150, 860, 300, 72, '떠나기', () => this.scene.start(window.__REGION_RUN ? 'RegionRun' : 'Map'), { size: 24 }));
   }
@@ -510,25 +538,26 @@ class EventScene extends Phaser.Scene {
     root.add(UI.label(this, GW / 2, 220, '수상한 제단', 42, '#f0d489', { origin: [0.5, 0], bold: true, serif: true }));
     root.add(UI.label(this, GW / 2, 300, '고대의 룬이 희미하게 빛나고 있습니다. 어떤 선택을 하시겠습니까?', 24, '#dfe4ee', { origin: [0.5, 0], wrap: 860, align: 'center' }));
 
-    root.add(UI.btn(this, 130, 470, GW - 260, 110, '기도한다 — 골드 +80', () => { ENG.gainGold(80); this.scene.start('Map'); }, { size: 25 }));
+    /* 선택지 버튼은 본게임 대화 선택지와 같은 btn_dialog 에셋 */
+    root.add(UI.btn(this, 16, 470, GW - 32, 96, '기도한다 — 골드 +80', () => { ENG.gainGold(80); this.scene.start('Map'); }, { size: 32, variant: 'dialog' }));
 
-    root.add(UI.btn(this, 130, 620, GW - 260, 110, '피를 바친다 — HP -8, 무작위 스킬 1개 강화', () => {
+    root.add(UI.btn(this, 16, 620, GW - 32, 96, '피를 바친다 — HP -8, 무작위 스킬 1개 강화', () => {
       ENG.hurt(8);
       if (RUN.hp <= 0) { this.scene.start('GameOver'); return; }
       const syms = Object.keys(RUN.codex).filter(s => !RUN.codex[s].up);
       if (syms.length) ENG.upgradeCodexSkill(syms[Math.floor(RUN.rng() * syms.length)]);
       this.scene.start('Map');
-    }, { size: 25 }));
+    }, { size: 32, variant: 'dialog' }));
 
-    root.add(UI.btn(this, 130, 770, GW - 260, 110, '룬을 파고든다 — 물약 1개 획득, HP -5', () => {
+    root.add(UI.btn(this, 16, 770, GW - 32, 96, '룬을 파고든다 — 물약 1개 획득, HP -5', () => {
       ENG.hurt(5);
       if (RUN.hp <= 0) { this.scene.start('GameOver'); return; }
       const keys = Object.keys(window.POTION_IMG || {});
       if (keys.length && RUN.potions.length < RUN.potionSlots) RUN.potions.push(keys[Math.floor(RUN.rng() * keys.length)]);
       this.scene.start('Map');
-    }, { size: 25 }));
+    }, { size: 32, variant: 'dialog' }));
 
-    root.add(UI.btn(this, 130, 920, GW - 260, 110, '그냥 지나친다', () => this.scene.start('Map'), { size: 25 }));
+    root.add(UI.btn(this, 16, 920, GW - 32, 96, '그냥 지나친다', () => this.scene.start('Map'), { size: 32, variant: 'dialog' }));
   }
 }
 
@@ -579,7 +608,7 @@ class DeckScene extends Phaser.Scene {
       const SC = ENG.schoolOf(sk.sc);
       const col = i % 2, row = Math.floor(i / 2);
       const x = 36 + col * 512, y = 132 + row * 126;
-      const g = UI.panel(this, x, y, 496, 112, { fill: 0x161a26, r: 12 });
+      const g = UI.panel(this, x, y, 496, 112, { fill: 0x08150f, stroke: 0x8a6a2c, r: 12 });
       UI.drawRune(g, sym, x + 56, y + 56, 72, SC);
       const symLabel = sk.inf ? ('✦ ' + sk.base + ' ∞') : sym;
       UI.label(this, x + 116, y + 16, (sk.sh || sk.n) + (sk.up ? '+' : '') + ' [' + symLabel + ']', 20, sk.up ? '#a8f0a8' : '#f0d489', { bold: true });

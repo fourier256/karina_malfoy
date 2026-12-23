@@ -103,13 +103,27 @@
     }
   }
 
+  // 모험모드 중 이벤트씬(전투 앱이 숨겨지고 본게임 캔버스에 이벤트가 나오는 중)인가?
+  //  → 배경은 solid black, 캐릭터 스탠드(WebM/이미지)와 HUD/UI(hub·control)는 전부 숨긴다.
+  function isAdvEventBlackout(){
+    const FM = global.FullModalAdventure;
+    if(FM && typeof FM.isTransitioning === 'function' && FM.isTransitioning()) return true;
+    if(fullModalKind !== 'adventure') return false;
+    const CG = global.CombatGame;
+    if(!CG || typeof CG.isOpen !== 'function') return false;
+    return !CG.isOpen();
+  }
+  const EVENT_HIDDEN_LAYERS = { stand: 1, hub: 1, control: 1 };
+
   // "논리적으로" 지금 켜져 있어야 하는가
   function logicalOn(name){
     switch(name){
       case 'modal':      return !!(visible.modal && modalKind);
       case 'dialog_btn': return !!(global.DrawDialog && global.DrawDialog.buttons.length);
       case 'custom_btn': return customBtns.length > 0;
-      default:           return !!visible[name];
+      default:
+        if(EVENT_HIDDEN_LAYERS[name] && isAdvEventBlackout()) return false;
+        return !!visible[name];
     }
   }
 
@@ -143,6 +157,17 @@
     const dt = lastFxT ? Math.min(60, now - lastFxT) : 0;
     lastFxT = now;
     const k = dt / FX.dur;
+    const _blk = isAdvEventBlackout();
+    if(_blk){
+      // 이벤트씬 블랙아웃: 스탠드·HUD 는 고스트 페이드 없이 즉시 제거
+      for(const name of FX_LAYERS){
+        if(!EVENT_HIDDEN_LAYERS[name]) continue;
+        const s = fx[name];
+        for(const g of s.ghosts) releaseCanvas(g.c);
+        s.ghosts.length = 0;
+        s.p = 0; s.target = 0;
+      }
+    }
 
     // [추가] 모달이 켜져 있으면 hub 우측 status 를 small 로 접는다
     const wantSmall = logicalOn('modal') ? 1 : 0;
@@ -177,6 +202,7 @@
   }
 
   function drawFxLayer(ctx, name){
+    if(EVENT_HIDDEN_LAYERS[name] && isAdvEventBlackout()) return;
     if(!FX.enabled){
       if(logicalOn(name)) painters[name](ctx);
       return;
@@ -503,11 +529,12 @@
     ctx.fillStyle = '#000';
     ctx.fillRect(0, 0, SCENE_W, SCENE_H);
 
-    if(visible.background) global.DrawBackground.draw(ctx);
-    drawFilter(ctx, 'bg');
+    const _eventBlack = isAdvEventBlackout();
+    if(visible.background && !_eventBlack) global.DrawBackground.draw(ctx);
+    if(!_eventBlack) drawFilter(ctx, 'bg');
 
     drawFxLayer(ctx, 'stand');
-    drawFilter(ctx, 'fg');
+    if(!_eventBlack) drawFilter(ctx, 'fg');
 
     if(visible.text_crawl) global.DrawTextCrawl.draw(ctx);   // 자체 줄 애니메이션이 있어 제외
     drawFxLayer(ctx, 'hub');
@@ -532,6 +559,7 @@
 
   global.GAME_LAYERS = {
     visible, filters, resolveColor, FX,
+    isAdvEventBlackout,
     get modalKind(){ return modalKind; },
     get fullModalKind(){ return fullModalKind; },
     setVisible, isVisible,

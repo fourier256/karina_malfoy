@@ -40,21 +40,24 @@
 
   // 아이콘 시트(IMG.icon) 레이아웃 — draw_hub.js 와 동일
   const ICON_COLS = 3, ICON_CELL = 64;
+  // 아이콘 셀: 0 머리 · 1 꽃 · 2 팔근육 · 3 별 · 4 하트 · 5 왕관
+  //  구멍 배치: hole 1 = 12시, hole 3 = 2시, hole 4 = 4시, hole 6 = 6시, hole 5 = 8시, hole 2 = 10시
   const HOLE_ICON_IDX = {
-    1: 0, 2: 1, 3: 2, 4: 3, 5: 4, 6: 5,      // 지능·체력·마법·카리스마·매력·도덕성
+    1: 0, 3: 1, 4: 2, 6: 3, 5: 4, 2: 5,      // 지능(머리)·도덕(꽃)·체력(팔근육)·마법(별)·매력(하트)·카리스마(왕관)
     8: 6, 10: 9, 7: 10, 9: 11,               // 호감도, 피로도, 스트레스, 광기
   };
   const DEFAULT_HOLE = {
-    _int: 1, _sta: 2, _mor: 3, _mag: 4, _chm: 5, _cha: 6,
+    _int: 1, _mor: 3, _sta: 4, _mag: 6, _chm: 5, _cha: 2,
     _affection: 8, _stress: 7, _fatigue: 10, _madness: 9,
   };
 
   // 능력치 메타의 단일 진실 원천은 config.statsMeta 다. 없을 때만 아래 기본값을 쓴다.
+  //  hex 배열 순서 = 12시부터 시계방향(지능→도덕성→체력→마법→매력→카리스마). icon = icon_status.png 셀 인덱스
   const DEFAULT_META = {
     hex: [
-      { key: '_int', label: '지능', hole: 1 },     { key: '_sta', label: '체력', hole: 2 },
-      { key: '_mor', label: '도덕성', hole: 3 },   { key: '_mag', label: '마법', hole: 4 },
-      { key: '_chm', label: '매력', hole: 5 },     { key: '_cha', label: '카리스마', hole: 6 },
+      { key: '_int', label: '지능',     hole: 1, icon: 0 },   { key: '_mor', label: '도덕성',   hole: 3, icon: 1 },
+      { key: '_sta', label: '체력',     hole: 4, icon: 2 },   { key: '_mag', label: '마법',     hole: 6, icon: 3 },
+      { key: '_chm', label: '매력',     hole: 5, icon: 4 },   { key: '_cha', label: '카리스마', hole: 2, icon: 5 },
     ],
     aux: [
       { key: '_affection', label: '호감도',   low: false, hole: 8,  alert: true },
@@ -125,7 +128,7 @@
 
   function iconIdxOf(item, th) {
     const hole = (item && item.hole != null) ? item.hole : DEFAULT_HOLE[item && item.key];
-    let idx = HOLE_ICON_IDX[hole];
+    let idx = (item && typeof item.icon === 'number') ? item.icon : HOLE_ICON_IDX[hole];
     if (idx == null) return null;
     // 스트레스·피로도·광기 아이콘은 경고 수위에 따라 같은 심볼의 붉은 변형 셀(+3 / +6)로 바뀐다
     if (item && item.alert && idx >= 9 && idx <= 11) {

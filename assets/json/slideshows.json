@@ -721,6 +721,15 @@
   "work_potion_progress": {
    "file": "work_potion_progress.png",
    "kb": true
+  },
+  "end_cookie_dumbledore_gift": {
+   "file": "end_cookie_dumbledore_gift.png"
+  },
+  "end_hidden_karina_return": {
+   "file": "end_hidden_karina_return.png"
+  },
+  "ev_visit_dumbledore_4thwall": {
+   "file": "ev_visit_dumbledore_4thwall.png"
   }
  }
 }

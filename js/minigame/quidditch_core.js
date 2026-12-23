@@ -15,10 +15,11 @@
   const QD = {};
 
   let cfg = null, hooks = {};
-  let ROLE_NAME = {}, SLOT_ROLES = [], SLOT_POS = [], POOL = [], HOUSES = {}, OPP_NAMES = [], START = [];
+  let ROLE_NAME = {}, SLOT_ROLES = [], SLOT_POS = [], POOL = [], HOUSES = {}, OPP_NAMES = [], OPP_IDS = {}, START = [];
   let W = 300, H = 520, CX = 150, CY = 260, FA = 146, FB = 254;
   let HOOP_X = [108, 150, 192], HOOP_Y = [40, 480], HOOP_R = 9;
   let QR = 4.5, BR = 6, BSTRIKE = 410;
+  let PITCH = null;   // 일러스트 경기장 배경 이미지 (없으면 도형 경기장으로 fallback)
   const SS = () => Number((cfg && cfg.tuning.statScale) || 1);
 
   const rnd = a => (Math.random() - .5) * 2 * a;
@@ -60,6 +61,16 @@
     cfg = config; hooks = h || {};
     ROLE_NAME = cfg.roles; SLOT_ROLES = cfg.slotRoles; SLOT_POS = cfg.slotPos;
     POOL = cfg.pool; HOUSES = cfg.houses; OPP_NAMES = cfg.oppNames; START = cfg.startPos;
+    /* 기숙사 키(S/G/R/H) — 마운트가 기숙사별 금장 카드(card_house_<key>.png)를 고르는 데 쓴다 */
+    Object.keys(HOUSES).forEach(hk => { if (HOUSES[hk]) HOUSES[hk].key = hk; });
+    /* 상대 선수 이름 → 얼굴 이미지 id (assets/json/quidditch.json 의 oppIds, oppNames 와 같은 순서) */
+    OPP_IDS = {};
+    if (cfg.oppIds && cfg.oppNames) {
+      Object.keys(cfg.oppNames).forEach(hk => {
+        const ids = cfg.oppIds[hk] || [];
+        (cfg.oppNames[hk] || []).forEach((n, i) => { if (ids[i]) OPP_IDS[n] = ids[i]; });
+      });
+    }
     /* 연습 경기 누적 성장: qd_trained 회차만큼 선수 스탯을 올려 반영한다 */
     try {
       const G = global.GAME_DATA;
@@ -97,12 +108,13 @@
     return base * (p.team === 0 ? (buffInfo ? buffInfo.staMax : 1) : 1);
   }
   function makePlayer(d, role, team, idx) {
-    const fit = d.pos === role ? 1 : 0.8;
+    /* 자유 포지션: 실제 경기 역할은 선수가 배치된 슬롯의 역할(role)이 결정한다.
+     * 선수 고유 포지션(pos)은 적성 표시일 뿐이라 다른 자리에 넣어도 능력치 감점이 없다. */
     const p = {
-      uid: uid++, d, name: d.name, short: d.name.split(' ').pop(), role, team, idx,
+      uid: uid++, d, name: d.name, short: d.short || d.name.split(' ').pop(), role, team, idx,
       x: 0, y: 0, vx: 0, vy: 0, m: d.wgt, r: 7 + (d.wgt - 50) / 66 * 5,
       maxSpd: d.spd * 1.55, acc: d.spd * 1.55 * 2.6,
-      stab: d.stb, skill: d.skl / 100 * fit, ctrl: 1,
+      stab: d.stb, skill: d.skl / 100, ctrl: 1,
       heading: team === 0 ? -Math.PI / 2 : Math.PI / 2, spin: 0,
       wa: Math.random() * 6.28, offT: 0, ox: 0, oy: 0,
       offR: { C: 24, B: 26, K: 10, S: 30 }[role] || 20,
@@ -124,7 +136,7 @@
   function genOpp(role, name) {
     const R = (a, b) => Math.round((a + Math.random() * (b - a)) * OPP_BOOST);
     const t = { C: [64, 84, 64, 96], B: [50, 70, 90, 114], K: [55, 72, 76, 100], S: [84, 95, 50, 64] }[role];
-    return { name, pos: role, spd: R(t[0], t[1]), wgt: R(t[2], t[3]), stb: R(50, 86), skl: R(62, 84) };
+    return { id: OPP_IDS[name] || null, name, pos: role, spd: R(t[0], t[1]), wgt: R(t[2], t[3]), stb: R(50, 86), skl: R(62, 84) };
   }
 
   // ── 경기 시작 ──
@@ -813,19 +825,30 @@
     ctx.fillStyle = '#06100b';
     ctx.fillRect(0, 0, ctx.canvas.width, ctx.canvas.height);
     ctx.setTransform(SC, 0, 0, SC, OX + rnd(shake) * SC, OY + rnd(shake) * SC);
-    ctx.save(); fieldPath(ctx); ctx.clip();
-    for (let y = 0; y < H; y += 26) { ctx.fillStyle = ((y / 26 | 0) % 2) ? '#2b6a3b' : '#2f7442'; ctx.fillRect(0, y, W, 26); }
-    ctx.fillStyle = HOUSE[1].c1; ctx.globalAlpha = .1; ctx.fillRect(0, 0, W, CY);
-    ctx.fillStyle = HOUSE[0].c1; ctx.fillRect(0, CY, W, CY); ctx.globalAlpha = 1;
-    ctx.restore();
-    fieldPath(ctx); ctx.strokeStyle = 'rgba(255,255,255,.4)'; ctx.lineWidth = 2; ctx.stroke();
-    ctx.strokeStyle = 'rgba(255,255,255,.25)'; ctx.lineWidth = 1;
-    ctx.beginPath(); ctx.moveTo(CX - FA, CY); ctx.lineTo(CX + FA, CY); ctx.stroke();
-    ctx.beginPath(); ctx.arc(CX, CY, 30, 0, 7); ctx.stroke();
-    [0, 1].forEach(k => {
-      ctx.beginPath(); ctx.ellipse(CX, HOOP_Y[k], 70, 38, 0, k === 0 ? 0 : Math.PI, k === 0 ? Math.PI : Math.PI * 2); ctx.stroke();
-    });
-    drawHoops(ctx, 0, HOUSE[1].c1); drawHoops(ctx, 1, HOUSE[0].c1);
+    /* 일러스트 경기장 배경(assets/image/ui/quidditch/quidditch_pitch.png)이 준비돼 있으면 통짜 이미지를 깐다.
+     * 이미지 속 잔디·라인·골대는 이 엔진의 field 좌표계(W×H, 골대 HOOP_X/HOOP_Y)에 맞춰 크롭·보정해 두었다.
+     * 이미지가 없거나 로딩 전이면 기존 도형 경기장(줄무늬·라인·골대)으로 fallback. */
+    const pitch = (PITCH && PITCH.complete && PITCH.naturalWidth) ? PITCH : null;
+    if (pitch) {
+      ctx.drawImage(pitch, 0, 0, W, H);
+      /* 상대 진영(위)·우리 진영(아래)에 은은한 기숙사 색을 살짝 얹어 소속 구분을 돕는다 */
+      ctx.fillStyle = HOUSE[1].c1; ctx.globalAlpha = .06; ctx.fillRect(0, 0, W, CY);
+      ctx.fillStyle = HOUSE[0].c1; ctx.fillRect(0, CY, W, CY); ctx.globalAlpha = 1;
+    } else {
+      ctx.save(); fieldPath(ctx); ctx.clip();
+      for (let y = 0; y < H; y += 26) { ctx.fillStyle = ((y / 26 | 0) % 2) ? '#2b6a3b' : '#2f7442'; ctx.fillRect(0, y, W, 26); }
+      ctx.fillStyle = HOUSE[1].c1; ctx.globalAlpha = .1; ctx.fillRect(0, 0, W, CY);
+      ctx.fillStyle = HOUSE[0].c1; ctx.fillRect(0, CY, W, CY); ctx.globalAlpha = 1;
+      ctx.restore();
+      fieldPath(ctx); ctx.strokeStyle = 'rgba(255,255,255,.4)'; ctx.lineWidth = 2; ctx.stroke();
+      ctx.strokeStyle = 'rgba(255,255,255,.25)'; ctx.lineWidth = 1;
+      ctx.beginPath(); ctx.moveTo(CX - FA, CY); ctx.lineTo(CX + FA, CY); ctx.stroke();
+      ctx.beginPath(); ctx.arc(CX, CY, 30, 0, 7); ctx.stroke();
+      [0, 1].forEach(k => {
+        ctx.beginPath(); ctx.ellipse(CX, HOOP_Y[k], 70, 38, 0, k === 0 ? 0 : Math.PI, k === 0 ? Math.PI : Math.PI * 2); ctx.stroke();
+      });
+      drawHoops(ctx, 0, HOUSE[1].c1); drawHoops(ctx, 1, HOUSE[0].c1);
+    }
     ctx.globalCompositeOperation = 'lighter';
     for (const q of parts) {
       const a = q.life / q.max;
@@ -876,5 +899,7 @@
   };
   QD.fmt = fmt;
   QD.W = () => W; QD.H = () => H;
+  /* 일러스트 경기장 배경 등록 (quidditch_mount.js 가 로드한 Image 를 넘긴다). 실패 시 null 로 되돌리면 도형 fallback */
+  QD.setPitchImage = function (img) { PITCH = img || null; return PITCH; };
   global.GAME_QD = QD;
 })(window);

@@ -416,6 +416,41 @@
    "name": "프리엔드파이어 마그눔 인피니툼",
    "tooltip": "적 전체 피해 80 · 약화 4.",
    "tooltipUp": "적 전체 피해 104 · 약화 6."
+  },
+  "starlight_arrow_card": {
+   "name": "별빛 화살",
+   "tooltip": "피해 9 · 카드 1장 뽑기.",
+   "tooltipUp": "피해 13 · 카드 1장 뽑기."
+  },
+  "ancient_rune_ward_card": {
+   "name": "고대 룬 수호",
+   "tooltip": "방어도 32 · 파워: 방어도 유지.",
+   "tooltipUp": "방어도 42 · 파워: 방어도 유지."
+  },
+  "expecto_patronum_card": {
+   "name": "익스펙토 패트로눔",
+   "tooltip": "방어도 30 · 적 전체 약화 2.",
+   "tooltipUp": "방어도 40 · 적 전체 약화 3."
+  },
+  "basilisk_gaze_card": {
+   "name": "바실리스크의 시선",
+   "tooltip": "적 전체 피해 36 · 취약 2.",
+   "tooltipUp": "적 전체 피해 48 · 취약 3."
+  },
+  "greed_curse_card": {
+   "name": "탐욕의 저주",
+   "tooltip": "체력 3을 잃고 힘 +3.",
+   "tooltipUp": "체력 3을 잃고 힘 +4."
+  },
+  "hippogriff_strike_card": {
+   "name": "히포그리프 강습",
+   "tooltip": "피해 50 · 취약 2.",
+   "tooltipUp": "피해 65 · 취약 3."
+  },
+  "reapers_gaze_card": {
+   "name": "사신의 시선",
+   "tooltip": "피해 44 · 체력 6 회복.",
+   "tooltipUp": "피해 57 · 체력 9 회복."
   }
  }
 }

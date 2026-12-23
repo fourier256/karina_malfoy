@@ -67,7 +67,8 @@
     "name": "카리나 말포이",
     "sta": 30,
     "cha": 30,
-    "staMax": 100
+    "staMax": 100,
+    "int": 30
   },
   "roles": {
     "C": "추격꾼",
@@ -91,7 +92,7 @@
     ],
     [
       50,
-      34
+      35.5
     ],
     [
       80,
@@ -111,7 +112,7 @@
     ],
     [
       50,
-      15
+      13.5
     ]
   ],
   "startPos": [
@@ -146,7 +147,18 @@
   ],
   "pool": [
     {
+      "name": "카리나 말포이",
+      "id": "karina",
+      "short": "카리나",
+      "pos": "S",
+      "spd": 62,
+      "wgt": 62,
+      "stb": 62,
+      "skl": 65
+    },
+    {
       "name": "마커스 플린트",
+      "id": "flint",
       "pos": "C",
       "spd": 60,
       "wgt": 104,
@@ -155,6 +167,7 @@
     },
     {
       "name": "에이드리언 퓨시",
+      "id": "pucey",
       "pos": "C",
       "spd": 82,
       "wgt": 70,
@@ -163,6 +176,7 @@
     },
     {
       "name": "캐시어스 워링턴",
+      "id": "warrington",
       "pos": "C",
       "spd": 72,
       "wgt": 84,
@@ -171,6 +185,7 @@
     },
     {
       "name": "그레이엄 몬터규",
+      "id": "montague",
       "pos": "C",
       "spd": 76,
       "wgt": 78,
@@ -179,6 +194,7 @@
     },
     {
       "name": "어커트",
+      "id": "urquart",
       "pos": "C",
       "spd": 86,
       "wgt": 66,
@@ -187,6 +203,7 @@
     },
     {
       "name": "베이지",
+      "id": "vaisey",
       "pos": "C",
       "spd": 68,
       "wgt": 90,
@@ -195,6 +212,7 @@
     },
     {
       "name": "빈센트 크래브",
+      "id": "crabbe",
       "pos": "B",
       "spd": 50,
       "wgt": 113,
@@ -203,6 +221,7 @@
     },
     {
       "name": "그레고리 고일",
+      "id": "goyle",
       "pos": "B",
       "spd": 48,
       "wgt": 116,
@@ -211,6 +230,7 @@
     },
     {
       "name": "페레그린 데릭",
+      "id": "derrick",
       "pos": "B",
       "spd": 66,
       "wgt": 95,
@@ -219,6 +239,7 @@
     },
     {
       "name": "루시안 볼",
+      "id": "bole",
       "pos": "B",
       "spd": 62,
       "wgt": 99,
@@ -227,6 +248,7 @@
     },
     {
       "name": "이그나티우스 로울",
+      "id": "rowle",
       "pos": "B",
       "spd": 74,
       "wgt": 86,
@@ -235,6 +257,7 @@
     },
     {
       "name": "마일스 블레칠리",
+      "id": "blatchley",
       "pos": "K",
       "spd": 58,
       "wgt": 93,
@@ -243,6 +266,7 @@
     },
     {
       "name": "블레이즈 자비니",
+      "id": "zabini",
       "pos": "K",
       "spd": 72,
       "wgt": 75,
@@ -251,6 +275,7 @@
     },
     {
       "name": "말콤 배독",
+      "id": "baddock",
       "pos": "K",
       "spd": 64,
       "wgt": 84,
@@ -259,6 +284,7 @@
     },
     {
       "name": "코반 약슬리",
+      "id": "yaxley",
       "pos": "K",
       "spd": 54,
       "wgt": 101,
@@ -267,6 +293,7 @@
     },
     {
       "name": "드레이코 말포이",
+      "id": "draco",
       "pos": "S",
       "spd": 90,
       "wgt": 62,
@@ -275,6 +302,7 @@
     },
     {
       "name": "테렌스 히그스",
+      "id": "higgs",
       "pos": "S",
       "spd": 86,
       "wgt": 60,
@@ -283,6 +311,7 @@
     },
     {
       "name": "하퍼",
+      "id": "harper",
       "pos": "S",
       "spd": 96,
       "wgt": 54,
@@ -291,6 +320,7 @@
     },
     {
       "name": "아스토리아 그린그래스",
+      "id": "greengrass",
       "pos": "S",
       "spd": 88,
       "wgt": 52,
@@ -299,6 +329,7 @@
     },
     {
       "name": "레귤러스 블랙",
+      "id": "black",
       "pos": "S",
       "spd": 92,
       "wgt": 58,
@@ -367,6 +398,35 @@
       "맥신 오플래허티",
       "허버트 플리트",
       "세드릭 디고리"
+    ]
+  },
+  "oppIds": {
+    "G": [
+      "johnson",
+      "bell",
+      "spinnet",
+      "weasley_fred",
+      "weasley_george",
+      "wood",
+      "harry"
+    ],
+    "R": [
+      "davies",
+      "stretton",
+      "burrow",
+      "ingleby",
+      "samuels",
+      "page",
+      "chang"
+    ],
+    "H": [
+      "smith",
+      "macavoy",
+      "applebee",
+      "rickett",
+      "oflaherty",
+      "fleet",
+      "cedric"
     ]
   }
 }

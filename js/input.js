@@ -123,7 +123,7 @@
     }
 
     // 7-1. HUD 카드(우상단 상태 / 좌상단 날짜) → 능력치 상세 모달
-    if(L.visible.hub && global.DrawHub){
+    if(L.visible.hub && global.DrawHub && !L.isAdvEventBlackout()){
       const s = global.DrawHub.statusRect();
       if(p.x>=s.x-10 && p.x<=s.x+s.w+10 && p.y>=s.y-10 && p.y<=s.y+s.h+18) return { kind:'hub-status' };
       const i = global.DrawHub.infoRect();
@@ -131,7 +131,7 @@
     }
 
     // 8. 하단 control 원형 버튼
-    if(L.visible.control){
+    if(L.visible.control && !L.isAdvEventBlackout()){
       const i = global.DrawConsol.hit(p.x, p.y);
       if(i >= 0){
         global.DrawConsol.setPressed(i);

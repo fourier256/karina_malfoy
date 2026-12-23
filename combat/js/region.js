@@ -57,29 +57,39 @@
     }
 
     card(x, y, w, h, data, accent, onClick) {
+      /* 본게임 UI 디자인 언어: 짙은 에메랄드 벽 + 앤틱 골드 테두리 */
       const g = this.add.graphics();
-      g.fillStyle(0x12141c, 0.96); g.fillRoundedRect(x, y, w, h, 18);
-      g.lineStyle(2, accent, 0.85); g.strokeRoundedRect(x, y, w, h, 18);
-      g.fillStyle(accent, 0.10); g.fillRoundedRect(x + 2, y + 2, 10, h - 4, 6);
+      g.fillStyle(0x08150f, 0.97); g.fillRoundedRect(x, y, w, h, 18);
+      g.lineStyle(2.5, 0xc8a45a, 0.9); g.strokeRoundedRect(x, y, w, h, 18);
+      g.lineStyle(1, 0x5a4520, 0.9); g.strokeRoundedRect(x + 7, y + 7, w - 14, h - 14, 13);
+      g.fillStyle(0xd8b45a, 0.10); g.fillRoundedRect(x + 10, y + 10, 8, h - 20, 4);
+      this.root.add(g);
 
-      this.root.add(UI.label(this, x + 40, y + 30, data.label, 38, '#f0d489', { origin: [0, 0], bold: true, serif: true }));
-      this.root.add(UI.label(this, x + 40, y + 92, data.desc, 21, '#c9cfdb', { origin: [0, 0], wrap: w - 260, lineSpacing: 6 }));
+      this.root.add(UI.label(this, x + 40, y + 30, data.label, 38, '#f0d489', { origin: [0, 0], bold: true, serif: true, stroke: '#120c04', strokeW: 4 }));
+      this.root.add(UI.label(this, x + 40, y + 92, data.desc, 21, '#d5d2c4', { origin: [0, 0], wrap: w - 350, lineSpacing: 6 }));
 
       // 위험도 점
       const dy = y + h - 46;
       const dg = this.add.graphics();
       for (let i = 0; i < 4; i++) {
-        dg.fillStyle(i < data.danger ? 0xd4624a : 0x2b2f3c, 1);
+        dg.fillStyle(i < data.danger ? 0xd4624a : 0x2f3428, 1);
         dg.fillCircle(x + 52 + i * 30, dy, 8);
       }
       this.root.add(dg);
-      this.root.add(UI.label(this, x + 160, dy, '위험도', 19, '#8d97a8', { origin: [0, 0.5] }));
+      this.root.add(UI.label(this, x + 160, dy, '위험도', 19, '#a9a48f', { origin: [0, 0.5] }));
 
       if (data.fresh != null) {
         const left = data.fresh > 0 ? ('남은 이벤트 ' + data.fresh) : '탐사 완료';
         this.root.add(UI.label(this, x + w - 40, dy, left, 20,
           data.fresh > 0 ? '#8ee0b0' : '#6b7385', { origin: [1, 0.5] }));
       }
+
+      /* 본게임 btn_long 버튼으로 탐험 시작 */
+      const done = data.fresh === 0;
+      const act = UI.btn(this, x + w - 292, y + 112, 250, 78, done ? '탐사 완료' : '탐험 시작', () => {
+        if (!done) onClick();
+      }, { size: 24, variant: 'long', color: done ? '#9aa08c' : '#f6d98a' });
+      this.root.add(act);
 
       const z = this.add.zone(x, y, w, h).setOrigin(0, 0).setInteractive({ useHandCursor: true });
       z.on('pointerdown', onClick);
@@ -98,9 +108,9 @@
       this.root.add(UI.label(this, GW / 2, 120, '모험', 52, '#f0d489', { origin: [0.5, 0], bold: true, serif: true }));
       this.root.add(UI.label(this, GW / 2, 196, '동 · 서 · 남 · 북 — 어디로 향할까', 24, '#98a4b8', { origin: [0.5, 0] }));
 
-      const exit = UI.btn(this, GW - 236, 96, 190, 66, '나가기', () => {
+      const exit = UI.btn(this, GW - 236, 92, 196, 70, '나가기', () => {
         post({ type: 'combat_result', win: false, abort: true });
-      }, { size: 23 });
+      }, { size: 23, variant: 'text' });
       this.root.add(exit);
 
       const X = 70, W = GW - 140, H = 300, GAP = 24;
@@ -121,12 +131,19 @@
       // 결투 클럽 토너먼트 (특별 입구)
       const th = 210;
       const tg = this.add.graphics();
-      tg.fillStyle(0x1a1410, 0.98); tg.fillRoundedRect(X, y, W, th, 18);
+      tg.fillStyle(0x140f08, 0.98); tg.fillRoundedRect(X, y, W, th, 18);
       tg.lineStyle(3, 0xd9a441, 0.95); tg.strokeRoundedRect(X, y, W, th, 18);
+      tg.lineStyle(1, 0x6b4d1e, 0.9); tg.strokeRoundedRect(X + 7, y + 7, W - 14, th - 14, 13);
       this.root.add(tg);
-      this.root.add(UI.label(this, X + 40, y + 26, '결투 클럽 토너먼트', 38, '#ffe6a8', { origin: [0, 0], bold: true, serif: true }));
-      this.root.add(UI.label(this, X + 40, y + 86, '16강 → 8강 → 4강 → 결승. 승리할 때마다 보상을 고르고 곧바로 다음 상대와 붙는다.', 21, '#cfc0a0', { origin: [0, 0], wrap: W - 80, lineSpacing: 6 }));
+      this.root.add(UI.label(this, X + 40, y + 26, '결투 클럽 토너먼트', 38, '#ffe6a8', { origin: [0, 0], bold: true, serif: true, stroke: '#1a1002', strokeW: 4 }));
+      this.root.add(UI.label(this, X + 40, y + 86, '16강 → 8강 → 4강 → 결승. 승리할 때마다 보상을 고르고 곧바로 다음 상대와 붙는다.', 21, '#cfc0a0', { origin: [0, 0], wrap: W - 350, lineSpacing: 6 }));
       this.root.add(UI.label(this, X + 40, y + th - 46, '주기 이벤트 · 10월 15일', 19, '#a89263', { origin: [0, 0.5] }));
+      const enter = UI.btn(this, X + W - 292, y + 62, 250, 78, '입장', () => {
+        if (this.busy) return;
+        this.busy = true;
+        post({ type: 'adv_region', region: 'tourney' });
+      }, { size: 24, variant: 'long' });
+      this.root.add(enter);
       const tz = this.add.zone(X, y, W, th).setOrigin(0, 0).setInteractive({ useHandCursor: true });
       tz.on('pointerdown', () => {
         if (this.busy) return;
@@ -171,7 +188,12 @@ class RegionRunScene extends Phaser.Scene {
 
   newRun(q, region) {
     const raw = Array.isArray(q.nodes) ? q.nodes.slice() : [];
-    const evPool = raw.filter(n => n && n.kind !== 'boss' && n.id).map(n => n.id);
+    /* '?' 노드는 순수 이벤트(kind==='event') 루트만 쓴다.
+     * 예전엔 elite 루트까지 섞여 '?' 노드가 정예 전투를 바로 여는 경우가 있었다. */
+    const evPool = raw.filter(n => n && n.kind === 'event' && n.id).map(n => n.id);
+    /* ELITE / BOSS 노드는 각 지역의 정예·보스 adv_ 루트를 재생한다(이벤트 대사·보상 포함) */
+    const eliteRoot = (raw.find(n => n && n.kind === 'elite' && n.id) || {}).id || null;
+    const bossRoot = (raw.find(n => n && n.kind === 'boss' && n.id) || {}).id || null;
     for (let i = evPool.length - 1; i > 0; i--) {
       const j = Math.floor(Math.random() * (i + 1));
       const t = evPool[i]; evPool[i] = evPool[j]; evPool[j] = t;
@@ -199,7 +221,10 @@ class RegionRunScene extends Phaser.Scene {
       eventActive: false,
       fightKind: null,
       directFight: false,
-      evPool: evPool
+      bossEvent: false,
+      evPool: evPool,
+      eliteRoot: eliteRoot,
+      bossRoot: bossRoot
     };
   }
 
@@ -244,6 +269,8 @@ class RegionRunScene extends Phaser.Scene {
     window.__advResume = () => {
       const rr = window.__REGION_RUN;
       if (!rr) return;
+      const wasBoss = !!(rr.bossEvent && rr.cur && rr.cur.type === 'BOSS');
+      rr.bossEvent = false;
       if (rr.cur) rr.cleared[rr.cur.id] = 1;
       rr.busy = false;
       rr.eventActive = false;
@@ -251,6 +278,16 @@ class RegionRunScene extends Phaser.Scene {
       rr.directFight = false;
       this.bindResume();
       this.build();
+      if (wasBoss) {
+        /* 보스 이벤트(승리 연출·보상)까지 끝났으니 지역 런을 종료하고 본게임으로 복귀 */
+        try {
+          parent.postMessage({ type: 'combat_result', win: true,
+            hp: (window.RUN && window.RUN.hp) || 1,
+            maxhp: (window.RUN && window.RUN.maxhp) || 0,
+            gold: (window.RUN && window.RUN.gold) || 0,
+            runEnd: true, boss: true }, '*');
+        } catch (e) {}
+      }
     };
   }
 
@@ -370,6 +407,18 @@ class RegionRunScene extends Phaser.Scene {
     rr.cur = n;
     rr.cleared[n.id] = 1;
 
+    if (n.type === 'ELITE' || n.type === 'BOSS') {
+      /* 정예·보스 노드도 해당 지역의 adv 정예/보스 루트를 재생한다(대사·보상·승리 연출 포함) */
+      const root = n.type === 'ELITE' ? rr.eliteRoot : rr.bossRoot;
+      if (root) {
+        rr.eventActive = true;
+        rr.bossEvent = (n.type === 'BOSS');
+        this.bindResume();
+        try { parent.postMessage({ type: 'adv_request', nodeId: root, region: rr.region }, '*'); } catch (e) {}
+        this.flash('이동 중…');
+        return;
+      }
+    }
     if (n.type === 'MONSTER' || n.type === 'ELITE' || n.type === 'BOSS') {
       this.startFight(n);
       return;
@@ -387,6 +436,36 @@ class RegionRunScene extends Phaser.Scene {
     }
     rr.busy = false;
     this.build();
+  }
+
+  /* 모험 '?' 이벤트(페어리 포탈) 보상: 지역 맵에서 목표 노드로 즉시 워프 */
+  warp(target) {
+    const rr = window.__REGION_RUN;
+    if (!rr || !rr.map) return null;
+    const M = rr.map;
+    const cells = [];
+    for (let y = 0; y < M.H; y++) for (let x = 0; x < M.W; x++) if (M.grid[y][x]) cells.push(M.grid[y][x]);
+    let dest = null;
+    if (target === 'pre_boss') {
+      const boss = cells.find(n => n.type === 'BOSS');
+      if (boss) {
+        const prev = cells.filter(n => (n.links || []).indexOf(boss.id) >= 0);
+        const pool = prev.length ? prev : cells.filter(n => n.y === Math.max(0, boss.y - 1));
+        dest = pool[Math.floor(Math.random() * pool.length)] || null;
+      }
+    } else if (target === 'elite') {
+      /* 정예 노드로 이어지는 직전 칸으로 이동 → 정예가 다음 선택지(reachable)로 열린다 */
+      const elites = cells.filter(n => n.type === 'ELITE');
+      const el = elites.length ? elites[Math.floor(Math.random() * elites.length)] : null;
+      if (el) {
+        const pres = cells.filter(n => (n.links || []).indexOf(el.id) >= 0);
+        dest = pres.length ? pres[Math.floor(Math.random() * pres.length)] : el;
+      }
+    }
+    if (!dest) return null;
+    rr.busy = false; rr.eventActive = false; rr.cur = dest;
+    this.build();
+    return '워프: ' + (target === 'pre_boss' ? '보스 직전 구역' : '정예 구역') + '(으)로 이동';
   }
 
   startFight(n) {
@@ -414,6 +493,16 @@ class RegionRunScene extends Phaser.Scene {
   }
 }
 window.RegionRunScene = RegionRunScene;
+
+/* bridge.js 의 adv_rewards 'warp' op → 현재 RegionRun 씬의 워프 실행 */
+window.__regionWarp = function (target) {
+  try {
+    const g = window.GAME;
+    const sc = g && g.scene && g.scene.getScene ? g.scene.getScene('RegionRun') : null;
+    if (sc && typeof sc.warp === 'function') return sc.warp(target);
+  } catch (e) {}
+  return null;
+};
 
 /* 부모 → 자식: 지역 런 이벤트가 요청한 전투를 같은 앱의 Combat 씬으로 띄운다 */
 window.addEventListener('message', function (e) {

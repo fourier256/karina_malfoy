@@ -1,8 +1,9 @@
 /* ── UI primitives (1080x1920 세로형 + 심볼 룬 렌더러) ── */
 (function () {
   const UI = window.UI = {};
-  const F = 'serif';
-  const FS = 'sans-serif';
+  const F = '"Cinzel","Noto Sans KR",serif';
+  const FS = '"Noto Sans KR",system-ui,sans-serif';
+  UI.FONT = F; UI.FONT_SANS = FS;
 
   UI.col = {
     bg: 0x0b0d12, panel: 0x1b1f2a, panel2: 0x252b39, edge: 0x5a6478,
@@ -47,30 +48,119 @@
     return t;
   };
 
+  /* ── 본 게임 버튼 에셋(btn_long / btn_text / btn_dialog / btn_circle) 3-슬라이스 ──
+   *  메인 게임 assets/image/ui 버튼을 그대로 복사해 쓴다. 양끝 장식은 원본 비율로 유지하고
+   *  가운데만 늘려 폭이 달라도 장식이 찌그러지지 않게 한다. */
+  UI.BTN_SRC = {
+    long:   { base: 'ui_btn_long',   push: 'ui_btn_long_push',   slice: 104, sh: 128 },
+    text:   { base: 'ui_btn_text',   push: 'ui_btn_text_push',   slice: 76,  sh: 128 },
+    dialog: { base: 'ui_btn_dialog', push: 'ui_btn_dialog_push', slice: 160, sh: 96 }
+  };
+  UI._sliceCache = {};
+  UI._ensureSlice = function (scene, texKey, part, sliceW) {
+    const ck = texKey + '#' + part;
+    if (UI._sliceCache[ck] && scene.textures.exists(UI._sliceCache[ck].key)) return UI._sliceCache[ck];
+    const srcTex = scene.textures.get(texKey);
+    if (!srcTex) return null;
+    const img = srcTex.getSourceImage();
+    if (!img) return null;
+    const W = img.width || img.naturalWidth || 0, H = img.height || img.naturalHeight || 0;
+    if (!W || !H) return null;
+    const sw = part === 'c' ? Math.max(1, W - sliceW * 2) : Math.min(sliceW, W);
+    const sx = part === 'l' ? 0 : part === 'r' ? W - sliceW : sliceW;
+    const tk = 'sl_' + texKey + '_' + part;
+    if (!scene.textures.exists(tk)) {
+      const ct = scene.textures.createCanvas(tk, sw, H);
+      if (!ct) return null;
+      ct.context.drawImage(img, sx, 0, sw, H, 0, 0, sw, H);
+      ct.refresh();
+    }
+    UI._sliceCache[ck] = { key: tk, w: sw, h: H };
+    return UI._sliceCache[ck];
+  };
+
   UI.btn = function (scene, x, y, w, h, label, onClick, o) {
     o = o || {};
+    const variant = o.variant || (w >= 300 || w / h >= 3.4 ? 'long' : 'text');
+    const meta = UI.BTN_SRC[variant];
     const c = scene.add.container(x, y);
-    const g = scene.add.graphics();
-    const draw = (hover, down) => {
-      g.clear();
-      g.fillStyle(down ? 0x120f0c : (hover ? 0x3a2a1c : (o.fill || 0x241a12)), 1);
-      g.fillRoundedRect(0, 0, w, h, 10);
-      g.lineStyle(2.5, hover ? UI.col.gold2 : (o.stroke || UI.col.gold), 1);
-      g.strokeRoundedRect(0, 0, w, h, 10);
-      g.fillStyle(0xffffff, 0.06);
-      g.fillRoundedRect(4, 4, w - 8, 8, 4);
+    let imgs = null;
+    if (meta && scene.textures.exists(meta.base) && scene.textures.exists(meta.push)) {
+      const ps = ['l', 'c', 'r'];
+      const b = ps.map(p => UI._ensureSlice(scene, meta.base, p, meta.slice));
+      const pu = ps.map(p => UI._ensureSlice(scene, meta.push, p, meta.slice));
+      if (b.every(Boolean) && pu.every(Boolean)) {
+        const lw = Math.min(w * 0.5, h * meta.slice / meta.sh);
+        imgs = ps.map((pt, i) => {
+          const im = scene.add.image(0, 0, b[i].key).setOrigin(0, 0);
+          im._nKey = b[i].key; im._pKey = pu[i].key;
+          if (i === 0) { im.setPosition(0, 0); im.setDisplaySize(lw, h); }
+          else if (i === 1) { im.setPosition(lw, 0); im.setDisplaySize(Math.max(1, w - lw * 2), h); }
+          else { im.setPosition(w - lw, 0); im.setDisplaySize(lw, h); }
+          return im;
+        });
+        c.add(imgs);
+      }
+    }
+    let g = null;
+    if (!imgs) {
+      g = scene.add.graphics();
+      const drawG = (hover, down) => {
+        g.clear();
+        g.fillStyle(down ? 0x120f0c : (hover ? 0x3a2a1c : (o.fill || 0x241a12)), 1);
+        g.fillRoundedRect(0, 0, w, h, 10);
+        g.lineStyle(2.5, hover ? UI.col.gold2 : (o.stroke || UI.col.gold), 1);
+        g.strokeRoundedRect(0, 0, w, h, 10);
+      };
+      drawG(false, false);
+      g._drawG = drawG;
+      c.add(g);
+    }
+    const setState = (st) => {
+      if (imgs) imgs.forEach(im => im.setTexture(st === 'normal' ? im._nKey : im._pKey));
+      else if (g) g._drawG(st !== 'normal', st === 'push');
     };
-    draw(false, false);
-    const t = UI.label(scene, w / 2, h / 2, label, o.size || 24, o.color || '#f2e6c8', { origin: [0.5, 0.5], bold: true, align: 'center' });
+    const t = UI.label(scene, w / 2, h / 2, label, o.size || (variant === 'dialog' ? 34 : 24), o.color || '#f6d98a', { origin: [0.5, 0.5], bold: true, align: 'center' });
+    t.setStroke(o.strokeCol || '#2a1602', 4);
     t.setShadow(0, 2, '#000', 4, true, true);
-    c.add([g, t]);
+    /* 폭이 모자라면 글자를 줄여 버튼 밖으로 넘치지 않게 */
+    const maxW = w - Math.max(24, h * 0.5);
+    if (t.width > maxW && t.width > 0) {
+      const cur = parseFloat(t.style.fontSize) || 24;
+      t.setFontSize(Math.max(11, Math.floor(cur * maxW / t.width)));
+    }
+    c.add(t);
     c.setSize(w, h);
     c.setInteractive(new Phaser.Geom.Rectangle(w / 2, h / 2, w, h), Phaser.Geom.Rectangle.Contains);
-    c.on('pointerover', () => { draw(true, false); c.setScale(1.02); });
-    c.on('pointerout', () => { draw(false, false); c.setScale(1); });
-    c.on('pointerdown', () => { draw(true, true); });
-    c.on('pointerup', () => { draw(true, false); if (onClick) onClick(); });
+    c.on('pointerover', () => { setState('hover'); c.setScale(1.015); });
+    c.on('pointerout', () => { setState('normal'); c.setScale(1); });
+    c.on('pointerdown', () => { setState('push'); });
+    c.on('pointerup', () => { setState('normal'); if (onClick) onClick(); });
     c.label = t;
+    return c;
+  };
+
+  /* 원형 버튼(btn_circle) — (x,y)는 원의 중심 */
+  UI.circleBtn = function (scene, cx, cy, size, label, onClick, o) {
+    o = o || {};
+    const c = scene.add.container(cx - size / 2, cy - size / 2);
+    let img = null;
+    const keyN = 'ui_btn_circle', keyP = 'ui_btn_circle_push';
+    if (scene.textures.exists(keyN)) {
+      img = scene.add.image(size / 2, size / 2, keyN).setDisplaySize(size, size);
+      c.add(img);
+    }
+    const t = UI.label(scene, size / 2, size / 2, label, o.size || Math.round(size * 0.42), o.color || '#f6d98a', { origin: [0.5, 0.5], bold: true });
+    t.setStroke('#2a1602', 4);
+    t.setShadow(0, 2, '#000', 4, true, true);
+    c.add(t);
+    const st = (on) => { if (img) img.setTexture(on && scene.textures.exists(keyP) ? keyP : keyN); };
+    c.setSize(size, size);
+    c.setInteractive(new Phaser.Geom.Circle(size / 2, size / 2, size / 2), Phaser.Geom.Circle.Contains);
+    c.on('pointerover', () => { st(true); c.setScale(1.04); });
+    c.on('pointerout', () => { st(false); c.setScale(1); });
+    c.on('pointerdown', () => { st(true); });
+    c.on('pointerup', () => { st(false); if (onClick) onClick(); });
     return c;
   };
 
@@ -164,17 +254,25 @@
     const rCol = sk.ra === 'R' ? UI.col.rare : sk.ra === 'U' ? UI.col.uncommon : UI.col.common;
 
     g.fillStyle(0x000000, 0.45); g.fillRoundedRect(L + 4, T + 6, w, h, 16);
-    g.fillStyle(0x161224, 1); g.fillRoundedRect(L, T, w, h, 16);
-    g.lineStyle(3, rCol, 0.95); g.strokeRoundedRect(L, T, w, h, 16);
-    g.fillStyle(col, 0.9); g.fillRoundedRect(L + 8, T + 8, w - 16, 46, 10);
     c.add(g);
+    const frameKey = 'assets/image/ui/card_frame.png';
+    if (scene.textures.exists(frameKey)) {
+      c.add(scene.add.image(0, 0, frameKey).setDisplaySize(w, h));
+    } else {
+      g.fillStyle(0x161224, 1); g.fillRoundedRect(L, T, w, h, 16);
+      g.lineStyle(3, rCol, 0.95); g.strokeRoundedRect(L, T, w, h, 16);
+    }
+    const g2 = scene.add.graphics();
+    g2.fillStyle(col, 0.88); g2.fillRoundedRect(L + 10, T + 10, w - 20, 46, 10);
+    g2.lineStyle(2, rCol, 0.95); g2.strokeRoundedRect(L + 5, T + 5, w - 10, h - 10, 12);
+    c.add(g2);
 
     const nm = sk.n + (sk.up ? '+' : '');
     c.add(UI.label(scene, 0, T + 31, nm, o.ns || 24, sk.up ? '#a8f0a8' : '#fff6e0', { origin: [0.5, 0.5], bold: true, shadow: true }));
 
     const rg = scene.add.graphics();
-    rg.fillStyle(0x0d0918, 0.9); rg.fillRoundedRect(-58, T + 68, 116, 116, 14);
-    rg.lineStyle(1.5, 0x5a6478, 0.7); rg.strokeRoundedRect(-58, T + 68, 116, 116, 14);
+    rg.fillStyle(0x06110b, 0.92); rg.fillRoundedRect(-58, T + 68, 116, 116, 14);
+    rg.lineStyle(1.5, 0x8a6a2c, 0.8); rg.strokeRoundedRect(-58, T + 68, 116, 116, 14);
     UI.drawRune(rg, sk.s, 0, T + 126, 94, SC);
     c.add(rg);
 
@@ -278,14 +376,15 @@
   UI.topBar = function (scene) {
     const c = scene.add.container(0, 0).setDepth(460);
     const g = scene.add.graphics();
-    g.fillStyle(0x0d1017, 0.97); g.fillRect(0, 0, GW, 130);
-    g.lineStyle(2, 0x353c52, 1); g.lineBetween(0, 130, GW, 130);
+    g.fillStyle(0x08130d, 0.98); g.fillRect(0, 0, GW, 130);
+    g.lineStyle(2, 0x9a7a3c, 0.95); g.lineBetween(0, 130, GW, 130);
+    g.lineStyle(1, 0x3a2d14, 0.9); g.lineBetween(0, 134, GW, 134);
     c.add(g);
 
     const P = RUN;
     if (!P) return c;
 
-    c.add(UI.label(scene, 22, 12, '아이언클래드', 19, '#e8d7b0', { bold: true }));
+    c.add(UI.label(scene, 22, 12, '카리나 말포이', 19, '#e8d7b0', { bold: true }));
     c.add(UI.hpBar(scene, 22, 38, 210, P.hp, P.maxhp, { h: 22, ts: 14 }));
 
     c.add(UI.label(scene, 256, 12, '골드', 15, '#8f9bb0'));
@@ -298,8 +397,8 @@
     for (let i = 0; i < P.potionSlots; i++) {
       const x = 470 + i * 62, y = 18;
       const sg = scene.add.graphics();
-      sg.fillStyle(0x14171f, 1); sg.fillRoundedRect(x, y, 52, 52, 8);
-      sg.lineStyle(1.5, 0x5a6478, 1); sg.strokeRoundedRect(x, y, 52, 52, 8);
+      sg.fillStyle(0x0a1610, 1); sg.fillRoundedRect(x, y, 52, 52, 8);
+      sg.lineStyle(1.5, 0x8a6a2c, 1); sg.strokeRoundedRect(x, y, 52, 52, 8);
       c.add(sg);
       const pid = P.potions[i];
       if (pid) {
@@ -311,10 +410,10 @@
     }
 
     /* 코덱스 버튼 */
-    const db = UI.btn(scene, GW - 196, 16, 176, 46, '코덱스 (' + Object.keys(P.codex).length + ')', () => {
+    const db = UI.btn(scene, GW - 214, 12, 198, 60, '코덱스 (' + Object.keys(P.codex).length + ')', () => {
       scene.scene.pause();
       scene.scene.launch('Deck', { from: scene.scene.key });
-    }, { size: 19 });
+    }, { size: 20, variant: 'long' });
     c.add(db);
 
     c.add(UI.relicBar(scene, P.relics, 78));
@@ -330,7 +429,7 @@
       const x = 66 + i * 46;
       if (x > GW - 54) return;
       const g = scene.add.graphics();
-      g.fillStyle(0x14171f, 1); g.fillRoundedRect(x, y, 42, 42, 8);
+      g.fillStyle(0x0a1610, 1); g.fillRoundedRect(x, y, 42, 42, 8);
       g.lineStyle(1.5, 0x7b6a48, 1); g.strokeRoundedRect(x, y, 42, 42, 8);
       c.add(g);
       if (r.img && scene.textures.exists(r.img)) {
@@ -351,8 +450,8 @@
   UI.codexBar = function (scene, y) {
     const c = scene.add.container(0, 0).setDepth(450);
     const g = scene.add.graphics();
-    g.fillStyle(0x10131e, 0.96); g.fillRect(0, y, GW, 106);
-    g.lineStyle(1.5, 0x353c52, 1); g.lineBetween(0, y + 106, GW, y + 106);
+    g.fillStyle(0x0a1710, 0.97); g.fillRect(0, y, GW, 106);
+    g.lineStyle(1.5, 0x7a5c2a, 0.9); g.lineBetween(0, y + 106, GW, y + 106);
     c.add(g);
 
     if (!RUN || !RUN.codex) return c;
@@ -364,9 +463,10 @@
       const bx = 14 + i * (itemW + 8), by = y + 9, bh = 88;
       const cg = scene.add.graphics();
       const SC = ENG.schoolOf(sk.sc);
-      cg.fillStyle(0x10131e, 1); cg.fillRoundedRect(bx, by, itemW, bh, 10);
-      cg.fillStyle(SC.c, 0.16); cg.fillRoundedRect(bx, by, itemW, bh, 10);
-      cg.lineStyle(1.5, sk.up ? 0x66d98a : SC.c, 1); cg.strokeRoundedRect(bx, by, itemW, bh, 10);
+      cg.fillStyle(0x0b1a12, 1); cg.fillRoundedRect(bx, by, itemW, bh, 10);
+      cg.fillStyle(SC.c, 0.14); cg.fillRoundedRect(bx, by, itemW, bh, 10);
+      cg.lineStyle(1.5, sk.up ? 0x66d98a : 0x8a6a2c, 1); cg.strokeRoundedRect(bx, by, itemW, bh, 10);
+      cg.lineStyle(1, SC.c, 0.55); cg.strokeRoundedRect(bx + 3, by + 3, itemW - 6, bh - 6, 8);
       UI.drawRune(cg, sym, bx + itemW / 2, by + 30, 44, SC);
       c.add(cg);
       c.add(UI.label(scene, bx + itemW / 2, by + 62, sk.n + (sk.up ? '+' : ''), 14, sk.up ? '#a8f0a8' : '#f2ece0', { origin: [0.5, 0.5], bold: true }));

@@ -193,18 +193,50 @@
     ],
   };
 
+  /* ── 위저딩월드 적 표시 이름 (combatui.js ENEMY_ART 스프라이트와 1:1 대응) ── */
+  const WORLD_NAME = {
+    CULTIST: '죽음을 먹는 자 신도',
+    JAWWORM: '그린디로',
+    ACIDSLIME_S: '번디먼 (소)', ACIDSLIME_M: '번디먼 (중)', ACIDSLIME_L: '번디먼 (대)',
+    SPIKESLIME_S: '불게 (소)', SPIKESLIME_M: '불게 (중)', SPIKESLIME_L: '불게 (대)',
+    FUZZYLOUSENORMAL: '콘월 요정', FUZZYLOUSEDEFENSIVE: '보우트러클',
+    GREMLINFAT: '정원 노움', GREMLINWARRIOR: '레드캡 전사', GREMLINTHIEF: '독니요정 도지',
+    GREMLINWIZARD: '고블린 주술사', GREMLINTSUNDERE: '고블린 경비병',
+    GREMLINNOB: '늑대인간', GREMLIN_LEADER: '고블린 장군',
+    LAGAVULIN: '산악 트롤', SENTRY: '마법 갑옷 기사',
+    SLAVERBLUE: '사냥꾼 (청)', SLAVERRED: '사냥꾼 (적)',
+    LOOTER: '니플러', FUNGIBEAST: '맨드레이크',
+    THEGUARDIAN: '가고일 수호자', HEXAGHOST: '유령 기사', SLIMEBOSS: '거대 번디먼',
+    SPHERIC_GUARDIAN: '수정 구체 수호자', CHOSEN: '죽음을 먹는 자 광신도',
+    SHELL_PARASITE: '아크로만툴라', BYRD: '습격 악마', MUGGER: '사냥꾼 깡패',
+    SNAKE_PLANT: '악마의 덩굴', SNECKO: '바실리스크',
+    CENTURION: '켄타우로스 전사', MYSTIC: '켄타우로스 주술사',
+    TASKMASTER: '사냥꾼 대장', BOOK_OF_STABBING: '괴물 책',
+    DARKLING: '인페리', ORB_WALKER: '디멘터',
+    REPULSOR: '힌키펑크', SPIKER: '맨티코어', EXPLODER: '폭발꼬리 스크루트',
+    SPIRE_GROWTH: '때리는 버드나무', TRANSIENT: '찰나의 유령', MAW: '거대 오징어',
+    WRITHING_MASS: '거대 독성 촉수', GIANT_HEAD: '거인 석상 머리',
+    NEMESIS: '디멘터 군주', REPTOMANCER: '뱀술사', DAGGER: '저주받은 단검',
+    BRONZE_AUTOMATON: '마법 갑옷 거상', THE_COLLECTOR: '어둠의 수집가', CHAMP: '결투 챔피언',
+    AWAKENED_ONE: '어둠의 군주', TIME_EATER: '시간 마법사 유령',
+    DONU: '죽음을 먹는 자 쌍둥이 · 형', DECA: '죽음을 먹는 자 쌍둥이 · 누이',
+    SPIRE_SHIELD: '철갑 방패 기사', SPIRE_SPEAR: '철갑 창 기사',
+    CORRUPT_HEART: '타락한 호크룩스 심장'
+  };
+
   const mob = function (id) {
     const base = MONSTER_STATS[id];
     const sts = window.STS && STS.monsters && STS.monsters[id];
     if (base) {
       return {
-        n: (sts && sts.n) || base.n,
+        n: WORLD_NAME[id] || (sts && sts.n) || base.n,
         en: (sts && sts.en) || id,
         hp: base.hp,
         t: base.t
       };
     }
-    return sts || { n: id, en: id, hp: [20, 20], t: 'normal' };
+    if (sts) return Object.assign({}, sts, { n: WORLD_NAME[id] || sts.n });
+    return { n: WORLD_NAME[id] || id, en: id, hp: [20, 20], t: 'normal' };
   };
 
   class Combat {
@@ -220,7 +252,7 @@
       this.codex = RUN.codex;
 
       this.player = {
-        name: '아이언클래드', hp: RUN.hp, maxhp: RUN.maxhp, block: 0,
+        name: '카리나 말포이', hp: RUN.hp, maxhp: RUN.maxhp, block: 0,
         str: 0, dex: 0, strTemp: 0,
         vuln: 0, weak: 0, frail: 0, thorns: 0, metallicize: 0,
         barricade: 0, juggernaut: 0, demonform: 0, combust: 0, firebreathing: 0,
@@ -524,7 +556,11 @@
         return true;
       }
 
-      if (this.scene && this.scene.fxPlayerCast) this.scene.fxPlayerCast();
+      /* 공격 카드: 지팡이 발사 + 돌진 / 방어 효과 카드: 보호막 링·반짝임 */
+      const skFx = Array.isArray(sk.e) ? sk.e : (sk.e ? [sk.e] : []);
+      const hasBlock = skFx.some(x => x && (x.kind === 'block' || x.kind === 'blockMult'));
+      if (this.scene && sk.ty === 'A' && this.scene.fxPlayerCast) this.scene.fxPlayerCast(tgt);
+      if (this.scene && hasBlock && this.scene.fxPlayerGuard) this.scene.fxPlayerGuard();
       this.log('《' + sk.n + (sk.up ? '+' : '') + '》 발동!');
       this.castSkill(sk, tgt);
       this.checkDeaths();
@@ -720,13 +756,13 @@
         RUN.stats.dmgDealt += un;
         if (e.key === 'LAGAVULIN' && e.asleep) {
           e.asleep = false; e.metallicize = 0; e.turnsTaken = 0;
-          this.log('라가불린이 깨어났습니다!');
+          this.log(e.name + '이(가) 깨어났습니다!');
         }
         if (e.key === 'THEGUARDIAN' && e.mode === 'atk') {
           e.modeShift -= un;
           if (e.modeShift <= 0) {
             e.mode = 'def'; e.block += 20; e.defTurns = 0;
-            this.log('수호자가 방어 태세로 전환!');
+            this.log(e.name + '이(가) 방어 태세로 전환!');
           }
         }
       }
@@ -756,7 +792,7 @@
       const n1 = mk(a), n2 = mk(b);
       n1.hp = n1.maxhp = Math.max(1, Math.floor(e.maxhp / 2));
       n2.hp = n2.maxhp = Math.max(1, Math.floor(e.maxhp / 2));
-      n1.name = '분열된 슬라임'; n2.name = '분열된 슬라임';
+      n1.name = '분열된 번디먼'; n2.name = '분열된 번디먼';
       this.enemies.push(n1, n2);
       this.log(e.name + '이(가) 분열했습니다!');
       this.pickIntents();
@@ -843,7 +879,7 @@
         e.turnsTaken++;
         if (e.asleep) {
           e.block += e.metallicize;
-          if (e.turnsTaken >= 3) { e.asleep = false; e.metallicize = 0; e.turnsTaken = 0; this.log('라가불린이 잠에서 깨어났습니다'); }
+          if (e.turnsTaken >= 3) { e.asleep = false; e.metallicize = 0; e.turnsTaken = 0; this.log(e.name + '이(가) 잠에서 깨어났습니다'); }
           this.render();
           await EFX.wait(160);
           continue;
@@ -904,7 +940,7 @@
           e.defTurns = (e.defTurns || 0) + 1;
           if (e.defTurns >= 2) {
             e.mode = 'atk'; e.modeShift = 30; e.defTurns = 0;
-            this.log('수호자가 공격 태세로 복귀');
+            this.log(e.name + '이(가) 공격 태세로 복귀');
           }
         }
       }

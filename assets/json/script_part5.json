@@ -182,6 +182,7 @@
       {"cmd": "wait_for_dialog_touch"},
       {"cmd": "close_modal_slide"},
       {"cmd": "hide_dialog"},
+      {"cmd": "all_fade_out", "color": "black"},
       {"cmd": "open_full_modal_adventure"},
       {"cmd": "run", "trigger_id": "set_idle"}
     ]
@@ -290,6 +291,7 @@
       {"cmd": "set_system_var", "var": "_madness", "val": "_madness + 10"},
       {"cmd": "close_modal_slide"},
       {"cmd": "hide_dialog"},
+      {"cmd": "all_fade_out", "color": "black"},
       {"cmd": "open_full_modal_adventure"},
       {"cmd": "run", "trigger_id": "set_idle"}
     ]
@@ -383,6 +385,7 @@
     "action": [
       {"cmd": "close_modal_slide"},
       {"cmd": "hide_dialog"},
+      {"cmd": "all_fade_out", "color": "black"},
       {"cmd": "open_full_modal_adventure"},
       {"cmd": "run_if", "condition": "_adventure_result == 1", "trigger_id_true": "adv_east_hippogriff_win", "trigger_id_false": "set_idle"}
     ]
@@ -428,6 +431,7 @@
     "action": [
       {"cmd": "close_modal_slide"},
       {"cmd": "hide_dialog"},
+      {"cmd": "all_fade_out", "color": "black"},
       {"cmd": "open_full_modal_adventure"},
       {"cmd": "run_if", "condition": "_adventure_result == 1", "trigger_id_true": "adv_east_banazard_win", "trigger_id_false": "adv_east_banazard_lose_check"}
     ]
@@ -509,6 +513,7 @@
       {"cmd": "wait_for_dialog_touch"},
       {"cmd": "close_modal_slide"},
       {"cmd": "hide_dialog"},
+      {"cmd": "all_fade_out", "color": "black"},
       {"cmd": "open_full_modal_adventure"},
       {"cmd": "run_if", "condition": "_adventure_result == 1", "trigger_id_true": "adv_east_boss_win", "trigger_id_false": "set_idle"}
     ]
@@ -772,6 +777,7 @@
       {"cmd": "set_background", "background": "victory"},
       {"cmd": "set_system_var", "var": "_mood", "val": "'angry'"},
       {"cmd": "hide_dialog"},
+      {"cmd": "all_fade_out", "color": "black"},
       {"cmd": "open_full_modal_adventure"},
       {"cmd": "run_if", "condition": "_adventure_result == 1", "trigger_id_true": "adv_south_redcap_win", "trigger_id_false": "set_idle"}
     ]
@@ -792,25 +798,6 @@
       {"cmd": "close_modal_slide"},
       {"cmd": "hide_dialog"},
       {"cmd": "run", "trigger_id": "set_idle"}
-    ]
-  },
-  {
-    "id": "adv_south_bounty_banista",
-    "action": [
-      {"cmd": "hide_control"},
-      {"cmd": "set_background", "background": "victory"},
-      {"cmd": "set_system_var", "var": "_mood", "val": "'angry'"},
-      {"cmd": "show_stand"},
-      {"cmd": "show_hub"},
-      {"cmd": "set_slide", "slide": "ev_adv_bounty_banista", "comment": "보랏빛 맹독 안개가 피어오르는 늪지대에서 불법 마법약사 수배범 바니스타가 독병을 던지려 하고 카리나가 정화 마력 방벽을 펼치는 장면."},
-      {"cmd": "open_modal_slide"},
-      {"cmd": "show_dialog"},
-      {"cmd": "set_dialog", "name": "약초상 바니스타", "mug": "banista_01", "text": "호호호! 쥐도 새도 모르게 늪지 비료로 만들어주마, 꼬마 아가씨!"},
-      {"cmd": "wait_for_dialog_touch"},
-      {"cmd": "close_modal_slide"},
-      {"cmd": "hide_dialog"},
-      {"cmd": "open_full_modal_adventure"},
-      {"cmd": "run_if", "condition": "_adventure_result == 1", "trigger_id_true": "adv_south_banista_win", "trigger_id_false": "adv_bounty_lose_check"}
     ]
   },
   {
@@ -840,6 +827,7 @@
       {"cmd": "set_background", "background": "victory"},
       {"cmd": "set_system_var", "var": "_mood", "val": "'neutral'"},
       {"cmd": "hide_dialog"},
+      {"cmd": "all_fade_out", "color": "black"},
       {"cmd": "open_full_modal_adventure"},
       {"cmd": "run_if", "condition": "_adventure_result == 1", "trigger_id_true": "adv_south_boss_win", "trigger_id_false": "set_idle"}
     ]
@@ -1108,6 +1096,7 @@
     "action": [
       {"cmd": "close_modal_slide"},
       {"cmd": "hide_dialog"},
+      {"cmd": "all_fade_out", "color": "black"},
       {"cmd": "open_full_modal_adventure"},
       {"cmd": "run_if", "condition": "_adventure_result == 1", "trigger_id_true": "adv_west_wraith_purify_win", "trigger_id_false": "set_idle"}
     ]
@@ -1146,6 +1135,7 @@
     "action": [
       {"cmd": "close_modal_slide"},
       {"cmd": "hide_dialog"},
+      {"cmd": "all_fade_out", "color": "black"},
       {"cmd": "open_full_modal_adventure"},
       {"cmd": "run_if", "condition": "_adventure_result == 1", "trigger_id_true": "adv_west_dragon_youth_win", "trigger_id_false": "set_idle"}
     ]
@@ -1310,6 +1300,7 @@
       {"cmd": "hide_control"},
       {"cmd": "set_background", "background": "dorm"},
       {"cmd": "hide_dialog"},
+      {"cmd": "all_fade_out", "color": "black"},
       {"cmd": "open_full_modal_adventure"},
       {"cmd": "run_if", "condition": "_adventure_result == 1", "trigger_id_true": "adv_west_armor_win", "trigger_id_false": "set_idle"}
     ]
@@ -1346,6 +1337,7 @@
       {"cmd": "wait_for_dialog_touch"},
       {"cmd": "close_modal_slide"},
       {"cmd": "hide_dialog"},
+      {"cmd": "all_fade_out", "color": "black"},
       {"cmd": "open_full_modal_adventure"},
       {"cmd": "run_if", "condition": "_adventure_result == 1", "trigger_id_true": "adv_west_boss_win", "trigger_id_false": "set_idle"}
     ]
@@ -1485,6 +1477,7 @@
       {"cmd": "hide_control"},
       {"cmd": "set_background", "background": "empty_office"},
       {"cmd": "hide_dialog"},
+      {"cmd": "all_fade_out", "color": "black"},
       {"cmd": "open_full_modal_adventure"},
       {"cmd": "run_if", "condition": "_adventure_result == 1", "trigger_id_true": "adv_north_dementor_win", "trigger_id_false": "set_idle"}
     ]
@@ -1506,25 +1499,6 @@
       {"cmd": "hide_dialog"},
       {"cmd": "run_if", "condition": "claimed_expecto_patronum != 1", "trigger_id_true": "sys_grant_expecto_patronum"},
       {"cmd": "run", "trigger_id": "set_idle"}
-    ]
-  },
-  {
-    "id": "adv_north_bounty_castille",
-    "action": [
-      {"cmd": "hide_control"},
-      {"cmd": "set_background", "background": "empty_office"},
-      {"cmd": "set_system_var", "var": "_mood", "val": "'angry'"},
-      {"cmd": "show_stand"},
-      {"cmd": "show_hub"},
-      {"cmd": "set_slide", "slide": "ev_adv_bounty_castille", "comment": "무너진 북부 탑 폐허 위에서 일급 수배 흑마법사 카스티유가 검푸른 번개 저주를 내리꽂으려 하고 카리나가 정면에서 마력을 격돌시키는 클라이맥스 결투 장면."},
-      {"cmd": "open_modal_slide"},
-      {"cmd": "show_dialog"},
-      {"cmd": "set_dialog", "name": "흑마법사 카스티유", "mug": "castille_01", "text": "호그와트 애송이들이 내 은신처까지 기어들어 오다니, 산 채로 돌아갈 생각 마라!"},
-      {"cmd": "wait_for_dialog_touch"},
-      {"cmd": "close_modal_slide"},
-      {"cmd": "hide_dialog"},
-      {"cmd": "open_full_modal_adventure"},
-      {"cmd": "run_if", "condition": "_adventure_result == 1", "trigger_id_true": "adv_north_castille_win", "trigger_id_false": "adv_bounty_lose_check"}
     ]
   },
   {
@@ -1566,6 +1540,7 @@
       {"cmd": "wait_for_dialog_touch"},
       {"cmd": "close_modal_slide"},
       {"cmd": "hide_dialog"},
+      {"cmd": "all_fade_out", "color": "black"},
       {"cmd": "open_full_modal_adventure"},
       {"cmd": "run_if", "condition": "_adventure_result == 1", "trigger_id_true": "adv_north_academia_win", "trigger_id_false": "set_idle"}
     ]
@@ -1821,6 +1796,90 @@
       {"cmd": "set_dialog", "name": "카리나 말포이", "mug": "karina_default", "text": "상대해 줄 시간 없어, 폴터가이스트. 포터, 금역 안쪽으로 서둘러 가자."},
       {"cmd": "wait_for_dialog_touch"},
       {"cmd": "set_system_var", "var": "_int", "val": "_int + 1"},
+      {"cmd": "hide_dialog"}
+    ]
+  },
+  {
+    "id": "adv_south_bounty_banista",
+    "action": [
+      {"cmd": "hide_control"},
+      {"cmd": "set_background", "background": "victory"},
+      {"cmd": "show_stand"},
+      {"cmd": "show_hub"},
+      {"cmd": "set_slide", "slide": "ev_adv_bounty_banista", "comment": "보랏빛 맹독 안개가 피어오르는 늪지대에서 불법 마법약사 수배범 바니스타가 은밀히 거래를 제안하는 장면."},
+      {"cmd": "open_modal_slide"},
+      {"cmd": "show_dialog"},
+      {"cmd": "set_dialog", "name": "약초상 바니스타", "mug": "banista_01", "text": "이봐, 너. 혹시 뭔가 본 거야? 여기 보수는 할 테니 못 본 걸로 하자. 알겠지?"},
+      {"cmd": "wait_for_dialog_touch"},
+      {"cmd": "add_dialog_button", "text": "신고한다 (도덕↑)", "trigger_id": "adv_south_banista_report"},
+      {"cmd": "add_dialog_button", "text": "눈감는다 (골드↑ · 도덕↓)", "trigger_id": "adv_south_banista_ignore"},
+      {"cmd": "wait_for_dialog_choice"}
+    ]
+  },
+  {
+    "id": "adv_south_banista_report",
+    "action": [
+      {"cmd": "set_dialog", "name": "카리나 말포이", "mug": "karina_neutral", "text": "흥, 그런 더러운 뒷돈 따위 필요 없어. 포터, 마법부에 바로 신고해."},
+      {"cmd": "wait_for_dialog_touch"},
+      {"cmd": "set_system_var", "var": "_mor", "val": "_mor + 12"},
+      {"cmd": "set_dialog", "name": "도비", "mug": "dobby_01", "text": "약초상 바니스타를 신고했어요! 도덕 +12"},
+      {"cmd": "wait_for_dialog_touch"},
+      {"cmd": "close_modal_slide"},
+      {"cmd": "hide_dialog"}
+    ]
+  },
+  {
+    "id": "adv_south_banista_ignore",
+    "action": [
+      {"cmd": "set_dialog", "name": "카리나 말포이", "mug": "karina_smile", "text": "어차피 우리 일도 아니잖아. 조용히 입 다물어 줄 테니 두둑이 내놓으라고."},
+      {"cmd": "wait_for_dialog_touch"},
+      {"cmd": "set_system_var", "var": "_coin", "val": "_coin + 250"},
+      {"cmd": "set_system_var", "var": "_mor", "val": "_mor - 5"},
+      {"cmd": "set_dialog", "name": "도비", "mug": "dobby_01", "text": "입막음 대가로 250 G를 받았어요. 도덕 -5"},
+      {"cmd": "wait_for_dialog_touch"},
+      {"cmd": "close_modal_slide"},
+      {"cmd": "hide_dialog"}
+    ]
+  },
+  {
+    "id": "adv_north_bounty_castille",
+    "action": [
+      {"cmd": "hide_control"},
+      {"cmd": "set_background", "background": "empty_office"},
+      {"cmd": "show_stand"},
+      {"cmd": "show_hub"},
+      {"cmd": "set_slide", "slide": "ev_adv_bounty_castille", "comment": "무너진 북부 탑 폐허 위에서 일급 수배 흑마법사 카스티유가 은밀히 거래를 제안하는 장면."},
+      {"cmd": "open_modal_slide"},
+      {"cmd": "show_dialog"},
+      {"cmd": "set_dialog", "name": "흑마법사 카스티유", "mug": "castille_01", "text": "호오… 눈치가 빠르군. 입 다물고 지나간다면 어둠의 주문 하나를 건네주지. 어떻게 하겠나?"},
+      {"cmd": "wait_for_dialog_touch"},
+      {"cmd": "add_dialog_button", "text": "신고한다 (도덕↑)", "trigger_id": "adv_north_castille_report"},
+      {"cmd": "add_dialog_button", "text": "눈감는다 (어둠 마법 획득 · 도덕↓)", "trigger_id": "adv_north_castille_ignore"},
+      {"cmd": "wait_for_dialog_choice"}
+    ]
+  },
+  {
+    "id": "adv_north_castille_report",
+    "action": [
+      {"cmd": "set_dialog", "name": "카리나 말포이", "mug": "karina_neutral", "text": "수배범이랑 거래할 생각은 없어. 포터, 곧장 오러국에 보고해."},
+      {"cmd": "wait_for_dialog_touch"},
+      {"cmd": "set_system_var", "var": "_mor", "val": "_mor + 15"},
+      {"cmd": "set_dialog", "name": "도비", "mug": "dobby_01", "text": "흑마법사 카스티유를 신고했어요! 도덕 +15"},
+      {"cmd": "wait_for_dialog_touch"},
+      {"cmd": "close_modal_slide"},
+      {"cmd": "hide_dialog"}
+    ]
+  },
+  {
+    "id": "adv_north_castille_ignore",
+    "action": [
+      {"cmd": "set_dialog", "name": "카리나 말포이", "mug": "karina_default", "text": "…어둠의 마법은 늘 쓰기 나름이지. 이번만 못 본 걸로 해 줄 테니 이리 내놔."},
+      {"cmd": "wait_for_dialog_touch"},
+      {"cmd": "add_item", "item": "sectum", "tab": "magic"},
+      {"cmd": "set_system_var", "var": "_mor", "val": "_mor - 8"},
+      {"cmd": "set_dialog", "name": "도비", "mug": "dobby_01", "text": "어둠의 주문 「섹툼셈프라」를 획득했어요! 도덕 -8"},
+      {"cmd": "wait_for_dialog_touch"},
+      {"cmd": "close_modal_slide"},
       {"cmd": "hide_dialog"}
     ]
   }

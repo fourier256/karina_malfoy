@@ -1801,8 +1801,8 @@
     "id": "adv_north_peeves_relic",
     "action": [
       {"cmd": "set_var", "var": "peeves_heir_unlocked", "val": 1},
-      {"cmd": "add_item", "item": "prankster_hat_brooch", "tab": "relic"},
-      {"cmd": "set_dialog", "name": "도비", "mug": "dobby_01", "text": "체력 -15 · 「장난꾸러기 브로치」 유물을 획득했어요!"},
+      {"cmd": "add_item", "item": "prankster_hat_brooch", "tab": "valuable"},
+      {"cmd": "set_dialog", "name": "도비", "mug": "dobby_01", "text": "체력 -15 · 귀중품 「장난꾸러기 브로치」를 획득했어요!"},
       {"cmd": "wait_for_dialog_touch"}
     ]
   },

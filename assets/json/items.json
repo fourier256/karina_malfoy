@@ -1302,13 +1302,14 @@
     {
       "id": "prankster_hat_brooch",
       "name": "장난꾸러기 브로치",
-      "tab": "relic",
-      "slot": "relic",
+      "tab": "valuable",
+      "slot": null,
       "sheetIndex": 3,
       "icon": "items/prankster_hat_brooch.png",
-      "price": 300,
+      "price": 2000,
       "modifiers": {},
-      "desc": "장난꾸러기 모자에 달려 있던 기묘한 브로치."
+      "desc": "피브스가 남긴 기묘한 브로치. 상점에 비싸게 팔 수 있을 것 같다.",
+      "sellPrice": 1000
     },
     {
       "id": "gryffindor_training_dagger",

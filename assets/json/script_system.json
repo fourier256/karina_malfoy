@@ -747,10 +747,17 @@
     "id": "sys_shop_sell_yes",
     "action": [
       {"cmd": "remove_item", "item": "_shop_selected_item"},
+      {"cmd": "run_if", "condition": "_shop_selected_item == 'prankster_hat_brooch'", "trigger_id_true": "sys_sold_peeves_brooch"},
       {"cmd": "set_system_var", "var": "_coin", "val": "_coin + _shop_selected_price"},
       {"cmd": "toast", "text": "귀중품을 판매했습니다!", "duration": 2},
       {"cmd": "set_dialog", "name": "카리나 말포이", "mug": "karina_smile", "text": "제법 쏠쏠한 자금이 확보됐네. 장부에 수입으로 기입해 둬, 포터."},
       {"cmd": "run", "trigger_id": "sys_shop_idle_buttons"}
+    ]
+  },
+  {
+    "id": "sys_sold_peeves_brooch",
+    "action": [
+      {"cmd": "set_var", "var": "peeves_heir_unlocked", "val": 0}
     ]
   },
   {

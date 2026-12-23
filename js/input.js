@@ -29,6 +29,7 @@
     if(k === 'slideshow') return global.ModalSlideshow;
     if(k === 'schedule') return global.ModalSchedule;
     if(k === 'status') return global.ModalStatus;
+    if(k === 'mainmenu') return global.ModalMainMenu;
     return null;
   }
 
@@ -180,6 +181,10 @@
       case 'choice': {
         const bi = global.DrawDialog.hitButton(p.x, p.y);
         if(bi === h.idx){
+          if(global.DrawDialog.isDisabled && global.DrawDialog.isDisabled(bi)){
+            if(global.DrawToast) global.DrawToast.show('소지금이 부족합니다.', 1.6);
+            break;
+          }
           const trig = global.DrawDialog.triggerAt(bi);
           I.chooseButton(trig);
         }
@@ -250,6 +255,7 @@
     if(global.ModalSchedule && global.ModalSchedule.setPressedBtn) global.ModalSchedule.setPressedBtn(null);
     if(global.ModalInventory && global.ModalInventory.setPressedAction) global.ModalInventory.setPressedAction(false);
     if(global.ModalShop && global.ModalShop.setPressedAction) global.ModalShop.setPressedAction(false);
+    if(global.ModalMainMenu && global.ModalMainMenu.setPressedAction) global.ModalMainMenu.setPressedAction(false);
     if(global.FullModalQuidditch) global.FullModalQuidditch.setPressed(null);
     if(global.FullModalAdventure) global.FullModalAdventure.setPressed(null);
   }

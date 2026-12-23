@@ -93,9 +93,26 @@
     { hole: 7, sheet: 'icon', idx: 10 }, { hole: 9, sheet: 'icon', idx: 11 },
   ];
   const LABELS = [
-    { hole: 0, text: 'Malfoid', size: 38, mx: 24, oy: -8 },
-    { hole: 8, text: 'Neutral', size: 20, mx: 8,  oy: 0 },
+    { hole: 0, text: 'Malfoy', size: 38, mx: 24, oy: -8 },
+    { hole: 8, text: 'Neutral', size: 20, mx: 8,  oy: 0 },   // hole 8 은 statusLabel() 로 동적 표시
   ];
+  /* 현재 표정(_mood)과 컨디션(광기·피로·스트레스·호감도)에 따른 동적 상태 라벨.
+   *  draw_stand.js 의 currentMood() 와 같은 우선순위를 따른다. */
+  function statusLabel(){
+    const num = k => Number(D.getSystemVar(k, true)) || 0;
+    const raw = String(D.getSystemVar('_mood', true) || 'auto').toLowerCase();
+    const pm = String(D.getSystemVar('_potion_mood', true) || '').toLowerCase();
+    const MAP = { smile: 'Smiling', angry: 'Angry', neutral: 'Neutral', mad: 'Unstable', tired: 'Weary',
+                  calm: 'Calm', sad: 'Downcast', blush: 'Flustered' };
+    const pick = m => MAP[m] || (m ? m.charAt(0).toUpperCase() + m.slice(1) : 'Neutral');
+    if(raw && raw !== 'auto') return pick(raw);
+    if(pm) return pick(pm);
+    if(num('_madness') >= 60) return 'Unstable';
+    if(num('_fatigue') >= 80) return 'Weary';
+    if(num('_stress') >= 70) return 'Irritable';
+    if(num('_affection') >= 70) return 'Smiling';
+    return 'Neutral';
+  }
   // 아이콘 구멍 ↔ 능력치 대응의 단일 진실 원천은 config.statsMeta 다.
   //  (구멍 번호는 아이콘 시트 레이아웃이므로 여기 기본값을 두고 config 로 덮어쓴다)
   //  hex 순서 = 12시부터 시계방향(지→덕→체→마→매→카)
@@ -261,7 +278,8 @@
     for (const t of LABELS) {
       const c = CIRCLES[t.hole];
       const oy = BOTTOM_HOLES.includes(t.hole) ? bottomOy : 0;
-      goldText(ctx, t.text, c.cx + c.r + t.mx, c.cy + t.oy + oy, t.size, GOTHIC_FONT, { align: 'left', baseline: 'middle' });
+      const txt = (t.hole === 8) ? statusLabel() : t.text;
+      goldText(ctx, txt, c.cx + c.r + t.mx, c.cy + t.oy + oy, t.size, GOTHIC_FONT, { align: 'left', baseline: 'middle' });
     }
   }
 
@@ -341,7 +359,7 @@
     refreshMeta();
     const moved = convergeStat();
     const aKey = Object.values(ALERT_MAP).map(k => alertOf(k).toFixed(2)).join(',');
-    const key = (shown ? shown.join(',') : D.finalHexArray().join(',')) + '|' + compact.toFixed(3) + '|' + aKey;
+    const key = (shown ? shown.join(',') : D.finalHexArray().join(',')) + '|' + compact.toFixed(3) + '|' + aKey + '|' + statusLabel();
     if (!stDrawn || moved || key !== lastStKey) {
       paintStatus();
       lastStKey = key; stDrawn = true;

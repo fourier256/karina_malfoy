@@ -159,7 +159,7 @@
     "id": "ev1_end",
     "action": [
       {"cmd": "hide_dialog"},
-      {"cmd": "set_var", "var": "fired_ev1_term_start_settlement", "val": 1},
+      {"cmd": "set_var", "var": "fired_ev1_term_start_year", "val": "_year"},
       {"cmd": "run", "trigger_id": "set_idle"}
     ]
   },
@@ -177,8 +177,8 @@
       {"cmd": "wait_for_dialog_touch"},
       {"cmd": "set_dialog", "name": "도비", "mug": "dobby_01", "text": "아가씨가 아침부터 아무 일도 없는 척 책을 읽으면서도 서기님 쪽을 스무 번도 넘게 흘끔흘끔 보셨어요… 준비해 둔 선물이 있나요?"},
       {"cmd": "wait_for_dialog_touch"},
-      {"cmd": "add_dialog_button", "text": "고급 선물(100G)을 건넨다", "trigger_id": "karina_birthday_premium"},
-      {"cmd": "add_dialog_button", "text": "직접 만든 소박한 선물(30G)", "trigger_id": "karina_birthday_handmade"},
+      {"cmd": "add_dialog_button", "text": "고급 선물(100G)을 건넨다", "trigger_id": "karina_birthday_premium", "need_coin": 100},
+      {"cmd": "add_dialog_button", "text": "직접 만든 소박한 선물(30G)", "trigger_id": "karina_birthday_handmade", "need_coin": 30},
       {"cmd": "add_dialog_button", "text": "바쁜 척 그냥 넘어간다", "trigger_id": "karina_birthday_ignore"},
       {"cmd": "wait_for_dialog_choice"}
     ]
@@ -263,7 +263,7 @@
     "id": "karina_birthday_end",
     "action": [
       {"cmd": "hide_dialog"},
-      {"cmd": "set_var", "var": "fired_karina_birthday", "val": 1},
+      {"cmd": "set_var", "var": "fired_karina_birthday_year", "val": "_year"},
       {"cmd": "run", "trigger_id": "set_idle"}
     ]
   },
@@ -276,7 +276,7 @@
   {
     "id": "harry_birthday_skip",
     "action": [
-      {"cmd": "set_var", "var": "fired_harry_birthday", "val": 1}
+      {"cmd": "set_var", "var": "fired_harry_birthday_year", "val": "_year"}
     ]
   },
   {
@@ -344,7 +344,7 @@
     "id": "harry_birthday_end",
     "action": [
       {"cmd": "hide_dialog"},
-      {"cmd": "set_var", "var": "fired_harry_birthday", "val": 1},
+      {"cmd": "set_var", "var": "fired_harry_birthday_year", "val": "_year"},
       {"cmd": "run", "trigger_id": "set_idle"}
     ]
   },
@@ -371,7 +371,50 @@
       {"cmd": "show_dialog"},
       {"cmd": "set_dialog", "name": "도비", "mug": "dobby_01", "text": "서기님! 드디어 마법부 시험관리국에서 국가 공인 마법 시험 성적표를 실은 부엉이 떼가 날아왔어요! 아가씨의 지력과 마력이 심판받는 날이에요!"},
       {"cmd": "wait_for_dialog_touch"},
+      {"cmd": "run_if", "condition": "_grade == 7", "trigger_id_true": "national_exam_newt_judge", "trigger_id_false": "national_exam_owl_judge"}
+    ]
+  },
+  {
+    "id": "national_exam_owl_judge",
+    "action": [
       {"cmd": "run_if", "condition": "_int + _mag >= 120", "trigger_id_true": "national_exam_pass", "trigger_id_false": "national_exam_fail"}
+    ]
+  },
+  {
+    "id": "national_exam_newt_judge",
+    "action": [
+      {"cmd": "run_if", "condition": "_int + _mag >= 160", "trigger_id_true": "national_exam_newt_pass", "trigger_id_false": "national_exam_newt_fail"}
+    ]
+  },
+  {
+    "id": "national_exam_newt_pass",
+    "action": [
+      {"cmd": "set_system_var", "var": "_mood", "val": "'smile'"},
+      {"cmd": "set_dialog", "name": "카리나 말포이", "mug": "karina_smile", "text": "봐, 포터! N.E.W.T. 전 과목 'O'에 특별 우수상까지! 마법부 수석 연구관들이 내 논문을 두고 서로 자기 부서로 데려가겠다고 난리라니까!"},
+      {"cmd": "wait_for_dialog_touch"},
+      {"cmd": "set_dialog", "name": "도비", "mug": "dobby_01", "text": "아가씨가 N.E.W.T.를 이렇게 우수하게 통과하시다니! 말포이 본가에서 축하 금화 1000갈레온이 도착했어요!"},
+      {"cmd": "wait_for_dialog_touch"},
+      {"cmd": "set_var", "var": "eval_magic", "val": "eval_magic + 50"},
+      {"cmd": "set_var", "var": "eval_social", "val": "eval_social + 30"},
+      {"cmd": "set_system_var", "var": "_int", "val": "_int + 5"},
+      {"cmd": "set_system_var", "var": "_mag", "val": "_mag + 5"},
+      {"cmd": "set_system_var", "var": "_cha", "val": "_cha + 15"},
+      {"cmd": "set_system_var", "var": "_coin", "val": "_coin + 1000"},
+      {"cmd": "toast", "text": "【N.E.W.T. 우수 통과】 마력 +5 · 지력 +5 · 금화 +1000", "duration": 3.2},
+      {"cmd": "set_var", "var": "top_career_unlocked", "val": 1},
+      {"cmd": "run", "trigger_id": "national_exam_end"}
+    ]
+  },
+  {
+    "id": "national_exam_newt_fail",
+    "action": [
+      {"cmd": "set_system_var", "var": "_mood", "val": "'angry'"},
+      {"cmd": "set_dialog", "name": "카리나 말포이", "mug": "karina_angry", "text": "N.E.W.T.에서 'E(우수)'는 넘겼지만 'O(최우수)'가 세 과목이나 비었어…! 말포이 가문의 이름에 흠이 가겠잖아. 아직 끝난 건 아니야!"},
+      {"cmd": "wait_for_dialog_touch"},
+      {"cmd": "set_dialog", "name": "도비", "mug": "dobby_01", "text": "으앙, 아가씨… 루시우스 주인님께서 아쉬운 성적이라고 편지가 오셨어요. 부족한 과목은 다음 기회에 더 갈고닦아요!"},
+      {"cmd": "wait_for_dialog_touch"},
+      {"cmd": "set_system_var", "var": "_stress", "val": "_stress + 15"},
+      {"cmd": "run", "trigger_id": "national_exam_end"}
     ]
   },
   {
@@ -463,7 +506,7 @@
     "id": "vacation_end",
     "action": [
       {"cmd": "hide_dialog"},
-      {"cmd": "set_var", "var": "fired_vacation_order", "val": 1},
+      {"cmd": "set_var", "var": "fired_vacation_order_year", "val": "_year"},
       {"cmd": "run", "trigger_id": "set_idle"}
     ]
   },
@@ -580,7 +623,7 @@
     "id": "quididch_r1_end",
     "action": [
       {"cmd": "hide_dialog"},
-      {"cmd": "set_var", "var": "fired_quididch_r1", "val": 1},
+      {"cmd": "set_var", "var": "season_qd_r1", "val": 1},
       {"cmd": "run_if", "condition": "quid_injury_risk >= 20", "trigger_id_true": "quididch_injure", "trigger_id_false": "set_idle"}
     ]
   },
@@ -679,7 +722,7 @@
     "id": "quididch_r2_end",
     "action": [
       {"cmd": "hide_dialog"},
-      {"cmd": "set_var", "var": "fired_quididch_r2", "val": 1},
+      {"cmd": "set_var", "var": "season_qd_r2", "val": 1},
       {"cmd": "run_if", "condition": "quid_injury_risk >= 15", "trigger_id_true": "quididch_injure", "trigger_id_false": "set_idle"}
     ]
   },
@@ -749,7 +792,7 @@
     "id": "quididch_r3_end",
     "action": [
       {"cmd": "hide_dialog"},
-      {"cmd": "set_var", "var": "fired_quididch_r3", "val": 1},
+      {"cmd": "set_var", "var": "season_qd_r3", "val": 1},
       {"cmd": "run", "trigger_id": "set_idle"}
     ]
   },
@@ -764,7 +807,7 @@
       {"cmd": "show_dialog"},
       {"cmd": "set_dialog", "name": "도비", "mug": "dobby_01", "text": "메디컬 리포트 긴급 보고예요, 서기님! 오늘 부딪힌 주전 추격꾼이 전치 16주 부상을 입었어요. 이대로면 다음 라운드 결장이 확정돼서 팀 전력이 크게 떨어져요!"},
       {"cmd": "wait_for_dialog_touch"},
-      {"cmd": "add_dialog_button", "text": "최고급 회복약 지원 (200G)", "trigger_id": "quididch_injure_heal"},
+      {"cmd": "add_dialog_button", "text": "최고급 회복약 지원 (200G)", "trigger_id": "quididch_injure_heal", "need_coin": 200},
       {"cmd": "add_dialog_button", "text": "예산 아끼고 후보 콜업", "trigger_id": "quididch_injure_bench"},
       {"cmd": "wait_for_dialog_choice"}
     ]
@@ -813,7 +856,7 @@
       {"cmd": "set_dialog", "name": "카리나 말포이", "mug": "karina_angry", "text": "아악, 정말 속 터져! 상대 시커 녀석 최신형 레이싱 모델 속도를 억지로 따라붙다가 빗자루의 마력이 다 뒤틀렸잖아! 이 구식 모델로는 급선회할 때마다 흔들려서 도저히 못 타겠어!"},
       {"cmd": "wait_for_dialog_touch"},
       {"cmd": "add_dialog_button", "text": "본가에 하이엔드 빗자루 요청 (무료)", "trigger_id": "quididch_broken_sponsor"},
-      {"cmd": "add_dialog_button", "text": "해리가 직접 밤새 조율 (50G)", "trigger_id": "quididch_broken_fix"},
+      {"cmd": "add_dialog_button", "text": "해리가 직접 밤새 조율 (50G)", "trigger_id": "quididch_broken_fix", "need_coin": 50},
       {"cmd": "wait_for_dialog_choice"}
     ]
   },
@@ -848,6 +891,7 @@
     "id": "quididch_broken_end",
     "action": [
       {"cmd": "hide_dialog"},
+      {"cmd": "set_var", "var": "fired_quididch_broken", "val": 1},
       {"cmd": "run", "trigger_id": "set_idle"}
     ]
   },
@@ -915,6 +959,7 @@
     "id": "quididch_foul_end",
     "action": [
       {"cmd": "hide_dialog"},
+      {"cmd": "set_var", "var": "fired_quididch_foul", "val": 1},
       {"cmd": "run", "trigger_id": "set_idle"}
     ]
   },
@@ -1226,7 +1271,7 @@
       {"cmd": "show_dialog"},
       {"cmd": "set_dialog", "name": "카리나 말포이", "mug": "karina_angry", "text": "분해…! 드로우 순서만 한 턴 안 꼬였어도, 방어도 1만 더 있었어도 내가 이기는 판이었는데!"},
       {"cmd": "wait_for_dialog_touch"},
-      {"cmd": "add_dialog_button", "text": "올리밴더에게 지팡이 손질·조율 (100G)", "trigger_id": "dual_lose_tune"},
+      {"cmd": "add_dialog_button", "text": "올리밴더에게 지팡이 손질·조율 (100G)", "trigger_id": "dual_lose_tune", "need_coin": 100},
       {"cmd": "add_dialog_button", "text": "호실로 돌아가 분을 삭이게 둔다", "trigger_id": "dual_lose_sulk"},
       {"cmd": "wait_for_dialog_choice"}
     ]

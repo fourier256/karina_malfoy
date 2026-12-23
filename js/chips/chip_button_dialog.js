@@ -11,9 +11,12 @@
 
   global.ChipButtonDialog = {
     W, H,
-    draw(ctx, x, y, text, pushed){
-      const base = pushed ? (IMG.btn_dialog_push || IMG.btn_dialog) : IMG.btn_dialog;
+    draw(ctx, x, y, text, pushed, disabled){
+      const base = (pushed && !disabled) ? (IMG.btn_dialog_push || IMG.btn_dialog) : IMG.btn_dialog;
+      ctx.save();
+      if(disabled) ctx.filter = 'saturate(0.10) brightness(0.42)';
       ctx.drawImage(base, x, y, W, H);
+      ctx.restore();
       /* 버튼 폭을 넘는 긴 선택지는 폰트를 줄여 프레임 밖으로 넘치지 않게 한다 */
       let fs = 40;
       ctx.save(); ctx.font = `700 ${fs}px ${TITLE_FONT}`;
@@ -21,8 +24,18 @@
       ctx.restore();
       const maxW = W - 96;
       if(tw > maxW) fs = Math.max(22, Math.floor(fs * maxW / tw));
-      goldText(ctx, text||'', x+W/2, y+H/2, fs, TITLE_FONT,
-        {align:'center', baseline:'middle', weight:700});
+      if(disabled){
+        // 잔액 부족 등 비활성 선택지: 흐린 회색 글씨 + (잔액 부족) 표시
+        ctx.save();
+        ctx.font = `700 ${fs}px ${TITLE_FONT}`;
+        ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+        ctx.fillStyle = '#5a5444';
+        ctx.fillText((text || '') + '  (잔액 부족)', x + W/2, y + H/2);
+        ctx.restore();
+      } else {
+        goldText(ctx, text||'', x+W/2, y+H/2, fs, TITLE_FONT,
+          {align:'center', baseline:'middle', weight:700});
+      }
       strokeBox(ctx, x, y, W, H, 'rgba(255,220,120,0.9)');
     },
     hit(px, py, x, y){

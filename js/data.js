@@ -45,8 +45,9 @@
   const AGE_BASE = 10;
 
   const INV_TABS = ['cloth','magic','relic','valuable'];
-  const INV_SIZE = 24;
-  // 마법 탭은 전체 주문 카탈로그(104종)를 보관해야 하므로 다른 탭(24칸)보다 넉넉히 잡는다.
+  // 유물·귀중품 탭도 24칸으로는 금세 포화되어 4대 보스 유물이 증발했으므로 96칸으로 넉넉히 잡는다.
+  const INV_SIZE = 96;
+  // 마법 탭은 전체 주문 카탈로그(104종)를 보관해야 하므로 다른 탭(96칸)보다 넉넉히 잡는다.
   const MAGIC_INV_SIZE = 160;
   function invCap(tab){ return tab === 'magic' ? MAGIC_INV_SIZE : INV_SIZE; }
 
@@ -108,7 +109,7 @@
   function clearScopes(){ localStack = []; }
 
   const masters = {
-    config:{}, stats:{}, items:{}, shops:{}, slideshows:{}, backgrounds:{},
+    config:{}, stats:{}, items:{}, shops:{}, slideshows:{}, backgrounds:{}, talks:{},
     triggers:{},
     cards:{}, cardTips:{},   // assets/json/combat/cards.json · tooltips.json (마법 탭 전체 주문 카탈로그)
     duplicateTriggers: [],   // loadMasters() 가 발견한 중복 trigger.id 목록
@@ -123,6 +124,7 @@
   const JSON_SINGLE = {
     config:'config.json', stats:'stats.json', items:'items.json',
     shops:'shops.json', slideshows:'slideshows.json', backgrounds:'backgrounds.json',
+    talks:'talks.json',
   };
   const SCRIPT_PARTS = [
     'script_system.json',
@@ -295,7 +297,18 @@
   }
 
   // ── 세이브 / 로드 ──
-  function save(){ try { localStorage.setItem(SAVE_KEY, JSON.stringify(state)); } catch(_){} }
+  //  localStorage 직렬화는 200ms 디바운스로 묶고, 체크포인트(set_idle·장착/구매 확정·엔딩·메인메뉴·unload)에서 즉시 flush 한다.
+  let dirtySave = false, saveTimer = null;
+  function flushSave(){
+    if(saveTimer){ clearTimeout(saveTimer); saveTimer = null; }
+    dirtySave = false;
+    try { localStorage.setItem(SAVE_KEY, JSON.stringify(state)); } catch(_){}
+  }
+  function save(){
+    dirtySave = true;
+    if(saveTimer) return;
+    saveTimer = setTimeout(() => { saveTimer = null; if(dirtySave) flushSave(); }, 200);
+  }
   function validate(s){
     return !!(s && typeof s==='object' && s.sys && typeof s.sys==='object' && s.inventory);
   }
@@ -356,7 +369,7 @@
       }
     }
   }
-  function reset(){ state = defaultState(); clearScopes(); save(); return state; }
+  function reset(){ state = defaultState(); clearScopes(); flushSave(); return state; }
 
   // ── 스탯 및 장착 보정 ──
   // 스토리 스크립트가 쓰는 옛 교복 코드('uniform')는 슬리데린 교복 아이템 id 로 본다.
@@ -401,7 +414,7 @@
     if(k in STAT_RANGE){
       state.sys[k] = clampStat(k, val);
     } else if(k === '_coin'){
-      state.sys._coin = Math.round(Number(val) || 0);
+      state.sys._coin = Math.max(0, Math.round(Number(val) || 0));
     } else if(k === '_year'){
       syncYearMonth(Number(val), state.sys._month);
     } else if(k === '_month'){
@@ -500,7 +513,7 @@
     const slot = firstEmptySlot(tab);
     if(slot < 0) return -1;
     state.inventory[tab][slot] = itemId;
-    save();
+    flushSave();
     return slot;
   }
 
@@ -514,7 +527,7 @@
       const idx = arr.findIndex(v => v === itemId || (v!=null && String(v)===String(itemId)));
       if(idx >= 0){
         arr[idx] = null;
-        save();
+        flushSave();
         return true;
       }
     }
@@ -535,7 +548,7 @@
     const sk = equipSlotForTab(tab);
     if(!sk || itemId == null) return false;
     state.sys[sk] = (state.sys[sk] === itemId) ? null : itemId;
-    save();
+    flushSave();
     return true;
   }
 
@@ -568,7 +581,8 @@
     get age(){ return state.sys._age; },
     get shopItems(){ return state.shopItems; },
 
-    loadMasters, save, load, reset,
+    loadMasters, save, load, reset, flushSave,
+    getMeta, recordEnding, hasClearedEnding, hasProgressSave, startNgPlus, ngPlusCarrySummary, endingTitle,
     trigger, triggerDef, triggerSource, applyDraft, background, itemById,
     equipModifiers, finalStat, finalHexArray,
     hasSystemVar, getSystemVar, setSystemVar,
@@ -583,5 +597,109 @@
     resetShopItems, addShopItem,
   };
 
+
+  // ════════════════════════════════════════════════════════════════════
+  //  메타 세이브 — 게임 세이브(SAVE_KEY)와 별도 키로 보존되는 기록
+  //   · endings: 클리어한 엔딩 ID 도감   · loop_count: 회차 수 (2회차 인계에서 +1)
+  //   · '새로하기'(reset)로도 지워지지 않는다.
+  // ════════════════════════════════════════════════════════════════════
+  const META_KEY = 'karina.meta.v1';
+  const BOSS_RELIC_IDS = ['relic_echo_hourglass','relic_veil_compass','relic_rift_mirror','relic_returning_vow'];
+  const BOSS_RELIC_FLAG = {
+    relic_echo_hourglass: 'boss_relic_south', relic_veil_compass: 'boss_relic_east',
+    relic_rift_mirror: 'boss_relic_north',   relic_returning_vow: 'boss_relic_west',
+  };
+  let meta = { loop_count: 0, endings: {} };
+  function loadMeta(){
+    try {
+      const m = JSON.parse(localStorage.getItem(META_KEY));
+      if(m && typeof m === 'object'){
+        meta = { loop_count: Math.max(0, Math.round(Number(m.loop_count) || 0)),
+                 endings: (m.endings && typeof m.endings === 'object' && !Array.isArray(m.endings)) ? m.endings : {} };
+      }
+    } catch(_){}
+    return meta;
+  }
+  function saveMeta(){ try { localStorage.setItem(META_KEY, JSON.stringify(meta)); } catch(_){} }
+  function getMeta(){ return meta; }
+  function endingTitle(key){
+    const c = masters.config && masters.config.endingTitles;
+    return (c && c[key]) || String(key);
+  }
+  function recordEnding(keys){
+    if(!Array.isArray(keys)) keys = [keys];
+    for(const k of keys){
+      if(!k) continue;
+      const cur = meta.endings[k];
+      if(cur){ cur.n = (Number(cur.n) || 1) + 1; }
+      else { meta.endings[k] = { n: 1, title: endingTitle(k) }; }
+    }
+    saveMeta();
+    return Object.keys(meta.endings);
+  }
+  function hasClearedEnding(){ return Object.keys(meta.endings || {}).length > 0; }
+  // 이어하기 가능 여부: 진행 중(opening_done)이고 아직 클리어하지 않은 세이브
+  function hasProgressSave(){
+    try {
+      const raw = JSON.parse(localStorage.getItem(SAVE_KEY));
+      if(!validate(raw)) return false;
+      const v = raw.vars || {};
+      const cleared = Number(v.game_cleared) === 1 || Number(v.hidden_ending_cleared) === 1;
+      if(cleared) return false;
+      return (Number(v.opening_done) === 1)
+        || (Array.isArray(raw.firedTriggers) && raw.firedTriggers.indexOf('opening') >= 0);
+    } catch(_){ return false; }
+  }
+  function ngPlusCarrySummary(){
+    const inv = state.inventory || {};
+    const have = BOSS_RELIC_IDS.filter(id => INV_TABS.some(t => (inv[t] || []).some(v => v != null && String(v) === id))).length;
+    const spells = (inv.magic || []).filter(v => v != null).length;
+    return `인계 자산: 보스 유물 ${have}/4종 · 습득 주문 ${spells}종`;
+  }
+  // 2회차 인계: 새 1학년(1991.09.01) 상태로 되돌리되 보스 유물 4종(소지분)과 습득한 마법 도감은 유지한다.
+  function startNgPlus(){
+    const old = state;
+    const oldInv = (old && old.inventory) || {};
+    const oldVars = (old && old.vars) || {};
+    const ns = defaultState();
+    // 1) 습득한 마법 도감(보유 주문 전체) 인계
+    for(const id of (oldInv.magic || [])){
+      if(id == null) continue;
+      if(ns.inventory.magic.some(v => v != null && String(v) === String(id))) continue;
+      const slot = ns.inventory.magic.findIndex(v => v == null);
+      if(slot >= 0) ns.inventory.magic[slot] = id;
+    }
+    // 2) 보스 유물 4종 인계 (아이템 + 플래그)
+    for(const rid of BOSS_RELIC_IDS){
+      const owned = INV_TABS.some(t => (oldInv[t] || []).some(v => v != null && String(v) === rid));
+      const flag = BOSS_RELIC_FLAG[rid];
+      const flagged = Number(oldVars[flag]) === 1;
+      if(!owned && !flagged) continue;
+      if(!ns.inventory.relic.some(v => v != null && String(v) === rid)){
+        const slot = ns.inventory.relic.findIndex(v => v == null);
+        if(slot >= 0) ns.inventory.relic[slot] = rid;
+      }
+      ns.vars[flag] = 1;
+      ns.vars.any_boss_cleared_once = 1;
+    }
+    meta.loop_count = (Number(meta.loop_count) || 0) + 1;
+    saveMeta();
+    ns.vars.opening_done = 1;
+    ns.vars.loop_count = meta.loop_count;
+    ns.vars.tutorial_done = 1;
+    state = ns;
+    clearScopes();
+    flushSave();
+    return meta.loop_count;
+  }
+
+  // 페이지 이탈·백그라운드 전환 시 디바운스 대기분을 즉시 기록
+  try {
+    global.addEventListener('pagehide', flushSave);
+    global.addEventListener('beforeunload', flushSave);
+    if(global.document) global.document.addEventListener('visibilitychange', () => { if(global.document.hidden) flushSave(); });
+  } catch(_){}
+
+  loadMeta();
   load();
 })(window);

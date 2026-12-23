@@ -75,6 +75,7 @@
     else if(modalKind === 'shop') global.ModalShop.draw(c);
     else if(modalKind === 'slideshow') global.ModalSlideshow.draw(c);
     else if(modalKind === 'schedule' && global.ModalSchedule) global.ModalSchedule.draw(c);
+    else if(modalKind === 'mainmenu' && global.ModalMainMenu) global.ModalMainMenu.draw(c);
     else if(modalKind === 'status' && !global.ModalStatus){
       // 모듈이 없으면 최소 패널이라도 그려 'X만 보이는' 상태를 만들지 않는다
       const o = global.ChipModalFrame.origin();
@@ -97,7 +98,7 @@
       }
     }
     // [수정] 닫기(X)는 언제나 최상단 — 내용/글로우에 가려지지 않도록 마지막에 다시 그린다
-    if(modalKind !== 'slideshow' && global.ChipModalFrame){
+    if(modalKind !== 'slideshow' && modalKind !== 'mainmenu' && global.ChipModalFrame){
       const o = global.ChipModalFrame.origin();
       global.ChipModalFrame.drawClose(c, o.x, o.y, false);
     }

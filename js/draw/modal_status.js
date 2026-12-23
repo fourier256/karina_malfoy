@@ -71,21 +71,33 @@
   let scrollY = 0;
   let HM = null;   // 육각 라벨 히트박스 { cx, cy, R, pad }
 
-  let ROSTER = null, rosterLoading = false;
+  // 원본 로스터만 한 번 캐싱하고, qd_trained 가산은 렌더링 시점마다 다시 계산한다.
+  let RAW_ROSTER = null, rosterLoading = false, rosterCache = null, rosterTrained = null;
   function ensureRoster() {
-    if (ROSTER || rosterLoading) return;
+    if (RAW_ROSTER || rosterLoading) return;
     rosterLoading = true;
     fetch('assets/json/quidditch.json', { cache: 'no-cache' })
       .then(r => r.json())
       .then(j => {
-        const tr = Math.max(0, Number(D.getVar('qd_trained')) || 0);
-        const g = v => Math.max(1, Math.min(99, Math.round(Number(v) + tr * 0.8)));
-        ROSTER = (j.pool || []).map(p => ({
-          name: p.name, pos: p.pos, spd: g(p.spd), wgt: Math.round(Number(p.wgt)),
-          stb: g(p.stb), skl: g(p.skl), nat: p.pos,
+        RAW_ROSTER = (j.pool || []).map(p => ({
+          name: p.name, pos: p.pos, spd: Number(p.spd), wgt: Math.round(Number(p.wgt)),
+          stb: Number(p.stb), skl: Number(p.skl), nat: p.pos,
         }));
+        rosterCache = null; rosterTrained = null;
       })
       .catch(() => { rosterLoading = false; });
+  }
+  function currentRoster() {
+    if (!RAW_ROSTER) return null;
+    const tr = Math.max(0, Number(D.getVar('qd_trained')) || 0);
+    if (rosterCache && rosterTrained === tr) return rosterCache;
+    const g = v => Math.max(1, Math.min(99, Math.round(Number(v) + tr * 0.8)));
+    rosterTrained = tr;
+    rosterCache = RAW_ROSTER.map(p => ({
+      name: p.name, pos: p.pos, spd: g(p.spd), wgt: Math.round(p.wgt),
+      stb: g(p.stb), skl: g(p.skl), nat: p.nat,
+    }));
+    return rosterCache;
   }
   function refreshMeta() {
     const c = (D.masters && D.masters.config && D.masters.config.statsMeta) || null;
@@ -118,7 +130,27 @@
     return Math.max(0, Math.min(1, (v - t[1] * 0.45) / (t[1] * 0.75)));
   }
 
-  const val = k => Math.max(0, Math.min(100, Number(D.getSystemVar(k, true)) || 0));
+  /* 장비 보정을 반영한 최종 수치(final)와 보정치(bonus) — 표시는 final (+bonus) */
+  const baseVal = k => Math.max(0, Math.min(100, Number(D.getSystemVar(k, true)) || 0));
+  const val = k => Math.max(0, Math.min(100, Number(D.getSystemVar(k, false)) || 0));
+  const bonusOf = k => Math.round((val(k) - baseVal(k)) * 10) / 10;
+  function bonusText(k){
+    const b = bonusOf(k);
+    if (Math.abs(b) < 0.5) return '';
+    return (b > 0 ? '(+' : '(') + b + ')';
+  }
+  function drawBonus(ctx, k, x, y, size){
+    const t = bonusText(k);
+    if (!t) return;
+    ctx.save();
+    ctx.font = `700 ${size}px ${TITLE_FONT}`;
+    ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
+    ctx.lineWidth = 3; ctx.strokeStyle = 'rgba(0,20,8,0.85)';
+    ctx.strokeText(t, x, y);
+    ctx.fillStyle = bonusOf(k) > 0 ? '#86ff9c' : '#ff8f7a';
+    ctx.fillText(t, x, y);
+    ctx.restore();
+  }
   const clamp01 = v => v < 0 ? 0 : v > 1 ? 1 : v;
   const hexPos = (i) => {
     const a = -Math.PI / 2 + i * Math.PI / 3;
@@ -165,14 +197,22 @@
     const v = Number(D.getSystemVar(k, true));
     return Number.isFinite(v) ? v : dflt;
   }
+  /* 게임 달력(2월 28일 · 나머지 30일) 기준 절대 일수 — JS Date(31일·윤년)와 맞추지 않는다 */
+  const gameMonthDays = m => Number(m) === 2 ? 28 : 30;
+  function gameDayIndex(y, m, d){
+    let idx = (Number(y) - 1991) * 358;
+    for (let mm = 1; mm < Number(m); mm++) idx += gameMonthDays(mm);
+    const dd = Math.max(1, Math.min(gameMonthDays(m), Number(d) || 1));
+    return idx + (dd - 1);
+  }
   function nextEvent(ev) {
     const y = sysNum('_year', 1991), m = sysNum('_month', 9), d = sysNum('_day', 1);
-    const today = new Date(y, m - 1, d);
+    const today = gameDayIndex(y, m, d);
+    const ed = Math.min(Number(ev.day) || 1, gameMonthDays(ev.month));
     let ty = y;
-    let when = new Date(ty, ev.month - 1, ev.day);
-    if (when < today) { ty += 1; when = new Date(ty, ev.month - 1, ev.day); }
-    const days = Math.round((when - today) / 86400000);
-    return { days, when };
+    let when = gameDayIndex(ty, ev.month, ed);
+    if (when < today) { ty += 1; when = gameDayIndex(ty, ev.month, ed); }
+    return { days: when - today };
   }
 
   // 하단 일정: 목업처럼 단일 열 3행 — [이름] [날짜] [D-day]
@@ -263,8 +303,11 @@
       // 꼭짓점 바깥: 위에 수치, 아래에 능력치 아이콘 (글씨 라벨 대신)
       const lp = hexPos(i);
       const lx = cx + lp.x * (R + LABEL_PAD), ly = cy + lp.y * (R + LABEL_PAD);
-      goldText(ctx, String(Math.round(v)), lx, ly - 24, 31, TITLE_FONT,
+      const bt = bonusText(HEX[i].key);
+      const numX = bt ? lx - 16 : lx;
+      goldText(ctx, String(Math.round(v)), numX, ly - 24, 31, TITLE_FONT,
         { align: 'center', baseline: 'middle', weight: 700 });
+      if (bt) drawBonus(ctx, HEX[i].key, numX + 22, ly - 22, 19);
       drawBadge(ctx, iconIdxOf(HEX[i], th), lx, ly + 18, BADGE_R_HEX);
     });
   }
@@ -354,7 +397,8 @@
   }
   function qdContentW() { return W() - PAD * 2 - SB_COL; }
   function qdContentH() {
-    return QD_ROWS_START + (ROSTER ? ROSTER.length : 1) * QD_ROW_H + QD_FOOT;
+    const roster = currentRoster();
+    return QD_ROWS_START + (roster ? roster.length : 1) * QD_ROW_H + QD_FOOT;
   }
   function qdMaxScroll(vp) { return Math.max(0, qdContentH() - vp.h); }
 
@@ -402,6 +446,7 @@
   // vp: 모달 로컬 뷰포트. ctx 는 모달 로컬로 translate 된 상태
   function drawRoster(ctx, vp) {
     ensureRoster();
+    const ROSTER = currentRoster();   // qd_trained 를 매번 반영
     const x0 = vp.x, cw = qdContentW();
     const y0 = vp.y - scrollY;   // 내용 좌표(0) → 화면 좌표
     const ROLE = { C: '추격꾼', B: '몰이꾼', K: '파수꾼', S: '수색꾼' };
@@ -470,7 +515,7 @@
   const ModalStatus = {
     color: 'rgba(160,220,255,0.9)',
 
-    open() { tab = 'stat'; scrollY = 0; },
+    open() { tab = 'stat'; scrollY = 0; rosterCache = null; rosterTrained = null; ensureRoster(); },
     get tab() { return tab; },
 
     draw(ctx) {
@@ -506,6 +551,7 @@
         drawBar(ctx, BAR_X, by, barRight - BAR_X, BAR_H, cur, th[a.key], a.low);
         goldText(ctx, String(Math.round(cur)), barRight + BAR_VAL_GAP, mid, 26, TITLE_FONT,
           { align: 'center', baseline: 'middle', weight: 700 });
+        if (bonusText(a.key)) drawBonus(ctx, a.key, barRight + BAR_VAL_GAP + 26, mid + 1, 17);
         by += BAR_H + BAR_GAP;
       });
 
@@ -513,6 +559,9 @@
       ctx.restore();
     },
 
+    /* 검증·디버그용 훅 */
+    get roster(){ ensureRoster(); return currentRoster(); },
+    _nextEvent(ev){ return nextEvent(ev); },
     hitClose(px, py) { return Frame().hitClose(px, py); },
     onClose() {
       tab = 'stat'; scrollY = 0;

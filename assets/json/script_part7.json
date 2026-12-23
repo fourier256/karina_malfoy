@@ -155,7 +155,7 @@
   {
     "id": "ej_mag_4",
     "action": [
-      {"cmd": "run_if", "condition": "eval_magic >= 360 && fav_mcgonagall >= 80", "trigger_id_true": "career_23", "trigger_id_false": "ej_mag_5"}
+      {"cmd": "run_if", "condition": "eval_magic >= 360 && _int >= 88 && _mor >= 75", "trigger_id_true": "career_23", "trigger_id_false": "ej_mag_5"}
     ]
   },
   {
@@ -902,6 +902,7 @@
   {
     "id": "partner_01",
     "action": [
+      {"cmd": "set_var", "var": "partner_ending_id", "val": 1},
       {"cmd": "set_background", "background": "victory"},
       {"cmd": "set_system_var", "var": "_mood", "val": "'smile'"},
       {"cmd": "show_stand"},
@@ -922,6 +923,7 @@
   {
     "id": "partner_02",
     "action": [
+      {"cmd": "set_var", "var": "partner_ending_id", "val": 2},
       {"cmd": "set_background", "background": "office"},
       {"cmd": "set_system_var", "var": "_mood", "val": "'smile'"},
       {"cmd": "show_stand"},
@@ -936,6 +938,7 @@
   {
     "id": "partner_03",
     "action": [
+      {"cmd": "set_var", "var": "partner_ending_id", "val": 3},
       {"cmd": "set_background", "background": "dining"},
       {"cmd": "set_system_var", "var": "_mood", "val": "'neutral'"},
       {"cmd": "show_stand"},
@@ -950,6 +953,7 @@
   {
     "id": "partner_04",
     "action": [
+      {"cmd": "set_var", "var": "partner_ending_id", "val": 4},
       {"cmd": "set_background", "background": "office"},
       {"cmd": "set_system_var", "var": "_mood", "val": "'smile'"},
       {"cmd": "show_stand"},
@@ -964,6 +968,7 @@
   {
     "id": "partner_05",
     "action": [
+      {"cmd": "set_var", "var": "partner_ending_id", "val": 5},
       {"cmd": "set_background", "background": "school_front"},
       {"cmd": "set_system_var", "var": "_mood", "val": "'smile'"},
       {"cmd": "show_stand"},
@@ -978,6 +983,7 @@
   {
     "id": "partner_06",
     "action": [
+      {"cmd": "set_var", "var": "partner_ending_id", "val": 6},
       {"cmd": "set_background", "background": "victory"},
       {"cmd": "set_system_var", "var": "_mood", "val": "'smile'"},
       {"cmd": "show_stand"},
@@ -994,6 +1000,7 @@
   {
     "id": "partner_07",
     "action": [
+      {"cmd": "set_var", "var": "partner_ending_id", "val": 7},
       {"cmd": "set_background", "background": "vain_hero"},
       {"cmd": "set_system_var", "var": "_mood", "val": "'smile'"},
       {"cmd": "show_stand"},
@@ -1008,6 +1015,7 @@
   {
     "id": "partner_08",
     "action": [
+      {"cmd": "set_var", "var": "partner_ending_id", "val": 8},
       {"cmd": "set_background", "background": "school_front"},
       {"cmd": "set_system_var", "var": "_mood", "val": "'smile'"},
       {"cmd": "show_stand"},
@@ -1025,6 +1033,8 @@
       {"cmd": "close_modal_slide"},
       {"cmd": "hide_dialog"},
       {"cmd": "set_var", "var": "game_cleared", "val": 1},
+      {"cmd": "meta_record_ending"},
+      {"cmd": "flush_save"},
       {"cmd": "all_fade_out", "color": "black"},
       {"cmd": "set_title_card", "title": "FIN"},
       {"cmd": "toast", "text": "7년간의 호그와트 서기 일지를 완주하셨습니다!", "duration": 2.0},
@@ -1078,7 +1088,16 @@
       {"cmd": "hide_dialog"},
       {"cmd": "all_fade_out", "color": "black"},
       {"cmd": "set_title_card", "title": "아시발꿈"},
-      {"cmd": "toast", "text": "…꿈이었을까. 그러나 손바닥에 남은 온기는 아직 식지 않았다.", "duration": 3.5}
+      {"cmd": "toast", "text": "…꿈이었을까. 그러나 손바닥에 남은 온기는 아직 식지 않았다.", "duration": 3.5},
+      {"cmd": "wait", "time": 4.2},
+      {"cmd": "set_background", "background": "black"},
+      {"cmd": "all_fade_in", "color": "black"},
+      {"cmd": "show_dialog"},
+      {"cmd": "set_dialog", "name": "도비", "mug": "dobby_01", "text": "…꿈이었을까요, 아니면 정말 시간이 되감긴 걸까요? 서기님, 이제 어떻게 할까요?"},
+      {"cmd": "add_dialog_button", "text": "새로운 시간선 시작 (2회차 인계)", "trigger_id": "mainmenu_ng_plus"},
+      {"cmd": "add_dialog_button", "text": "메인 메뉴로", "trigger_id": "sys_open_main_menu"},
+      {"cmd": "wait_for_dialog_choice"},
+      {"cmd": "flush_save"}
     ]
   },
   {
@@ -1108,7 +1127,17 @@
       {"cmd": "all_fade_out", "color": "black"},
       {"cmd": "set_title_card", "title": "TRUE END"},
       {"cmd": "toast", "text": "시간과 차원을 넘어 — 히든 엔딩에 도달하셨습니다!", "duration": 4},
-      {"cmd": "set_var", "var": "hidden_ending_cleared", "val": 1}
+      {"cmd": "set_var", "var": "hidden_ending_cleared", "val": 1},
+      {"cmd": "meta_record_ending", "ending": "hidden_true_end"},
+      {"cmd": "wait", "time": 4.2},
+      {"cmd": "set_background", "background": "black"},
+      {"cmd": "all_fade_in", "color": "black"},
+      {"cmd": "show_dialog"},
+      {"cmd": "set_dialog", "name": "도비", "mug": "dobby_01", "text": "시간의 끝을 넘어 여기까지 오셨어요…! 서기님, 이제 어떻게 할까요?"},
+      {"cmd": "add_dialog_button", "text": "새로운 시간선 시작 (2회차 인계)", "trigger_id": "mainmenu_ng_plus"},
+      {"cmd": "add_dialog_button", "text": "메인 메뉴로", "trigger_id": "sys_open_main_menu"},
+      {"cmd": "wait_for_dialog_choice"},
+      {"cmd": "flush_save"}
     ]
   }
 ]

@@ -129,25 +129,78 @@
     "action": [
       {"cmd": "run_if", "condition": "_fatigue >= 70 || _stress >= 70", "trigger_id_true": "sys_talk_greet_tired", "trigger_id_false": "sys_talk_greet_check_aff"},
       {"cmd": "set_var", "var": "btn_idx", "val": 0},
-      {"cmd": "set_var", "var": "btn_text", "val": "'최근 관심사'"},
-      {"cmd": "set_var", "var": "btn_trig", "val": "'sys_talk_interest'"},
+      {"cmd": "set_var", "var": "btn_text", "val": "'일상 담소'"},
+      {"cmd": "set_var", "var": "btn_trig", "val": "'sys_talk_daily'"},
       {"cmd": "run", "trigger_id": "add_sys_button"},
       {"cmd": "set_var", "var": "btn_idx", "val": 1},
       {"cmd": "set_var", "var": "btn_text", "val": "'나에 대해'"},
-      {"cmd": "set_var", "var": "btn_trig", "val": "'sys_talk_harry'"},
+      {"cmd": "set_var", "var": "btn_trig", "val": "'sys_talk_about_me'"},
       {"cmd": "run", "trigger_id": "add_sys_button"},
       {"cmd": "set_var", "var": "btn_idx", "val": 2},
-      {"cmd": "set_var", "var": "btn_text", "val": "'학업에 대해'"},
-      {"cmd": "set_var", "var": "btn_trig", "val": "'sys_talk_study'"},
-      {"cmd": "run", "trigger_id": "add_sys_button"},
-      {"cmd": "set_var", "var": "btn_idx", "val": 3},
-      {"cmd": "set_var", "var": "btn_text", "val": "'설교'"},
-      {"cmd": "set_var", "var": "btn_trig", "val": "'sys_talk_lecture'"},
+      {"cmd": "set_var", "var": "btn_text", "val": "'엄격한 조언'"},
+      {"cmd": "set_var", "var": "btn_trig", "val": "'sys_talk_strict'"},
       {"cmd": "run", "trigger_id": "add_sys_button"},
       {"cmd": "set_var", "var": "btn_idx", "val": 5},
       {"cmd": "set_var", "var": "btn_text", "val": "'돌아가기'"},
       {"cmd": "set_var", "var": "btn_trig", "val": "'set_idle'"},
       {"cmd": "run", "trigger_id": "add_sys_button"}
+    ]
+  },
+  {
+    "id": "sys_talk_daily",
+    "action": [
+      {"cmd": "set_var", "var": "talked_this_month", "val": 1},
+      {"cmd": "show_dialog"},
+      {"cmd": "pick_talk", "cat": "daily"},
+      {"cmd": "wait_for_dialog_touch"},
+      {"cmd": "set_system_var", "var": "_stress", "val": "_stress - 5"},
+      {"cmd": "set_system_var", "var": "_affection", "val": "_affection + 2"},
+      {"cmd": "set_var", "var": "eval_magic", "val": "eval_magic + 2"},
+      {"cmd": "set_var", "var": "eval_social", "val": "eval_social + 2"},
+      {"cmd": "toast", "text": "일상 담소 — 스트레스 -5 · 호감도 +2 · 학업·교양 소폭 상승", "duration": 2.6},
+      {"cmd": "run", "trigger_id": "set_idle"}
+    ]
+  },
+  {
+    "id": "sys_talk_about_me",
+    "action": [
+      {"cmd": "set_var", "var": "talked_this_month", "val": 1},
+      {"cmd": "show_dialog"},
+      {"cmd": "pick_talk", "cat": "about_me"},
+      {"cmd": "wait_for_dialog_touch"},
+      {"cmd": "run_if", "condition": "_fatigue >= 70 || _stress >= 70", "trigger_id_true": "sys_talk_about_me_tired", "trigger_id_false": "sys_talk_about_me_ok"}
+    ]
+  },
+  {
+    "id": "sys_talk_about_me_tired",
+    "action": [
+      {"cmd": "set_dialog", "name": "카리나 말포이", "mug": "karina_angry", "text": "…그런 얼굴로 고용주를 보지 마, 포터. 네가 그렇게 지쳐 있으면 내가 뭘 어쩌겠어! 일단 가서 좀 쉬어. 이야긴 그다음에 듣는다니까."},
+      {"cmd": "wait_for_dialog_touch"},
+      {"cmd": "set_system_var", "var": "_affection", "val": "_affection - 1"},
+      {"cmd": "toast", "text": "과로한 모습에 괜히 잔소리만 들었습니다 (호감도 -1)", "duration": 2.6},
+      {"cmd": "run", "trigger_id": "set_idle"}
+    ]
+  },
+  {
+    "id": "sys_talk_about_me_ok",
+    "action": [
+      {"cmd": "set_system_var", "var": "_affection", "val": "_affection + 4"},
+      {"cmd": "toast", "text": "호감도 +4", "duration": 2},
+      {"cmd": "run", "trigger_id": "set_idle"}
+    ]
+  },
+  {
+    "id": "sys_talk_strict",
+    "action": [
+      {"cmd": "set_var", "var": "talked_this_month", "val": 1},
+      {"cmd": "show_dialog"},
+      {"cmd": "pick_talk", "cat": "strict"},
+      {"cmd": "wait_for_dialog_touch"},
+      {"cmd": "set_system_var", "var": "_mor", "val": "_mor + 5"},
+      {"cmd": "set_system_var", "var": "_madness", "val": "_madness - 4"},
+      {"cmd": "set_system_var", "var": "_stress", "val": "_stress + 4"},
+      {"cmd": "toast", "text": "엄격한 조언 — 도덕 +5 · 광기 -4 · 스트레스 +4", "duration": 2.6},
+      {"cmd": "run", "trigger_id": "set_idle"}
     ]
   },
   {
@@ -628,7 +681,22 @@
   {
     "id": "sys_shop_buy_yes",
     "action": [
-      {"cmd": "run_if", "condition": "_coin >= _shop_selected_price", "trigger_id_true": "sys_shop_buy_exec", "trigger_id_false": "sys_shop_buy_lack_coin"}
+      {"cmd": "run_if", "condition": "_coin < _shop_selected_price", "trigger_id_true": "sys_shop_buy_lack_coin", "trigger_id_false": "sys_shop_buy_slot_chk"}
+    ]
+  },
+  {
+    "id": "sys_shop_buy_slot_chk",
+    "action": [
+      {"cmd": "check_inv_space"},
+      {"cmd": "run_if", "condition": "inv_space_ok != 1", "trigger_id_true": "sys_shop_buy_bag_full", "trigger_id_false": "sys_shop_buy_exec"}
+    ]
+  },
+  {
+    "id": "sys_shop_buy_bag_full",
+    "action": [
+      {"cmd": "toast", "text": "가방 칸이 가득 찼습니다.", "duration": 2},
+      {"cmd": "set_dialog", "name": "카리나 말포이", "mug": "karina_angry", "text": "잠깐, 포터… 가방 칸이 다 찼잖아? 산 물건이 증발하기 전에 쓸모없는 물건부터 정리하고 오자."},
+      {"cmd": "run", "trigger_id": "sys_shop_idle_buttons"}
     ]
   },
   {
@@ -767,29 +835,133 @@
       {"cmd": "eval_chance", "var": "dobby_social_line", "chance": 50, "multiple": 1},
       {"cmd": "run_if", "condition": "dobby_social_line == 1", "trigger_id_true": "sys_social_greet_dobby", "trigger_id_false": "sys_social_greet_karina"},
       {"cmd": "set_var", "var": "btn_idx", "val": 0},
-      {"cmd": "set_var", "var": "btn_text", "val": "'루시우스 경'"},
-      {"cmd": "set_var", "var": "btn_trig", "val": "'sys_social_lucius'"},
+      {"cmd": "set_var", "var": "btn_text", "val": "'루시우스 본가'"},
+      {"cmd": "set_var", "var": "btn_trig", "val": "'sys_social_house'"},
       {"cmd": "run", "trigger_id": "add_sys_button"},
       {"cmd": "set_var", "var": "btn_idx", "val": 1},
-      {"cmd": "set_var", "var": "btn_text", "val": "'스네이프 교수'"},
-      {"cmd": "set_var", "var": "btn_trig", "val": "'sys_social_snape'"},
-      {"cmd": "run", "trigger_id": "add_sys_button"},
-      {"cmd": "set_var", "var": "btn_idx", "val": 2},
-      {"cmd": "set_var", "var": "btn_text", "val": "'팬시 파킨슨'"},
-      {"cmd": "set_var", "var": "btn_trig", "val": "'sys_social_pansy'"},
-      {"cmd": "run", "trigger_id": "add_sys_button"},
-      {"cmd": "set_var", "var": "btn_idx", "val": 3},
       {"cmd": "set_var", "var": "btn_text", "val": "'헤르미온느'"},
       {"cmd": "set_var", "var": "btn_trig", "val": "'sys_social_hermione'"},
       {"cmd": "run", "trigger_id": "add_sys_button"},
+      {"cmd": "set_var", "var": "btn_idx", "val": 2},
+      {"cmd": "set_var", "var": "btn_text", "val": "'스네이프 교수'"},
+      {"cmd": "set_var", "var": "btn_trig", "val": "'sys_social_snape_btn'"},
+      {"cmd": "run", "trigger_id": "add_sys_button"},
+      {"cmd": "set_var", "var": "btn_idx", "val": 3},
+      {"cmd": "set_var", "var": "btn_text", "val": "'마법부 장관'"},
+      {"cmd": "set_var", "var": "btn_trig", "val": "'sys_social_minister_btn'"},
+      {"cmd": "run", "trigger_id": "add_sys_button"},
       {"cmd": "set_var", "var": "btn_idx", "val": 4},
-      {"cmd": "set_var", "var": "btn_text", "val": "'주요 인물 예방'"},
-      {"cmd": "set_var", "var": "btn_trig", "val": "'sys_social_special_page1'"},
+      {"cmd": "set_var", "var": "btn_text", "val": "'덤블도어 교장'"},
+      {"cmd": "set_var", "var": "btn_trig", "val": "'sys_social_dumbledore_btn'"},
       {"cmd": "run", "trigger_id": "add_sys_button"},
       {"cmd": "set_var", "var": "btn_idx", "val": 5},
       {"cmd": "set_var", "var": "btn_text", "val": "'돌아가기'"},
       {"cmd": "set_var", "var": "btn_trig", "val": "'set_idle'"},
       {"cmd": "run", "trigger_id": "add_sys_button"}
+    ]
+  },
+  {
+    "id": "sys_social_house",
+    "action": [
+      {"cmd": "set_var", "var": "social_this_month", "val": 1},
+      {"cmd": "run_if", "condition": "fired_visit_lucius_2 != 1", "trigger_id_true": "sys_visit_malfoy_kin", "trigger_id_false": "sys_social_house_chk"}
+    ]
+  },
+  {
+    "id": "sys_social_house_chk",
+    "action": [
+      {"cmd": "run_if", "condition": "fired_visit_draco != 1 && _grade >= 2 && eval_social >= 150", "trigger_id_true": "visit_draco_1", "trigger_id_false": "sys_social_lucius"}
+    ]
+  },
+  {
+    "id": "sys_social_snape_btn",
+    "action": [
+      {"cmd": "run_if", "condition": "fired_visit_snape_3 == 1", "trigger_id_true": "sys_social_snape", "trigger_id_false": "sys_visit_snape"}
+    ]
+  },
+  {
+    "id": "sys_social_minister_btn",
+    "action": [
+      {"cmd": "run_if", "condition": "eval_social < 180 && net_house_family < 120", "trigger_id_true": "sys_social_minister_locked", "trigger_id_false": "sys_social_minister_gate"}
+    ]
+  },
+  {
+    "id": "sys_social_minister_locked",
+    "action": [
+      {"cmd": "show_dialog"},
+      {"cmd": "set_dialog", "name": "도비", "mug": "dobby_01", "text": "서기님, 아직 학부생 신분으로 마법부 장관실 직통 면담을 청하긴 이르다면서 문지기가 고개를 젓네요! 사교 평가가 180 이상이거나 가문 인맥이 120 이상 쌓이면 그때 직접 뵐 수 있을 거예요."},
+      {"cmd": "wait_for_dialog_touch"},
+      {"cmd": "run", "trigger_id": "set_idle"}
+    ]
+  },
+  {
+    "id": "sys_social_minister_gate",
+    "action": [
+      {"cmd": "set_var", "var": "social_this_month", "val": 1},
+      {"cmd": "run_if", "condition": "fired_visit_minister_3 == 1", "trigger_id_true": "sys_social_minister_repeat", "trigger_id_false": "sys_visit_minister_chain"}
+    ]
+  },
+  {
+    "id": "sys_social_minister_repeat",
+    "action": [
+      {"cmd": "all_fade_out", "color": "black"},
+      {"cmd": "set_background", "background": "office"},
+      {"cmd": "set_system_var", "var": "_mood", "val": "'neutral'"},
+      {"cmd": "hide_stand"},
+      {"cmd": "all_fade_in", "color": "black"},
+      {"cmd": "set_dialog", "name": "마법부 장관", "mug": "minister_01", "text": "카리나 양, 이번 달 자문 서한도 잘 읽었소. 그대의 정책 조언은 마법부 국장들 사이에서도 명성이 자자하오. 자문료와 함께 정계 인맥도 차곡차곡 쌓아두도록."},
+      {"cmd": "wait_for_dialog_touch"},
+      {"cmd": "set_system_var", "var": "_mood", "val": "'smile'"},
+      {"cmd": "set_dialog", "name": "카리나 말포이", "mug": "karina_smile", "text": "후훗, 장관 각하의 두터운 신뢰라니… 포터, 이걸로 우리 정계 인맥은 이번 달도 탄탄해진 거야!"},
+      {"cmd": "wait_for_dialog_touch"},
+      {"cmd": "set_var", "var": "net_ministry", "val": "net_ministry + 20"},
+      {"cmd": "set_var", "var": "eval_social", "val": "eval_social + 5"},
+      {"cmd": "toast", "text": "마법부 인맥 +20 / 사교 평가 +5", "duration": 2.6},
+      {"cmd": "run", "trigger_id": "sys_outing_return"}
+    ]
+  },
+  {
+    "id": "sys_social_dumbledore_btn",
+    "action": [
+      {"cmd": "run_if", "condition": "boss_relic_south == 1 && boss_relic_east == 1 && boss_relic_north == 1 && boss_relic_west == 1", "trigger_id_true": "sys_visit_dumbledore", "trigger_id_false": "sys_social_dumbledore_chk"}
+    ]
+  },
+  {
+    "id": "sys_social_dumbledore_chk",
+    "action": [
+      {"cmd": "run_if", "condition": "visit_dumbledore_unlocked != 1", "trigger_id_true": "visit_locked_generic", "trigger_id_false": "sys_social_dumbledore_chk2"}
+    ]
+  },
+  {
+    "id": "sys_social_dumbledore_chk2",
+    "action": [
+      {"cmd": "run_if", "condition": "fired_visit_dumbledore_3 == 1", "trigger_id_true": "sys_social_dumbledore_repeat", "trigger_id_false": "sys_visit_dumbledore"}
+    ]
+  },
+  {
+    "id": "sys_social_dumbledore_repeat",
+    "action": [
+      {"cmd": "set_var", "var": "social_this_month", "val": 1},
+      {"cmd": "hide_control"},
+      {"cmd": "set_background", "background": "office"},
+      {"cmd": "set_system_var", "var": "_mood", "val": "'neutral'"},
+      {"cmd": "hide_stand"},
+      {"cmd": "show_hub"},
+      {"cmd": "show_dialog"},
+      {"cmd": "set_dialog", "name": "덤블도어", "mug": "dumbledore_01", "text": "또 찾아왔구나, 카리나 양. 오늘은 또 어떤 지혜를 나눠볼까? 레몬 셔벗은 언제나 환영이란다."},
+      {"cmd": "wait_for_dialog_touch"},
+      {"cmd": "set_system_var", "var": "_mood", "val": "'smile'"},
+      {"cmd": "set_dialog", "name": "카리나 말포이", "mug": "karina_smile", "text": "교수님, 이번 주문 조합의 윤리적 한계에 대해 여쭙고 싶어요. 지식이 넓어질수록 무거워지는 책임도 함께 배우고 싶습니다."},
+      {"cmd": "wait_for_dialog_touch"},
+      {"cmd": "set_dialog", "name": "덤블도어", "mug": "dumbledore_01", "text": "허허, 훌륭한 질문이구나. 힘 있는 자의 절제가 세상을 지킨다는 것을 잊지 말거라."},
+      {"cmd": "wait_for_dialog_touch"},
+      {"cmd": "set_system_var", "var": "_int", "val": "_int + 3"},
+      {"cmd": "set_system_var", "var": "_mor", "val": "_mor + 2"},
+      {"cmd": "set_var", "var": "fav_dumbledore", "val": "fav_dumbledore + 5"},
+      {"cmd": "set_var", "var": "net_dumbledore", "val": "net_dumbledore + 5"},
+      {"cmd": "toast", "text": "【방문 보상】 지력 +3 · 도덕성 +2", "duration": 3},
+      {"cmd": "hide_dialog"},
+      {"cmd": "run", "trigger_id": "set_idle"}
     ]
   },
   {
@@ -985,7 +1157,6 @@
     "id": "sys_visit_peeves",
     "action": [
       {"cmd": "set_var", "var": "peeves_meet_count", "val": "peeves_meet_count + 1"},
-      {"cmd": "set_var", "var": "social_this_month", "val": 1},
       {"cmd": "run_if", "condition": "fired_visit_peeves_2 == 1", "trigger_id_true": "visit_peeves_3", "trigger_id_false": "sys_visit_peeves_chk2"}
     ]
   },
@@ -1073,11 +1244,16 @@
       {"cmd": "wait_for_dialog_touch"},
       {"cmd": "set_dialog", "name": "카리나 말포이", "mug": "karina_neutral", "text": "흥, 내용 정리가 꽤 치밀하긴 하네. 빚지는 건 싫으니까 다음번엔 내 쪽에서 희귀 문헌 노트를 공유해 주지."},
       {"cmd": "wait_for_dialog_touch"},
+      {"cmd": "set_system_var", "var": "_mood", "val": "'smile'"},
+      {"cmd": "set_dialog", "name": "헤르미온느 그레인저", "mug": "hermione_01", "text": "후훗, 말포이 양이랑은 경쟁만 할 줄 알았는데 의외로 말이 잘 통하네? 다음엔 도서관에서 함께 고서를 뒤져 보자."},
+      {"cmd": "wait_for_dialog_touch"},
       {"cmd": "set_var", "var": "net_school", "val": "net_school + 4"},
       {"cmd": "set_var", "var": "eval_magic", "val": "eval_magic + 4"},
+      {"cmd": "set_var", "var": "eval_social", "val": "eval_social + 5"},
       {"cmd": "set_system_var", "var": "_int", "val": "_int + 2"},
       {"cmd": "set_system_var", "var": "_mor", "val": "_mor + 2"},
-      {"cmd": "toast", "text": "지력 +2 / 도덕 +2", "duration": 2},
+      {"cmd": "set_system_var", "var": "_stress", "val": "_stress - 4"},
+      {"cmd": "toast", "text": "학우 교류 — 지력 +2 · 도덕 +2 · 사교 평가 +5 · 스트레스 -4", "duration": 2.6},
       {"cmd": "run", "trigger_id": "sys_outing_return"}
     ]
   },
@@ -1715,7 +1891,8 @@
     "action": [
       {"cmd": "show_skip"},
       {"cmd": "show_dialog"},
-      {"cmd": "run_if", "condition": "(_fatigue >= 60 || _stress >= 60 || (term1_heavy + term2_heavy + term3_heavy == 3 && _fatigue >= 30)) && _term1_act != 'vac_rest' && _term2_act != 'vac_rest' && _term3_act != 'vac_rest'", "trigger_id_true": "sys_sched_warn_overwork", "trigger_id_false": "sys_sched_confirm_normal"},
+      {"cmd": "set_var", "var": "monthly_tuition", "val": "((_term1_act == 'class_magic' || _term1_act == 'class_trans' || _term1_act == 'class_flying') * 180 + (_term1_act == 'class_potion' || _term1_act == 'class_manner') * 225 + (_term2_act == 'class_magic' || _term2_act == 'class_trans' || _term2_act == 'class_flying') * 180 + (_term2_act == 'class_potion' || _term2_act == 'class_manner') * 225 + (_term3_act == 'class_magic' || _term3_act == 'class_trans' || _term3_act == 'class_flying') * 180 + (_term3_act == 'class_potion' || _term3_act == 'class_manner') * 225)"},
+      {"cmd": "run_if", "condition": "monthly_tuition > _coin", "trigger_id_true": "sys_sched_warn_tuition", "trigger_id_false": "sys_sched_ow_check"},
       {"cmd": "set_var", "var": "btn_idx", "val": 0},
       {"cmd": "set_var", "var": "btn_text", "val": "'아니'"},
       {"cmd": "set_var", "var": "btn_trig", "val": "'sys_sched_confirm_no'"},
@@ -1724,6 +1901,19 @@
       {"cmd": "set_var", "var": "btn_text", "val": "'응'"},
       {"cmd": "set_var", "var": "btn_trig", "val": "'sys_month_execute'"},
       {"cmd": "run", "trigger_id": "add_sys_button"}
+    ]
+  },
+  {
+    "id": "sys_sched_ow_check",
+    "action": [
+      {"cmd": "run_if", "condition": "(_fatigue >= 60 || _stress >= 60 || (term1_heavy + term2_heavy + term3_heavy == 3 && _fatigue >= 30)) && _term1_act != 'vac_rest' && _term2_act != 'vac_rest' && _term3_act != 'vac_rest'", "trigger_id_true": "sys_sched_warn_overwork", "trigger_id_false": "sys_sched_confirm_normal"}
+    ]
+  },
+  {
+    "id": "sys_sched_warn_tuition",
+    "action": [
+      {"cmd": "set_var", "var": "sched_tuition_msg", "val": "'히익… 서기 나으리! 이번 달 수업료로 ' + monthly_tuition + ' G가 필요한데, 금고에는 ' + _coin + ' G뿐이에요! 이대로면 수업 도중에 금고가 바닥나요…! 알바를 먼저 넣거나 귀중품을 파는 게 좋겠어요. 정말 이대로 진행할까요?'"},
+      {"cmd": "set_dialog", "name": "도비", "mug": "dobby_01", "text": "sched_tuition_msg"}
     ]
   },
   {
@@ -2084,7 +2274,7 @@
       {"cmd": "run_if", "condition": "cur_term_act == 'class_flying' && cnt_class_flying >= 8 && _sta >= 75 && fired_class_promo_flying_master != 1", "trigger_id_true": "class_promo_flying_master"},
       {"cmd": "run_if", "condition": "cur_term_act == 'class_manner' && cnt_class_manner == 4 && fired_class_promo_etiquette_mid != 1", "trigger_id_true": "class_promo_etiquette_mid"},
       {"cmd": "run_if", "condition": "cur_term_act == 'class_manner' && cnt_class_manner >= 8 && _cha >= 75 && fired_class_promo_etiquette_master != 1", "trigger_id_true": "class_promo_etiquette_master"},
-      {"cmd": "eval_chance", "var": "term_random_ev_roll", "chance": 18, "multiple": 1},
+      {"cmd": "eval_chance", "var": "term_random_ev_roll", "chance": 35, "multiple": 1},
       {"cmd": "run_if", "condition": "term_random_ev_roll == 1", "trigger_id_true": "sys_dispatch_term_random_event"}
     ]
   },
@@ -2115,10 +2305,27 @@
       {"cmd": "run", "trigger_id": "set_idle"},
       {"cmd": "all_fade_in", "color": "black"},
       {"cmd": "run_if", "condition": "_month == 9", "trigger_id_true": "semester_start"},
-      {"cmd": "run_if", "condition": "_month == 6 || _month == 7", "trigger_id_true": "birthday_main"},
+      {"cmd": "run_if", "condition": "(_month == 6 && fired_karina_birthday_year != _year) || (_month == 7 && fired_harry_birthday_year != _year)", "trigger_id_true": "birthday_main"},
       {"cmd": "run", "trigger_id": "sys_check_special_milestones"},
-      {"cmd": "run_if", "condition": "_month == 7", "trigger_id_true": "vacation_order"},
+      {"cmd": "run_if", "condition": "_month == 12 || _month == 1 || _month == 4", "trigger_id_true": "sys_quidditch_sub_event_dispatch"},
+      {"cmd": "run_if", "condition": "peeves_heir_unlocked != 1", "trigger_id_true": "sys_peeves_corridor_event"},
+      {"cmd": "run_if", "condition": "_month == 7 && fired_vacation_order_year != _year", "trigger_id_true": "vacation_order"},
       {"cmd": "run", "trigger_id": "set_idle"}
+    ]
+  },
+  {
+    "id": "sys_quidditch_sub_event_dispatch",
+    "action": [
+      {"cmd": "run_if", "condition": "_month == 12 && fired_quididch_broken != 1", "trigger_id_true": "quididch_broken"},
+      {"cmd": "run_if", "condition": "_month == 1 && fired_quididch_foul != 1", "trigger_id_true": "quididch_foul"},
+      {"cmd": "run_if", "condition": "_month == 4 && fired_quididch_secret_training != 1", "trigger_id_true": "quididch_secret_training"}
+    ]
+  },
+  {
+    "id": "sys_peeves_corridor_event",
+    "action": [
+      {"cmd": "eval_chance", "var": "peeves_corridor_roll", "chance": 35, "multiple": 1},
+      {"cmd": "run_if", "condition": "peeves_corridor_roll == 1 && peeves_heir_unlocked != 1", "trigger_id_true": "sys_visit_peeves"}
     ]
   },
   {
@@ -2164,7 +2371,13 @@
       {"cmd": "run_if", "condition": "_grade >= 4 && eval_magic >= 150 && fired_rival_hermione_1 != 1", "trigger_id_true": "rival_hermione_1"},
       {"cmd": "run_if", "condition": "fired_rival_hermione_1 == 1 && fired_rival_hermione_2 != 1 && (_int + _mag >= 150)", "trigger_id_true": "rival_hermione_2"},
       {"cmd": "run_if", "condition": "_grade >= 6 && hermione_exam_defeated == 1 && fired_rival_hermione_3 != 1", "trigger_id_true": "rival_hermione_3"},
-      {"cmd": "run_if", "condition": "_grade >= 5 && _chm >= 75 && fired_proposal_pureblood != 1", "trigger_id_true": "proposal_pureblood_suitor"}
+      {"cmd": "run_if", "condition": "_grade >= 5 && _chm >= 75 && fired_proposal_pureblood != 1", "trigger_id_true": "proposal_pureblood_suitor"},
+      {"cmd": "run_if", "condition": "_grade >= 4 && eval_duel >= 150 && fired_rival_ginny_1 != 1", "trigger_id_true": "rival_ginny_1"},
+      {"cmd": "run_if", "condition": "fired_rival_ginny_1 == 1 && ginny_wins < 2 && fired_rival_ginny_3 != 1", "trigger_id_true": "rival_ginny_2"},
+      {"cmd": "run_if", "condition": "_grade >= 6 && ginny_wins >= 2 && fired_rival_ginny_3 != 1", "trigger_id_true": "rival_ginny_3"},
+      {"cmd": "run_if", "condition": "_grade >= 4 && eval_social >= 150 && fired_rival_pansy_1 != 1", "trigger_id_true": "rival_pansy_1"},
+      {"cmd": "run_if", "condition": "fired_rival_pansy_1 == 1 && yule_queen_won == 1 && pansy_wins < 2 && fired_rival_pansy_3 != 1", "trigger_id_true": "rival_pansy_2"},
+      {"cmd": "run_if", "condition": "_grade >= 6 && pansy_wins >= 2 && fired_rival_pansy_3 != 1", "trigger_id_true": "rival_pansy_3"}
     ]
   },
   {
@@ -2181,10 +2394,81 @@
       {"cmd": "set_var", "var": "btn_text", "val": "'업무 브리핑'"},
       {"cmd": "set_var", "var": "btn_trig", "val": "'sys_menu_brief'"},
       {"cmd": "run", "trigger_id": "add_sys_button"},
+      {"cmd": "set_var", "var": "btn_idx", "val": 2},
+      {"cmd": "set_var", "var": "btn_text", "val": "'메인 메뉴'"},
+      {"cmd": "set_var", "var": "btn_trig", "val": "'sys_open_main_menu'"},
+      {"cmd": "run", "trigger_id": "add_sys_button"},
+      {"cmd": "set_var", "var": "btn_idx", "val": 3},
+      {"cmd": "set_var", "var": "btn_text", "val": "'시간선 초기화 (새 게임)'"},
+      {"cmd": "set_var", "var": "btn_trig", "val": "'sys_confirm_new_game'"},
+      {"cmd": "run", "trigger_id": "add_sys_button"},
       {"cmd": "set_var", "var": "btn_idx", "val": 5},
       {"cmd": "set_var", "var": "btn_text", "val": "'돌아가기'"},
       {"cmd": "set_var", "var": "btn_trig", "val": "'set_idle'"},
       {"cmd": "run", "trigger_id": "add_sys_button"}
+    ]
+  },
+  {
+    "id": "ui_main_menu",
+    "action": [
+      {"cmd": "hide_control"},
+      {"cmd": "hide_hub"},
+      {"cmd": "hide_stand"},
+      {"cmd": "hide_dialog"},
+      {"cmd": "hide_text_crawl"},
+      {"cmd": "set_background", "background": "black"},
+      {"cmd": "all_fade_in", "color": "black"},
+      {"cmd": "open_modal_mainmenu"}
+    ]
+  },
+  {
+    "id": "sys_open_main_menu",
+    "action": [
+      {"cmd": "flush_save"},
+      {"cmd": "hide_dialog"},
+      {"cmd": "all_fade_out", "color": "black"},
+      {"cmd": "hide_control"},
+      {"cmd": "hide_hub"},
+      {"cmd": "hide_stand"},
+      {"cmd": "run", "trigger_id": "ui_main_menu"}
+    ]
+  },
+  {
+    "id": "sys_confirm_new_game",
+    "action": [
+      {"cmd": "show_dialog"},
+      {"cmd": "set_dialog", "name": "도비", "mug": "dobby_01", "text": "시간선을 초기화하고 처음부터 새로 시작할까요? 진행 중인 세이브는 지워지지만, 클리어 기록과 회차·특전은 보존돼요!"},
+      {"cmd": "add_dialog_button", "text": "초기화하고 새로 시작", "trigger_id": "mainmenu_new_game"},
+      {"cmd": "add_dialog_button", "text": "취소", "trigger_id": "set_idle"},
+      {"cmd": "wait_for_dialog_choice"}
+    ]
+  },
+  {
+    "id": "mainmenu_continue",
+    "action": [
+      {"cmd": "close_modal_mainmenu"},
+      {"cmd": "run", "trigger_id": "set_idle"}
+    ]
+  },
+  {
+    "id": "mainmenu_new_game",
+    "action": [
+      {"cmd": "reset_game"},
+      {"cmd": "set_var", "var": "opening_done", "val": 1},
+      {"cmd": "close_modal_mainmenu"},
+      {"cmd": "run", "trigger_id": "opening"}
+    ]
+  },
+  {
+    "id": "mainmenu_ng_plus",
+    "action": [
+      {"cmd": "close_modal_mainmenu"},
+      {"cmd": "all_fade_out", "color": "black"},
+      {"cmd": "ng_plus_start"},
+      {"cmd": "set_background", "background": "dorm"},
+      {"cmd": "all_fade_in", "color": "black"},
+      {"cmd": "toast", "text": "ng_plus_msg", "duration": 3.6},
+      {"cmd": "run", "trigger_id": "set_idle"}
     ]
   },
   {
@@ -2945,7 +3229,17 @@
   {
     "id": "semester_start",
     "action": [
-      {"cmd": "run_if", "condition": "fired_ev1_term_start_settlement != 1", "trigger_id_true": "ev1_term_start_settlement", "trigger_id_false": "set_idle"}
+      {"cmd": "run_if", "condition": "season_qd_reset_year != _year", "trigger_id_true": "sys_new_school_year"},
+      {"cmd": "run_if", "condition": "fired_ev1_term_start_year != _year", "trigger_id_true": "ev1_term_start_settlement", "trigger_id_false": "set_idle"}
+    ]
+  },
+  {
+    "id": "sys_new_school_year",
+    "action": [
+      {"cmd": "set_var", "var": "season_qd_reset_year", "val": "_year"},
+      {"cmd": "set_var", "var": "season_qd_r1", "val": 0},
+      {"cmd": "set_var", "var": "season_qd_r2", "val": 0},
+      {"cmd": "set_var", "var": "season_qd_r3", "val": 0}
     ]
   },
   {
@@ -3534,7 +3828,7 @@
   {
     "id": "sys_month_end_events",
     "action": [
-      {"cmd": "run_if", "condition": "(_month == 12 && _grade >= 4 && fired_yule_ball_year != _year) || _month == 10 || _month == 11 || (_month == 2 && fired_quididch_r1 == 1) || (_month == 6 && fired_quididch_r2 == 1) || (_month == 5 && (_grade == 5 || _grade == 7))", "trigger_id_true": "sys_month_end_events_go"}
+      {"cmd": "run_if", "condition": "(_month == 12 && _grade >= 4 && fired_yule_ball_year != _year) || _month == 10 || (_month == 11 && season_qd_r1 != 1) || (_month == 2 && season_qd_r1 == 1 && season_qd_r2 != 1) || (_month == 6 && season_qd_r2 == 1 && season_qd_r3 != 1) || (_month == 5 && (_grade == 5 || _grade == 7))", "trigger_id_true": "sys_month_end_events_go"}
     ]
   },
   {
@@ -3544,9 +3838,9 @@
       {"cmd": "all_fade_in", "color": "black"},
       {"cmd": "run_if", "condition": "_month == 12 && _grade >= 4 && fired_yule_ball_year != _year", "trigger_id_true": "sys_run_yule_ball_sequence"},
       {"cmd": "run_if", "condition": "_month == 10", "trigger_id_true": "dual_prepare_entry"},
-      {"cmd": "run_if", "condition": "_month == 11", "trigger_id_true": "quididch_r1"},
-      {"cmd": "run_if", "condition": "_month == 2 && fired_quididch_r1 == 1", "trigger_id_true": "quididch_r2"},
-      {"cmd": "run_if", "condition": "_month == 6 && fired_quididch_r2 == 1", "trigger_id_true": "quididch_r3"},
+      {"cmd": "run_if", "condition": "_month == 11 && season_qd_r1 != 1", "trigger_id_true": "quididch_r1"},
+      {"cmd": "run_if", "condition": "_month == 2 && season_qd_r1 == 1 && season_qd_r2 != 1", "trigger_id_true": "quididch_r2"},
+      {"cmd": "run_if", "condition": "_month == 6 && season_qd_r2 == 1 && season_qd_r3 != 1", "trigger_id_true": "quididch_r3"},
       {"cmd": "run_if", "condition": "_month == 5 && (_grade == 5 || _grade == 7)", "trigger_id_true": "national_exam_start"},
       {"cmd": "run", "trigger_id": "set_idle"}
     ]

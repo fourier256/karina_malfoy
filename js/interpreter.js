@@ -78,14 +78,20 @@
   /* 정산 브리핑 문자열 조립 — 기존 sys_sb_* 트리거 체인이 만들던 텍스트를 그대로 재현한다 */
   function fmtEv(expr){ return D.evalExpr(expr); }
   function fmtEvNum(expr){ return Number(D.evalExpr(expr)) || 0; }
+  /* 텀 정산 성장폭은 반드시 base 스탯(장비 보정 제외) 기준 — term_snapshot 도 base 로 기록한다 */
+  function fmtBaseNum(k){ return Number(D.getSystemVar(k, true)) || 0; }
+  function fmtBaseDelta(k){
+    const v0 = Number(D.getVar('term_t0_' + k.slice(1)));
+    return Math.round((fmtBaseNum(k) - (Number.isFinite(v0) ? v0 : 0)) * 10) / 10;
+  }
   function fmtDeltaTxt(k){
-    const sd = fmtEvNum(k + ' - term_t0_' + k.slice(1));
+    const sd = fmtBaseDelta(k);
     return { sd: sd, txt: (sd > 0.05 ? '+' : '') + sd };
   }
   function formatSettleStats(){
     const keys = [['_int','지능'],['_sta','체력'],['_mag','마법'],['_cha','카리스마'],['_chm','매력'],['_mor','도덕성']];
     const sd = {};
-    keys.forEach(([k]) => { sd[k] = fmtEvNum(k + ' - term_t0_' + k.slice(1)); });
+    keys.forEach(([k]) => { sd[k] = fmtBaseDelta(k); });
     let line1 = '능력치에는 변동이 없었어요.';
     const changed = keys.some(([k]) => sd[k] >= 0.5 || sd[k] <= -0.5);
     if(changed){
@@ -97,8 +103,8 @@
       line1 += '.';
     }
     const st = fmtDeltaTxt('_stress'), fa = fmtDeltaTxt('_fatigue'), af = fmtDeltaTxt('_affection'), ma = fmtDeltaTxt('_madness');
-    const line2 = '스트레스 ' + fmtEv('_stress') + ' (' + st.txt + ') · 피로도 ' + fmtEv('_fatigue') + ' (' + fa.txt + ').';
-    const line3 = '호감도 ' + fmtEv('_affection') + ' (' + af.txt + ') · 광기 ' + fmtEv('_madness') + ' (' + ma.txt + ').';
+    const line2 = '스트레스 ' + fmtBaseNum('_stress') + ' (' + st.txt + ') · 피로도 ' + fmtBaseNum('_fatigue') + ' (' + fa.txt + ').';
+    const line3 = '호감도 ' + fmtBaseNum('_affection') + ' (' + af.txt + ') · 광기 ' + fmtBaseNum('_madness') + ' (' + ma.txt + ').';
     return line1 + '\n' + line2 + '\n' + line3;
   }
   function formatSettleGold(){
@@ -121,7 +127,7 @@
       const prac = (Number(wins) > Number(losses))
         ? ('연습 경기에서는 ' + wins + '승 ' + losses + '패로 이겼어요. 실전에서도 이 기세면 충분해요!')
         : ('연습 경기에서는 ' + wins + '승 ' + losses + '패로 아쉽게 졌어요. 하지만 실전에서는 꼭 이기실 거예요!');
-      const prac2 = '카리나 지능 ' + fmtEvNum('_int - term_t0_int') + ' · 체력 ' + fmtEvNum('_sta - term_t0_sta') + ' 만큼 성장했어요.';
+      const prac2 = '카리나 지능 ' + fmtBaseDelta('_int') + ' · 체력 ' + fmtBaseDelta('_sta') + ' 만큼 성장했어요.';
       const prac3 = '선수들이 얼마나 성장했는지는 능력치 창의 [퀴디치] 탭에서 확인할 수 있어요.';
       text = text + '\n' + prac + '\n' + prac2 + '\n' + prac3;
       D.setVar('prac_done', 0);
@@ -299,6 +305,7 @@
       const why = idleGuardReason();
       if(why){ runGuardedIdle(why); return; }
       idleEpoch++; idleHoldUntil = 0;
+      D.flushSave();   // 체크포인트: idle 복귀 시 즉시 기록
     }
     if(triggerSkipReason(triggerId)) return;
     const actions = getTriggerActions(triggerId);
@@ -318,6 +325,7 @@
       const why = idleGuardReason();
       if(why){ runGuardedIdle(why); return true; }
       idleEpoch++; idleHoldUntil = 0;
+      D.flushSave();   // 체크포인트: idle 복귀 시 즉시 기록
     }
     if(triggerSkipReason(triggerId)) return true;
     const actions = getTriggerActions(triggerId);
@@ -672,7 +680,8 @@
     add_dialog_button(act){
       global.DrawDialog.addButton(
         strResolve(act, ['text','label']) || '',
-        strResolve(act, ['trigger_id'])
+        strResolve(act, ['trigger_id']),
+        { needCoin: num(act, ['need_coin'], 0) }
       );
     },
     add_text_button(act){
@@ -695,6 +704,79 @@
         strResolve(act, ['text','label']) || '',
         strResolve(act, ['trigger_id'])
       );
+    },
+
+    // 10-1. 메인 메뉴 · 메타 세이브 · 대화 대수술 -------------------------
+    open_modal_mainmenu(){
+      L.showModal('mainmenu');
+      if(global.ModalMainMenu) global.ModalMainMenu.open();
+    },
+    close_modal_mainmenu(){ L.closeModalKind('mainmenu'); },
+    reset_game(){ D.reset(); D.flushSave(); },
+    flush_save(){ D.flushSave(); },
+    ng_plus_start(){
+      const n = D.startNgPlus();
+      D.setVar('ng_plus_msg', `제 ${n + 1}회차 — 보스 유물과 습득한 마법 도감을 인계받아 새로운 시간선이 시작되었습니다.`);
+    },
+    meta_record_ending(act){
+      const raw = pickRaw(act, ['ending']);
+      if(raw !== undefined && raw !== null && raw !== ''){
+        D.recordEnding([D.resolveStringOrVar(raw)]);
+      } else {
+        const keys = [];
+        const cid = Number(D.getVar('career_ending_id'));
+        const pid = Number(D.getVar('partner_ending_id'));
+        if(cid) keys.push('career_' + String(cid).padStart(2, '0'));
+        if(pid) keys.push('partner_' + String(pid).padStart(2, '0'));
+        D.recordEnding(keys);
+      }
+      D.flushSave();
+    },
+    /* 3축 대사 엔진: talks.json[cat] 에서 when 조건이 참인 후보를 골라 한 줄 출력.
+     *   우선순위 1: 특수 상태(과로·광기·특별 의상·시즌) → 2: 학년 성장 아크 → 3: 일반.
+     *   seenTalks 로 이미 본 대사를 제외하고, 풀을 다 보면 그 등급만 리셋한다. */
+    pick_talk(act){
+      const cat = strResolve(act, ['cat','category']) || 'daily';
+      const all = (D.masters && D.masters.talks && D.masters.talks[cat]) || [];
+      const seenRaw = D.getVar('seenTalks');
+      const seen = {};
+      if(Array.isArray(seenRaw)) seenRaw.forEach(id => { seen[String(id)] = 1; });
+      else if(seenRaw && typeof seenRaw === 'object') Object.keys(seenRaw).forEach(k => { if(seenRaw[k]) seen[k] = 1; });
+      const valid = all.filter(t => t && t.text && (!t.when || D.testCond(t.when)));
+      let pick = null;
+      for(const tier of [1, 2, 3]){
+        const cand = valid.filter(t => (Number(t.tier) || 3) === tier && !seen[t.id]);
+        if(cand.length){ pick = cand[Math.floor(Math.random() * cand.length)]; break; }
+      }
+      if(!pick){
+        for(const tier of [1, 2, 3]){
+          const pool = valid.filter(t => (Number(t.tier) || 3) === tier);
+          if(pool.length){
+            pool.forEach(t => { delete seen[t.id]; });
+            pick = pool[Math.floor(Math.random() * pool.length)];
+            break;
+          }
+        }
+      }
+      if(!pick && all.length) pick = all[Math.floor(Math.random() * all.length)];
+      if(!pick) return;
+      seen[pick.id] = 1;
+      D.setVar('seenTalks', Object.keys(seen));
+      const isVis = L.isVisible('dialog');
+      global.DrawDialog.setDialog(String(pick.text), {
+        name: '카리나 말포이', mug: pick.mug || 'karina_neutral', defer: !isVis,
+      });
+      if(isVis) waitTyping();
+    },
+    /* 상점 구매 가드: 가방 빈칸 확인 (_shop_selected_item 또는 item 인자) → inv_space_ok 1/0 */
+    check_inv_space(act){
+      const raw = pickRaw(act, ['item']);
+      const id = (raw !== undefined) ? D.resolveStringOrVar(raw) : D.getSystemVar('_shop_selected_item', true);
+      const it = D.itemById(id);
+      const tab = (act && act.tab) || (it && it.tab) || 'relic';
+      const arr = D.invTab(tab);
+      const ok = D.firstEmptySlot(tab) >= 0 || arr.some(v => v != null && String(v) === String(id));
+      D.setVar('inv_space_ok', ok ? 1 : 0);
     },
 
     // 11. 흐름 제어 --------------------------------------------------
@@ -979,12 +1061,21 @@
   }
 
   // 빠른/스킵 모드에서 선택지 대기: 기본 선택지(마지막 버튼)로 자동 진행
+  function lastEnabledChoiceTrigger(){
+    const bs = global.DrawDialog.buttons || [];
+    if(!bs.length) return null;
+    for(let i = bs.length - 1; i >= 0; i--){
+      const dis = global.DrawDialog.isDisabled && global.DrawDialog.isDisabled(i);
+      if(!dis) return bs[i].trigger;
+    }
+    return bs[bs.length - 1].trigger;
+  }
   function autoResolveChoice(){
     if(!waiting || waiting.kind !== 'choice' || !waiting.auto) return;
     waiting.auto = false;
     const bs = global.DrawDialog.buttons;
     if(!bs.length){ waiting = null; pump(); return; }
-    chooseButton(bs[bs.length - 1].trigger);
+    chooseButton(lastEnabledChoiceTrigger());
   }
 
   function chooseButton(triggerId){
@@ -1035,8 +1126,7 @@
     skipTerm(){
       instant = true;
       if(waiting && waiting.kind === 'choice'){
-        const bs = global.DrawDialog.buttons;
-        const trig = bs.length ? bs[bs.length - 1].trigger : null;
+        const trig = lastEnabledChoiceTrigger();
         if(trig){ chooseButton(trig); return; }
         waiting = null; pump(); return;
       }

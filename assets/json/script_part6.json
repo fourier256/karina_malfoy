@@ -122,7 +122,7 @@
       {"cmd": "show_dialog"},
       {"cmd": "set_dialog", "name": "트릴로니 교수", "mug": "trelawney_01", "text": "오오… 중립구역을 지나다 거대한 운명의 소용돌이에 이끌려 발길이 멈추었구나! 내 '내면의 눈'이 말포이 양의 미래를 읽어주길 원하고 있어. 복채는 학년당 10갈레온이면 충분하단다."},
       {"cmd": "wait_for_dialog_touch"},
-      {"cmd": "add_dialog_button", "text": "복채(학년×10G)를 내고 미래 진로를 점친다", "trigger_id": "trelawney_fortune_pay"},
+      {"cmd": "add_dialog_button", "text": "복채(학년×10G)를 내고 미래 진로를 점친다", "trigger_id": "trelawney_fortune_pay", "need_coin": "_grade * 10"},
       {"cmd": "add_dialog_button", "text": "미신이라며 정중히 돌려보낸다", "trigger_id": "trelawney_fortune_decline"},
       {"cmd": "wait_for_dialog_choice"}
     ]

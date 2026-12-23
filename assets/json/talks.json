@@ -1,0 +1,339 @@
+{
+  "daily": [
+    {
+      "id": "daily_ooh_1",
+      "tier": 1,
+      "when": "_fatigue >= 70 || _stress >= 70",
+      "mug": "karina_angry",
+      "text": "하아… 눈꺼풀이 천근만근이야. 이런 날 잡담은 사양이지만… 네 목소리 정도는 들을 만하네. 오늘은 그냥 내 옆에서 조용히 있어 줘."
+    },
+    {
+      "id": "daily_ooh_2",
+      "tier": 1,
+      "when": "_fatigue >= 70 || _stress >= 70",
+      "mug": "karina_sad",
+      "text": "서기, 잠깐만. 내 얼굴에 파인 골 좀 봐… 이대로 백 년을 살면 말포이 가문의 미모가 몇 년이나 깎일지는 따져 봤어? 오늘 밤은 영양제든 뭐든 내일의 나를 위해 챙겨 둬."
+    },
+    {
+      "id": "daily_mad_1",
+      "tier": 1,
+      "when": "_madness >= 50",
+      "mug": "karina_smile",
+      "text": "문장이… 자꾸 속살거리는 거 들려? 저 계약서 조항 하나만 손톱으로 긁어 고치면 내가 원하는 대로 세상이 돌아갈 것 같지 않아? 키히힛… 농담이야, 포터. 반쯤은."
+    },
+    {
+      "id": "daily_mad_2",
+      "tier": 1,
+      "when": "_madness >= 50",
+      "mug": "karina_angry",
+      "text": "요즘 낮과 밤이 뒤바뀐 것 같아. 거울 속 내가 가끔 먼저 웃고 있는데… 아아, 보지 마! 네가 그런 눈으로 보면 내가 더 이상해지는 기분이잖아!"
+    },
+    {
+      "id": "daily_dress_1",
+      "tier": 1,
+      "when": "_cloth == 'silk_dress' || _cloth == 'velvet_dress' || _cloth == 'black_slip' || _cloth == 'stage_costume' || _cloth == 'dragon_scale_dress'",
+      "mug": "karina_smile",
+      "text": "어머, 내 새 드레스가 그렇게 눈에 밟혀? 말포이 가문의 숙녀는 격이 다른 옷걸이부터 다르니까, 그냥 마음껏 감상해도 좋아."
+    },
+    {
+      "id": "daily_leisure_1",
+      "tier": 1,
+      "when": "_cloth == 'bikini' || _cloth == 'sports_swimsuit' || _cloth == 'silk_pajama'",
+      "mug": "karina_blush",
+      "text": "이, 이건 기숙사 안에서 갈아입을 편한 복장이야! 다짜고짜 문 열지 말고 로비에서 세 번 기침하고 들어와, 포터."
+    },
+    {
+      "id": "daily_season_1",
+      "tier": 1,
+      "when": "_month == 5 || _month == 11 || _month == 12",
+      "mug": "karina_smile",
+      "text": "어느덧 연말 분위기가 물씬 나네. 국제 마법사 연맹에서 보낸 파티 초대장이 벌써부터 쌓이고 있다더라… 아, 네가 연말 일정표는 챙겨 둬야지."
+    },
+    {
+      "id": "daily_season_2",
+      "tier": 1,
+      "when": "_month == 11",
+      "mug": "karina_neutral",
+      "text": "11월이잖아. 퀴디치 개막전 준비로 도비가 밤마다 꽥꽥거리던데, 네가 전술 보드 좀 미리 정리해 둬. 내가 진짜 제대로 날아오를 차례니까."
+    },
+    {
+      "id": "daily_g12_1",
+      "tier": 2,
+      "when": "_grade <= 2",
+      "mug": "karina_smile",
+      "text": "어제 다이건 앨리 상점가에서 본 마법 장난감 인형이 자꾸 생각나. 말포이 본가 창고엔 하나도 없다니까? …네가 다음 외출 때 나 대신 찾아봐."
+    },
+    {
+      "id": "daily_g12_2",
+      "tier": 2,
+      "when": "_grade <= 2",
+      "mug": "karina_angry",
+      "text": "1학년 창고 방은 여전히 외풍이 들지 뭐. 도비가 담요를 두 겹으로 깔아줬지만 — 네가 서기라면 이런 계절 난방 마련이 급선무아니야?"
+    },
+    {
+      "id": "daily_g35_1",
+      "tier": 2,
+      "when": "_grade >= 3 && _grade <= 5",
+      "mug": "karina_neutral",
+      "text": "요즘은 다과회에서 누구랑 앉느냐가 예절보다 중요해졌어. 그런데 그런 자리에 네가 옆에 있어야 표정이 더 편해지는 게… 기분 나쁘진 않네."
+    },
+    {
+      "id": "daily_g35_2",
+      "tier": 2,
+      "when": "_grade >= 3 && _grade <= 5",
+      "mug": "karina_smile",
+      "text": "성적표 공개 날이 멀잖아. 이번에 교수님들이 내 에세이를 입에 올렸다던데… 흥, 네가 정리해 준 참고 문헌도 나름 괜찮았다는 뜻이겠지."
+    },
+    {
+      "id": "daily_g67_1",
+      "tier": 2,
+      "when": "_grade >= 6",
+      "mug": "karina_neutral",
+      "text": "졸업이 얼마 남지 않았어. 7년 전 창고 방에 겨우 침대 하나 놓고 시작했던 게 엊그제 같은데… 벌써 다음 자리를 준비할 때라니, 시간이 참 얄궂어."
+    },
+    {
+      "id": "daily_g67_2",
+      "tier": 2,
+      "when": "_grade >= 6",
+      "mug": "karina_smile",
+      "text": "오늘 마법부에서 온 편지에 내 이름이 세 번이나 적혀 있었어. 졸업논문 자료를 좀 정리해 줘, 포터. 마지막 페이지까지는 네 손으로 마무리해 주고 싶으니까."
+    },
+    {
+      "id": "daily_gen_1",
+      "tier": 3,
+      "mug": "karina_neutral",
+      "text": "창고 방에도 이제 제법 살 만한 정취가 났지? 말포이 가문의 영애가 손수 고른 커튼 한 장이면 이 정도는 기본이야."
+    },
+    {
+      "id": "daily_gen_2",
+      "tier": 3,
+      "mug": "karina_smile",
+      "text": "도비가 아침마다 차를 너무 진하게 우려. 홍차는 시계처럼 정확한 시간에 우려야 향이 사는 건데 — 뭐, 오늘은 꽤 괜찮았어."
+    },
+    {
+      "id": "daily_gen_3",
+      "tier": 3,
+      "mug": "karina_default",
+      "text": "복도에서 페니투어가 내 가운을 빤히 보더라? 말포이 가문의 털실은 평민 마법사들이 한 달 벌어도 한 올 못 산다고 전해 두렴."
+    },
+    {
+      "id": "daily_gen_4",
+      "tier": 3,
+      "mug": "karina_neutral",
+      "text": "오늘은 하늘에 구름이 낮게 깔렸네. 호그와트 탑 위로 뻗은 첨탑이 더 또렷해 보여서, 잠깐 멍하니 보게 된다니까."
+    }
+  ],
+  "about_me": [
+    {
+      "id": "about_ooh_1",
+      "tier": 1,
+      "when": "_fatigue >= 70 || _stress >= 70",
+      "mug": "karina_angry",
+      "text": "나에 대해? 지금 보이잖아 — 잠이 모자라서 눈 밑까지 푸르스름하고, 목소리도 갈라진 완벽하지 않은 말포이. 이런 모습을 봤으면 입을 무겁게 해야 할 텐데, 너는 눈만 반짝이네."
+    },
+    {
+      "id": "about_ooh_2",
+      "tier": 1,
+      "when": "_fatigue >= 70 || _stress >= 70",
+      "mug": "karina_sad",
+      "text": "내가 완벽주의에 집착한다고? …언제나 완벽해야 가문이 날 지켜 주니까. 그런데 요즘은 한숨이 너무 자주 나와. 네가 옆에서 재워 주면 좀 나아질까."
+    },
+    {
+      "id": "about_mad_1",
+      "tier": 1,
+      "when": "_madness >= 50",
+      "mug": "karina_smile",
+      "text": "내 안에 잠든 검은 본능? ……말포이의 피에는 그런 게 원래부터 흐른다던 덤블도어의 말이 맞는 걸지도 몰라. 그치만 넌 무서워하지 않잖아, 포터."
+    },
+    {
+      "id": "about_dress_1",
+      "tier": 1,
+      "when": "_cloth == 'silk_dress' || _cloth == 'velvet_dress' || _cloth == 'black_slip' || _cloth == 'stage_costume' || _cloth == 'dragon_scale_dress'",
+      "mug": "karina_smile",
+      "text": "이 옷에 대해 묻는 거야? 최고급 마법 직조 공방에서 말포이 가문의 문장을 한 땀씩 넣어 짠 거야. …네가 그렇게 봐 주니까, 오늘은 조금 더 자랑해도 되겠네."
+    },
+    {
+      "id": "about_season_1",
+      "tier": 1,
+      "when": "_month == 12",
+      "mug": "karina_smile",
+      "text": "12월이면 내 생일이 있는 달이지. 매년 말포이 본가에선 초상화 속 인물들이 다 나와서 축하를 하곤 했어… 올해는 이 창고 방에서, 네가 날 제일 먼저 축하해 줬으면 좋겠어."
+    },
+    {
+      "id": "about_season_2",
+      "tier": 1,
+      "when": "_month == 6 || _month == 7",
+      "mug": "karina_neutral",
+      "text": "내 생일이 지나면 항상 여름이니까… 어쩌면 이 계절이 나를 제일 요동치게 만드는 걸지도. 살짝 멍해지는 날인데, 네가 옆에 서 있는 게 그렇게 싫지 않아."
+    },
+    {
+      "id": "about_g12_1",
+      "tier": 2,
+      "when": "_grade <= 2",
+      "mug": "karina_default",
+      "text": "내가 왜 이 방에 서기랑 단둘이 있냐고? 1학년 중엔 남은 방이 없었다더니, 천 년 된 성이 어쩌다 이 모양인지… 흥, 일단은 잔소리를 들어야 할 수밖에."
+    },
+    {
+      "id": "about_g12_2",
+      "tier": 2,
+      "when": "_grade <= 2",
+      "mug": "karina_smile",
+      "text": "말포이 가문의 딸은 태어날 때부터 영츠하이머… 아니, 완벽한 주인공이 되도록 정해져 있어. 아버지께서 그렇게 가르치셨으니까."
+    },
+    {
+      "id": "about_g35_1",
+      "tier": 2,
+      "when": "_grade >= 3 && _grade <= 5",
+      "mug": "karina_neutral",
+      "text": "내가 왜 결투에 그렇게 목을 매는 줄 알아? 말포이의 이름값은 남이 붙여주는 게 아니라 내 손으로 증명해야 한다고 배웠으니까."
+    },
+    {
+      "id": "about_g35_2",
+      "tier": 2,
+      "when": "_grade >= 3 && _grade <= 5",
+      "mug": "karina_blush",
+      "text": "사춘기라…? 그런 말 하지 마! 그냥 키가 컸고 시선이 늘었다고. 네가 요즘 나를 예전처럼 대하지 않는 것도 그 때문이야, 아마."
+    },
+    {
+      "id": "about_g67_1",
+      "tier": 2,
+      "when": "_grade >= 6",
+      "mug": "karina_smile",
+      "text": "어엿한 숙녀가 됐다니, 옛날 창고 방의 나를 상상해 봐. 이마를 번쩍 들고 당당했지만… 솔직히 무서움도 많이 알았어. 그걸 네가 봐 준 거고."
+    },
+    {
+      "id": "about_g67_2",
+      "tier": 2,
+      "when": "_grade >= 6",
+      "mug": "karina_neutral",
+      "text": "말포이 가문의 후계자로서 앞으로 내가 어떤 사람이 되어야 하나, 요즘 그런 것만 생각해. 그런데 이상하게도, 입을 열면 제일 먼저 네 이름이 나오곤 해."
+    },
+    {
+      "id": "about_gen_1",
+      "tier": 3,
+      "mug": "karina_smile",
+      "text": "내가 좋아하는 건 단연 정제된 홍차와 정확한 시각, 그리고 거짓말하지 않는 금화야. 물론… 약속을 지키는 녀석의 성실함도 꽤 높게 사고."
+    },
+    {
+      "id": "about_gen_2",
+      "tier": 3,
+      "mug": "karina_default",
+      "text": "말포이 가문은 대대로 마법부에 이름을 올린 집안이야. 나도 언젠가 그 자리에 서겠지만, 그때 옆자리에는… 음, 아직 정하지 않았어."
+    },
+    {
+      "id": "about_gen_3",
+      "tier": 3,
+      "mug": "karina_neutral",
+      "text": "내 취미라고? 옛 서고에서 고서를 꺼내 필사하는 일. 남들은 지루하다 하지만, 아무도 모르는 문장을 손끝으로 익히는 건 꽤 소름 돋는 일이란다."
+    },
+    {
+      "id": "about_gen_4",
+      "tier": 3,
+      "mug": "karina_smile",
+      "text": "내가 무엇으로 기억되고 싶냐고? 흥 — 말포이의 이름을 다시 빛나게 한, 한 시대의 주인공. …그리고 아마, 너 같은 서기를 둔 자랑스러운 고용주."
+    }
+  ],
+  "strict": [
+    {
+      "id": "strict_ooh_1",
+      "tier": 1,
+      "when": "_fatigue >= 70 || _stress >= 70",
+      "mug": "karina_angry",
+      "text": "지금 내게 건강 타령을 해? …흥, 네 말이 틀린 건 아니지만. 잔소리 들을 기분은 아니었는데, 네 목소리라서 끝까지 들어봤어."
+    },
+    {
+      "id": "strict_ooh_2",
+      "tier": 1,
+      "when": "_fatigue >= 70 || _stress >= 70",
+      "mug": "karina_sad",
+      "text": "내가 스케줄에 목숨을 거는 게 꼭 좋은 건 아니란 거지. …알아. 다음 달에는 쉬는 텀 하나쯤은 넣어 둬. 이건 명령이야, 포터."
+    },
+    {
+      "id": "strict_mad_1",
+      "tier": 1,
+      "when": "_madness >= 50",
+      "mug": "karina_angry",
+      "text": "내가 지금 위험하다고? …그 소름 돋는 웃음이 거울에 보인다고? 으윽, 네 눈에 그게 보인다면… 내일부터 도덕성부터 다시 세우자. 네가 옆에서 지켜 봐."
+    },
+    {
+      "id": "strict_dress_1",
+      "tier": 1,
+      "when": "_cloth == 'silk_dress' || _cloth == 'velvet_dress' || _cloth == 'black_slip' || _cloth == 'stage_costume' || _cloth == 'dragon_scale_dress'",
+      "mug": "karina_smile",
+      "text": "화려한 드레스가 정신 자세를 해친다고? 후훗, 겉모습만 보고 판단하면 안 되지. 나는 이런 옷을 입을수록 더 단단해지는 사람이야."
+    },
+    {
+      "id": "strict_season_1",
+      "tier": 1,
+      "when": "_month == 11 || _month == 12",
+      "mug": "karina_neutral",
+      "text": "연말이라고 들뜨지 말라고? 나는 코웃음 칠 줄 알았는데 — 네가 그렇게 진지한 얼굴이니까, 그 한 마디는 새겨 두기로 하지."
+    },
+    {
+      "id": "strict_g12_1",
+      "tier": 2,
+      "when": "_grade <= 2",
+      "mug": "karina_angry",
+      "text": "하! 신입생 주제에 고용주한테 사자소가문… 아니, 설교를? …으음, 근데 왜 그 말이 귀에 박히는 거야. 조금만 더 다정하게 말했어도 좋았을 텐데."
+    },
+    {
+      "id": "strict_g12_2",
+      "tier": 2,
+      "when": "_grade <= 2",
+      "mug": "karina_neutral",
+      "text": "…그래, 남에게 휘둘리지 않는 것과 오만한 것은 다르다는 거지. 지금 처음 들어 보는 얘기는 아니야. 다만 네 입으로 들으니 좀 낯설 뿐."
+    },
+    {
+      "id": "strict_g35_1",
+      "tier": 2,
+      "when": "_grade >= 3 && _grade <= 5",
+      "mug": "karina_neutral",
+      "text": "말포이 가문의 이름만 믿고 오만해지지 말라는 거야? …솔직히 요즘 가끔 그 생각이 들어. 네가 그걸 먼저 짚어 주다니, 꽤 소름 돋는 녀석이네."
+    },
+    {
+      "id": "strict_g35_2",
+      "tier": 2,
+      "when": "_grade >= 3 && _grade <= 5",
+      "mug": "karina_blush",
+      "text": "공부만 하지 말고 주변을 살펴라니… 흥, 네가 그런 말을 하면 내가 얼마나 변할 것 같아서. …조금은, 조금은 해 볼게."
+    },
+    {
+      "id": "strict_g67_1",
+      "tier": 2,
+      "when": "_grade >= 6",
+      "mug": "karina_neutral",
+      "text": "졸업반이 되면 누구나 태도가 바뀐다고 했지. 나도 조금은 돌아봤어 — 그동안 내가 너무 모난 곳에서만 빛나려 했던 건 아닌지."
+    },
+    {
+      "id": "strict_g67_2",
+      "tier": 2,
+      "when": "_grade >= 6",
+      "mug": "karina_smile",
+      "text": "어른이 되라는 말은 해도, 내 곁에서 늙으라는 말은 하지 마. …푸, 그런 진지한 표정 짓지 마! 자꾸 웃음이 나잖아."
+    },
+    {
+      "id": "strict_gen_1",
+      "tier": 3,
+      "mug": "karina_neutral",
+      "text": "규칙과 체면은 충분히 지키고 있다고 생각했는데… 그래, 네 말대로 한 번쯤은 안을 들여다볼 만한 문장이네. 다음엔 더 예쁘게 포장해서 말해 줘."
+    },
+    {
+      "id": "strict_gen_2",
+      "tier": 3,
+      "mug": "karina_angry",
+      "text": "이 서기 녀석이 어디서 고용주에게 훈수를 둬? …흥, 그래도 그 말이 틀린 건 아니니까 딱 이번 한 번만 들어줄게."
+    },
+    {
+      "id": "strict_gen_3",
+      "tier": 3,
+      "mug": "karina_smile",
+      "text": "내가 고집이 세다고? 말포이 가문의 고집은 유산이야. …하지만 네 고집도 만만치 않은 걸 보면, 우리 꽤 잘 어울리는 걸지도."
+    },
+    {
+      "id": "strict_gen_4",
+      "tier": 3,
+      "mug": "karina_default",
+      "text": "가끔은 내가 정한 길이 옳은 길인지 확신이 없어. 그럴 때마다 네가 옆에서 조용히 잔소리를 해 주면… 이상하게 마음이 놓여."
+    }
+  ]
+}

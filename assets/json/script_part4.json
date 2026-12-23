@@ -447,7 +447,7 @@
       {"cmd": "set_dialog", "name": "도비", "mug": "dobby_01", "text": "으아악!! 진열대 구석 장난감 폭죽이 연쇄 폭발을 일으키고 있어요! 손님들이 다 도망가겠어요!"},
       {"cmd": "wait_for_dialog_touch"},
       {"cmd": "add_dialog_button", "text": "폭발 불꽃을 환상 마법 쇼로 역이용 (매력·마력)", "trigger_id": "job_zonko_show"},
-      {"cmd": "add_dialog_button", "text": "물벼락 마법으로 불 끄고 변상 (100G)", "trigger_id": "job_zonko_water"},
+      {"cmd": "add_dialog_button", "text": "물벼락 마법으로 불 끄고 변상 (100G)", "trigger_id": "job_zonko_water", "need_coin": 100},
       {"cmd": "wait_for_dialog_choice"}
     ]
   },

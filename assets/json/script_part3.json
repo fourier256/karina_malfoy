@@ -755,7 +755,7 @@
       {"cmd": "show_dialog"},
       {"cmd": "set_dialog", "name": "맥고나걸 교수", "mug": "mcgonagall_01", "text": "말포이 양, 오늘 실습 결과물의 형태미가 아주 뛰어나구나. 혹시 영구 고정 촉매제를 사용해 완벽한 마법 예술품으로 완성해 볼 생각이 있니?"},
       {"cmd": "wait_for_dialog_touch"},
-      {"cmd": "add_dialog_button", "text": "고급 연금 촉매 비용(100G) 지불해 완성", "trigger_id": "class_acc_golden_goblet_buy"},
+      {"cmd": "add_dialog_button", "text": "고급 연금 촉매 비용(100G) 지불해 완성", "trigger_id": "class_acc_golden_goblet_buy", "need_coin": 100},
       {"cmd": "add_dialog_button", "text": "추가 비용 없이 일반 과제로 마무리", "trigger_id": "class_acc_golden_goblet_pass"},
       {"cmd": "wait_for_dialog_choice"}
     ]
@@ -882,7 +882,7 @@
       {"cmd": "set_dialog", "name": "카리나 말포이", "mug": "karina_angry", "text": "거기 서!! 이 조그만 털뭉치 도둑놈아! 그 브로치가 얼마짜린 줄 알고 뱃속에 집어넣는 거야?! 포터, 저쪽 길목 막아!!"},
       {"cmd": "wait_for_dialog_touch"},
       {"cmd": "add_dialog_button", "text": "재빠르게 포위해 거꾸로 흔든다 (체력)", "trigger_id": "class_acc_niffler_chase"},
-      {"cmd": "add_dialog_button", "text": "금화(50G)를 굴려 은신처로 유인 (지력)", "trigger_id": "class_acc_niffler_lure"},
+      {"cmd": "add_dialog_button", "text": "금화(50G)를 굴려 은신처로 유인 (지력)", "trigger_id": "class_acc_niffler_lure", "need_coin": 50},
       {"cmd": "wait_for_dialog_choice"}
     ]
   },

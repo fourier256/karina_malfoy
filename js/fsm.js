@@ -31,6 +31,8 @@
     onChainIdle, bootTrigger, setupDefaultIdle,
     start(){
       I.onIdle = onChainIdle;
+      /* 게임 진입 시에는 항상 메인 메뉴(새로하기 / 이어하기 / 특전)를 먼저 띄운다 */
+      if(D.trigger('ui_main_menu')){ I.run('ui_main_menu'); return; }
       const t = bootTrigger();
       if(t === 'opening'){
         D.markFired('opening');

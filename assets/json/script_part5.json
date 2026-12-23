@@ -255,7 +255,7 @@
       {"cmd": "show_dialog"},
       {"cmd": "set_dialog", "name": "도비", "mug": "dobby_01", "text": "서기님! 최고급 지팡이 목재가 자라는 고목 가지 위에서 보우트러클 무리가 경계하고 있어요!"},
       {"cmd": "wait_for_dialog_touch"},
-      {"cmd": "add_dialog_button", "text": "나무쥐며느리 간식을 나눠주며 달랜다 (30G)", "trigger_id": "adv_east_bowtruckle_feed"},
+      {"cmd": "add_dialog_button", "text": "나무쥐며느리 간식을 나눠주며 달랜다 (30G)", "trigger_id": "adv_east_bowtruckle_feed", "need_coin": 30},
       {"cmd": "add_dialog_button", "text": "생가지를 강제로 꺾어 챙긴다", "trigger_id": "adv_east_bowtruckle_force"},
       {"cmd": "wait_for_dialog_choice"}
     ]
@@ -413,7 +413,7 @@
       {"cmd": "set_dialog", "name": "밀렵꾼 바나자드", "mug": "banazard_01", "text": "크하하! 마법부 현상수배 전단지를 보고 날 쫓아왔나 본데, 반반하게 생긴 귀족 아가씨로군! 눈 딱 감고 300갈레온 받아서 못 본 척 꺼지시지?"},
       {"cmd": "wait_for_dialog_touch"},
       {"cmd": "add_dialog_button", "text": "타협 없이 현상범과 미니보스 결투", "trigger_id": "adv_east_banazard_fight"},
-      {"cmd": "add_dialog_button", "text": "300갈레온 뇌물을 받고 눈감아준다", "trigger_id": "adv_east_banazard_bribe"},
+      {"cmd": "add_dialog_button", "text": "300갈레온 뇌물을 받고 눈감아준다", "trigger_id": "adv_east_banazard_bribe", "need_coin": 300},
       {"cmd": "wait_for_dialog_choice"}
     ]
   },
@@ -1131,7 +1131,7 @@
       {"cmd": "set_dialog", "name": "어린 드래곤 유스", "mug": "dragon_youth_01", "text": "크르르! 할아버지 침소에 함부로 발을 들이다니 겁도 없는 인간 꼬맹이로군! 내 불길부터 뚫고 지나가 봐라, 아니면 통행료 200갈레온을 내놓든지!"},
       {"cmd": "wait_for_dialog_touch"},
       {"cmd": "add_dialog_button", "text": "카드 결투로 유스를 꺾고 안쪽 석실 진입", "trigger_id": "adv_west_dragon_fight"},
-      {"cmd": "add_dialog_button", "text": "통행료 200갈레온을 내고 물러난다", "trigger_id": "adv_west_dragon_pay"},
+      {"cmd": "add_dialog_button", "text": "통행료 200갈레온을 내고 물러난다", "trigger_id": "adv_west_dragon_pay", "need_coin": 200},
       {"cmd": "wait_for_dialog_choice"}
     ]
   },
@@ -1267,7 +1267,7 @@
       {"cmd": "show_dialog"},
       {"cmd": "set_dialog", "name": "도비", "mug": "dobby_01", "text": "좁은 비밀통로 모퉁이에서 보따리를 짊어진 밀수 도굴꾼과 딱 마주쳤어요!"},
       {"cmd": "wait_for_dialog_touch"},
-      {"cmd": "add_dialog_button", "text": "정당한 가격에 흥정해 유물 구매 (150G)", "trigger_id": "adv_west_smuggler_buy"},
+      {"cmd": "add_dialog_button", "text": "정당한 가격에 흥정해 유물 구매 (150G)", "trigger_id": "adv_west_smuggler_buy", "need_coin": 150},
       {"cmd": "add_dialog_button", "text": "지팡이로 위협해 물건과 금화를 강탈한다", "trigger_id": "adv_west_smuggler_rob"},
       {"cmd": "wait_for_dialog_choice"}
     ]
@@ -1457,7 +1457,7 @@
       {"cmd": "show_dialog"},
       {"cmd": "set_dialog", "name": "도비", "mug": "dobby_01", "text": "맑은 은빛 샘물이 흐르는 고대 창립자들의 정화 성수대를 발견했어요!"},
       {"cmd": "wait_for_dialog_touch"},
-      {"cmd": "add_dialog_button", "text": "헌금 100G를 바쳐 모든 저주 카드 일괄 정화", "trigger_id": "adv_north_holy_cleanse"},
+      {"cmd": "add_dialog_button", "text": "헌금 100G를 바쳐 모든 저주 카드 일괄 정화", "trigger_id": "adv_north_holy_cleanse", "need_coin": 100},
       {"cmd": "add_dialog_button", "text": "그냥 지나친다", "trigger_id": "adv_node_skip"},
       {"cmd": "wait_for_dialog_choice"}
     ]

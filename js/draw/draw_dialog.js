@@ -5,6 +5,7 @@
 (function (global) {
   const C = global.GAME_CORE;
   const { SCENE_W, SCENE_H, LAYOUT, strokeBox } = C;
+  const D = global.GAME_DATA;
 
   const BOX_W = LAYOUT.dialogW, BOX_H = LAYOUT.dialogH;   // 1048×256
   const BOX_X = Math.round((SCENE_W - BOX_W) / 2);
@@ -93,7 +94,14 @@
     get pendingStart(){ return pendingStart; },
     setNudge(v){ showNudge = !!v; },
 
-    addButton(label, trigger){ buttons.push({ label, trigger }); },
+    addButton(label, trigger, opts){ buttons.push({ label, trigger, needCoin: Number(opts && opts.needCoin) || 0 }); },
+    /* 유료 선택지 잔액 부족 → 비활성 표시 (need_coin) */
+    isDisabled(i){
+      const b = buttons[i];
+      if(!b || !(b.needCoin > 0)) return false;
+      const coin = Number(D && D.coin) || 0;
+      return coin < b.needCoin;
+    },
     clearButtons(){ buttons = []; pressedBtn = -1; },
     get buttons(){ return buttons; },
     get empty(){ return !body; },
@@ -114,7 +122,7 @@
       if(!buttons.length) return;
       const ys = layoutButtons(buttons.length);
       for(let i = 0; i < buttons.length; i++){
-        global.ChipButtonDialog.draw(ctx, BTN_X, ys[i], buttons[i].label, pressedBtn === i);
+        global.ChipButtonDialog.draw(ctx, BTN_X, ys[i], buttons[i].label, pressedBtn === i, this.isDisabled(i));
       }
       strokeBox(ctx, 0, 0, SCENE_W, SCENE_H, this.color);
     },

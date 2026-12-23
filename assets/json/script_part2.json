@@ -12,7 +12,7 @@
       {"cmd": "show_dialog"},
       {"cmd": "set_dialog", "name": "도비", "mug": "dobby_01", "text": "서기님, 아가씨! 크리스마스 무도회가 코앞인데, 아직 무도회장에서 입으실 정식 드레스 로브가 없어요!"},
       {"cmd": "wait_for_dialog_touch"},
-      {"cmd": "add_dialog_button", "text": "말킨 부인 최고급 맞춤 드레스 (300G)", "trigger_id": "yule_dress_buy"},
+      {"cmd": "add_dialog_button", "text": "말킨 부인 최고급 맞춤 드레스 (300G)", "trigger_id": "yule_dress_buy", "need_coin": 300},
       {"cmd": "add_dialog_button", "text": "교복 로브를 손질해 참석", "trigger_id": "yule_dress_cheap"},
       {"cmd": "wait_for_dialog_choice"}
     ]
@@ -769,8 +769,11 @@
       {"cmd": "set_dialog", "name": "카리나 말포이", "mug": "karina_smile", "text": "이 날카로운 마력의 결은… 시중 마법서에선 본 적 없는 귀한 카드잖아요! 소중히 제 덱에 넣을게요, 교수님!"},
       {"cmd": "wait_for_dialog_touch"},
       {"cmd": "add_item", "item": "sectumsempra_card", "tab": "magic"},
-      {"cmd": "toast", "text": "【방문 보상】 「섹툼셈프라」 획득", "duration": 3},
+      {"cmd": "toast", "text": "【방문 보상】 「섹툼셈프라」 획득 · 기숙사 보온 마법 부여", "duration": 3},
       {"cmd": "set_var", "var": "snape_spell_card", "val": 1},
+      {"cmd": "set_dialog", "name": "스네이프 교수", "mug": "snape_01", "text": "…그리고 그 창고 방, 겨울이면 얼음장이 될 거다. 내 연구실 조교가 감기로 앓아눕는 꼴은 보고 싶지 않으니, 네 방 벽에 영구 보온 주문을 하나 걸어두지."},
+      {"cmd": "wait_for_dialog_touch"},
+      {"cmd": "set_var", "var": "dorm_warm_upgrade", "val": 1},
       {"cmd": "close_modal_slide"},
       {"cmd": "hide_dialog"},
       {"cmd": "set_var", "var": "fired_visit_snape_2", "val": 1},
@@ -1197,7 +1200,7 @@
   {
     "id": "visit_minister_1",
     "action": [
-      {"cmd": "run_if", "condition": "visit_minister_unlocked != 1", "trigger_id_true": "visit_locked_generic", "trigger_id_false": "visit_minister_1_main"}
+      {"cmd": "run_if", "condition": "eval_social < 180 && net_house_family < 120", "trigger_id_true": "visit_locked_generic", "trigger_id_false": "visit_minister_1_main"}
     ]
   },
   {
@@ -1257,7 +1260,8 @@
       {"cmd": "hide_dialog"},
       {"cmd": "set_var", "var": "fired_visit_minister_2", "val": 1},
       {"cmd": "set_var", "var": "fav_minister", "val": "fav_minister + 45"},
-      {"cmd": "run", "trigger_id": "set_idle"}
+      {"cmd": "run", "trigger_id": "set_idle"},
+      {"cmd": "set_var", "var": "net_ministry", "val": "net_ministry + 15"}
     ]
   },
   {
@@ -1288,7 +1292,8 @@
       {"cmd": "hide_dialog"},
       {"cmd": "set_var", "var": "fired_visit_minister_3", "val": 1},
       {"cmd": "set_var", "var": "fav_minister", "val": "fav_minister + 30"},
-      {"cmd": "run", "trigger_id": "set_idle"}
+      {"cmd": "run", "trigger_id": "set_idle"},
+      {"cmd": "set_var", "var": "net_ministry", "val": "net_ministry + 15"}
     ]
   },
   {

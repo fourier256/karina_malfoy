@@ -9,7 +9,7 @@
       "icon": "items/cloth_uniform.png",
       "price": 200,
       "modifiers": {
-        "charisma": 2
+        "_cha": 2
       },
       "karinaCommentInv": "단정하게 다려진 슬리데린 정식 교복이야. 기숙사의 위엄을 세우는 데는 기본 중의 기본이지."
     },
@@ -22,7 +22,7 @@
       "icon": "items/cloth_dress.png",
       "price": 1200,
       "modifiers": {
-        "charm": 5
+        "_chm": 5
       },
       "karinaCommentInv": "고급 실크로 재단된 우아한 드레스네! 통기성도 좋고 매력이 한껏 살아나서 사교 모임이나 여름철에 딱이야."
     },
@@ -34,7 +34,7 @@
       "sheetIndex": 2,
       "price": 800,
       "modifiers": {
-        "magic": 4
+        "_mag": 4
       },
       "tier": 1,
       "desc": "핵심 주문이 빽빽이 정리된 마법서. 옆에 끼고 다니면 주문을 펼치는 솜씨가 확 늘어난다.",
@@ -51,7 +51,7 @@
       "icon": "items/relic_old_artifact.png",
       "price": 500,
       "modifiers": {
-        "intellect": 3
+        "_int": 3
       },
       "desc": "겉보기엔 낡았지만 은은한 고대 마력이 깃든 유물입니다.",
       "karinaCommentInv": "겉보기엔 낡았지만 은은한 고대 마력이 깃든 유물이야. 사고력을 깊게 다듬어 주는 힘이 느껴져."

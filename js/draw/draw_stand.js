@@ -145,8 +145,8 @@
   function potionMood() { return String(D.getSystemVar('_potion_mood') || ''); }
 
   function currentMood() {
-    const m = D.getSystemVar('_mood');
-    if (m && m !== 'auto') return String(m);
+    // 스탠드는 대화/이벤트 머그샷 표정(_mood)의 영향을 받지 않는다.
+    // 변신 물약(_potion_mood)과 실제 컨디션 수치(광기/피로/스트레스/호감도)만 반영.
     const pm = potionMood();
     if (pm) return pm;
     if (Number(D.getSystemVar('_madness')) >= 60) return 'mad';

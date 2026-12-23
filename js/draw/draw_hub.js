@@ -105,7 +105,7 @@
     const MAP = { smile: 'Smiling', angry: 'Angry', neutral: 'Neutral', mad: 'Unstable', tired: 'Weary',
                   calm: 'Calm', sad: 'Downcast', blush: 'Flustered' };
     const pick = m => MAP[m] || (m ? m.charAt(0).toUpperCase() + m.slice(1) : 'Neutral');
-    if(raw && raw !== 'auto') return pick(raw);
+    // 스탠드와 동일하게 _mood 는 무시하고 물약/실제 컨디션만 반영한다.
     if(pm) return pick(pm);
     if(num('_madness') >= 60) return 'Unstable';
     if(num('_fatigue') >= 80) return 'Weary';

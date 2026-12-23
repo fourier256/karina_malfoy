@@ -541,7 +541,7 @@
       {"cmd": "set_system_var", "var": "_qdcup_pts", "val": 0},
       {"cmd": "set_system_var", "var": "_qdcup_diff", "val": 0},
       {"cmd": "hide_control"},
-      {"cmd": "set_background", "background": "classroom"},
+      {"cmd": "set_background", "background": "dorm"},
       {"cmd": "set_system_var", "var": "_temp_cloth", "val": "'uniform'"},
       {"cmd": "set_system_var", "var": "_mood", "val": "'neutral'"},
       {"cmd": "show_stand"},
@@ -636,7 +636,7 @@
     "id": "quididch_r2",
     "action": [
       {"cmd": "hide_control"},
-      {"cmd": "set_background", "background": "classroom"},
+      {"cmd": "set_background", "background": "dorm"},
       {"cmd": "set_system_var", "var": "_temp_cloth", "val": "'uniform'"},
       {"cmd": "set_system_var", "var": "_mood", "val": "'neutral'"},
       {"cmd": "show_stand"},
@@ -737,7 +737,7 @@
     "id": "quididch_r3",
     "action": [
       {"cmd": "hide_control"},
-      {"cmd": "set_background", "background": "classroom"},
+      {"cmd": "set_background", "background": "dorm"},
       {"cmd": "set_system_var", "var": "_temp_cloth", "val": "'uniform'"},
       {"cmd": "set_system_var", "var": "_mood", "val": "'neutral'"},
       {"cmd": "show_stand"},

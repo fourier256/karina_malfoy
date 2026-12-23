@@ -3354,7 +3354,7 @@
       {"cmd": "set_var", "var": "arena_won", "val": 0},
       {"cmd": "set_var", "var": "arena_prize", "val": 0},
       {"cmd": "hide_control"},
-      {"cmd": "show_stand"},
+      {"cmd": "hide_stand"},
       {"cmd": "show_hub"},
       {"cmd": "set_background", "background": "knockturn_alley"},
       {"cmd": "all_fade_in", "color": "black"},

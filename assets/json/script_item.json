@@ -926,7 +926,7 @@
   {
     "id": "inv_chk_potion_6",
     "action": [
-      {"cmd": "run_if", "condition": "_inv_selected_item == 'potion_calm'", "trigger_id_true": "inv_info_potion_calm", "trigger_id_false": "inv_chk_item_01"}
+      {"cmd": "run_if", "condition": "_inv_selected_item == 'potion_calm'", "trigger_id_true": "inv_info_potion_calm", "trigger_id_false": "inv_chk_potion_7"}
     ]
   },
   {
@@ -934,6 +934,32 @@
     "action": [
       {"cmd": "set_var", "var": "inv_item_mode", "val": "'use_potion'"},
       {"cmd": "set_var", "var": "inv_item_line", "val": "'냉정의 약. 마시면 이번 달 내내 감정이 가라앉아 무표정이 유지된대. 다음 달이 되면 원래대로 돌아와.'"}
+    ]
+  },
+  {
+    "id": "inv_chk_potion_7",
+    "action": [
+      {"cmd": "run_if", "condition": "_inv_selected_item == 'sanity_potion'", "trigger_id_true": "inv_info_sanity_potion", "trigger_id_false": "inv_chk_potion_8"}
+    ]
+  },
+  {
+    "id": "inv_info_sanity_potion",
+    "action": [
+      {"cmd": "set_var", "var": "inv_item_mode", "val": "'use_sanity'"},
+      {"cmd": "set_var", "var": "inv_item_line", "val": "'이성의 물약. 마시면 어지럽던 광기가 스르르 가라앉아 이성이 또렷해진대.'"}
+    ]
+  },
+  {
+    "id": "inv_chk_potion_8",
+    "action": [
+      {"cmd": "run_if", "condition": "_inv_selected_item == 'love_potion'", "trigger_id_true": "inv_info_love_potion", "trigger_id_false": "inv_chk_item_01"}
+    ]
+  },
+  {
+    "id": "inv_info_love_potion",
+    "action": [
+      {"cmd": "set_var", "var": "inv_item_mode", "val": "'use_love'"},
+      {"cmd": "set_var", "var": "inv_item_line", "val": "'사랑의 묘약. 한 모금 마시면 가슴이 몽글몽글해지며 호감도가 올라간다지. 흥, 이런 걸로 내 마음을 흔들려고?'"}
     ]
   },
   {
@@ -1258,7 +1284,7 @@
   {
     "id": "inv_present_chk_consume",
     "action": [
-      {"cmd": "run_if", "condition": "inv_item_mode == 'use_calming' || inv_item_mode == 'use_pepperup' || inv_item_mode == 'use_potion'", "trigger_id_true": "inv_present_consume", "trigger_id_false": "inv_present_view_only"}
+      {"cmd": "run_if", "condition": "inv_item_mode == 'use_calming' || inv_item_mode == 'use_pepperup' || inv_item_mode == 'use_potion' || inv_item_mode == 'use_sanity' || inv_item_mode == 'use_love'", "trigger_id_true": "inv_present_consume", "trigger_id_false": "inv_present_view_only"}
     ]
   },
   {

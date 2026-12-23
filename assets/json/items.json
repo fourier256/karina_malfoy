@@ -1846,7 +1846,7 @@
       "sellPrice": 110,
       "desc": "마시면 스트레스 -25 (소모품)",
       "modifiers": {},
-      "icon": "item/calming_draught.png"
+      "icon": "items/calming_draught.png"
     },
     {
       "id": "pepperup_potion",
@@ -1858,7 +1858,31 @@
       "sellPrice": 110,
       "desc": "마시면 피로도 -25 (소모품)",
       "modifiers": {},
-      "icon": "item/pepperup_potion.png"
+      "icon": "items/pepperup_potion.png"
+    },
+    {
+      "id": "sanity_potion",
+      "name": "이성의 물약",
+      "tab": "valuable",
+      "slot": "valuable",
+      "sheetIndex": 4,
+      "price": 220,
+      "sellPrice": 110,
+      "desc": "마시면 광기 -25 (소모품)",
+      "modifiers": {},
+      "icon": "items/sanity_potion.png"
+    },
+    {
+      "id": "love_potion",
+      "name": "사랑의 묘약",
+      "tab": "valuable",
+      "slot": "valuable",
+      "sheetIndex": 4,
+      "price": 300,
+      "sellPrice": 150,
+      "desc": "마시면 호감도 +15 (소모품)",
+      "modifiers": {},
+      "icon": "items/love_potion.png"
     },
     {
       "id": "relic_echo_hourglass",

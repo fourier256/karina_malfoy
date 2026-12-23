@@ -485,6 +485,8 @@
       {"cmd": "add_shop_item", "item": "potion_sickly"},
       {"cmd": "add_shop_item", "item": "potion_rage"},
       {"cmd": "add_shop_item", "item": "potion_calm"},
+      {"cmd": "add_shop_item", "item": "sanity_potion"},
+      {"cmd": "add_shop_item", "item": "love_potion"},
       {"cmd": "open_modal_shop"},
       {"cmd": "show_dialog"},
       {"cmd": "all_fade_in", "color": "black"},
@@ -746,6 +748,8 @@
       {"cmd": "run_if", "condition": "_shop_selected_item == 'potion_sickly'", "trigger_id_true": "sys_shop_line_buy_potion_sickly"},
       {"cmd": "run_if", "condition": "_shop_selected_item == 'potion_rage'", "trigger_id_true": "sys_shop_line_buy_potion_rage"},
       {"cmd": "run_if", "condition": "_shop_selected_item == 'potion_calm'", "trigger_id_true": "sys_shop_line_buy_potion_calm"},
+      {"cmd": "run_if", "condition": "_shop_selected_item == 'sanity_potion'", "trigger_id_true": "sys_shop_line_buy_sanity_potion"},
+      {"cmd": "run_if", "condition": "_shop_selected_item == 'love_potion'", "trigger_id_true": "sys_shop_line_buy_love_potion"},
       {"cmd": "run_if", "condition": "_shop_selected_item == 'silk_dress'", "trigger_id_true": "sys_shop_line_buy_silk_dress"},
       {"cmd": "run_if", "condition": "_shop_selected_item == 'velvet_dress'", "trigger_id_true": "sys_shop_line_buy_velvet_dress"},
       {"cmd": "run_if", "condition": "_shop_selected_item == 'sports_swimsuit'", "trigger_id_true": "sys_shop_line_buy_sports_swimsuit"},
@@ -822,6 +826,20 @@
     "action": [
       {"cmd": "set_var", "var": "shop_line", "val": "'활력 마법약이라… 귀에서 김이 솟는 꼴은 우습겠지만, 밤새 내 원고를 받아 적을 포터에겐 딱이겠어.'"},
       {"cmd": "set_var", "var": "shop_mug", "val": "'karina_neutral'"}
+    ]
+  },
+  {
+    "id": "sys_shop_line_buy_sanity_potion",
+    "action": [
+      {"cmd": "set_var", "var": "shop_line", "val": "'이성의 물약이네. 광기를 가라앉히는 건… 지금의 나보다 이성적인 내가 필요하다는 뜻인가. 흥, 쓸 데가 있겠어.'"},
+      {"cmd": "set_var", "var": "shop_mug", "val": "'karina_neutral'"}
+    ]
+  },
+  {
+    "id": "sys_shop_line_buy_love_potion",
+    "action": [
+      {"cmd": "set_var", "var": "shop_line", "val": "'사랑의 묘약? 흥, 이런 걸 사서 누구에게 쓸 작정이야? …나쁘지 않은 선택일지도 모르겠네.'"},
+      {"cmd": "set_var", "var": "shop_mug", "val": "'karina_smile'"}
     ]
   },
   {
@@ -936,7 +954,9 @@
       {"cmd": "run_if", "condition": "_shop_selected_item == 'potion_rage'", "trigger_id_true": "sys_shop_line_sell_potion_rage"},
       {"cmd": "run_if", "condition": "_shop_selected_item == 'potion_calm'", "trigger_id_true": "sys_shop_line_sell_potion_calm"},
       {"cmd": "run_if", "condition": "_shop_selected_item == 'calming_draught'", "trigger_id_true": "sys_shop_line_sell_calming_draught"},
-      {"cmd": "run_if", "condition": "_shop_selected_item == 'pepperup_potion'", "trigger_id_true": "sys_shop_line_sell_pepperup_potion"}
+      {"cmd": "run_if", "condition": "_shop_selected_item == 'pepperup_potion'", "trigger_id_true": "sys_shop_line_sell_pepperup_potion"},
+      {"cmd": "run_if", "condition": "_shop_selected_item == 'sanity_potion'", "trigger_id_true": "sys_shop_line_sell_sanity_potion"},
+      {"cmd": "run_if", "condition": "_shop_selected_item == 'love_potion'", "trigger_id_true": "sys_shop_line_sell_love_potion"}
     ]
   },
   {
@@ -1021,6 +1041,20 @@
     "action": [
       {"cmd": "set_var", "var": "shop_line", "val": "'활력 마법약? 피로가 확 풀리는 물건을 처분하다니, 값이 제대로 나와야 팔 테야.'"},
       {"cmd": "set_var", "var": "shop_mug", "val": "'karina_neutral'"}
+    ]
+  },
+  {
+    "id": "sys_shop_line_sell_sanity_potion",
+    "action": [
+      {"cmd": "set_var", "var": "shop_line", "val": "'이성의 물약이라… 정신이 또렷해지는 물건을 처분하다니. 포터, 정말 괜찮아?'"},
+      {"cmd": "set_var", "var": "shop_mug", "val": "'karina_neutral'"}
+    ]
+  },
+  {
+    "id": "sys_shop_line_sell_love_potion",
+    "action": [
+      {"cmd": "set_var", "var": "shop_line", "val": "'사랑의 묘약을 판다고? 흥, 이런 걸 처분하기 전에 누구에게 쓸지 한 번쯤 고민해 봤어야지.'"},
+      {"cmd": "set_var", "var": "shop_mug", "val": "'karina_smile'"}
     ]
   },
   {
@@ -2100,7 +2134,8 @@
       {"cmd": "set_system_var", "var": "_day", "val": 1},
       {"cmd": "set_system_var", "var": "_term", "val": 1},
       {"cmd": "run_if", "condition": "_month >= 12", "trigger_id_true": "sys_advance_new_year", "trigger_id_false": "sys_advance_next_month"},
-      {"cmd": "run_if", "condition": "_month == 9 && _year > 1991 && _grade < 7", "trigger_id_true": "sys_advance_grade_up"}
+      {"cmd": "run_if", "condition": "_month == 9 && _year > 1991 && _grade < 7", "trigger_id_true": "sys_advance_grade_up"},
+      {"cmd": "run_if", "condition": "_potion_month != 0 && _potion_month != _month", "trigger_id_true": "sys_potion_expire"}
     ]
   },
   {
@@ -3872,7 +3907,9 @@
       {"cmd": "run_if", "condition": "_inv_selected_item == 'potion_laughing'", "trigger_id_true": "sys_use_potion_laughing"},
       {"cmd": "run_if", "condition": "_inv_selected_item == 'potion_sickly'", "trigger_id_true": "sys_use_potion_sickly"},
       {"cmd": "run_if", "condition": "_inv_selected_item == 'potion_rage'", "trigger_id_true": "sys_use_potion_rage"},
-      {"cmd": "run_if", "condition": "_inv_selected_item == 'potion_calm'", "trigger_id_true": "sys_use_potion_calm"}
+      {"cmd": "run_if", "condition": "_inv_selected_item == 'potion_calm'", "trigger_id_true": "sys_use_potion_calm"},
+      {"cmd": "run_if", "condition": "_inv_selected_item == 'sanity_potion'", "trigger_id_true": "sys_use_sanity_potion"},
+      {"cmd": "run_if", "condition": "_inv_selected_item == 'love_potion'", "trigger_id_true": "sys_use_love_potion"}
     ]
   },
   {
@@ -3901,6 +3938,36 @@
       {"cmd": "show_dialog"},
       {"cmd": "set_dialog", "name": "카리나 말포이", "mug": "karina_angry", "text": "콜록…! 몸에 기운이 확 도는 건 좋은데, 귀에서 김이 솟는 것 같잖아! 포터, 당장 거울 치워!"},
       {"cmd": "toast", "text": "활력 마법약을 마셨습니다! (피로도 -25)", "duration": 2},
+      {"cmd": "wait_for_dialog_touch"},
+      {"cmd": "run", "trigger_id": "set_idle"}
+    ]
+  },
+  {
+    "id": "sys_use_sanity_potion",
+    "action": [
+      {"cmd": "hide_control"},
+      {"cmd": "close_modal_inventory"},
+      {"cmd": "remove_item", "item": "sanity_potion"},
+      {"cmd": "set_system_var", "var": "_madness", "val": "_madness - 25"},
+      {"cmd": "show_stand"},
+      {"cmd": "show_dialog"},
+      {"cmd": "set_dialog", "name": "카리나 말포이", "mug": "karina_neutral", "text": "머릿속에 어지럽게 얽혀 있던 실타래가 한 올씩 풀리네. 이성의 물약… 이름값은 하는데, 포터."},
+      {"cmd": "toast", "text": "이성의 물약을 마셨습니다! (광기 -25)", "duration": 2},
+      {"cmd": "wait_for_dialog_touch"},
+      {"cmd": "run", "trigger_id": "set_idle"}
+    ]
+  },
+  {
+    "id": "sys_use_love_potion",
+    "action": [
+      {"cmd": "hide_control"},
+      {"cmd": "close_modal_inventory"},
+      {"cmd": "remove_item", "item": "love_potion"},
+      {"cmd": "set_system_var", "var": "_affection", "val": "_affection + 15"},
+      {"cmd": "show_stand"},
+      {"cmd": "show_dialog"},
+      {"cmd": "set_dialog", "name": "카리나 말포이", "mug": "karina_smile", "text": "왠지 가슴 한켠이 몽글몽글해지는 기분이야… 흥, 사랑의 묘약이라니. 이런 걸로 내 마음을 얻을 수 있다고 진짜 생각한 거야, 포터?"},
+      {"cmd": "toast", "text": "사랑의 묘약을 마셨습니다! (호감도 +15)", "duration": 2},
       {"cmd": "wait_for_dialog_touch"},
       {"cmd": "run", "trigger_id": "set_idle"}
     ]

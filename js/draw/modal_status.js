@@ -548,6 +548,12 @@
         const cur = val(a.key);
         const mid = by + BAR_H / 2;
         drawBadge(ctx, iconIdxOf(a, th), PAD + BADGE_R_AUX + 2, mid, BADGE_R_AUX);
+        ctx.save();
+        ctx.font = `700 21px ${BODY_FONT}`;
+        ctx.textAlign = 'right'; ctx.textBaseline = 'middle';
+        ctx.fillStyle = 'rgba(222,235,224,0.92)';
+        ctx.fillText(a.label || '', BAR_X - 16, mid + 1);
+        ctx.restore();
         drawBar(ctx, BAR_X, by, barRight - BAR_X, BAR_H, cur, th[a.key], a.low);
         goldText(ctx, String(Math.round(cur)), barRight + BAR_VAL_GAP, mid, 26, TITLE_FONT,
           { align: 'center', baseline: 'middle', weight: 700 });

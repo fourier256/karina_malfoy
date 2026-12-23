@@ -191,7 +191,7 @@
   {
     "id": "inv_cloth_already_equipped",
     "action": [
-      {"cmd": "set_dialog", "name": "카리나 말포이", "mug": "karina_neutral", "text": "이미 착용 중인 의상이야. 의상은 한번 입으면 벗을 수 없으니, 다른 의상을 골라 봐, 포터."},
+      {"cmd": "set_dialog", "name": "카리나 말포이", "mug": "karina_neutral", "text": "이미 착용 중인 의상이야. 다른 의상을 선택하면 갈아입을 수 있어."},
       {"cmd": "run", "trigger_id": "inv_idle_buttons"}
     ]
   },

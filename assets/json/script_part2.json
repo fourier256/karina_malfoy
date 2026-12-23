@@ -48,7 +48,7 @@
       {"cmd": "set_system_var", "var": "_stress", "val": "_stress + 20"},
       {"cmd": "set_var", "var": "yule_dress_bonus", "val": 0},
       {"cmd": "show_dialog"},
-      {"cmd": "set_dialog", "name": "도비", "mug": "dobby_01", "text": "【보상】 카리스마 -15 · 스트레스 +20"},
+      {"cmd": "set_dialog", "name": "도비", "mug": "dobby_01", "text": "【변동】 카리스마 -15 · 스트레스 +20"},
       {"cmd": "wait_for_dialog_touch"},
       {"cmd": "run", "trigger_id": "yule_dress_end"}
     ]
@@ -206,7 +206,7 @@
       {"cmd": "wait_for_dialog_touch"},
       {"cmd": "set_system_var", "var": "_stress", "val": "_stress + 10"},
       {"cmd": "show_dialog"},
-      {"cmd": "set_dialog", "name": "도비", "mug": "dobby_01", "text": "【보상】 스트레스 +10"},
+      {"cmd": "set_dialog", "name": "도비", "mug": "dobby_01", "text": "【변동】 스트레스 +10"},
       {"cmd": "wait_for_dialog_touch"},
       {"cmd": "run", "trigger_id": "yule_queen_end"}
     ]
@@ -1671,7 +1671,7 @@
       {"cmd": "set_system_var", "var": "_stress", "val": "_stress + 10"},
       {"cmd": "set_system_var", "var": "_cha", "val": "_cha - 5"},
       {"cmd": "show_dialog"},
-      {"cmd": "set_dialog", "name": "도비", "mug": "dobby_01", "text": "【보상】 카리스마 -5 · 스트레스 +10"},
+      {"cmd": "set_dialog", "name": "도비", "mug": "dobby_01", "text": "【변동】 카리스마 -5 · 스트레스 +10"},
       {"cmd": "wait_for_dialog_touch"},
       {"cmd": "close_modal_slide"},
       {"cmd": "hide_dialog"},
@@ -1689,7 +1689,7 @@
       {"cmd": "set_system_var", "var": "_stress", "val": "_stress + 10"},
       {"cmd": "set_system_var", "var": "_cha", "val": "_cha - 5"},
       {"cmd": "show_dialog"},
-      {"cmd": "set_dialog", "name": "도비", "mug": "dobby_01", "text": "【보상】 카리스마 -5 · 스트레스 +10"},
+      {"cmd": "set_dialog", "name": "도비", "mug": "dobby_01", "text": "【변동】 카리스마 -5 · 스트레스 +10"},
       {"cmd": "wait_for_dialog_touch"},
       {"cmd": "close_modal_slide"},
       {"cmd": "hide_dialog"},

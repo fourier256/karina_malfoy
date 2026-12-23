@@ -181,7 +181,7 @@
       {"cmd": "set_dialog", "name": "도비", "mug": "dobby_01", "text": "히익! 루시우스 주인님 눈매가 아직도 눈에 밟혀요… 서기님, 올해는 아가씨의 지력이랑 카리스마를 각별히 챙겨야겠어요!"},
       {"cmd": "wait_for_dialog_touch"},
       {"cmd": "show_dialog"},
-      {"cmd": "set_dialog", "name": "도비", "mug": "dobby_01", "text": "【보상】 호감도 -5 · 스트레스 +10"},
+      {"cmd": "set_dialog", "name": "도비", "mug": "dobby_01", "text": "【변동】 호감도 -5 · 스트레스 +10"},
       {"cmd": "wait_for_dialog_touch"},
       {"cmd": "run", "trigger_id": "ev1_end"}
     ]
@@ -222,7 +222,7 @@
     "action": [
       {"cmd": "set_system_var", "var": "_coin", "val": "_coin - 100"},
       {"cmd": "show_dialog"},
-      {"cmd": "set_dialog", "name": "도비", "mug": "dobby_01", "text": "【보상】 소지금 -100 G"},
+      {"cmd": "set_dialog", "name": "도비", "mug": "dobby_01", "text": "【변동】 소지금 -100 G"},
       {"cmd": "wait_for_dialog_touch"},
       {"cmd": "run_if", "condition": "_affection >= 70", "trigger_id_true": "karina_birthday_premium_high", "trigger_id_false": "karina_birthday_premium_low"}
     ]
@@ -264,7 +264,7 @@
     "action": [
       {"cmd": "set_system_var", "var": "_coin", "val": "_coin - 30"},
       {"cmd": "show_dialog"},
-      {"cmd": "set_dialog", "name": "도비", "mug": "dobby_01", "text": "【보상】 소지금 -30 G"},
+      {"cmd": "set_dialog", "name": "도비", "mug": "dobby_01", "text": "【변동】 소지금 -30 G"},
       {"cmd": "wait_for_dialog_touch"},
       {"cmd": "run_if", "condition": "_affection >= 70", "trigger_id_true": "karina_birthday_handmade_high", "trigger_id_false": "karina_birthday_handmade_low"}
     ]
@@ -309,7 +309,7 @@
       {"cmd": "set_system_var", "var": "_affection", "val": "_affection - 10"},
       {"cmd": "set_system_var", "var": "_stress", "val": "_stress + 15"},
       {"cmd": "show_dialog"},
-      {"cmd": "set_dialog", "name": "도비", "mug": "dobby_01", "text": "【보상】 호감도 -10 · 스트레스 +15"},
+      {"cmd": "set_dialog", "name": "도비", "mug": "dobby_01", "text": "【변동】 호감도 -10 · 스트레스 +15"},
       {"cmd": "wait_for_dialog_touch"},
       {"cmd": "run", "trigger_id": "karina_birthday_end"}
     ]
@@ -481,7 +481,7 @@
       {"cmd": "wait_for_dialog_touch"},
       {"cmd": "set_system_var", "var": "_stress", "val": "_stress + 15"},
       {"cmd": "show_dialog"},
-      {"cmd": "set_dialog", "name": "도비", "mug": "dobby_01", "text": "【보상】 스트레스 +15"},
+      {"cmd": "set_dialog", "name": "도비", "mug": "dobby_01", "text": "【변동】 스트레스 +15"},
       {"cmd": "wait_for_dialog_touch"},
       {"cmd": "run", "trigger_id": "national_exam_end"}
     ]
@@ -523,7 +523,7 @@
       {"cmd": "set_system_var", "var": "_stress", "val": "_stress + 30"},
       {"cmd": "set_var", "var": "stipend_cut", "val": 1},
       {"cmd": "show_dialog"},
-      {"cmd": "set_dialog", "name": "도비", "mug": "dobby_01", "text": "【보상】 카리스마 -20 · 스트레스 +30"},
+      {"cmd": "set_dialog", "name": "도비", "mug": "dobby_01", "text": "【변동】 카리스마 -20 · 스트레스 +30"},
       {"cmd": "wait_for_dialog_touch"},
       {"cmd": "run", "trigger_id": "national_exam_end"}
     ]
@@ -669,7 +669,7 @@
       {"cmd": "wait_for_dialog_touch"},
       {"cmd": "set_system_var", "var": "_stress", "val": "_stress + 10"},
       {"cmd": "show_dialog"},
-      {"cmd": "set_dialog", "name": "도비", "mug": "dobby_01", "text": "【보상】 스트레스 +10"},
+      {"cmd": "set_dialog", "name": "도비", "mug": "dobby_01", "text": "【변동】 스트레스 +10"},
       {"cmd": "wait_for_dialog_touch"},
       {"cmd": "run", "trigger_id": "quididch_r1_end"}
     ]
@@ -691,7 +691,7 @@
       {"cmd": "wait_for_dialog_touch"},
       {"cmd": "set_system_var", "var": "_stress", "val": "_stress + 10"},
       {"cmd": "show_dialog"},
-      {"cmd": "set_dialog", "name": "도비", "mug": "dobby_01", "text": "【보상】 스트레스 +10"},
+      {"cmd": "set_dialog", "name": "도비", "mug": "dobby_01", "text": "【변동】 스트레스 +10"},
       {"cmd": "wait_for_dialog_touch"},
       {"cmd": "run", "trigger_id": "quididch_r1_end"}
     ]
@@ -769,7 +769,7 @@
       {"cmd": "wait_for_dialog_touch"},
       {"cmd": "set_system_var", "var": "_stress", "val": "_stress + 10"},
       {"cmd": "show_dialog"},
-      {"cmd": "set_dialog", "name": "도비", "mug": "dobby_01", "text": "【보상】 스트레스 +10"},
+      {"cmd": "set_dialog", "name": "도비", "mug": "dobby_01", "text": "【변동】 스트레스 +10"},
       {"cmd": "wait_for_dialog_touch"},
       {"cmd": "run", "trigger_id": "quididch_r2_end"}
     ]
@@ -791,7 +791,7 @@
       {"cmd": "wait_for_dialog_touch"},
       {"cmd": "set_system_var", "var": "_stress", "val": "_stress + 10"},
       {"cmd": "show_dialog"},
-      {"cmd": "set_dialog", "name": "도비", "mug": "dobby_01", "text": "【보상】 스트레스 +10"},
+      {"cmd": "set_dialog", "name": "도비", "mug": "dobby_01", "text": "【변동】 스트레스 +10"},
       {"cmd": "wait_for_dialog_touch"},
       {"cmd": "run", "trigger_id": "quididch_r2_end"}
     ]
@@ -833,7 +833,7 @@
       {"cmd": "wait_for_dialog_touch"},
       {"cmd": "set_system_var", "var": "_stress", "val": "_stress + 15"},
       {"cmd": "show_dialog"},
-      {"cmd": "set_dialog", "name": "도비", "mug": "dobby_01", "text": "【보상】 스트레스 +15"},
+      {"cmd": "set_dialog", "name": "도비", "mug": "dobby_01", "text": "【변동】 스트레스 +15"},
       {"cmd": "wait_for_dialog_touch"},
       {"cmd": "run", "trigger_id": "quididch_r3_end"}
     ]
@@ -886,7 +886,7 @@
       {"cmd": "wait_for_dialog_touch"},
       {"cmd": "set_system_var", "var": "_stress", "val": "_stress + 20"},
       {"cmd": "show_dialog"},
-      {"cmd": "set_dialog", "name": "도비", "mug": "dobby_01", "text": "【보상】 스트레스 +20"},
+      {"cmd": "set_dialog", "name": "도비", "mug": "dobby_01", "text": "【변동】 스트레스 +20"},
       {"cmd": "wait_for_dialog_touch"},
       {"cmd": "run", "trigger_id": "quididch_r3_end"}
     ]
@@ -1122,7 +1122,7 @@
       {"cmd": "set_var", "var": "net_dumbledore", "val": "net_dumbledore - 15"},
       {"cmd": "set_var", "var": "dark_card_used", "val": 1},
       {"cmd": "show_dialog"},
-      {"cmd": "set_dialog", "name": "도비", "mug": "dobby_01", "text": "【보상】 도덕 -20 · 광기 +15 · 덤블도어 인맥 -15"},
+      {"cmd": "set_dialog", "name": "도비", "mug": "dobby_01", "text": "【변동】 도덕 -20 · 광기 +15 · 덤블도어 인맥 -15"},
       {"cmd": "wait_for_dialog_touch"},
       {"cmd": "run", "trigger_id": "dual_dark_end"}
     ]
@@ -1177,7 +1177,7 @@
       {"cmd": "wait_for_dialog_touch"},
       {"cmd": "set_var", "var": "wand_tuned", "val": 1},
       {"cmd": "show_dialog"},
-      {"cmd": "set_dialog", "name": "도비", "mug": "dobby_01", "text": "【보상】 소지금 -100 G"},
+      {"cmd": "set_dialog", "name": "도비", "mug": "dobby_01", "text": "【변동】 소지금 -100 G"},
       {"cmd": "wait_for_dialog_touch"},
       {"cmd": "run", "trigger_id": "dual_lose_end"}
     ]
@@ -1190,7 +1190,7 @@
       {"cmd": "wait_for_dialog_touch"},
       {"cmd": "set_system_var", "var": "_stress", "val": "_stress + 15"},
       {"cmd": "show_dialog"},
-      {"cmd": "set_dialog", "name": "도비", "mug": "dobby_01", "text": "【보상】 스트레스 +15"},
+      {"cmd": "set_dialog", "name": "도비", "mug": "dobby_01", "text": "【변동】 스트레스 +15"},
       {"cmd": "wait_for_dialog_touch"},
       {"cmd": "run", "trigger_id": "dual_lose_end"}
     ]

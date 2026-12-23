@@ -254,9 +254,14 @@
     setTab(t){
       if(TABS.includes(t)){
         tab = t; selected = null; scrollY = 0;
-        if(D.trigger('sys_shop_idle_buttons')){
+        D.setSystemVar('_shop_mode', tab);
+        D.setSystemVar('_shop_selected_item', '');
+        D.setSystemVar('_shop_selected_price', 0);
+        const trig = D.trigger('sys_shop_tab_switch') ? 'sys_shop_tab_switch'
+          : (D.trigger('sys_shop_idle_buttons') ? 'sys_shop_idle_buttons' : null);
+        if(trig){
           global.DrawCustomButtons.clear();
-          global.GAME_INTERP.run('sys_shop_idle_buttons');
+          global.GAME_INTERP.run(trig);
         }
       }
     },

@@ -99,7 +99,7 @@
       {"cmd": "wait_for_dialog_touch"},
       {"cmd": "set_system_var", "var": "_stress", "val": "_stress + 10"},
       {"cmd": "show_dialog"},
-      {"cmd": "set_dialog", "name": "도비", "mug": "dobby_01", "text": "【보상】 스트레스 +10"},
+      {"cmd": "set_dialog", "name": "도비", "mug": "dobby_01", "text": "【변동】 스트레스 +10"},
       {"cmd": "wait_for_dialog_touch"},
       {"cmd": "run", "trigger_id": "job_infirmary_end"}
     ]
@@ -313,7 +313,7 @@
       {"cmd": "set_system_var", "var": "_cha", "val": "_cha - 5"},
       {"cmd": "set_system_var", "var": "_stress", "val": "_stress + 10"},
       {"cmd": "show_dialog"},
-      {"cmd": "set_dialog", "name": "도비", "mug": "dobby_01", "text": "【보상】 카리스마 -5 · 스트레스 +10"},
+      {"cmd": "set_dialog", "name": "도비", "mug": "dobby_01", "text": "【변동】 카리스마 -5 · 스트레스 +10"},
       {"cmd": "wait_for_dialog_touch"},
       {"cmd": "run", "trigger_id": "job_greenhouse_end"}
     ]
@@ -371,7 +371,7 @@
       {"cmd": "set_system_var", "var": "_fatigue", "val": "_fatigue + 5"},
       {"cmd": "set_system_var", "var": "_stress", "val": "_stress + 10"},
       {"cmd": "show_dialog"},
-      {"cmd": "set_dialog", "name": "도비", "mug": "dobby_01", "text": "【보상】 체력 -10 · 스트레스 +10 · 피로도 +5"},
+      {"cmd": "set_dialog", "name": "도비", "mug": "dobby_01", "text": "【변동】 체력 -10 · 스트레스 +10 · 피로도 +5"},
       {"cmd": "wait_for_dialog_touch"},
       {"cmd": "close_modal_slide"},
       {"cmd": "hide_dialog"},
@@ -478,7 +478,7 @@
       {"cmd": "wait_for_dialog_touch"},
       {"cmd": "set_system_var", "var": "_cha", "val": "_cha - 5"},
       {"cmd": "show_dialog"},
-      {"cmd": "set_dialog", "name": "도비", "mug": "dobby_01", "text": "【보상】 카리스마 -5"},
+      {"cmd": "set_dialog", "name": "도비", "mug": "dobby_01", "text": "【변동】 카리스마 -5"},
       {"cmd": "wait_for_dialog_touch"}
     ]
   },
@@ -532,7 +532,7 @@
       {"cmd": "wait_for_dialog_touch"},
       {"cmd": "set_system_var", "var": "_stress", "val": "_stress + 10"},
       {"cmd": "show_dialog"},
-      {"cmd": "set_dialog", "name": "도비", "mug": "dobby_01", "text": "【보상】 스트레스 +10 · 소지금 -100 G"},
+      {"cmd": "set_dialog", "name": "도비", "mug": "dobby_01", "text": "【변동】 스트레스 +10 · 소지금 -100 G"},
       {"cmd": "wait_for_dialog_touch"},
       {"cmd": "run", "trigger_id": "job_zonko_end"}
     ]
@@ -681,7 +681,7 @@
       {"cmd": "set_system_var", "var": "_stress", "val": "_stress + 20"},
       {"cmd": "set_system_var", "var": "_madness", "val": "_madness + 10"},
       {"cmd": "show_dialog"},
-      {"cmd": "set_dialog", "name": "도비", "mug": "dobby_01", "text": "【보상】 체력 -25 · 스트레스 +20 · 피로도 +15 · 광기 +10"},
+      {"cmd": "set_dialog", "name": "도비", "mug": "dobby_01", "text": "【변동】 체력 -25 · 스트레스 +20 · 피로도 +15 · 광기 +10"},
       {"cmd": "wait_for_dialog_touch"},
       {"cmd": "run", "trigger_id": "job_borgin_end"}
     ]
@@ -775,7 +775,7 @@
       {"cmd": "set_var", "var": "net_ministry", "val": "net_ministry - 20"},
       {"cmd": "set_system_var", "var": "_madness", "val": "_madness + 20"},
       {"cmd": "show_dialog"},
-      {"cmd": "set_dialog", "name": "도비", "mug": "dobby_01", "text": "【보상】 도덕 -15 · 광기 +20 · 마법부 인맥 -20"},
+      {"cmd": "set_dialog", "name": "도비", "mug": "dobby_01", "text": "【변동】 도덕 -15 · 광기 +20 · 마법부 인맥 -20"},
       {"cmd": "wait_for_dialog_touch"},
       {"cmd": "run", "trigger_id": "job_knockturn_end"}
     ]

@@ -672,6 +672,27 @@
     ]
   },
   {
+    "id": "sys_shop_tab_switch",
+    "action": [
+      {"cmd": "show_dialog"},
+      {"cmd": "run_if", "condition": "_shop_mode == 'sell'", "trigger_id_true": "sys_shop_tab_sell", "trigger_id_false": "sys_shop_tab_buy"}
+    ]
+  },
+  {
+    "id": "sys_shop_tab_buy",
+    "action": [
+      {"cmd": "set_dialog", "name": "카리나 말포이", "mug": "karina_neutral", "text": "구매 탭이야. 진열된 물건을 누르면 설명해 줄게, 포터."},
+      {"cmd": "run", "trigger_id": "sys_shop_idle_buttons"}
+    ]
+  },
+  {
+    "id": "sys_shop_tab_sell",
+    "action": [
+      {"cmd": "set_dialog", "name": "카리나 말포이", "mug": "karina_neutral", "text": "판매 탭이야. 가방에 보관해 둔 귀중품을 눌러 봐, 포터."},
+      {"cmd": "run", "trigger_id": "sys_shop_idle_buttons"}
+    ]
+  },
+  {
     "id": "sys_shop_exit_to_street",
     "action": [
       {"cmd": "all_fade_out", "color": "black"},
@@ -2645,6 +2666,9 @@
     "id": "mainmenu_continue",
     "action": [
       {"cmd": "close_modal_mainmenu"},
+      {"cmd": "set_system_var", "var": "_tourney_active", "val": 0},
+      {"cmd": "set_system_var", "var": "_arena_active", "val": 0},
+      {"cmd": "set_system_var", "var": "_tourney_round", "val": 0},
       {"cmd": "run", "trigger_id": "set_idle"}
     ]
   },
@@ -2996,7 +3020,7 @@
       {"cmd": "hide_stand"},
       {"cmd": "hide_hub"},
       {"cmd": "show_dialog"},
-      {"cmd": "set_dialog", "name": "도비", "mug": "dobby_01", "text": "피로도가 60을 넘으면 남은 일정이 자동으로 휴식으로 바뀌어요. 스트레스와 피로도, 광기를 잘 관리해 주세요. 카드 아래에서 다음 퀴디치컵·결투 클럽·무도회까지 남은 날도 볼 수 있어요!"},
+      {"cmd": "set_dialog", "name": "도비", "mug": "dobby_01", "text": "피로도가 60~84면 경고가 뜨고 성공률이 떨어져요. 85 이상이면 남은 일정이 강제 휴식, 95 이상이면 병동 입원이에요! 스트레스와 피로도, 광기를 잘 관리하고 카드 아래에서 다음 일정도 확인하세요."},
       {"cmd": "wait_for_dialog_touch"},
       {"cmd": "hide_text_crawl"},
       {"cmd": "set_background", "background": "tutorial_6"},

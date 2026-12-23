@@ -668,7 +668,7 @@
       {"cmd": "set_system_var", "var": "_stress", "val": "_stress + 20"},
       {"cmd": "set_system_var", "var": "_fatigue", "val": "_fatigue + 5"},
       {"cmd": "show_dialog"},
-      {"cmd": "set_dialog", "name": "도비", "mug": "dobby_01", "text": "【보상】 스트레스 +20 · 피로도 +5"},
+      {"cmd": "set_dialog", "name": "도비", "mug": "dobby_01", "text": "【변동】 스트레스 +20 · 피로도 +5"},
       {"cmd": "wait_for_dialog_touch"},
       {"cmd": "run", "trigger_id": "class_acc_boggart_end"}
     ]
@@ -741,7 +741,7 @@
       {"cmd": "set_system_var", "var": "_stress", "val": "_stress + 10"},
       {"cmd": "set_var", "var": "dada_class_locked", "val": 1},
       {"cmd": "show_dialog"},
-      {"cmd": "set_dialog", "name": "도비", "mug": "dobby_01", "text": "【보상】 스트레스 +10"},
+      {"cmd": "set_dialog", "name": "도비", "mug": "dobby_01", "text": "【변동】 스트레스 +10"},
       {"cmd": "wait_for_dialog_touch"},
       {"cmd": "run", "trigger_id": "class_acc_dojo_end"}
     ]
@@ -813,7 +813,7 @@
       {"cmd": "set_system_var", "var": "_fatigue", "val": "_fatigue + 15"},
       {"cmd": "set_system_var", "var": "_stress", "val": "_stress + 10"},
       {"cmd": "show_dialog"},
-      {"cmd": "set_dialog", "name": "도비", "mug": "dobby_01", "text": "【보상】 체력 -15 · 스트레스 +10 · 피로도 +15"},
+      {"cmd": "set_dialog", "name": "도비", "mug": "dobby_01", "text": "【변동】 체력 -15 · 스트레스 +10 · 피로도 +15"},
       {"cmd": "wait_for_dialog_touch"},
       {"cmd": "close_modal_slide"},
       {"cmd": "hide_dialog"},
@@ -947,7 +947,7 @@
       {"cmd": "set_system_var", "var": "_fatigue", "val": "_fatigue + 10"},
       {"cmd": "set_system_var", "var": "_stress", "val": "_stress + 10"},
       {"cmd": "show_dialog"},
-      {"cmd": "set_dialog", "name": "도비", "mug": "dobby_01", "text": "【보상】 스트레스 +10 · 피로도 +10"},
+      {"cmd": "set_dialog", "name": "도비", "mug": "dobby_01", "text": "【변동】 스트레스 +10 · 피로도 +10"},
       {"cmd": "wait_for_dialog_touch"},
       {"cmd": "run", "trigger_id": "class_acc_wild_broom_end"}
     ]
@@ -990,7 +990,7 @@
     "action": [
       {"cmd": "set_system_var", "var": "_coin", "val": "_coin - 50"},
       {"cmd": "show_dialog"},
-      {"cmd": "set_dialog", "name": "도비", "mug": "dobby_01", "text": "【보상】 소지금 -50 G"},
+      {"cmd": "set_dialog", "name": "도비", "mug": "dobby_01", "text": "【변동】 소지금 -50 G"},
       {"cmd": "wait_for_dialog_touch"},
       {"cmd": "run_if", "condition": "_int >= 65", "trigger_id_true": "class_acc_niffler_ok", "trigger_id_false": "class_acc_niffler_fail"}
     ]
@@ -1020,7 +1020,7 @@
       {"cmd": "set_system_var", "var": "_coin", "val": "_coin - 100"},
       {"cmd": "set_system_var", "var": "_stress", "val": "_stress + 10"},
       {"cmd": "show_dialog"},
-      {"cmd": "set_dialog", "name": "도비", "mug": "dobby_01", "text": "【보상】 스트레스 +10 · 소지금 -100 G"},
+      {"cmd": "set_dialog", "name": "도비", "mug": "dobby_01", "text": "【변동】 스트레스 +10 · 소지금 -100 G"},
       {"cmd": "wait_for_dialog_touch"},
       {"cmd": "run", "trigger_id": "class_acc_niffler_end"}
     ]

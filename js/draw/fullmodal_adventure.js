@@ -344,18 +344,21 @@
   function leaveEventWithFade() {
     const CG = global.CombatGame;
     const go = () => {
+      if (CG && typeof CG.fadeOverlay === 'function') CG.fadeOverlay(1, 1, 0);
       if (CG) CG.resume();
       const L = global.GAME_LAYERS;
       if (L && L.setFilter) { sceneFadeSeq++; L.setFilter('all', 0, (L.filters.all && L.filters.all.color) || '#000'); }
       /* 이벤트 보상(카드 변환·강화·회복·유물 등)을 먼저 런에 반영한 뒤 맵 복귀 신호를 보낸다 */
       flushAdvRewards();
       if (CG) CG.notifyAdvResolved();
-      if (CG && typeof CG.fadeOverlay === 'function') CG.fadeOverlay(1, 0, 340, () => { sceneFade = false; });
-      else sceneFade = false;
+      requestAnimationFrame(() => requestAnimationFrame(() => {
+        if (CG && typeof CG.fadeOverlay === 'function') CG.fadeOverlay(1, 0, 420, () => { sceneFade = false; });
+        else sceneFade = false;
+      }));
     };
-    if (fadeWaiting() || allAlpha() >= 0.985) { go(); return; }
+    if (allAlpha() >= 0.985) { go(); return; }
     sceneFade = true;
-    animateAll(1, 260, go);
+    animateAll(1, 320, go);
   }
 
   /* 지역 런 이벤트는 전투 iframe 을 숨기고 본게임 캔버스에서 재생한다.

@@ -930,5 +930,9 @@
   "work_bar_fail": {
     "image": "slideshow/work_bar_fail.png",
     "comment": "흔든 칵테일이 거품과 함께 넘쳐 카운터를 적시자 얼굴이 붉어져 당황하는 카리나."
+  },
+  "vac_beach_slide": {
+    "image": "slideshow/vac_beach_slide.png",
+    "comment": "에메랄드빛 해변의 줄무늬 파라솔 아래, 시원한 주스를 든 채 여유롭게 미소 짓는 카리나."
   }
 }

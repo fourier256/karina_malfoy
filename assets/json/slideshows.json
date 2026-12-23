@@ -664,6 +664,10 @@
   "work_bar_fail": {
    "file": "work_bar_fail.png",
    "kb": true
+  },
+  "vac_beach_slide": {
+   "file": "vac_beach_slide.png",
+   "kb": true
   }
  }
 }

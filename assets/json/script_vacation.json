@@ -248,8 +248,9 @@
     "id": "vac_beach",
     "action": [
       {"cmd": "set_background", "background": "beach"},
-      {"cmd": "set_system_var", "var": "_mood", "val": "'smile'"},
-      {"cmd": "show_stand"},
+      {"cmd": "hide_stand"},
+      {"cmd": "set_slide", "slide": "vac_beach_slide"},
+      {"cmd": "open_modal_slide"},
       {"cmd": "show_hub"},
       {"cmd": "show_dialog"},
       {"cmd": "all_fade_in", "color": "black"},
@@ -301,6 +302,7 @@
       {"cmd": "set_system_var", "var": "_sta", "val": "_sta + 2"},
       {"cmd": "set_system_var", "var": "_affection", "val": "_affection + 3"},
       {"cmd": "toast", "text": "해변 바캉스 완료! 피로·스트레스 대폭 회복 · 매력 +2 · 체력 +2 · 호감도 +3", "duration": 2.6},
+      {"cmd": "close_modal_slide"},
       {"cmd": "show_control"}
     ]
   }

@@ -224,6 +224,13 @@
   };
   const COSMETIC_CMDS = { all_fade_in:1, all_fade_out:1, bg_fade_in:1, bg_fade_out:1, fg_fade_in:1, fg_fade_out:1 };
 
+  /* 스크립트의 run 으로 하위 호출 스택 위에서 불려도 루트 깊이로 새로 시작하는 전환 트리거.
+   * mainmenu_ng_plus: 엔딩 화면(엔딩 프레임·switch 분기 위)의 「새로운 시간선 시작 (회차 인계)」
+   * 버튼이 run 으로 부르지만, 서브 프레임으로 들어가면 내부 set_idle 이 idleGuardReason() 의
+   * sub_call 가드에 걸려 스탠드·허브·콘솔이 숨은 채 idle 이 먹통이 된다.
+   * 부모 프레임을 모두 버리고 루트 단일 프레임으로 교체해 메인 메뉴 경로(I.run)와 같은 깊이로 만든다. */
+  const ROOT_RESET_TRIGGERS = { mainmenu_ng_plus: 1 };
+
   // 상위 프레임 중 아직 실행할(의미 있는) 액션이 남아 있는가 — 페이드 인/아웃 같은 마무리 연출은 무시.
   function pendingWorkAbove(){
     if(stack.length <= 1) return false;
@@ -871,7 +878,20 @@
 
     // 11. 흐름 제어 --------------------------------------------------
     run(act){
-      callSub(strResolve(act, ['trigger_id','id']));
+      const id = strResolve(act, ['trigger_id','id']);
+      if(id && ROOT_RESET_TRIGGERS[id]){
+        if(triggerSkipReason(id)) return;
+        const actions = getTriggerActions(id);
+        if(!actions){ console.warn('트리거 없음:', id); return; }
+        markOnceFire(id);
+        D.clearScopes();
+        inlineTriggers.clear();
+        stack = [ frame(actions, false, isInlineId(id) ? null : id) ];
+        waiting = null;
+        heldDepth = -1;
+        return;   // 현재 pump 루프가 새 루트 프레임으로 이어서 실행한다
+      }
+      callSub(id);
     },
     run_if(act){
       const cond = D.testCond(act.condition);

@@ -242,6 +242,12 @@
   "ev_promo_etiquette_mid": {
    "file": "ev_adv_holy_font.png"
   },
+  "ev_promo_astronomy_master": {
+   "file": "ev_promo_astronomy_master.png"
+  },
+  "ev_promo_etiquette_master": {
+   "file": "ev_promo_etiquette_master.png"
+  },
   "ev_acc_cauldron_harry_hug": {
    "file": "ev_acc_cauldron_harry_hug.png"
   },

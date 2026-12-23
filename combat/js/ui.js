@@ -131,7 +131,9 @@
     }
     c.add(t);
     c.setSize(w, h);
-    c.setInteractive(new Phaser.Geom.Rectangle(w / 2, h / 2, w, h), Phaser.Geom.Rectangle.Contains);
+    /* 클릭 영역은 버튼 그림과 같은 로컬 (0,0,w,h) — 기존 (w/2,h/2,w,h) 는 중심 오른쪽 아래로 어긋나
+     * 버튼 가운데를 눌러도 경계값에 걸려 버튼이 안 눌리는 일이 있었다 */
+    c.setInteractive(new Phaser.Geom.Rectangle(0, 0, w, h), Phaser.Geom.Rectangle.Contains);
     c.on('pointerover', () => { setState('hover'); c.setScale(1.015); });
     c.on('pointerout', () => { setState('normal'); c.setScale(1); });
     c.on('pointerdown', () => { setState('push'); });

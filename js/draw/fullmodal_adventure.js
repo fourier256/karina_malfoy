@@ -406,11 +406,22 @@
     if (dcoin !== 0) ops.push({ type: 'gold', delta: dcoin });
     return ops;
   }
+  /* 이벤트 보상 플래그는 한 번 소모하면 0으로 되돌린다 — 같은 ? 이벤트(가마솥·성수대 등)를
+   * 런 안에서 다시 만났을 때 rose() 가 다시 0→1 을 감지해 보상이 또 발동하도록. */
+  const ADV_REWARD_FLAGS = [
+    'deck_transform_one_higher', 'transform_basic_strike_to_starlight',
+    'upgrade_all_basic_cards', 'remove_all_curse_cards',
+    'adv_heal_30_percent', 'adv_heal_full_hp',
+    'random_common_relic_gain', 'random_rare_relic_gain',
+    'catsith_turn1_draw_passive',
+    'warp_to_pre_boss', 'warp_to_south_elite'
+  ];
   function flushAdvRewards() {
     const before = advSnap;
     advSnap = null;
     if (!before) return;
     const ops = buildAdvOps(before);
+    ADV_REWARD_FLAGS.forEach(k => { if (Number(D.getVar(k) || 0) === 1) D.setVar(k, 0); });
     if (!ops.length) return;
     const CG = global.CombatGame;
     if (CG && typeof CG.applyAdvRewards === 'function') CG.applyAdvRewards(ops);
@@ -460,6 +471,8 @@
     const CG = global.CombatGame;
 
     const begin = () => {
+      /* 이전 이벤트에서 소모되지 않고 남은 보상 플래그(구세이브 포함)를 비워 rose() 가 확실히 감지하게 */
+      ADV_REWARD_FLAGS.forEach(k => { if (Number(D.getVar(k) || 0) !== 0) D.setVar(k, 0); });
       advSnap = advSnapState();   /* 이벤트 시작 전 본편 상태 스냅샷(보상 diff 기준) */
       if (CG) CG.hide();
       revealMainForEvent();

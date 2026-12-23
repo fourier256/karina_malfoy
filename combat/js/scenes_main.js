@@ -795,3 +795,228 @@ class DraftScene extends Phaser.Scene {
   }
 }
 window.DraftScene = DraftScene;
+
+/* ══════════════════════════════════════════════════════════════════════
+ *  CauldronScene — 모험 '?' 이벤트의 코덱스 결과 확인 씬
+ *   · 고대 가마솥(deck_transform_one_higher): RUN.codex 주문 1장을 직접 고른 뒤
+ *     같은 심볼 슬롯을 유지한 채 더 높은 티어의 상위 주문으로 변환한다.
+ *       선택 화면(캠프 RestScene '단련' UI 와 같은 톤) → 변환 결과 화면
+ *       ('이전 주문 → 변환된 주문 [심볼]') → [모험 맵으로 돌아가기]
+ *   · 성수대 정화 / 고대 서고 강화처럼 이미 적용된 코덱스 변경은 결과 목록으로 확인시킨다.
+ *   · bridge.js 가 adv_resolved 때 RegionRunScene.__advResume 을 맡아 두고 이 씬을 띄우며,
+ *     [모험 맵으로 돌아가기] 를 누르면 그 콜백이 모험 맵을 다시 그린다.
+ * ══════════════════════════════════════════════════════════════════════ */
+class CauldronScene extends Phaser.Scene {
+  constructor() { super('Cauldron'); }
+
+  init(data) {
+    this.spec = (data && data.spec) || { kind: 'cauldron' };
+    this._resume = (data && data.resume) || null;
+    this._slept = (data && Array.isArray(data.slept)) ? data.slept : [];
+    this._selectedSym = null;
+    this._closed = false;
+    this._result = null;
+    this._phase = 'select';
+    this.rowRects = {};
+    this.confirmRect = null;
+    this.backRect = null;
+  }
+
+  create() {
+    this._phase = this.spec.kind === 'notice' ? 'notice' : 'select';
+    if (this.spec.kind === 'notice') this._showNotice();
+    else this._showSelect();
+  }
+
+  _backdrop() {
+    const bg = this.add.graphics();
+    bg.fillGradientStyle(0x0c1410, 0x0c1410, 0x06070b, 0x06070b, 1);
+    bg.fillRect(0, 0, GW, GH);
+    /* 뒤에 남아 있는 모험 맵/지역 선택 화면으로 포인터가 새지 않게 전체를 막는다 */
+    this.add.rectangle(GW / 2, GH / 2, GW, GH, 0x000000, 0.002).setInteractive();
+  }
+
+  /* 결과 확인 후 모험 맵 복귀: 잠재워 둔 맵 씬을 깨우고 bridge 가 맡아 둔 __advResume 콜백을 실행한다 */
+  _close() {
+    if (this._closed) return;
+    this._closed = true;
+    const fn = this._resume;
+    this._resume = null;
+    const sm = this.scene.manager;
+    const slept = this._slept || [];
+    this._slept = [];
+    this.scene.stop();
+    slept.forEach(k => { try { if (sm && sm.wake) sm.wake(k); } catch (e) {} });
+    if (typeof fn === 'function') { try { fn(); } catch (e) {} }
+  }
+
+  /* ── 1) 선택 화면: 캠프 RestScene '단련' 선택 UI 와 같은 톤 ── */
+  _showSelect() {
+    this.children.removeAll(true);
+    this._backdrop();
+    const codex = (window.RUN && window.RUN.codex) || {};
+    this._selectedSym = null;
+    this._done = false;
+    this.rowRects = {};
+    this.confirmRect = null;
+    this.backRect = null;
+
+    const c = this.add.container(0, 0).setDepth(8000);
+    c.add(UI.label(this, GW / 2, 54, '고대 가마솥 · 변환할 코덱스 주문 1개 선택', 36, '#f0d489', { origin: [0.5, 0], bold: true, serif: true }));
+    c.add(UI.label(this, GW / 2, 114, '선택한 주문은 심볼 슬롯을 유지한 채 더 높은 티어의 상위 주문으로 다시 태어납니다', 19, '#cfd8e6', { origin: [0.5, 0] }));
+    c.add(UI.label(this, GW / 2, 148, '이번 모험의 코덱스(RUN.codex)에서만 변환되며 본편 마법 인벤토리는 바뀌지 않습니다', 16, '#98a4b8', { origin: [0.5, 0] }));
+
+    /* 인피니툼(!)·인피니툼 카드는 이미 최상위라 제외한다 */
+    let keys = Object.keys(codex).filter(sym => codex[sym] && sym.indexOf('!') < 0 && !codex[sym].inf);
+    if (!keys.length) keys = Object.keys(codex).filter(sym => codex[sym]);
+
+    const top = 200, bottomLimit = GH - 320;
+    const cols = keys.length > 9 ? 2 : 1;
+    const rows = Math.max(1, Math.ceil(keys.length / cols));
+    const rowH = Math.min(122, Math.floor((bottomLimit - top) / rows));
+    const boxH = Math.max(66, rowH - 8);
+    const gap = 20;
+    const X0 = cols === 1 ? 60 : 40;
+    const colW = cols === 1 ? GW - 120 : (GW - 80 - gap) / 2;
+
+    const rowsLayer = this.add.container(0, 0);
+    c.add(rowsLayer);
+
+    if (!keys.length) {
+      c.add(UI.label(this, GW / 2, top + 80, '변환할 수 있는 코덱스 주문이 없습니다', 24, '#a8f0a8', { origin: [0.5, 0], bold: true }));
+    }
+
+    const confirm = UI.btn(this, GW / 2 - 230, GH - 230, 460, 96, '주문을 먼저 고르세요', () => {
+      if (this._done) return;
+      if (!this._selectedSym) { UI.tip(this, GW / 2 - 300, GH - 320, '선택 필요', '솥에 던질 코덱스 주문 1개를 고르세요'); return; }
+      const res = window.__cauldronTransform ? window.__cauldronTransform(this._selectedSym) : null;
+      if (!res) { UI.tip(this, GW / 2 - 320, GH - 320, '변환 불가', '이 주문은 변환할 상위 티어 주문이 없습니다'); return; }
+      this._done = true;
+      this._result = res;
+      this._phase = 'result';
+      this._showResult(res);
+    }, { size: 26, variant: 'long' });
+    c.add(confirm);
+    this.confirmRect = { x: GW / 2, y: GH - 230 + 48 };
+
+    c.add(UI.btn(this, GW / 2 - 190, GH - 112, 380, 72, '취소 — 변환하지 않고 돌아간다', () => {
+      if (this._done) return;
+      this._close();
+    }, { size: 19 }));
+
+    const updateConfirm = () => {
+      const sk = this._selectedSym ? codex[this._selectedSym] : null;
+      confirm.label.setText(sk ? ('솥에 던진다 — ' + (sk.sh || sk.n)) : '주문을 먼저 고르세요');
+    };
+
+    const redraw = () => {
+      rowsLayer.removeAll(true);
+      this.rowRects = {};
+      keys.forEach((sym, i) => {
+        const sk = codex[sym];
+        if (!sk) return;
+        const row = Math.floor(i / cols), col = i % cols;
+        const x = X0 + col * (colW + gap), y = top + row * rowH, w = colW, h = boxH;
+        const isSel = this._selectedSym === sym;
+        const cands = window.__cauldronCandidates ? window.__cauldronCandidates(sym) : [];
+        const canDo = !!(cands && cands.length);
+        const SC = ENG.schoolOf(sk.sc);
+        const g = this.add.graphics();
+        if (!canDo) {
+          g.fillStyle(0x0d120f, 0.95); g.fillRoundedRect(x, y, w, h, 14);
+          g.lineStyle(2, 0x4b5e50, 0.9); g.strokeRoundedRect(x, y, w, h, 14);
+        } else if (isSel) {
+          g.fillStyle(0x1f1908, 0.98); g.fillRoundedRect(x, y, w, h, 14);
+          g.lineStyle(3.5, 0xf0d489, 1); g.strokeRoundedRect(x, y, w, h, 14);
+        } else {
+          g.fillStyle(0x0b1a12, 0.97); g.fillRoundedRect(x, y, w, h, 14);
+          g.lineStyle(2.5, 0xc8a45a, 0.9); g.strokeRoundedRect(x, y, w, h, 14);
+        }
+        UI.drawRune(g, sym, x + 46, y + h / 2, Math.min(52, h - 20), SC);
+        rowsLayer.add(g);
+        const symLabel = sk.inf ? (sk.base + ' ∞') : sym;
+        const title = (isSel ? '● ' : '') + (sk.sh || sk.n) + (sk.up ? '+' : '') + ' [' + symLabel + ']';
+        rowsLayer.add(UI.label(this, x + 90, y + 12, title, cols === 1 ? 24 : 19, !canDo ? '#7f9c8a' : (isSel ? '#ffe6a8' : '#f0d489'), { origin: [0, 0], bold: true }));
+        const status = !canDo ? '변환 불가' : (isSel ? '선택됨' : '선택 가능');
+        rowsLayer.add(UI.label(this, x + w - 18, y + 14, status, cols === 1 ? 20 : 15, !canDo ? '#6b7385' : (isSel ? '#ffe6a8' : '#98a4b8'), { origin: [1, 0], bold: true }));
+        rowsLayer.add(UI.label(this, x + 90, y + (cols === 1 ? 46 : 40), ENG.skillDesc(sk), cols === 1 ? 15 : 12, canDo ? '#cfd8e6' : '#7f9c8a', { origin: [0, 0], wrap: w - 110, ls: cols === 1 ? 2 : 0 }));
+        this.rowRects[sym] = { x: x + w / 2, y: y + h / 2, w: w, h: h };
+        if (canDo) {
+          const z = this.add.zone(x, y, w, h).setOrigin(0, 0).setInteractive({ useHandCursor: true });
+          z.on('pointerdown', () => {
+            if (this._done) return;
+            this._selectedSym = sym;
+            redraw();
+            updateConfirm();
+          });
+          rowsLayer.add(z);
+        }
+      });
+    };
+    redraw();
+    updateConfirm();
+  }
+
+  /* ── 2) 변환 결과 확인 화면: '이전 주문 → 변환된 주문 [심볼]' ── */
+  _showResult(res) {
+    this.children.removeAll(true);
+    this._backdrop();
+    this.rowRects = {}; this.confirmRect = null; this.backRect = null;
+
+    const c = this.add.container(0, 0).setDepth(8000);
+    c.add(UI.label(this, GW / 2, 64, '고대 가마솥 · 변환 완료', 44, '#f0d489', { origin: [0.5, 0], bold: true, serif: true }));
+    c.add(UI.label(this, GW / 2, 136, '심볼 슬롯 [' + res.sym + '] 유지 · 이번 모험의 코덱스에 반영되었습니다', 21, '#cfd8e6', { origin: [0.5, 0], bold: true }));
+
+    const cy = 630, cw = 310, ch = 440;
+    c.add(UI.label(this, 250, cy - ch / 2 - 30, '이전 주문', 21, '#98a4b8', { origin: [0.5, 0.5], bold: true }));
+    c.add(UI.label(this, GW - 250, cy - ch / 2 - 30, '변환된 주문', 21, '#ffe6a8', { origin: [0.5, 0.5], bold: true }));
+    const oldCard = UI.codexCard(this, res.oldSkill, { w: cw, h: ch, ds: 17 });
+    oldCard.setPosition(250, cy); oldCard.setAlpha(0.66); c.add(oldCard);
+    c.add(UI.label(this, GW / 2, cy, '→', 76, '#f0d489', { origin: [0.5, 0.5], bold: true, serif: true }));
+    const newCard = UI.codexCard(this, res.newSkill, { w: cw, h: ch, ds: 17 });
+    newCard.setPosition(GW - 250, cy); c.add(newCard);
+
+    c.add(UI.label(this, GW / 2, 900, res.oldName + ' → ' + res.newName + ' [' + res.sym + ']', 31, '#ffe6a8', { origin: [0.5, 0.5], bold: true, wrap: GW - 120, align: 'center' }));
+    const tierTxt = res.kind === 'same'
+      ? '최고 티어 주문 — 같은 티어의 다른 상위 주문으로 변환되었습니다'
+      : ('티어 ' + res.slotTier + ' → 티어 ' + res.newTier + ' — 더 높은 티어의 상위 주문으로 변환되었습니다');
+    c.add(UI.label(this, GW / 2, 956, tierTxt, 20, '#98a4b8', { origin: [0.5, 0.5] }));
+
+    c.add(UI.label(this, GW / 2, 1018, '변환 후 현재 코덱스', 18, '#98a4b8', { origin: [0.5, 0], bold: true }));
+    c.add(UI.codexBar(this, 1046));
+
+    const back = UI.btn(this, GW / 2 - 260, 1230, 520, 104, '모험 맵으로 돌아가기', () => this._close(), { size: 30, variant: 'long' });
+    c.add(back);
+    this.backRect = { x: GW / 2, y: 1230 + 52 };
+    c.add(UI.label(this, GW / 2, 1370, '돌아가면 변환된 주문이 다음 전투의 코덱스 바부터 적용됩니다', 18, '#98a4b8', { origin: [0.5, 0] }));
+  }
+
+  /* ── 3) 정화·강화 등 이미 적용된 코덱스 변경 결과 알림 ── */
+  _showNotice() {
+    this.children.removeAll(true);
+    this._backdrop();
+    this.rowRects = {}; this.confirmRect = null; this.backRect = null;
+    const spec = this.spec || {};
+    const c = this.add.container(0, 0).setDepth(8000);
+    c.add(UI.label(this, GW / 2, 150, spec.title || '결과 확인', 42, '#f0d489', { origin: [0.5, 0], bold: true, serif: true }));
+    if (spec.subtitle) c.add(UI.label(this, GW / 2, 232, spec.subtitle, 22, '#cfd8e6', { origin: [0.5, 0], bold: true, wrap: GW - 140, align: 'center' }));
+    const lines = Array.isArray(spec.lines) ? spec.lines : [];
+    const py = 350, pw = GW - 160, px = 80;
+    if (lines.length) {
+      lines.slice(0, 8).forEach((ln, i) => {
+        const y = py + i * 104;
+        const g = this.add.graphics();
+        g.fillStyle(0x0b1a12, 0.97); g.fillRoundedRect(px, y, pw, 88, 14);
+        g.lineStyle(2.5, 0xc8a45a, 0.9); g.strokeRoundedRect(px, y, pw, 88, 14);
+        c.add(g);
+        c.add(UI.label(this, px + 28, y + 44, '✦ ' + ln, 24, '#f0d489', { origin: [0, 0.5], bold: true, wrap: pw - 56 }));
+      });
+    } else {
+      c.add(UI.label(this, GW / 2, py + 40, spec.empty || '변경된 코덱스 주문이 없습니다', 24, '#98a4b8', { origin: [0.5, 0], bold: true }));
+    }
+    const back = UI.btn(this, GW / 2 - 260, 1350, 520, 104, '모험 맵으로 돌아가기', () => this._close(), { size: 30, variant: 'long' });
+    c.add(back);
+    this.backRect = { x: GW / 2, y: 1350 + 52 };
+  }
+}
+window.CauldronScene = CauldronScene;

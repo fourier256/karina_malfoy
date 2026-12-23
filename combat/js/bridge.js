@@ -161,6 +161,93 @@
     const ex = ENG.EXTRA_RELICS && ENG.EXTRA_RELICS[id];
     return (ex && ex.tier) || 'Common';
   }
+  /* 이벤트 보상 중 화면 확인이 필요한 항목(가마솥 선택 / 정화·강화 결과 알림).
+   * applyAdvOps 에서 예약하고, adv_resolved 때 CauldronScene 으로 띄운 뒤 맵 복귀를 미룬다. */
+  let pendingAdvUi = null;
+
+  /* ── 고대 가마솥(? 이벤트): 선택한 코덱스 주문 1장을 상위 주문으로 변환 ──
+   *  · 합성 그래프가 깨지지 않도록 심볼 슬롯(oldSym)은 유지하고 카드만 바꾼다.
+   *  · 더 높은 티어(+1 우선)를 고르고, 최고 티어(4)면 같은 티어의 다른 주문으로 대체한다. */
+  function skillTierAt(sym, sk) {
+    const slotTier = ENG.tierOf(String(sym));
+    const own = sk && sk.ownSym ? String(sk.ownSym) : String(sym);
+    return Math.max(slotTier, ENG.tierOf(own));
+  }
+  function transformCandidates(oldSym) {
+    const RUN = window.RUN;
+    const old = (RUN && RUN.codex) ? RUN.codex[oldSym] : null;
+    if (!old || String(oldSym).indexOf('!') >= 0 || old.inf) return [];
+    const all = allSkills().filter(s => s && s.i && !s.inf && !s.curse && !/저주/.test(String(s.n || '')) && String(s.s).indexOf('!') < 0);
+    const oldTier = skillTierAt(oldSym, old);
+    const oldId = old.i;
+    const higher = all.filter(s => s.i !== oldId && ENG.tierOf(s.s) > oldTier && ENG.tierOf(s.s) <= 4);
+    const wantTier = Math.min(4, oldTier + 1);
+    const near = higher.filter(s => ENG.tierOf(s.s) === wantTier);
+    if (near.length) return near;
+    if (higher.length) return higher;
+    return all.filter(s => s.i !== oldId && ENG.tierOf(s.s) === oldTier);
+  }
+  window.__cauldronCandidates = function (sym) {
+    try { return transformCandidates(String(sym)).map(s => ({ i: s.i, n: s.n, s: s.s, tier: ENG.tierOf(s.s) })); }
+    catch (e) { return []; }
+  };
+  window.__cauldronTransform = function (sym) {
+    const RUN = window.RUN;
+    if (!RUN || !RUN.codex) return null;
+    sym = String(sym);
+    const old = RUN.codex[sym];
+    if (!old) return null;
+    const pool = transformCandidates(sym);
+    if (!pool.length) return null;
+    const nb = pool[Math.floor(RUN.rng() * pool.length)];
+    const oldSnap = cloneSk(old);
+    oldSnap.s = sym; oldSnap.up = !!old.up;
+    const copy = cloneSk(nb);
+    copy.s = sym;                 /* 심볼 슬롯 유지 */
+    copy.ownSym = nb.s;           /* 새 주문 본래 심볼(티어 추적용 — 연속 변환 판정) */
+    RUN.codex[sym] = copy;
+    const oldTier = skillTierAt(sym, old);
+    const newTier = ENG.tierOf(nb.s);
+    return {
+      sym: sym, oldSkill: oldSnap, newSkill: copy,
+      oldName: old.n + (old.up ? '+' : ''), newName: copy.n + (copy.up ? '+' : ''),
+      newId: copy.i, newSymbol: nb.s, slotTier: oldTier, newTier: newTier,
+      kind: newTier > oldTier ? 'higher' : 'same'
+    };
+  };
+  /* 확인 씬을 띄우지 못했을 때만 쓰는 폴백: 예전처럼 무작위 1장을 변환 */
+  function randomTransformOneHigher() {
+    const RUN = window.RUN;
+    const codex = RUN && RUN.codex;
+    if (!codex) return;
+    const keys = Object.keys(codex).filter(k => codex[k] && codex[k].i && k.indexOf('!') < 0 && !codex[k].inf);
+    let cand = keys.filter(k => k.length >= 2);
+    if (!cand.length) cand = keys;
+    if (!cand.length) return;
+    window.__cauldronTransform(cand[Math.floor(RUN.rng() * cand.length)]);
+  }
+  /* 이벤트 결과 확인 씬(CauldronScene)을 현재 모험 맵/지역 선택 화면 위에 띄운다.
+   * 결과 씬이 떠 있는 동안 뒤의 맵 씬은 sleep 시켜 — 화면에는 결과 씬 하나만 렌더한다
+   * (입력 간섭 방지 + WebGL 부담 절감). 결과 화면을 닫으면 깨워서 지도가 다시 그려진다. */
+  function openAdvUi(spec, resume) {
+    const game = window.GAME;
+    if (!game || !game.scene || typeof window.CauldronScene !== 'function') return false;
+    try {
+      const sm = game.scene;
+      if (!sm.getScene('Cauldron')) sm.add('Cauldron', window.CauldronScene, false);
+      const slept = [];
+      sm.getScenes(true).forEach(sc => {
+        try {
+          const k = sc.sys && sc.sys.settings ? sc.sys.settings.key : null;
+          if (k && k !== 'Cauldron') { sm.sleep(k); slept.push(k); }
+        } catch (e) {}
+      });
+      sm.start('Cauldron', { spec: spec, resume: resume || null, slept: slept });
+      if (typeof sm.bringToTop === 'function') sm.bringToTop('Cauldron');
+      return true;
+    } catch (e) { return false; }
+  }
+
   function applyAdvOps(ops) {
     const RUN = window.RUN;
     const res = [];
@@ -178,25 +265,9 @@
           break;
         }
         case 'transform_one_higher': {
-          /* 변환할 카드 1장 선택: 인피니툼·단일 기본 심볼(R/T/C)은 제외하고 2글자 이상 심볼에서 고른다 */
-          const keys = Object.keys(codex).filter(k => codex[k] && codex[k].i && k.indexOf('!') < 0 && !codex[k].inf);
-          let cand = keys.filter(k => k.length >= 2);
-          if (!cand.length) cand = keys;
-          if (!cand.length) break;
-          const oldSym = cand[Math.floor(RUN.rng() * cand.length)];
-          const old = codex[oldSym];
-          const oldTier = ENG.tierOf(oldSym);
-          const pool = allSkills().filter(s => s && s.i && !s.inf && s.i !== old.i && ENG.tierOf(s.s) > oldTier && ENG.tierOf(s.s) <= 4);
-          if (!pool.length) break;
-          const wantTier = Math.min(4, oldTier + 1);
-          const near = pool.filter(s => ENG.tierOf(s.s) === wantTier);
-          const pickFrom = near.length ? near : pool;
-          const nb = pickFrom[Math.floor(RUN.rng() * pickFrom.length)];
-          /* 합성 그래프가 깨지지 않도록 심볼 슬롯(oldSym)은 유지하고 카드만 상위 주문으로 바꾼다 */
-          const copy = cloneSk(nb);
-          copy.s = oldSym;
-          codex[oldSym] = copy;
-          res.push('카드 변환: ' + old.n + ' → ' + copy.n + ' [' + oldSym + ']');
+          /* 고대 가마솥: 어떤 주문을 바꿀지 사용자가 직접 고르도록 선택 UI 를 예약한다.
+           * 실제 변환은 adv_resolved 직후 CauldronScene 이 window.__cauldronTransform 으로 수행. */
+          pendingAdvUi = { kind: 'cauldron' };
           break;
         }
         case 'transform_card': {
@@ -217,6 +288,13 @@
             if (sk && sk.ra === 'B' && !sk.up && ENG.upgradeCodexSkill(k)) names.push(sk.n);
           });
           if (names.length) res.push('기초 카드 강화: ' + names.join(', '));
+          /* 결과를 토스트(전투 앱 뒤에 가려짐) 대신 확인 화면으로 보여 준다 */
+          if (!pendingAdvUi) pendingAdvUi = {
+            kind: 'notice',
+            title: '고대 서고 · 기초 주문 강화',
+            subtitle: names.length ? '기초 주문 ' + names.length + '장이 강화(+)되었습니다' : '강화할 기초 주문이 없습니다',
+            lines: names.map(n => n + ' → ' + n + '+')
+          };
           break;
         }
         case 'remove_curses': {
@@ -230,6 +308,13 @@
             }
           });
           if (names.length) res.push('저주 카드 정화: ' + names.join(', '));
+          /* 결과를 토스트(전투 앱 뒤에 가려짐) 대신 확인 화면으로 보여 준다 */
+          if (!pendingAdvUi) pendingAdvUi = {
+            kind: 'notice',
+            title: '성수대 정화 결과',
+            subtitle: names.length ? '저주 카드 ' + names.length + '장을 일괄 정화했습니다' : '정화할 저주 카드가 없었습니다',
+            lines: names.map(n => n + ' — 저주 정화')
+          };
           break;
         }
         case 'heal_pct': {
@@ -374,6 +459,7 @@
     window.__regionRunFight = false;
     window.__rewardResumeRegion = false;
     window.__advResume = null;
+    pendingAdvUi = null;
 
     const sm = game.scene;
     const ensure = (key, cls) => { if (cls && !sm.getScene(key)) { try { sm.add(key, cls, false); } catch (e) {} } };
@@ -423,10 +509,17 @@
       try { parent.postMessage({ type: 'combat_reuse_ack', token: d.token, ok: ok }, '*'); } catch (err) {}
       return;
     }
-    if (d.type === 'adv_resolved' && typeof window.__advResume === 'function') {
-      const fn = window.__advResume;
+    if (d.type === 'adv_resolved') {
+      const fn = (typeof window.__advResume === 'function') ? window.__advResume : null;
       window.__advResume = null;
-      fn();
+      if (pendingAdvUi) {
+        const spec = pendingAdvUi;
+        pendingAdvUi = null;
+        /* 가마솥 선택 / 정화·강화 결과 확인 화면을 띄우고, [모험 맵으로 돌아가기] 가 fn() 을 호출한다 */
+        if (openAdvUi(spec, fn)) return;
+        if (spec.kind === 'cauldron') { try { randomTransformOneHigher(); } catch (err) {} }
+      }
+      if (fn) fn();
     } else if (d.type === 'adv_rewards' && Array.isArray(d.ops)) {
       let results = [];
       try { results = applyAdvOps(d.ops); } catch (err) { results = []; }

@@ -60,6 +60,25 @@
     const arr = (D.state.inventory && D.state.inventory.magic) || [];
     return arr.filter(v => v != null);
   }
+  /* 본편 인벤토리의 유물(영구 연동): 런 시작 시 전부 RUN.relics 로 들고 시작한다 */
+  function ownedRelics() {
+    const arr = (D.state.inventory && D.state.inventory.relic) || [];
+    return arr.filter(v => v != null).map(String);
+  }
+  /* 전투 패시브가 없는 스토리 유물까지 전투 앱에서 이름/설명으로 보여 주기 위한 표 (보유 유물만) */
+  function relicNameMap(ids) {
+    const it = D.masters.items || {};
+    const list = Array.isArray(it) ? it : (it.items || []);
+    const want = {};
+    (ids || []).forEach(id => { want[String(id)] = 1; });
+    const out = {};
+    list.forEach(x => {
+      if (x && x.tab === 'relic' && x.id != null && want[String(x.id)]) {
+        out[String(x.id)] = { n: x.name || String(x.id), d: x.desc || '', tier: x.tier != null ? x.tier : null };
+      }
+    });
+    return out;
+  }
   function num(k) { const v = Number(D.getSystemVar(k, true)); return isFinite(v) ? v : 30; }
 
   function handSize() {
@@ -191,7 +210,9 @@
       draft: draftCount(),          // 지능 기반 시작 추가 마법 선택 횟수 (0~4)
       enc: encRun,
       codex: [],                    // 시작 코덱스는 항상 starterCodex 고정!
-      pool: runPool,                // 습득한 주문만 모험 내 코덱스 보상으로 등장 가능
+      pool: runPool,                // 본편에서 배운 주문만 모험 보상 후보로 등장 가능
+      relics: ownedRelics(),        // 본편 인벤토리의 유물을 전부 들고 시작 (유물 양방향 영구 연동)
+      relicNames: relicNameMap(ownedRelics()),
       statMods: {
         _int: num('_int'), _sta: num('_sta'), _mag: num('_mag'),
         _cha: num('_cha'), _chm: num('_chm'), _mor: num('_mor')
@@ -404,6 +425,27 @@
     if (!res.length) return;
     if (global.DrawToast && global.DrawToast.show) {
       global.DrawToast.show('이벤트 보상 — ' + res.join(' · '), 4);
+    }
+  });
+
+  /* 모험 중 획득한 유물을 본편 인벤토리(relic 탭)에 영구 추가한다(중복 방지).
+   *  · 런 시작 시 buildParams().relics 로 본편 유물을 전부 RUN.relics 에 넣고,
+   *  · 모험 보상·상점·보물상자·? 이벤트에서 얻은 유물은 이 메시지로 역류해 저장된다. */
+  global.addEventListener('message', function (e) {
+    const d = e.data;
+    if (!d || d.type !== 'adv_reward_relic') return;
+    const id = String(d.id || '');
+    if (!id) return;
+    const it = D.itemById ? D.itemById(id) : null;
+    if (!it || (it.tab && it.tab !== 'relic')) return;
+    const inv = (D.state.inventory && D.state.inventory.relic) || [];
+    if (inv.some(v => v != null && String(v) === id)) return;   /* 이미 보유 중 — 중복 방지 */
+    const slot = D.addItem(id, 'relic');
+    if (slot >= 0) {
+      if (global.DrawToast && global.DrawToast.show) {
+        global.DrawToast.show('모험 유물 — ' + (it.name || id) + ' 획득! 마법 인벤토리에 영구 추가됐다', 4);
+      }
+      try { global.dispatchEvent(new Event('adv_reward_relic_saved')); } catch (err) {}
     }
   });
 

@@ -46,11 +46,18 @@ class TitleScene extends Phaser.Scene {
        (여기서 region 까지 건너뛰면 적·플레이어 텍스처가 없어 도형 목업으로 떨어진다) */
     var _q = window.COMBAT_PARAMS || {};
     var _needArt = !(_q && _q.mode === 'adventure');
+    /* 같은 텍스처 키를 두 번 큐에 넣지 않는다(ASSETS 와 아래 수동 목록이 겹칠 수 있음) */
+    var _queued = {};
+    var _scene = this;
+    var _one = function (k) {
+      if (!k || _queued[k]) return;
+      _queued[k] = 1;
+      if (!_scene.textures.exists(k)) _scene.load.image(k, k);
+    };
     if (_q && _q.mode === 'region') {
       var _mi = ['MonsterMapIcon', 'EventMapIcon', 'EliteMapIcon', 'RestMapIcon', 'ShopMapIcon', 'ChestMapIcon', 'BossMapIcon'];
       for (var _mj = 0; _mj < _mi.length; _mj++) {
-        var _mk = 'assets/image/enemies/normal/' + _mi[_mj] + '.png';
-        if (!this.textures.exists(_mk)) this.load.image(_mk, _mk);
+        _one('assets/image/enemies/normal/' + _mi[_mj] + '.png');
       }
     }
     var _list = (window.ASSETS || []);
@@ -58,7 +65,7 @@ class TitleScene extends Phaser.Scene {
     var _mx = /[?&]maxassets=(\d+)/.exec(location.search);
     if (_mx) _cap = Math.min(_cap, Number(_mx[1]));
     if (/[?&]noload=1/.test(location.search)) _cap = 0;
-    for (var _i = 0; _i < _cap; _i++) { var _k = _list[_i]; if (!this.textures.exists(_k)) this.load.image(_k, _k); }
+    for (var _i = 0; _i < _cap; _i++) { _one(_list[_i]); }
     /* ── 모험모드 비주얼 업그레이드 에셋: 본게임 UI 버튼 · 4지역 아레나 · 보드+손패 통짜 프레임 · 타일 ── */
     var _uiNew = [
       'assets/image/ui/board_hand_frame.png',
@@ -72,10 +79,7 @@ class TitleScene extends Phaser.Scene {
       'assets/image/arena/arena_south.png', 'assets/image/arena/arena_east.png',
       'assets/image/arena/arena_north.png', 'assets/image/arena/arena_west.png'
     ];
-    for (var _ui = 0; _ui < _uiNew.length; _ui++) {
-      var _uk = _uiNew[_ui];
-      if (!this.textures.exists(_uk)) this.load.image(_uk, _uk);
-    }
+    for (var _ui = 0; _ui < _uiNew.length; _ui++) { _one(_uiNew[_ui]); }
     /* 버튼 3-슬라이스용 원본 텍스처 키(ui_btn_*)는 UI._ensureSlice 가 파일에서 직접 읽는다 */
     var _uiKeys = {
       ui_btn_long: 'assets/image/ui/btn_long.png', ui_btn_long_push: 'assets/image/ui/btn_long_push.png',
@@ -317,6 +321,33 @@ function leaveReward(scene) {
   scene.scene.start(window.__REGION_RUN ? 'RegionRun' : 'Map');
 }
 
+/* ── 코덱스 심볼 교체 확인 팝업 ──
+ * 선택한 주문의 심볼(RR 등) 슬롯에 이미 다른 주문이 있으면 바로 덮어쓰지 않고 응/아니 를 묻는다. */
+function confirmCodexReplace(scene, sk, onYes, onNo) {
+  const old = RUN.codex[sk.s] || {};
+  const ov = scene.add.container(0, 0).setDepth(9600);
+  /* 뒤의 보상 카드가 눌리지 않게 입력을 막는 어두운 배경 */
+  const shade = scene.add.rectangle(GW / 2, GH / 2, GW, GH, 0x000000, 0.78).setInteractive();
+  ov.add(shade);
+  const px = GW / 2, py = GH / 2, PW = 880, PH = 540;
+  const pg = scene.add.graphics();
+  pg.fillStyle(0x08150f, 0.98); pg.fillRoundedRect(px - PW / 2, py - PH / 2, PW, PH, 22);
+  pg.lineStyle(3, 0xc8a45a, 0.95); pg.strokeRoundedRect(px - PW / 2, py - PH / 2, PW, PH, 22);
+  pg.lineStyle(1, 0x5a4520, 0.9); pg.strokeRoundedRect(px - PW / 2 + 8, py - PH / 2 + 8, PW - 16, PH - 16, 16);
+  ov.add(pg);
+  ov.add(UI.label(scene, px, py - PH / 2 + 52, '코덱스 주문 교체', 34, '#f0d489', { origin: [0.5, 0.5], bold: true, serif: true }));
+  ov.add(UI.label(scene, px, py - 120,
+    '[' + sk.s + '] 슬롯에 이미 [' + old.n + (old.up ? '+' : '') + '] 주문이 있어요.', 25, '#edf2fa',
+    { origin: [0.5, 0.5], bold: true, align: 'center', wrap: PW - 90 }));
+  ov.add(UI.label(scene, px, py - 46,
+    '[' + sk.n + '] 주문으로 교체할까요?' + (old.up ? '\n(강화된 주문은 교체하면 강화가 사라집니다)' : ''), 22, '#cfd8e6',
+    { origin: [0.5, 0.5], align: 'center', wrap: PW - 90 }));
+  const yes = UI.btn(scene, px - 320, py + 96, 280, 100, '응', () => { ov.destroy(true); onYes(); }, { size: 34, variant: 'dialog' });
+  const no = UI.btn(scene, px + 40, py + 96, 280, 100, '아니', () => { ov.destroy(true); if (onNo) onNo(); }, { size: 34, variant: 'dialog' });
+  ov.add(yes); ov.add(no);
+  return ov;
+}
+
 class RewardScene extends Phaser.Scene {
   constructor() { super('Reward'); }
   init(d) { this.enc = (d && d.enc) || {}; }
@@ -344,11 +375,11 @@ class RewardScene extends Phaser.Scene {
       const relPool = Object.keys(ENG.RELIC_EFFECTS).filter(id => RUN.relics.indexOf(id) < 0 && ((STS.relics[id] || {}).img && this.textures.exists(STS.relics[id].img)));
       if (relPool.length) opts.push({ type: 'relic', rid: relPool[Math.floor(RUN.rng() * relPool.length)] });
     }
-    /* 안전망: 어떤 경우에도 보상 칸이 비지 않도록 스킬 → 유물 순으로 보충
-     *  (기존 ENG.SKILLS[5] 하드코딩은 카드가 5장 이하로 필터되면 undefined → 빈 화면이 됐다) */
+    /* 안전망: 어떤 경우에도 보상 칸이 비지 않도록 보충 — 단, 아직 배우지 않은 주문(_ALL_SKILLS)은 절대 넣지 않는다 */
     if (!opts.length) {
-      const sk = (ENG.SKILLS || []).filter(s => !s.inf && s.ra !== 'B')[0]
-        || ((ENG._ALL_SKILLS || []).filter(s => !s.inf && s.ra !== 'B')[0]);
+      const inCodex = {};
+      Object.keys(RUN.codex).forEach(k => { inCodex[RUN.codex[k].i] = 1; });
+      const sk = (ENG.SKILLS || []).filter(s => !s.inf && s.ra !== 'B' && !inCodex[s.i])[0];
       if (sk) opts.push({ type: 'skill', sk: sk });
     }
     if (!opts.length) {
@@ -388,9 +419,22 @@ class RewardScene extends Phaser.Scene {
       const z = this.add.zone(x, cy, w, 430).setInteractive({ useHandCursor: true });
       z.on('pointerdown', () => {
         if (o.type === 'skill') {
-          ENG.registerCodex(o.sk.i);
+          if (this._confirming) return;
+          const old = RUN.codex[o.sk.s];
+          if (old && old.i !== o.sk.i) {
+            /* 같은 심볼에 다른 주문이 이미 있으면 응/아니 확인 팝업 */
+            this._confirming = true;
+            confirmCodexReplace(this, o.sk,
+              () => { if (window.__grantCardReward) window.__grantCardReward(o.sk.i); else ENG.registerCodex(o.sk.i); leaveReward(this); },
+              () => { this._confirming = false; });
+            return;
+          }
+          /* 모험 모드에서도 보상 카드가 이번 런 RUN.codex 에 반영되도록 일괄 처리 */
+          if (window.__grantCardReward) window.__grantCardReward(o.sk.i);
+          else ENG.registerCodex(o.sk.i);
         } else {
           RUN.relics.push(o.rid); ENG.relicOnPickup(o.rid);
+          if (window.__notifyRelic) window.__notifyRelic(o.rid);
         }
         leaveReward(this);
       });
@@ -423,9 +467,20 @@ class ShopScene extends Phaser.Scene {
       root.add(card);
       const b = UI.btn(this, x - 92, y + 226, 184, 54, price + ' G', () => {
         if (RUN.gold < price) { UI.tip(this, x - 160, y - 200, '골드 부족', '필요 골드: ' + price + ' / 보유: ' + RUN.gold); return; }
-        ENG.gainGold(-price);
-        ENG.registerCodex(sk.i);
-        this.scene.start('Shop');
+        if (this._confirming) return;
+        const old = RUN.codex[sk.s];
+        const doBuy = () => {
+          ENG.gainGold(-price);
+          if (window.__grantCardReward) window.__grantCardReward(sk.i);
+          else ENG.registerCodex(sk.i);
+          this.scene.start('Shop');
+        };
+        if (old && old.i !== sk.i) {
+          this._confirming = true;
+          confirmCodexReplace(this, sk, doBuy, () => { this._confirming = false; });
+          return;
+        }
+        doBuy();
       }, { size: 22 });
       root.add(b);
     });
@@ -454,6 +509,7 @@ class ShopScene extends Phaser.Scene {
       const b = UI.btn(this, x - 92, y + 50, 184, 50, price + ' G', () => {
         if (RUN.gold < price) { UI.tip(this, x - 160, y - 170, '골드 부족', '필요 골드: ' + price); return; }
         ENG.gainGold(-price); RUN.relics.push(rid); ENG.relicOnPickup(rid);
+        if (window.__notifyRelic) window.__notifyRelic(rid);
         this.scene.start('Shop');
       }, { size: 20 });
       root.add(b);
@@ -583,6 +639,7 @@ class ChestScene extends Phaser.Scene {
       const rid = pool[Math.floor(RUN.rng() * pool.length)];
       const r = ENG.relicInfo(rid);
       RUN.relics.push(rid); ENG.relicOnPickup(rid);
+      if (window.__notifyRelic) window.__notifyRelic(rid);
       if (r.img && this.textures.exists(r.img)) {
         const im = this.add.image(GW / 2, 760, r.img);
         im.setScale(Math.min(140 / im.width, 140 / im.height));
@@ -717,7 +774,8 @@ class DraftScene extends Phaser.Scene {
 
       const z = this.add.zone(x, cy, w, 430).setInteractive({ useHandCursor: true });
       z.on('pointerdown', () => {
-        ENG.registerCodex(sk.i);
+        if (window.__grantCardReward) window.__grantCardReward(sk.i);
+        else ENG.registerCodex(sk.i);
         advance();
       });
       root.add(z);

@@ -110,7 +110,7 @@
   {
    "id": "salvio",
    "name": "살비오 헥시아",
-   "symbol": "RR",
+   "symbol": "TC",
    "type": "S",
    "rarity": "B",
    "school": "charm",
@@ -308,7 +308,7 @@
   {
    "id": "depulso",
    "name": "디펄소",
-   "symbol": "TT",
+   "symbol": "RC",
    "type": "A",
    "rarity": "B",
    "school": "charm",

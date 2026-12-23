@@ -84,7 +84,7 @@
     };
   }
 
-  const STARTER_SPELLS = ['defend','strike','confusion','salvio','depulso'];
+  const STARTER_SPELLS = ['defend','strike','confusion','salvio','depulso','repello','kabe','gladius','everte','reductor','impetus','veritas','sonorus','inc_protego','aeternum'];
   function defaultState(){
     const inv = emptyInv();
     STARTER_SPELLS.forEach((id, i) => { inv.magic[i] = id; });   // 마법 탭 = 보유 주문

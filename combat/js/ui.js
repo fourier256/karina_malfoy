@@ -391,31 +391,10 @@
     c.add(UI.label(scene, 256, 34, String(P.gold), 24, '#f0d489', { bold: true }));
 
     c.add(UI.label(scene, 350, 12, '층', 15, '#8f9bb0'));
-    c.add(UI.label(scene, 350, 34, (P.floor || 0) + '/15', 24, '#e8e6e1', { bold: true }));
+    const fl = Math.min(15, Math.max(1, Number(P.floor) || 1));
+    c.add(UI.label(scene, 350, 34, fl + '/15', 24, '#e8e6e1', { bold: true }));
 
-    /* 물약 슬롯 */
-    for (let i = 0; i < P.potionSlots; i++) {
-      const x = 470 + i * 62, y = 18;
-      const sg = scene.add.graphics();
-      sg.fillStyle(0x0a1610, 1); sg.fillRoundedRect(x, y, 52, 52, 8);
-      sg.lineStyle(1.5, 0x8a6a2c, 1); sg.strokeRoundedRect(x, y, 52, 52, 8);
-      c.add(sg);
-      const pid = P.potions[i];
-      if (pid) {
-        c.add(UI.potionIcon(scene, x + 26, y + 26, pid, 42));
-        const hit = scene.add.zone(x + 26, y + 26, 52, 52).setInteractive({ useHandCursor: true });
-        hit.on('pointerdown', () => { if (scene.onPotionSlotClick) scene.onPotionSlotClick(i); });
-        c.add(hit);
-      }
-    }
-
-    /* 코덱스 버튼 */
-    const db = UI.btn(scene, GW - 214, 12, 198, 60, '코덱스 (' + Object.keys(P.codex).length + ')', () => {
-      scene.scene.pause();
-      scene.scene.launch('Deck', { from: scene.scene.key });
-    }, { size: 20, variant: 'long' });
-    c.add(db);
-
+    /* (제거) 층 옆 3칸 빈 물약 슬롯 박스(마나 게이지 잔재로 오인) · 우상단 코덱스 버튼 — 사용자 요청으로 제거 */
     c.add(UI.relicBar(scene, P.relics, 78));
     return c;
   };

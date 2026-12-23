@@ -46,6 +46,7 @@
     });
     E.SKILL_BY_ID = {};
     E.SKILLS.forEach(sk => { E.SKILL_BY_ID[sk.i] = sk; });
+    rebuildRelicEffects();
   };
 
   /* 티어: 심볼 개수, 인피니툼(!)은 5티어 */
@@ -132,17 +133,26 @@
     E.EXTRA_RELICS[id] = { n: x.n, desc: x.t, tier: x.tier };
   });
 
+  /* 전투 유물 효과 표: engine.js 가 data.js(STS)보다 먼저 로드되므로 로드 시점에는 STS 가 없다.
+   * 카드 데이터 초기화(initCards) 시점에 STS 가 준비된 뒤 다시 구축한다. */
   E.RELIC_EFFECTS = {};
-  Object.keys(RELIC_CURATED).forEach(id => {
-    if (window.STS && STS.relics && STS.relics[id]) E.RELIC_EFFECTS[id] = RELIC_CURATED[id];
-  });
-  Object.keys(RELIC_EXTRA).forEach(id => {
-    E.RELIC_EFFECTS[id] = { k: RELIC_EXTRA[id].k, v: RELIC_EXTRA[id].v, t: RELIC_EXTRA[id].t };
-  });
+  function rebuildRelicEffects() {
+    E.RELIC_EFFECTS = {};
+    Object.keys(RELIC_CURATED).forEach(id => {
+      if (window.STS && STS.relics && STS.relics[id]) E.RELIC_EFFECTS[id] = RELIC_CURATED[id];
+    });
+    Object.keys(RELIC_EXTRA).forEach(id => {
+      E.RELIC_EFFECTS[id] = { k: RELIC_EXTRA[id].k, v: RELIC_EXTRA[id].v, t: RELIC_EXTRA[id].t };
+    });
+  }
+  rebuildRelicEffects();
 
   E.relicInfo = function (id) {
     const ex = E.EXTRA_RELICS && E.EXTRA_RELICS[id];
-    const base = (window.STS && STS.relics && STS.relics[id]) || (ex ? { n: ex.n, desc: ex.desc, tier: ex.tier } : { n: id, desc: '' });
+    const stsRel = (window.STS && STS.relics && STS.relics[id]) || null;
+    const qn = (window.__RELIC_NAMES && window.__RELIC_NAMES[id]) || null;
+    /* 전투 패시브가 없는 본편 스토리 유물은 __RELIC_NAMES(부모가 넘긴 이름/설명)로 보여 준다 */
+    const base = stsRel || (ex ? { n: ex.n, desc: ex.desc, tier: ex.tier } : (qn ? { n: qn.n || String(id), desc: qn.d || '', tier: qn.tier || null } : { n: id, desc: '' }));
     const fx = E.RELIC_EFFECTS[id];
     return {
       id: id,
@@ -152,11 +162,24 @@
     };
   }; 
 
+  /* 카드 조회: 모험 모드(bridge.js)는 POOL 에 해당하는 주문만 남기도록 SKILL_BY_ID 를 좁혀 두었기 때문에
+   * 보상 폴백(_ALL_SKILLS)에서 나온 주문까지 찾으려면 전체 목록까지 뒤져야 한다. */
+  E.findSkill = function (id) {
+    if (!id) return null;
+    if (E.SKILL_BY_ID && E.SKILL_BY_ID[id]) return E.SKILL_BY_ID[id];
+    const all = E._ALL_SKILLS;
+    if (all && all.length) {
+      const hit = all.find(s => s && s.i === id);
+      if (hit) return hit;
+    }
+    return null;
+  };
+
   /* ── 새 런 ── */
   E.newRun = function () {
     const codex = {};
     E.STARTER_CODEX.forEach(id => {
-      const base = E.SKILL_BY_ID[id];
+      const base = E.findSkill(id);
       if (!base) return;
       codex[base.s] = Object.assign({}, base, { e: cloneEffects(base.e), up: false });
     });
@@ -183,7 +206,9 @@
 
   /* 코덱스 등록: 같은 심볼이 있으면 교체 */
   E.registerCodex = function (skillId) {
-    const base = E.SKILL_BY_ID[skillId];
+    /* POOL 필터로 SKILL_BY_ID 가 좁아져 있어도 전체 카드(_ALL_SKILLS)에서 찾는다.
+     * (기존: 필터 밖 보상 카드를 선택해도 base=undefined → 조용히 미등록되는 치명 버그) */
+    const base = E.findSkill(skillId);
     if (!base) return null;
     const copy = Object.assign({}, base, { e: cloneEffects(base.e), up: false });
     const replaced = RUN.codex[copy.s];
@@ -192,7 +217,7 @@
     let inf = null;
     const tb = E.tierOf(copy.s);
     if (tb === 3 || tb === 4) {
-      const ib = E.SKILL_BY_ID[copy.i + '_inf'];
+      const ib = E.findSkill(copy.i + '_inf');
       if (ib) {
         inf = Object.assign({}, ib, { e: cloneEffects(ib.e), up: false });
         RUN.codex[inf.s] = inf;
@@ -238,26 +263,20 @@
     return sk.up ? (sk.txu || sk.tx || '') : (sk.tx || '');
   };
 
-  /* 상점/보상용 스킬 풀 */
+  /* 상점/보상용 스킬 풀 — 본편에서 이미 배운 주문(POOL/ENG.SKILLS) 중 이번 런 코덱스에 없는 것만.
+   * 아직 배우지 않은 주문은 보상으로 절대 등장하지 않는다(본편 인벤토리 = 해금 풀). */
   E.skillPool = function (count) {
     const ownedIds = {};
     Object.keys(RUN.codex).forEach(k => { ownedIds[RUN.codex[k].i] = 1; });
     const avail = s => s.ra !== 'B' && !s.inf && !ownedIds[s.i];
-    /* 1순위: 본편에서 습득한 주문(=bridge 가 남긴 SKILLS) */
     const pool = E.SKILLS.filter(avail);
-    /* 고갈 시: 전체 카드에서 보충 — 신규 플레이어도 코덱스/유물 보상을 받을 수 있어야 한다 */
-    if (pool.length < count) {
-      const seen = {};
-      pool.forEach(s => { seen[s.i] = 1; });
-      const all = (E._ALL_SKILLS && E._ALL_SKILLS.length ? E._ALL_SKILLS : E.SKILLS).filter(avail);
-      all.forEach(s => { if (!seen[s.i]) { seen[s.i] = 1; pool.push(s); } });
-    }
     const out = [];
+    if (!pool.length) return out;
+    if (pool.length <= count) { for (let i = 0; i < pool.length; i++) out.push(pool[i]); return out; }
     let guard = 0;
     while (out.length < count && guard++ < 500) {
       const cand = pool[Math.floor(RUN.rng() * pool.length)];
       if (cand && out.indexOf(cand) < 0) out.push(cand);
-      if (pool.length <= count) { out.length = 0; for (let i = 0; i < pool.length; i++) out.push(pool[i]); break; }
     }
     return out;
   };

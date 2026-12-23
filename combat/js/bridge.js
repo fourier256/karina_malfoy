@@ -16,14 +16,17 @@
   } catch (e) {}
 
   /* 현재 지역(모험 4지역 아레나 배경 선택용): south / east / north / west, 기본값 south */
-  (function () {
+  function applyArenaRegion() {
     let r = q.region;
     if (!r) { try { r = new URLSearchParams(location.search).get('region'); } catch (e) {} }
     window.__ARENA_REGION = ['south', 'east', 'north', 'west'].indexOf(r) >= 0 ? r : 'south';
-  })();
+  }
+  applyArenaRegion();
 
-  const POOL   = Array.isArray(q.pool) ? q.pool : null;             // 기본 주문 + 본편에서 습득한 주문
-  const MODS   = q.statMods || null;
+  let POOL   = Array.isArray(q.pool) ? q.pool : null;             // 기본 주문 + 본편에서 습득한 주문
+  let MODS   = q.statMods || null;
+  let RAW_CARDS = null, RAW_TIPS = null;                          // iframe 재사용 시 카드 데이터 재구축용
+  window.__RELIC_NAMES = q.relicNames || {};                      // 본편 유물 이름/설명(전투 패시브 없는 스토리 유물 표시용)
   window.__HAND = q.handSize || 6;
   window.__initPhase = true;
 
@@ -57,25 +60,38 @@
   }
 
   const origInit = ENG.initCards;
-  ENG.initCards = function (data, tips) {
-    origInit.call(ENG, data, tips);
-    /* POOL = 스타터 + 본편에서 습득한 주문만 남긴다 → ENG.skillPool()이 습득 주문만 보상으로 제시 */
-    const set = {};
-    (ENG.STARTER_CODEX || []).forEach(id => { set[id] = 1; });
-    if (POOL) POOL.forEach(id => { set[id] = 1; });
-
-    /* 필터 전 원본 목록 — 습득 주문 풀이 바닥났을 때 보상/드래프트가 빈 화면이 되지 않도록 폴백에 쓴다 */
-    ENG._ALL_SKILLS = ENG.SKILLS.slice();
+  /* POOL = 스타터 + 본편에서 습득한 주문만 남긴다 → ENG.skillPool()이 습득 주문만 보상으로 제시 */
+  function applyPoolFilter() {
+    const all = ENG._ALL_SKILLS || ENG.SKILLS || [];
     if (POOL !== null) {
-      ENG.SKILLS = ENG.SKILLS.filter(s => {
+      const set = {};
+      (ENG.STARTER_CODEX || []).forEach(id => { set[id] = 1; });
+      POOL.forEach(id => { set[id] = 1; });
+      ENG.SKILLS = all.filter(s => {
         if (set[s.i]) return true;
         const m = /^(.*)_inf$/.exec(s.i);
         return !!(m && set[m[1]]);
       });
-      ENG.SKILL_BY_ID = {};
-      ENG.SKILLS.forEach(s => { ENG.SKILL_BY_ID[s.i] = s; });
+    } else {
+      ENG.SKILLS = all.slice();
     }
-    window.__statMods = applyStatMods();
+    ENG.SKILL_BY_ID = {};
+    ENG.SKILLS.forEach(s => { ENG.SKILL_BY_ID[s.i] = s; });
+  }
+  ENG.initCards = function (data, tips) {
+    RAW_CARDS = data; RAW_TIPS = tips;
+    /* 이미 초기화된 뒤 다시 불리면(스탠드얼론 타이틀 재진입 등) 필터된 목록을 _ALL_SKILLS 로 덮어쓰지 않는다 */
+    if (!ENG._cardsLoaded) {
+      origInit.call(ENG, data, tips);
+      /* 필터 전 원본 목록 — 습득 주문 풀이 바닥났을 때 보상/드래프트가 빈 화면이 되지 않도록 폴백에 쓴다 */
+      ENG._ALL_SKILLS = ENG.SKILLS.slice();
+      applyPoolFilter();
+      window.__statMods = applyStatMods();
+    } else if (!ENG._ALL_SKILLS || !ENG._ALL_SKILLS.length) {
+      ENG._ALL_SKILLS = ENG.SKILLS.slice();
+      applyPoolFilter();
+      window.__statMods = applyStatMods();
+    }
   };
 
   const COMBAT_PARAMS_HAND = (q && q.handSize) || null;
@@ -256,6 +272,7 @@
           const rid = pool[Math.floor(RUN.rng() * pool.length)];
           RUN.relics.push(rid);
           ENG.relicOnPickup(rid);
+          if (window.__notifyRelic) window.__notifyRelic(rid);
           res.push('유물 획득: ' + ENG.relicInfo(rid).n);
           break;
         }
@@ -264,6 +281,7 @@
           if (!ENG.RELIC_EFFECTS || !ENG.RELIC_EFFECTS[op.id]) break;
           RUN.relics.push(op.id);
           ENG.relicOnPickup(op.id);
+          if (window.__notifyRelic) window.__notifyRelic(op.id);
           res.push('유물 획득: ' + ENG.relicInfo(op.id).n);
           break;
         }
@@ -301,9 +319,128 @@
   }
   window.__applyAdvRewards = applyAdvOps;
 
+  /* ── 전투 보상·상점·드래프트에서 고른 주문을 이번 런의 RUN.codex 에만 등록 ──
+   * 설계: 본편 inventory.magic 은 '해금된 주문 풀'이고 모험 전투 보상은 이미 배운 주문 중에서만
+   * 등장한다. 선택한 카드는 이번 런의 코덱스에만 들어가며 본편 인벤토리로는 역류하지 않는다. */
+  window.__grantCardReward = function (id) {
+    if (!id || !window.RUN) return null;
+    const codex = window.RUN.codex || (window.RUN.codex = {});
+    return registerAny(codex, String(id));
+  };
+
+  /* 모험 중 획득한 유물을 부모(본편) 인벤토리에 영구 추가하도록 통지 (유물은 양방향 영구 연동) */
+  window.__notifyRelic = function (id) {
+    if (!id || !window.RUN) return;
+    const qq = window.COMBAT_PARAMS || {};
+    if (!qq.embed) return;
+    if (qq.mode !== 'region' && qq.mode !== 'adventure') return;
+    try { parent.postMessage({ type: 'adv_reward_relic', id: String(id) }, '*'); } catch (e) {}
+  };
+
+  /* ── iframe 재사용: 새로고침 없이 새 런/모드만 초기화 ──
+   * combat_mount.js 가 close() 후 iframe 을 살려 두고 open() 시 이 메시지를 보낸다. */
+  function normalizeParams(p) {
+    p = p || {};
+    return {
+      embed: true,
+      mode: p.mode || 'duel',
+      region: p.region || null,
+      nodes: Array.isArray(p.nodes) ? p.nodes : null,
+      regions: p.regions || null,
+      hp: p.hp != null ? Number(p.hp) : null,
+      gold: p.gold != null ? Number(p.gold) : null,
+      handSize: p.handSize != null ? Number(p.handSize) : null,
+      draft: p.draft != null ? Number(p.draft) : 0,
+      enc: p.enc || { enemies: [{ id: 'CULTIST' }] },
+      relics: Array.isArray(p.relics) ? p.relics : [],
+      relicNames: p.relicNames || null,
+      codex: Array.isArray(p.codex) ? p.codex : [],
+      pool: Array.isArray(p.pool) ? p.pool : null,
+      statMods: p.statMods || null
+    };
+  }
+
+  window.__combatReset = function (rawParams) {
+    const game = window.GAME;
+    if (!game || !game.scene) return false;
+    const np = normalizeParams(rawParams);
+    /* q 객체 참조 유지: TARGET_HAND 등이 q.handSize 를 클로저로 읽는다 */
+    Object.assign(q, np);
+    POOL = np.pool; MODS = np.statMods;
+    window.__RELIC_NAMES = np.relicNames || {};
+    applyArenaRegion();
+    window.__HAND = q.handSize || 6;
+
+    /* 카드 풀 필터·능력치 보정을 새 파라미터로 다시 계산 */
+    if (RAW_CARDS) {
+      ENG._cardsLoaded = false;
+      origInit.call(ENG, RAW_CARDS, RAW_TIPS);
+      ENG._ALL_SKILLS = ENG.SKILLS.slice();
+      applyPoolFilter();
+      window.__statMods = applyStatMods();
+    } else {
+      applyPoolFilter();
+    }
+
+    window.RUN = ENG.newRun();
+    const R = window.RUN;
+    if (q.hp) { R.maxhp = q.hp; R.hp = q.hp; }
+    if (q.gold != null) R.gold = q.gold;
+    (q.relics || []).forEach(id => { if (R.relics.indexOf(id) < 0) R.relics.push(id); });
+    (q.codex || []).forEach(id => ENG.registerCodex(id));
+    window.__REGION_RUN = null;
+    window.__regionRunFight = false;
+    window.__rewardResumeRegion = false;
+    window.__advResume = null;
+
+    const sm = game.scene;
+    const ensure = (key, cls) => { if (cls && !sm.getScene(key)) { try { sm.add(key, cls, false); } catch (e) {} } };
+    ensure('Draft', typeof window.DraftScene === 'function' ? window.DraftScene : null);
+    ensure('Region', window.RegionScene || null);
+    ensure('RegionRun', window.RegionRunScene || null);
+
+    let targetKey, targetData;
+    if (q.mode === 'adventure' && typeof window.RegionScene === 'function') {
+      targetKey = 'Region'; targetData = {};
+    } else {
+      const regionRun = (q.mode === 'region' && typeof window.RegionRunScene === 'function');
+      targetKey = regionRun ? 'RegionRun' : 'Combat';
+      targetData = regionRun ? {} : { enc: q.enc || { enemies: [{ id: 'CULTIST' }] }, embed: true };
+      const picks = Math.max(0, Math.min(4, Number(q.draft) || 0));
+      if (picks > 0 && ENG.skillPool(1).length > 0) {
+        targetKey = 'Draft';
+        targetData = { total: picks, step: 1, nextScene: regionRun ? 'RegionRun' : 'Combat',
+                       nextData: regionRun ? {} : { enc: q.enc || { enemies: [{ id: 'CULTIST' }] }, embed: true } };
+      }
+    }
+
+    /* 현재 떠 있는 씬을 모두 내린 뒤 목표 씬 시작 */
+    const scenes = sm.getScenes(false);
+    let driver = null;
+    scenes.forEach(sc => {
+      try { if (sc.scene && sc.scene.isActive() && !driver) driver = sc; } catch (e) {}
+    });
+    if (!driver) driver = sm.getScene('Title') || scenes[0] || null;
+    scenes.forEach(sc => {
+      if (sc === driver) return;
+      try {
+        if (sc.scene && (sc.scene.isActive() || sc.scene.isPaused() || sc.scene.isSleeping())) sc.scene.stop();
+      } catch (e) {}
+    });
+    if (driver && driver.scene) driver.scene.start(targetKey, targetData);
+    else { try { sm.start(targetKey, targetData); } catch (e) { return false; } }
+    return true;
+  };
+
   window.addEventListener('message', function (e) {
     const d = e.data;
     if (!d) return;
+    if (d.type === 'combat_reuse') {
+      let ok = false;
+      try { ok = window.__combatReset(d.params); } catch (err) { ok = false; }
+      try { parent.postMessage({ type: 'combat_reuse_ack', token: d.token, ok: ok }, '*'); } catch (err) {}
+      return;
+    }
     if (d.type === 'adv_resolved' && typeof window.__advResume === 'function') {
       const fn = window.__advResume;
       window.__advResume = null;

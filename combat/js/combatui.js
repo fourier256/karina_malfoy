@@ -367,15 +367,50 @@ class CombatScene extends Phaser.Scene {
       const z = this.add.zone(ex, ey + 20, 200, 320).setInteractive({ useHandCursor: true });
       z.on('pointerdown', () => { this.targetEnemy = e; this.draw(); });
       this.uiRoot.add(z);
-    });
 
-    const tgt = this.targetEnemy && !this.targetEnemy.dead ? this.targetEnemy : alive[0];
-    if (tgt) {
-      const rg = this.add.graphics();
-      rg.lineStyle(3, 0xffd166, 0.9);
-      rg.strokeCircle(tgt._x, tgt._y + 10, 96);
-      this.uiRoot.add(rg);
+      /* 적 의도(인텐드) 아이콘을 누르면 이번 턴에 적이 하려는 행동의 효과를 툴팁으로 보여 준다 */
+      if (e.move) {
+        const m = e.move;
+        const iz = this.add.zone(ex, ey - 158, 84, 92).setInteractive({ useHandCursor: true });
+        iz.on('pointerdown', () => {
+          const info = this.intentExplain(e, m, P);
+          const tx = Math.max(12, Math.min(GW - 420, ex - 200));
+          UI.tip(this, tx, ey - 40, info[0], info[1]);
+        });
+        this.uiRoot.add(iz);
+      }
+    });
+    /* (제거) 적 위치 둘레에 그리던 노란 대상 원형 링 — 사용자 요청으로 제거 */
+  }
+
+  /* 적 의도 설명 문구: [제목, 본문] */
+  intentExplain(e, m, P) {
+    const lines = [];
+    const hits = m.scaling ? Math.min(10, 2 + (e.turnsTaken || 0)) : (m.hits || 1);
+    if (String(m.intent).indexOf('ATTACK') === 0 && m.dmg != null) {
+      let calc = m.dmg + (e.str || 0);
+      if (e.weak > 0) calc = Math.floor(calc * 0.75);
+      if (P && P.vuln > 0) calc = Math.floor(calc * 1.5);
+      calc = calc * (e.dmgMul || 1);
+      const dmg = Math.max(0, Math.round(calc));
+      lines.push('공격: ' + dmg + ' 피해' + (hits > 1 ? ' × ' + hits + '회 (합계 ' + (dmg * hits) + ')' : ''));
     }
+    if (m.block) lines.push('방어: 방어도 ' + Math.round(m.block * (e.blkMul || 1)) + ' 획득');
+    if (m.str) lines.push('강화: 힘 +' + m.str + ' (공격마다 피해 증가)');
+    if (m.strAlly) lines.push('아군 강화: 적 전체 힘 +' + m.strAlly);
+    if (m.ritual) lines.push('의식: 매 턴 시작 시 힘 +' + m.ritual + ' (첫 턴 이후)');
+    if (m.weakP) lines.push('약화: ' + m.weakP + '턴 동안 내가 주는 피해 -25%');
+    if (m.vulnP) lines.push('취약: ' + m.vulnP + '턴 동안 내가 받는 피해 +50%');
+    if (m.frailP) lines.push('손상: ' + m.frailP + '턴 동안 내가 얻는 방어도 -25%');
+    if (m.hex) lines.push('저주: 저주 카드 ' + m.hex + '장을 손패에 넣음');
+    if (m.slimed) lines.push('점액: 저주 카드(X) ' + m.slimed + '장을 더미에 섞음');
+    if (m.healAlly) lines.push('치유: 적 전체 체력 +' + m.healAlly);
+    if (m.healSelf) lines.push('체력 +' + m.healSelf + ' · 방어도 +20');
+    if (m.selfKill) lines.push('자폭: 이번 행동 후 스스로 쓰러짐');
+    if (!lines.length) lines.push('특별한 효과 없음');
+    const headMap = { ATTACK: '공격 의도', ATTACK_DEFEND: '공격 + 방어', ATTACK_DEBUFF: '공격 + 약화', DEFEND: '방어 의도', DEFEND_BUFF: '방어 + 강화', BUFF: '강화 의도', DEBUFF: '약화 의도', SLEEP: '수면', UNKNOWN: '알 수 없음' };
+    const head = headMap[m.intent] || (String(m.intent).indexOf('ATTACK') === 0 ? '공격 의도' : '의도');
+    return ['적 의도 — ' + (m.name || head), head + '\n' + lines.join('\n')];
   }
 
   drawStatusRow(x, y, ent) {
@@ -459,9 +494,7 @@ class CombatScene extends Phaser.Scene {
         this.uiRoot.add(UI.label(this, sx, sy + 17, String(cnt[sp[0]] || 0), 13, '#e8e2d0', { origin: [0.5, 0.5], bold: true, stroke: '#000', strokeW: 3 }));
       });
 
-      const z = this.add.zone(cx, cy, P.w + 8, P.h + 8).setInteractive({ useHandCursor: true });
-      z.on('pointerdown', () => this.openDeckPopup(kind));
-      this.uiRoot.add(z);
+      /* (제거) 더미를 눌러 크게 보는 팝업 — 기본 도형 숫자가 이미 더미에 표시되므로 클릭 핸들러 없음 */
     };
     pile(P.leftCx, P.cy, C.drawPile, '남은더미', 0x5a8ac4, 'draw');
     pile(P.rightCx, P.cy, C.discardPile, '사용더미', 0x9a74b0, 'discard');
@@ -566,7 +599,8 @@ class CombatScene extends Phaser.Scene {
     this.uiRoot.add(UI.label(this, 26, y - 10, '손패 ' + hand.length + '장 · 슬라이드할 때마다 맨 왼쪽 카드가 보드에 놓입니다', 19, '#f0d489', { bold: true, stroke: '#000', strokeW: 3 }));
 
     if (C.phase === 'player' && !C.over) {
-      const eb = UI.btn(this, GW - 252, 1552, 238, 62, '턴 종료 [E]', () => this.onEndTurn(), { size: 22, variant: 'long' });
+      /* 보드 하단(최대 y=1572) · 손패 카드(상단 y=1657) · 좌측 손패 안내 라벨과 겹치지 않는 빈 띠에 배치 */
+      const eb = UI.btn(this, GW - 244, 1580, 230, 56, '턴 종료 [E]', () => this.onEndTurn(), { size: 21, variant: 'long' });
       this.uiRoot.add(eb);
     }
 

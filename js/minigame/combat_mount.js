@@ -9,6 +9,9 @@
   const HOST_ID = 'malfoy-combat-host';
   let host = null, frame = null, cb = null, advCb = null, fightCb = null, open = false, bound = false, hidden = false;
   let fadeEl = null;   // 미니게임 ↔ 이벤트씬 전환 페이드용 검은 오버레이
+  /* iframe 재사용 상태: close() 에서 about:blank 로 부수지 않고 숨겨 두었다가
+   * open() 시 같은 앱이면 postMessage 로 새 런/모드만 초기화한다 (재로딩·에셋 재요청 없음) */
+  let frameReady = false, currentBase = null, reuseTimer = null, reuseToken = 0, pendingParams = null;
 
   function ensureDom() {
     if (host) return;
@@ -22,6 +25,9 @@
     frame = document.createElement('iframe');
     frame.setAttribute('allow', 'autoplay');
     frame.style.cssText = 'width:100%;height:100%;border:0;display:block;background:#07080b;';
+    frame.addEventListener('load', function () {
+      try { if (frame && frame.src && frame.src.indexOf('about:blank') < 0) frameReady = true; } catch (e) {}
+    });
     wrap.appendChild(frame);
     root.appendChild(wrap);
     document.body.appendChild(host);
@@ -108,6 +114,11 @@
   function onMessage(e) {
     const d = e.data;
     if (!d || !d.type) return;
+    if (d.type === 'combat_reuse_ack') {
+      if (reuseTimer) { clearTimeout(reuseTimer); reuseTimer = null; }
+      if (d.ok === false) { loadFrame(pendingParams); }
+      return;
+    }
     if (d.type === 'adv_region') {
       if (advCb) advCb(null, d);
       return;
@@ -130,8 +141,39 @@
   function close() {
     cb = null; advCb = null; fightCb = null;
     open = false;
-    if (frame) frame.src = 'about:blank';
+    if (reuseTimer) { clearTimeout(reuseTimer); reuseTimer = null; }
+    /* iframe 은 살려 둔 채 숨긴다 — 다음 open() 에서 같은 앱이면 재사용 */
     show(false);
+  }
+
+  function buildQuery(params) {
+    const p = new URLSearchParams();
+    p.set('embed', '1');
+    if (params && params.hp != null) p.set('hp', String(params.hp));
+    if (params && params.gold != null) p.set('gold', String(params.gold));
+    if (params && params.handSize != null) p.set('hand', String(params.handSize));
+    if (params && params.draft != null) p.set('draft', String(params.draft));
+    if (params && params.enc) p.set('enc', JSON.stringify(params.enc));
+    if (params && params.codex) p.set('codex', JSON.stringify(params.codex));
+    if (params && params.pool) p.set('pool', JSON.stringify(params.pool));
+    if (params && params.statMods) p.set('mods', JSON.stringify(params.statMods));
+    if (params && params.mode) p.set('mode', String(params.mode));
+    if (params && params.regions) p.set('regions', JSON.stringify(params.regions));
+    if (params && params.region) p.set('region', String(params.region));
+    if (params && params.nodes) p.set('nodes', JSON.stringify(params.nodes));
+    if (params && params.relics) p.set('relics', JSON.stringify(params.relics));
+    if (params && params.relicNames) p.set('rnames', JSON.stringify(params.relicNames));
+    if (global.__COMBAT_FAST__) p.set('fast', '1');
+    return p.toString();
+  }
+
+  function loadFrame(params) {
+    ensureDom();
+    const base = (params && params.base) || 'combat/index.html';
+    currentBase = base;
+    frameReady = false;
+    pendingParams = params || null;
+    frame.src = base + '?' + buildQuery(params) + '&t=' + Date.now();
   }
 
   global.CombatGame = {
@@ -147,23 +189,27 @@
         global.addEventListener('resize', () => { if (open && !hidden) syncHostRect(); });
         bound = true;
       }
-      const p = new URLSearchParams();
-      p.set('embed', '1');
-      if (params && params.hp != null) p.set('hp', String(params.hp));
-      if (params && params.gold != null) p.set('gold', String(params.gold));
-      if (params && params.handSize != null) p.set('hand', String(params.handSize));
-      if (params && params.draft != null) p.set('draft', String(params.draft));
-      if (params && params.enc) p.set('enc', JSON.stringify(params.enc));
-      if (params && params.codex) p.set('codex', JSON.stringify(params.codex));
-      if (params && params.pool) p.set('pool', JSON.stringify(params.pool));
-      if (params && params.statMods) p.set('mods', JSON.stringify(params.statMods));
-      if (params && params.mode) p.set('mode', String(params.mode));
-      if (params && params.regions) p.set('regions', JSON.stringify(params.regions));
-      if (params && params.region) p.set('region', String(params.region));
-      if (params && params.nodes) p.set('nodes', JSON.stringify(params.nodes));
-      if (global.__COMBAT_FAST__) p.set('fast', '1');
       const base = (params && params.base) || 'combat/index.html';
-      frame.src = base + '?' + p.toString() + '&t=' + Date.now();
+      if (frameReady && currentBase === base) {
+        /* 이미 로드된 iframe 재사용: 새 런/모드(region/duel/adventure)만 postMessage 로 즉시 초기화 */
+        pendingParams = params || null;
+        show(true);
+        try { if (frame.contentWindow) frame.contentWindow.dispatchEvent(new Event('resize')); } catch (e) {}
+        let w = null;
+        try { w = frame.contentWindow; } catch (e) {}
+        if (w) {
+          const token = ++reuseToken;
+          try { w.postMessage({ type: 'combat_reuse', params: params || {}, token: token }, '*'); } catch (e) {}
+          if (reuseTimer) clearTimeout(reuseTimer);
+          /* 응답이 없으면(또는 초기화 실패) 안전하게 전체 재로드 */
+          reuseTimer = setTimeout(function () {
+            reuseTimer = null;
+            if (open) loadFrame(pendingParams);
+          }, 1200);
+          return;
+        }
+      }
+      loadFrame(params);
       show(true);
     },
     /* 이벤트 재생 중에는 전투 화면을 잠시 가린다 */

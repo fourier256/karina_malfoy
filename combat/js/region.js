@@ -182,8 +182,17 @@ class RegionRunScene extends Phaser.Scene {
     if (!rr || rr.region !== region || rr.finished) {
       rr = window.__REGION_RUN = this.newRun(q, region);
     }
+    this.syncFloor();
     this.bindResume();
     this.build();
+  }
+
+  /* 층 표시(RUN.floor): 지역 런은 진행 중인 노드의 깊이(y+1)로 1~15 를 갱신한다 */
+  syncFloor() {
+    const rr = window.__REGION_RUN;
+    if (!rr || !window.RUN) return;
+    const cur = rr.cur ? (Number(rr.cur.y) || 0) + 1 : 1;
+    window.RUN.floor = Math.max(1, Math.min(15, cur));
   }
 
   newRun(q, region) {
@@ -406,6 +415,7 @@ class RegionRunScene extends Phaser.Scene {
     rr.busy = true;
     rr.cur = n;
     rr.cleared[n.id] = 1;
+    if (window.RUN) window.RUN.floor = Math.max(1, Math.min(15, (Number(n.y) || 0) + 1));
 
     if (n.type === 'ELITE' || n.type === 'BOSS') {
       /* 정예·보스 노드도 해당 지역의 adv 정예/보스 루트를 재생한다(대사·보상·승리 연출 포함) */
@@ -464,6 +474,7 @@ class RegionRunScene extends Phaser.Scene {
     }
     if (!dest) return null;
     rr.busy = false; rr.eventActive = false; rr.cur = dest;
+    if (window.RUN) window.RUN.floor = Math.max(1, Math.min(15, (Number(dest.y) || 0) + 1));
     this.build();
     return '워프: ' + (target === 'pre_boss' ? '보스 직전 구역' : '정예 구역') + '(으)로 이동';
   }

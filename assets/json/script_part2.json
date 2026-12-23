@@ -1628,23 +1628,46 @@
           {"cmd": "close_modal_slide"},
           {"cmd": "hide_dialog"},
           {"cmd": "open_full_modal_adventure"},
-          {"cmd": "set_system_var", "var": "_mood", "val": "'smile'"},
-          {"cmd": "hide_stand"},
-          {"cmd": "set_slide", "slide": "ev_visit_draco_defeated", "comment": "결투에서 패배해 바닥에 주저앉은 드레이코가 울상으로 가죽 용돈 주머니를 내밀고, 지팡이를 빙글 돌리며 의기양양하게 내려다보는 카리나."},
-          {"cmd": "open_modal_slide"},
-          {"cmd": "show_dialog"},
-          {"cmd": "set_dialog", "name": "드레이코 말포이", "mug": "draco_01", "text": "히익! 알았어, 내가 졌다고! 아버지한테는 비밀로 해 줘, 여기 이번 달 내 용돈 줄 테니까!"},
-          {"cmd": "wait_for_dialog_touch"},
-          {"cmd": "set_system_var", "var": "_cha", "val": "_cha + 15"},
-          {"cmd": "set_var", "var": "eval_duel", "val": "eval_duel + 10"},
-          {"cmd": "set_system_var", "var": "_coin", "val": "_coin + 200"},
-          {"cmd": "set_system_var", "var": "_affection", "val": "_affection + 5"},
-          {"cmd": "show_dialog"},
-          {"cmd": "set_dialog", "name": "도비", "mug": "dobby_01", "text": "【방문 보상】 카리스마 +15 · 금화 +200 · 호감도 +5"},
-          {"cmd": "wait_for_dialog_touch"},
-          {"cmd": "run", "trigger_id": "visit_draco_end"}
+          {"cmd": "run_if", "condition": "_adventure_result == 1", "trigger_id_true": "visit_draco_duel_win", "trigger_id_false": "visit_draco_duel_lose"}
         ]
       }}
+    ]
+  },
+  {
+    "id": "visit_draco_duel_win",
+    "action": [
+      {"cmd": "set_system_var", "var": "_mood", "val": "'smile'"},
+      {"cmd": "hide_stand"},
+      {"cmd": "set_slide", "slide": "ev_visit_draco_defeated", "comment": "결투에서 패배해 바닥에 주저앉은 드레이코가 울상으로 가죽 용돈 주머니를 내밀고, 지팡이를 빙글 돌리며 의기양양하게 내려다보는 카리나."},
+      {"cmd": "open_modal_slide"},
+      {"cmd": "show_dialog"},
+      {"cmd": "set_dialog", "name": "드레이코 말포이", "mug": "draco_01", "text": "히익! 알았어, 내가 졌다고! 아버지한테는 비밀로 해 줘, 여기 이번 달 내 용돈 줄 테니까!"},
+      {"cmd": "wait_for_dialog_touch"},
+      {"cmd": "set_system_var", "var": "_cha", "val": "_cha + 15"},
+      {"cmd": "set_var", "var": "eval_duel", "val": "eval_duel + 10"},
+      {"cmd": "set_system_var", "var": "_coin", "val": "_coin + 200"},
+      {"cmd": "set_system_var", "var": "_affection", "val": "_affection + 5"},
+      {"cmd": "show_dialog"},
+      {"cmd": "set_dialog", "name": "도비", "mug": "dobby_01", "text": "【방문 보상】 카리스마 +15 · 금화 +200 · 호감도 +5"},
+      {"cmd": "wait_for_dialog_touch"},
+      {"cmd": "run", "trigger_id": "visit_draco_end"}
+    ]
+  },
+  {
+    "id": "visit_draco_duel_lose",
+    "action": [
+      {"cmd": "set_system_var", "var": "_mood", "val": "'angry'"},
+      {"cmd": "show_stand"},
+      {"cmd": "set_slide", "slide": "ev_visit_draco_confront", "comment": "결투에서 패한 카리나를 내려다보며 의기양양하게 비웃는 드레이코 말포이."},
+      {"cmd": "open_modal_slide"},
+      {"cmd": "show_dialog"},
+      {"cmd": "set_dialog", "name": "드레이코 말포이", "mug": "draco_01", "text": "하! 말포이의 진짜 에이스는 나였다니까. 카리나, 다음엔 서기 따위 데리고 내 앞에 얼씬도 하지 마."},
+      {"cmd": "wait_for_dialog_touch"},
+      {"cmd": "set_system_var", "var": "_stress", "val": "_stress + 10"},
+      {"cmd": "show_dialog"},
+      {"cmd": "set_dialog", "name": "도비", "mug": "dobby_01", "text": "【변동】 스트레스 +10"},
+      {"cmd": "wait_for_dialog_touch"},
+      {"cmd": "run", "trigger_id": "visit_draco_end"}
     ]
   },
   {

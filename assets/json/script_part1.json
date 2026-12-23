@@ -148,7 +148,7 @@
     "action": [
       {"cmd": "set_var", "var": "flag_has_started", "val": 1},
       {"cmd": "set_var", "var": "deck_initialized", "val": 1},
-      {"cmd": "set_dialog", "name": "도비", "mug": "dobby_01", "text": "그리고 본가 서고에서 보내온 호신용 기초 주문 카드 묶음도 전술 가방에 챙겨 뒀어요! ([타격 주문]×5, [프로테고]×4, [말포이의 위엄]×1 — 기본 시작 덱 획득)"},
+      {"cmd": "set_dialog", "name": "도비", "mug": "dobby_01", "text": "그리고 본가 서고에서 보내온 호신용 기초 주문 카드 묶음도 전술 가방에 챙겨 뒀어요! ([프로테고]×9, [스투페파이]×9, [콘푼도]×6 — 기본 시작 덱 획득)"},
       {"cmd": "wait_for_dialog_touch"},
       {"cmd": "set_system_var", "var": "_int", "val": "_int + 2"},
       {"cmd": "show_dialog"},
@@ -604,6 +604,7 @@
       {"cmd": "wait_for_dialog_touch"},
       {"cmd": "hide_dialog"},
       {"cmd": "set_var", "var": "fired_graduation", "val": 1},
+      {"cmd": "set_system_var", "var": "_temp_cloth", "val": "''"},
       {"cmd": "run", "trigger_id": "ending_judge"}
     ]
   },

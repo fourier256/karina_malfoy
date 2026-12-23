@@ -107,7 +107,7 @@
 
   // 다음 주요 일정 기본값 (config.events 로 덮어쓸 수 있다)
   const DEFAULT_EVENTS = [
-    { label: '퀴디치컵 결승',       month: 11, day: 20 },
+    { label: '퀴디치컵 1차전',     month: 11, day: 20 },
     { label: '결투 클럽 토너먼트',  month: 10, day: 15 },
     { label: '크리스마스 무도회',   month: 12, day: 24 },
   ];

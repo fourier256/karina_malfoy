@@ -225,11 +225,11 @@
   const COSMETIC_CMDS = { all_fade_in:1, all_fade_out:1, bg_fade_in:1, bg_fade_out:1, fg_fade_in:1, fg_fade_out:1 };
 
   /* 스크립트의 run 으로 하위 호출 스택 위에서 불려도 루트 깊이로 새로 시작하는 전환 트리거.
-   * mainmenu_ng_plus: 엔딩 화면(엔딩 프레임·switch 분기 위)의 「새로운 시간선 시작 (회차 인계)」
-   * 버튼이 run 으로 부르지만, 서브 프레임으로 들어가면 내부 set_idle 이 idleGuardReason() 의
-   * sub_call 가드에 걸려 스탠드·허브·콘솔이 숨은 채 idle 이 먹통이 된다.
-   * 부모 프레임을 모두 버리고 루트 단일 프레임으로 교체해 메인 메뉴 경로(I.run)와 같은 깊이로 만든다. */
-  const ROOT_RESET_TRIGGERS = { mainmenu_ng_plus: 1 };
+   * mainmenu_ng_plus: 엔딩 화면(엔딩 프레임·switch 분기 위)의 「새로운 시간선 시작 (회차 인계)」 버튼.
+   * mainmenu_new_game / ui_main_menu / mainmenu_continue: 인게임 서브 메뉴·엔딩 분기 깊이에서
+   * 불려도 이전 부모 프레임을 모두 버리고 루트 단일 프레임으로 교체한다(내부 set_idle·opening 이
+   * sub_call 가드에 걸려 스탠드·허브·콘솔이 숨은 채 idle 이 먹통이 되는 것을 막는다). */
+  const ROOT_RESET_TRIGGERS = { mainmenu_ng_plus: 1, mainmenu_new_game: 1, ui_main_menu: 1, mainmenu_continue: 1 };
 
   // 상위 프레임 중 아직 실행할(의미 있는) 액션이 남아 있는가 — 페이드 인/아웃 같은 마무리 연출은 무시.
   function pendingWorkAbove(){

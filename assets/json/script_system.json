@@ -2650,7 +2650,8 @@
       {"cmd": "run", "trigger_id": "yule_dress"},
       {"cmd": "run", "trigger_id": "yule_partner"},
       {"cmd": "run", "trigger_id": "yule_ball_main"},
-      {"cmd": "run", "trigger_id": "yule_kiss"}
+      {"cmd": "run", "trigger_id": "yule_kiss"},
+      {"cmd": "set_system_var", "var": "_temp_cloth", "val": "''"}
     ]
   },
   {
@@ -3125,13 +3126,7 @@
       {"cmd": "clear_custom_buttons"},
       {"cmd": "hide_dialog"},
       {"cmd": "set_background", "background": "dorm"},
-      {"cmd": "show_dialog"},
-      {"cmd": "dobby_monthly_brief"},
-      {"cmd": "wait_for_dialog_touch"},
-      {"cmd": "dobby_monthly_brief_diag"},
-      {"cmd": "wait_for_dialog_touch"},
-      {"cmd": "hide_dialog"},
-      {"cmd": "run", "trigger_id": "set_idle"}
+      {"cmd": "run_if", "condition": "flag_has_started != 1", "trigger_id_true": "sys_check_calendar_events", "trigger_id_false": "set_idle"}
     ]
   },
   {

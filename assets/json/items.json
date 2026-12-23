@@ -1608,7 +1608,7 @@
         "mood": "adult"
       },
       "modifiers": {},
-      "icon": "item/potion_aging.png"
+      "icon": "items/potion_aging.png"
     },
     {
       "id": "potion_shrinking",
@@ -1624,7 +1624,7 @@
         "mood": "child"
       },
       "modifiers": {},
-      "icon": "item/potion_shrinking.png"
+      "icon": "items/potion_shrinking.png"
     },
     {
       "id": "potion_laughing",
@@ -1640,7 +1640,7 @@
         "mood": "laugh"
       },
       "modifiers": {},
-      "icon": "item/potion_laughing.png"
+      "icon": "items/potion_laughing.png"
     },
     {
       "id": "potion_sickly",
@@ -1656,7 +1656,7 @@
         "mood": "sick"
       },
       "modifiers": {},
-      "icon": "item/potion_sickly.png"
+      "icon": "items/potion_sickly.png"
     },
     {
       "id": "potion_rage",
@@ -1672,7 +1672,7 @@
         "mood": "angry"
       },
       "modifiers": {},
-      "icon": "item/potion_rage.png"
+      "icon": "items/potion_rage.png"
     },
     {
       "id": "potion_calm",
@@ -1688,7 +1688,7 @@
         "mood": "neutral"
       },
       "modifiers": {},
-      "icon": "item/potion_calm.png"
+      "icon": "items/potion_calm.png"
     },
     {
       "id": "defend",

@@ -147,19 +147,26 @@
   rebuildRelicEffects();
 
   E.relicInfo = function (id) {
+    id = String(id == null ? '' : id);
     const ex = E.EXTRA_RELICS && E.EXTRA_RELICS[id];
     const stsRel = (window.STS && STS.relics && STS.relics[id]) || null;
     const qn = (window.__RELIC_NAMES && window.__RELIC_NAMES[id]) || null;
-    /* 전투 패시브가 없는 본편 스토리 유물은 __RELIC_NAMES(부모가 넘긴 이름/설명)로 보여 준다 */
-    const base = stsRel || (ex ? { n: ex.n, desc: ex.desc, tier: ex.tier } : (qn ? { n: qn.n || String(id), desc: qn.d || '', tier: qn.tier || null } : { n: id, desc: '' }));
+    const mi = (window.RELICICON && RELICICON.info) ? RELICICON.info(id) : null;
+    /* 전투 패시브가 없는 본편 스토리 유물은 __RELIC_NAMES(부모가 넘긴 이름/설명)로 보여 주고,
+       부모 표가 없으면(모험 중 add_relic 등) relicimg.js 의 본편 items.json 표로 채운다 */
+    const base = stsRel || (ex ? { n: ex.n, desc: ex.desc, tier: ex.tier }
+      : (qn ? { n: qn.n || String(id), desc: qn.d || '', tier: qn.tier || null }
+        : (mi ? { n: mi.n, desc: mi.d || '', tier: null } : { n: id, desc: '' })));
     const fx = E.RELIC_EFFECTS[id];
+    /* 아이콘은 본편 원본 경로(relicimg.js)를 우선 사용 — 구버전 전투용 relics/* 경로보다 정확 */
+    const img = (window.RELICICON && RELICICON.url) ? (RELICICON.url(id) || base.img) : base.img;
     return {
       id: id,
       n: base.n,
-      img: base.img,
+      img: img,
       desc: fx ? (fx.t + (base.desc && base.desc !== fx.t ? '\n(원본: ' + base.desc + ')' : '')) : base.desc
     };
-  }; 
+  };  
 
   /* 카드 조회: 모험 모드(bridge.js)는 POOL 에 해당하는 주문만 남기도록 SKILL_BY_ID 를 좁혀 두었기 때문에
    * 보상 폴백(_ALL_SKILLS)에서 나온 주문까지 찾으려면 전체 목록까지 뒤져야 한다. */

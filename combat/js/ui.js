@@ -382,29 +382,101 @@
     return c;
   };
 
+  /* 보상·보물상자 유물 후보 자격: 아이콘 텍스처가 이미 있거나, 로드 가능한 경로(로드 예약)가 있으면 키를 돌려준다 */
+  UI.relicIconKey = function (scene, rid) {
+    const RI = window.RELICICON;
+    if (!RI) return null;
+    const k = RI.tex(scene, rid);
+    if (k) return k;
+    const u = RI.url(rid);
+    if (u) { RI.ensure(scene, rid); return u; }
+    return null;
+  };
+
+  /* ── 유물 아이콘 (모든 화면 공용) ──────────────────────────────────
+   * 모험모드에서도 본편 인벤토리 유물 아이콘(relicimg.js → ../assets/image/items/*.png)이
+   * 그대로 보이도록 아이콘 그리기를 이 헬퍼 하나로 모은다.
+   *  · 텍스처가 이미 로드돼 있으면 size×size 안에 비율 유지로 맞춰 그린다.
+   *  · 아직 없으면 텍스처 로드를 예약하고, 로드가 끝나면 이 슬롯만 다시 그린다(앞글자 폴백→아이콘 교체).
+   *  · 아이콘 경로 자체가 없는 유물만 앞글자 플레이스홀더로 남는다. */
+  UI.relicIcon = function (scene, x, y, size, rid, opts) {
+    opts = opts || {};
+    const RI = window.RELICICON;
+    const c = scene.add.container(x, y);
+    c.__rid = rid; c.__size = size;
+    const draw = function () {
+      c.removeAll(true);
+      const key = RI ? RI.tex(scene, rid) : null;
+      if (key) {
+        const im = scene.add.image(0, 0, key);
+        const mw = Math.max(1, im.width || size), mh = Math.max(1, im.height || size);
+        im.setScale(Math.min(size / mw, size / mh));
+        if (opts.alpha != null) im.setAlpha(opts.alpha);
+        c.add(im);
+        c.__placeholder = false;
+      } else {
+        if (RI && RI.ensure) RI.ensure(scene, rid);
+        const r = ENG.relicInfo(rid);
+        const txt = String((r && r.n) || rid || '?').slice(0, 1);
+        const lb = UI.label(scene, 0, 0, txt, Math.round(size * 0.5), opts.color || '#f0d489', { origin: [0.5, 0.5], bold: true });
+        c.add(lb);
+        c.__placeholder = true;
+      }
+    };
+    draw();
+    if (RI) {
+      const key = RI.url(rid);
+      if (!scene.__relicSlots) scene.__relicSlots = [];
+      const slot = { key: key, redraw: draw, container: c };
+      scene.__relicSlots.push(slot);
+      c.once('destroy', function () {
+        const arr = scene.__relicSlots;
+        if (!arr) return;
+        const i = arr.indexOf(slot);
+        if (i >= 0) arr.splice(i, 1);
+      });
+    }
+    return c;
+  };
+
   UI.relicBar = function (scene, relics, y) {
     const c = scene.add.container(0, 0);
     c.add(UI.label(scene, 18, y + 16, '유물', 15, '#8f9bb0', { bold: true }));
-    relics.forEach((rid, i) => {
+    const list = (relics || []).filter(rid => !!ENG.relicInfo(rid));
+    const n = list.length;
+    const X0 = 66, XMAX = GW - 54, FULL = 46, SPAN = XMAX - X0;
+    /* 20개 이하: 기존 그대로(46간격 · 42칸 · 34아이콘).
+       21개 이상: 최소 36간격(칸 32 · 아이콘 26)까지 좁혀 담고, 그래도 넘치면 마지막에 '+N' 배지를 두고
+       나머지 이름은 배지를 누르면 툴팁으로 보여 준다.
+       (여기서 맞추는 box·iconSz 는 항상 42칸 안에 34아이콘이 들어가는 비율 34/42 를 따른다) */
+    let step = FULL, box = 42, iconSz = 34, items = list, hidden = [];
+    if (n > 20) {
+      step = Math.max(36, Math.min(FULL, Math.floor(SPAN / (n - 1))));
+      const fit = Math.floor(SPAN / step) + 1;
+      if (fit < n) { items = list.slice(0, fit - 1); hidden = list.slice(fit - 1); }
+      box = Math.min(42, step - 4);
+      iconSz = Math.round(box * 34 / 42);
+    }
+    items.forEach((rid, i) => {
       const r = ENG.relicInfo(rid);
-      if (!r) return;
-      const x = 66 + i * 46;
-      if (x > GW - 54) return;
+      const x = X0 + i * step;
       const g = scene.add.graphics();
-      g.fillStyle(0x0a1610, 1); g.fillRoundedRect(x, y, 42, 42, 8);
-      g.lineStyle(1.5, 0x7b6a48, 1); g.strokeRoundedRect(x, y, 42, 42, 8);
+      g.fillStyle(0x0a1610, 1); g.fillRoundedRect(x, y + (42 - box) / 2, box, box, Math.min(8, box / 4));
+      g.lineStyle(1.5, 0x7b6a48, 1); g.strokeRoundedRect(x, y + (42 - box) / 2, box, box, Math.min(8, box / 4));
       c.add(g);
-      if (r.img && scene.textures.exists(r.img)) {
-        const im = scene.add.image(x + 21, y + 21, r.img);
-        im.setScale(Math.min(34 / im.width, 34 / im.height));
-        c.add(im);
-      } else {
-        c.add(UI.label(scene, x + 21, y + 21, r.n.slice(0, 1), 17, '#f0d489', { origin: [0.5, 0.5], bold: true }));
-      }
-      const hit = scene.add.zone(x + 21, y + 21, 42, 42).setInteractive({ useHandCursor: true });
-      hit.on('pointerdown', () => UI.tip(scene, x, y + 50, r.n, r.desc));
+      c.add(UI.relicIcon(scene, x + box / 2, y + 21, iconSz, rid));
+      const hit = scene.add.zone(x + box / 2, y + 21, box, box).setInteractive({ useHandCursor: true });
+      hit.on('pointerdown', () => UI.tip(scene, Math.min(x, GW - 412), y + 50, r.n, r.desc));
       c.add(hit);
     });
+    if (hidden.length) {
+      const hx = X0 + items.length * step + 2;
+      c.add(UI.label(scene, hx, y + 21, '+' + hidden.length, 16, '#f0d489', { origin: [0, 0.5], bold: true }));
+      const hz = scene.add.zone(hx + 18, y + 21, 44, 42).setInteractive({ useHandCursor: true });
+      hz.on('pointerdown', () => UI.tip(scene, Math.min(hx, GW - 412), y + 50, '유물 더보기 (+' + hidden.length + ')',
+        hidden.map(id => ENG.relicInfo(id).n).join(', ')));
+      c.add(hz);
+    }
     return c;
   };
 

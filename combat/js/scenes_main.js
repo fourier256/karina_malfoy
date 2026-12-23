@@ -80,6 +80,22 @@ class TitleScene extends Phaser.Scene {
       'assets/image/arena/arena_north.png', 'assets/image/arena/arena_west.png'
     ];
     for (var _ui = 0; _ui < _uiNew.length; _ui++) { _one(_uiNew[_ui]); }
+    /* ── 유물 아이콘: 본편 items.json 의 유물 원본 PNG(../assets/image/items/*.png)를
+       직접 로드한다(복사 없음). 모험 '지역 선택' 화면(adventure)만 유물 바가 없어 건너뛴다. */
+    if (_needArt && window.RELICICON) {
+      var _relicIds = RELICICON.ids();
+      for (var _rx = 0; _rx < _relicIds.length; _rx++) {
+        var _ru = RELICICON.url(_relicIds[_rx]);
+        if (_ru) _one(_ru);
+      }
+    }
+    /* 이번 런이 들고 시작하는 유물(q.relics)은 모드와 무관하게 확보 */
+    if (window.RELICICON) {
+      ((_q && _q.relics) || []).forEach(function (rid) {
+        var _ru2 = RELICICON.url(rid);
+        if (_ru2) _one(_ru2);
+      });
+    }
     /* 버튼 3-슬라이스용 원본 텍스처 키(ui_btn_*)는 UI._ensureSlice 가 파일에서 직접 읽는다 */
     var _uiKeys = {
       ui_btn_long: 'assets/image/ui/btn_long.png', ui_btn_long_push: 'assets/image/ui/btn_long_push.png',
@@ -371,7 +387,7 @@ class RewardScene extends Phaser.Scene {
     const pool = ENG.skillPool(2);
     pool.forEach(sk => opts.push({ type: 'skill', sk: sk }));
     if (kind === 'elite' || kind === 'boss') {
-      const relPool = Object.keys(ENG.RELIC_EFFECTS).filter(id => RUN.relics.indexOf(id) < 0 && ((STS.relics[id] || {}).img && this.textures.exists(STS.relics[id].img)));
+      const relPool = Object.keys(ENG.RELIC_EFFECTS).filter(id => RUN.relics.indexOf(id) < 0 && !!UI.relicIconKey(this, id));
       if (relPool.length) opts.push({ type: 'relic', rid: relPool[Math.floor(RUN.rng() * relPool.length)] });
     }
     /* 안전망: 어떤 경우에도 보상 칸이 비지 않도록 보충 — 단, 아직 배우지 않은 주문(_ALL_SKILLS)은 절대 넣지 않는다 */
@@ -406,11 +422,7 @@ class RewardScene extends Phaser.Scene {
         cg.lineStyle(2.5, 0xc8a45a, 0.95); cg.strokeRoundedRect(x - w / 2, cy - 210, w, 420, 16);
         cg.lineStyle(1, 0x5a4520, 0.9); cg.strokeRoundedRect(x - w / 2 + 7, cy - 203, w - 14, 406, 11);
         root.add(cg);
-        if (r.img && this.textures.exists(r.img)) {
-          const im = this.add.image(x, cy - 100, r.img);
-          im.setScale(Math.min(150 / im.width, 150 / im.height));
-          root.add(im);
-        }
+        root.add(UI.relicIcon(this, x, cy - 100, 150, o.rid));
         root.add(UI.label(this, x, cy + 10, r.n, 26, '#f0d489', { origin: [0.5, 0.5], bold: true }));
         root.add(UI.label(this, x, cy + 60, '유물', 18, '#b8c0cc', { origin: [0.5, 0.5], bold: true }));
         root.add(UI.label(this, x, cy + 110, r.desc || '', 17, '#dfe4ee', { origin: [0.5, 0], wrap: w - 40, align: 'center' }));
@@ -631,7 +643,7 @@ class ChestScene extends Phaser.Scene {
 
     const b = UI.btn(this, GW / 2 - 200, 620, 400, 100, '상자를 연다', () => {
       b.destroy();
-      const pool = Object.keys(ENG.RELIC_EFFECTS).filter(id => RUN.relics.indexOf(id) < 0 && (window.__REGION_RUN || ((STS.relics[id] || {}).img && this.textures.exists(STS.relics[id].img))));
+      const pool = Object.keys(ENG.RELIC_EFFECTS).filter(id => RUN.relics.indexOf(id) < 0 && !!UI.relicIconKey(this, id));
       if (!pool.length) {
         UI.label(this, GW / 2, 640, '상자가 비어 있습니다', 26, '#8f9bb0', { origin: [0.5, 0.5] });
         UI.btn(this, GW / 2 - 150, 780, 300, 72, '계속', () => this.scene.start(window.__REGION_RUN ? 'RegionRun' : 'Map'), { size: 24 });
@@ -641,10 +653,7 @@ class ChestScene extends Phaser.Scene {
       const r = ENG.relicInfo(rid);
       RUN.relics.push(rid); ENG.relicOnPickup(rid);
       if (window.__notifyRelic) window.__notifyRelic(rid);
-      if (r.img && this.textures.exists(r.img)) {
-        const im = this.add.image(GW / 2, 760, r.img);
-        im.setScale(Math.min(140 / im.width, 140 / im.height));
-      }
+      UI.relicIcon(this, GW / 2, 760, 140, rid);
       UI.label(this, GW / 2, 860, r.n, 30, '#f0d489', { origin: [0.5, 0.5], bold: true });
       UI.label(this, GW / 2, 910, r.desc || '', 19, '#dfe4ee', { origin: [0.5, 0], wrap: 860, align: 'center' });
       UI.btn(this, GW / 2 - 150, 1080, 300, 72, '계속', () => this.scene.start(window.__REGION_RUN ? 'RegionRun' : 'Map'), { size: 24 });

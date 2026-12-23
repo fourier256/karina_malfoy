@@ -262,12 +262,15 @@
           break;
         }
         case 'add_relic': {
-          if (!op.id || RUN.relics.indexOf(op.id) >= 0) break;
-          if (!ENG.RELIC_EFFECTS || !ENG.RELIC_EFFECTS[op.id]) break;
-          RUN.relics.push(op.id);
-          ENG.relicOnPickup(op.id);
-          if (window.__notifyRelic) window.__notifyRelic(op.id);
-          res.push('유물 획득: ' + ENG.relicInfo(op.id).n);
+          const rid0 = op.id == null ? '' : String(op.id);
+          if (!rid0 || RUN.relics.indexOf(rid0) >= 0) break;
+          /* 전투 패시브가 없는 본편 스토리 유물(아이콘 표에 있음)도 런에 넣는다 */
+          const known = (ENG.RELIC_EFFECTS && ENG.RELIC_EFFECTS[rid0]) || (window.RELICICON && RELICICON.url(rid0));
+          if (!known) break;
+          RUN.relics.push(rid0);
+          ENG.relicOnPickup(rid0);
+          if (window.__notifyRelic) window.__notifyRelic(rid0);
+          res.push('유물 획득: ' + ENG.relicInfo(rid0).n);
           break;
         }
         case 'gold': {

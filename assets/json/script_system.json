@@ -1684,10 +1684,10 @@
     "action": [
       {"cmd": "set_dialog", "name": "도비", "mug": "dobby_01", "text": "녹턴앨리 술집은 만 14세 이상만 카운터에 설 수 있어요! 아가씨는 아직 나이가 안 돼서 들어갈 수 없어요…"},
       {"cmd": "show_dialog"},
-      {"cmd": "wait", "time": 3},
+      {"cmd": "wait_for_dialog_touch"},
       {"cmd": "set_dialog", "name": "카리나 말포이", "mug": "karina_angry", "text": "뭐? 어린애 취급이야? …흥, 어른이 되는 약이라도 한 모금 마시면 달라지려나."},
-      {"cmd": "wait", "time": 3},
-      {"cmd": "set_var", "var": "btn_idx", "val": 0},
+      {"cmd": "wait_for_dialog_touch"},
+      {"cmd": "set_var", "var": "btn_idx", "val": 5},
       {"cmd": "set_var", "var": "btn_text", "val": "'돌아가기'"},
       {"cmd": "set_var", "var": "btn_trig", "val": "'sys_sched_cat_work'"},
       {"cmd": "run", "trigger_id": "add_sys_button"}
@@ -1698,10 +1698,10 @@
     "action": [
       {"cmd": "set_dialog", "name": "도비", "mug": "dobby_01", "text": "녹턴앨리 술집 카운터에 서려면 무대의상을 갖춰 입어야 한대요! 지금 차림으로는 안 돼요."},
       {"cmd": "show_dialog"},
-      {"cmd": "wait", "time": 3},
+      {"cmd": "wait_for_dialog_touch"},
       {"cmd": "set_dialog", "name": "카리나 말포이", "mug": "karina_neutral", "text": "무대의상… 옷장을 한번 뒤져 봐야겠네."},
-      {"cmd": "wait", "time": 3},
-      {"cmd": "set_var", "var": "btn_idx", "val": 0},
+      {"cmd": "wait_for_dialog_touch"},
+      {"cmd": "set_var", "var": "btn_idx", "val": 5},
       {"cmd": "set_var", "var": "btn_text", "val": "'돌아가기'"},
       {"cmd": "set_var", "var": "btn_trig", "val": "'sys_sched_cat_work'"},
       {"cmd": "run", "trigger_id": "add_sys_button"}
@@ -1712,10 +1712,10 @@
     "action": [
       {"cmd": "set_dialog", "name": "도비", "mug": "dobby_01", "text": "녹턴앨리 술집은 만 14세 이상이면서 무대의상을 입어야만 카운터에 설 수 있어요! 아가씨는 나이도 아직 안 됐고, 무대의상도 안 입고 있잖아요…"},
       {"cmd": "show_dialog"},
-      {"cmd": "wait", "time": 3},
+      {"cmd": "wait_for_dialog_touch"},
       {"cmd": "set_dialog", "name": "카리나 말포이", "mug": "karina_angry", "text": "나이도, 옷도 준비가 안 됐다는 거지? …기억해 둘게."},
-      {"cmd": "wait", "time": 3},
-      {"cmd": "set_var", "var": "btn_idx", "val": 0},
+      {"cmd": "wait_for_dialog_touch"},
+      {"cmd": "set_var", "var": "btn_idx", "val": 5},
       {"cmd": "set_var", "var": "btn_text", "val": "'돌아가기'"},
       {"cmd": "set_var", "var": "btn_trig", "val": "'sys_sched_cat_work'"},
       {"cmd": "run", "trigger_id": "add_sys_button"}

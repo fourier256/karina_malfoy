@@ -217,7 +217,10 @@
     sys_use_sanity_potion: 1, sys_use_love_potion: 1,
     sys_use_potion_aging: 1, sys_use_potion_shrinking: 1,
     sys_use_potion_laughing: 1, sys_use_potion_sickly: 1,
-    sys_use_potion_rage: 1, sys_use_potion_calm: 1
+    sys_use_potion_rage: 1, sys_use_potion_calm: 1,
+    sys_pick_work_bar: 1, sys_pick_work_bar_ok: 1,
+    sys_pick_work_bar_deny_age: 1, sys_pick_work_bar_deny_cloth: 1,
+    sys_pick_work_bar_deny_both: 1
   };
   const COSMETIC_CMDS = { all_fade_in:1, all_fade_out:1, bg_fade_in:1, bg_fade_out:1, fg_fade_in:1, fg_fade_out:1 };
 

@@ -516,7 +516,12 @@
     hitClose(px, py) { return Frame().hitClose(px, py); },
     onClose() {
       tab = 'stat'; scrollY = 0;
-      if (D.trigger('ui_status_close')) global.GAME_INTERP.chooseButton('ui_status_close');
+      /* 점프(callSub)로 닫아 진행 중인 메인 스택이 있더라도 날리지 않는다 */
+      if (D.trigger('ui_status_close')) {
+        const I = global.GAME_INTERP;
+        if (I && I.jump) I.jump('ui_status_close');
+        else global.GAME_INTERP.chooseButton('ui_status_close');
+      }
       else global.GAME_LAYERS.showModal(null);
     },
     hitTab(px, py) {
@@ -548,7 +553,13 @@
     selectHexIndex(i) {
       if (i < 0) return;
       D.setSystemVar('_hex_pick', i);
-      if (D.trigger('status_hex_info')) global.GAME_INTERP.run('status_hex_info');
+      if (D.trigger('status_hex_info')) {
+        const I = global.GAME_INTERP;
+        /* 이미 다른 대화 대기 중이면 점프하지 않고 무시(진행 중 스택 보호) */
+        if (I && I.waiting) return;
+        if (I && I.jump) I.jump('status_hex_info');
+        else I.run('status_hex_info');
+      }
     },
 
     /* ── 내부 스크롤 (휠 / 드래그 / 스크롤바) ── */

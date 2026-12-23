@@ -49,16 +49,7 @@
       {"cmd": "open_modal_slide"},
       {"cmd": "show_dialog"},
       {"cmd": "all_fade_in", "color": "black"},
-      {"cmd": "run_if", "condition": "_coin >= 100", "trigger_id_true": "vac_outing_pay", "trigger_id_false": "vac_outing_free_fallback"},
-      {"cmd": "set_var", "var": "vac_days", "val": "[1, 2, 3]"},
-      {"cmd": "set_var", "var": "term_succ_count", "val": 8},
-      {"cmd": "run_foreach", "var": "d_idx", "list": "vac_days", "trigger_id": "vac_outing_day"},
-      {"cmd": "set_system_var", "var": "_fatigue", "val": "_fatigue - 5"},
-      {"cmd": "set_system_var", "var": "_stress", "val": "_stress - 8"},
-      {"cmd": "set_system_var", "var": "_day", "val": "_day + 1"},
-      {"cmd": "set_system_var", "var": "_chm", "val": "_chm + 2"},
-      {"cmd": "set_system_var", "var": "_affection", "val": "_affection + 2"},
-      {"cmd": "toast", "text": "유람 완료! 스트레스 해소 및 매력·호감도 상승!", "duration": 2.2}
+      {"cmd": "run_if", "condition": "_coin >= 100", "trigger_id_true": "vac_outing_paid_run", "trigger_id_false": "vac_outing_free_run"}
     ]
   },
   {
@@ -209,6 +200,42 @@
       {"cmd": "set_system_var", "var": "_stress", "val": "_stress - 4"},
       {"cmd": "set_system_var", "var": "_day", "val": "_day + 1"},
       {"cmd": "toast", "text": "기숙사에서 충분한 휴식을 취했습니다!", "duration": 2}
+    ]
+  },
+  {
+    "id": "vac_outing_paid_run",
+    "action": [
+      {"cmd": "run", "trigger_id": "vac_outing_pay"},
+      {"cmd": "set_var", "var": "vac_days", "val": "[1, 2, 3]"},
+      {"cmd": "set_var", "var": "term_succ_count", "val": 8},
+      {"cmd": "run_foreach", "var": "d_idx", "list": "vac_days", "trigger_id": "vac_outing_day"},
+      {"cmd": "set_system_var", "var": "_fatigue", "val": "_fatigue - 5"},
+      {"cmd": "set_system_var", "var": "_stress", "val": "_stress - 8"},
+      {"cmd": "set_system_var", "var": "_day", "val": "_day + 1"},
+      {"cmd": "set_system_var", "var": "_chm", "val": "_chm + 2"},
+      {"cmd": "set_system_var", "var": "_affection", "val": "_affection + 2"},
+      {"cmd": "toast", "text": "유람 완료! 스트레스 해소 및 매력·호감도 상승!", "duration": 2.2}
+    ]
+  },
+  {
+    "id": "vac_outing_free_run",
+    "action": [
+      {"cmd": "run", "trigger_id": "vac_outing_free_fallback"},
+      {"cmd": "set_var", "var": "vac_days", "val": "[1, 2, 3]"},
+      {"cmd": "set_var", "var": "term_succ_count", "val": 3},
+      {"cmd": "run_foreach", "var": "d_idx", "list": "vac_days", "trigger_id": "vac_outing_free_day"},
+      {"cmd": "set_system_var", "var": "_day", "val": "_day + 1"},
+      {"cmd": "toast", "text": "근교 호숫가 산책으로 유람을 대신했습니다.", "duration": 2}
+    ]
+  },
+  {
+    "id": "vac_outing_free_day",
+    "action": [
+      {"cmd": "set_system_var", "var": "_fatigue", "val": "_fatigue - 5"},
+      {"cmd": "set_system_var", "var": "_stress", "val": "_stress - 8"},
+      {"cmd": "run", "trigger_id": "sys_pass_one_day"},
+      {"cmd": "run", "trigger_id": "sys_pass_one_day"},
+      {"cmd": "run", "trigger_id": "sys_pass_one_day"}
     ]
   }
 ]

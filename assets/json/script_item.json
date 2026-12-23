@@ -1461,13 +1461,13 @@
   {
     "id": "inv_age_chk_adult",
     "action": [
-      {"cmd": "run_if", "condition": "_age >= 14", "trigger_id_true": "inv_ask_equip", "trigger_id_false": "inv_age_deny_adult"}
+      {"cmd": "run_if", "condition": "_potion_age == 'adult' || (_potion_age != 'child' && _age >= 14)", "trigger_id_true": "inv_ask_equip", "trigger_id_false": "inv_age_deny_adult"}
     ]
   },
   {
     "id": "inv_age_chk_teen",
     "action": [
-      {"cmd": "run_if", "condition": "_age <= 13", "trigger_id_true": "inv_ask_equip", "trigger_id_false": "inv_age_deny_teen"}
+      {"cmd": "run_if", "condition": "_potion_age == 'child' || (_potion_age != 'adult' && _age <= 13)", "trigger_id_true": "inv_ask_equip", "trigger_id_false": "inv_age_deny_teen"}
     ]
   },
   {
@@ -1519,13 +1519,13 @@
   {
     "id": "inv_do_equip_cloth_adult",
     "action": [
-      {"cmd": "run_if", "condition": "_age >= 14", "trigger_id_true": "inv_do_equip_cloth_apply", "trigger_id_false": "inv_age_deny_adult"}
+      {"cmd": "run_if", "condition": "_potion_age == 'adult' || (_potion_age != 'child' && _age >= 14)", "trigger_id_true": "inv_do_equip_cloth_apply", "trigger_id_false": "inv_age_deny_adult"}
     ]
   },
   {
     "id": "inv_do_equip_cloth_teen",
     "action": [
-      {"cmd": "run_if", "condition": "_age <= 13", "trigger_id_true": "inv_do_equip_cloth_apply", "trigger_id_false": "inv_age_deny_teen"}
+      {"cmd": "run_if", "condition": "_potion_age == 'child' || (_potion_age != 'adult' && _age <= 13)", "trigger_id_true": "inv_do_equip_cloth_apply", "trigger_id_false": "inv_age_deny_teen"}
     ]
   },
   {

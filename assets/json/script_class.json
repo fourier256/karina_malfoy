@@ -26,12 +26,7 @@
   {
     "id": "class_magic_day",
     "action": [
-      {"cmd": "run_if", "condition": "result == 1", "trigger_id_true": "class_magic_day_succ", "trigger_id_false": "class_magic_day_fail"},
-      {"cmd": "set_system_var", "var": "_fatigue", "val": "_fatigue + 6"},
-      {"cmd": "set_system_var", "var": "_stress", "val": "_stress + 3"},
-      {"cmd": "run", "trigger_id": "sys_pass_one_day"},
-      {"cmd": "run", "trigger_id": "sys_pass_one_day"},
-      {"cmd": "run", "trigger_id": "sys_pass_one_day"}
+      {"cmd": "run_if", "condition": "rest_mode == 1", "trigger_id_true": "sys_rest_day_pass3", "trigger_id_false": "class_magic_day_norm"}
     ]
   },
   {
@@ -86,12 +81,7 @@
   {
     "id": "class_trans_day",
     "action": [
-      {"cmd": "run_if", "condition": "result == 1", "trigger_id_true": "class_trans_day_succ", "trigger_id_false": "class_trans_day_fail"},
-      {"cmd": "set_system_var", "var": "_fatigue", "val": "_fatigue + 6"},
-      {"cmd": "set_system_var", "var": "_stress", "val": "_stress + 3"},
-      {"cmd": "run", "trigger_id": "sys_pass_one_day"},
-      {"cmd": "run", "trigger_id": "sys_pass_one_day"},
-      {"cmd": "run", "trigger_id": "sys_pass_one_day"}
+      {"cmd": "run_if", "condition": "rest_mode == 1", "trigger_id_true": "sys_rest_day_pass3", "trigger_id_false": "class_trans_day_norm"}
     ]
   },
   {
@@ -146,12 +136,7 @@
   {
     "id": "class_potion_day",
     "action": [
-      {"cmd": "run_if", "condition": "result == 1", "trigger_id_true": "class_potion_day_succ", "trigger_id_false": "class_potion_day_fail"},
-      {"cmd": "set_system_var", "var": "_fatigue", "val": "_fatigue + 6"},
-      {"cmd": "set_system_var", "var": "_stress", "val": "_stress + 6"},
-      {"cmd": "run", "trigger_id": "sys_pass_one_day"},
-      {"cmd": "run", "trigger_id": "sys_pass_one_day"},
-      {"cmd": "run", "trigger_id": "sys_pass_one_day"}
+      {"cmd": "run_if", "condition": "rest_mode == 1", "trigger_id_true": "sys_rest_day_pass3", "trigger_id_false": "class_potion_day_norm"}
     ]
   },
   {
@@ -206,11 +191,7 @@
   {
     "id": "class_flying_day",
     "action": [
-      {"cmd": "run_if", "condition": "result == 1", "trigger_id_true": "class_flying_day_succ", "trigger_id_false": "class_flying_day_fail"},
-      {"cmd": "set_system_var", "var": "_fatigue", "val": "_fatigue + 9"},
-      {"cmd": "run", "trigger_id": "sys_pass_one_day"},
-      {"cmd": "run", "trigger_id": "sys_pass_one_day"},
-      {"cmd": "run", "trigger_id": "sys_pass_one_day"}
+      {"cmd": "run_if", "condition": "rest_mode == 1", "trigger_id_true": "sys_rest_day_pass3", "trigger_id_false": "class_flying_day_norm"}
     ]
   },
   {
@@ -265,12 +246,7 @@
   {
     "id": "class_manner_day",
     "action": [
-      {"cmd": "run_if", "condition": "result == 1", "trigger_id_true": "class_manner_day_succ", "trigger_id_false": "class_manner_day_fail"},
-      {"cmd": "set_system_var", "var": "_fatigue", "val": "_fatigue + 3"},
-      {"cmd": "set_system_var", "var": "_stress", "val": "_stress + 6"},
-      {"cmd": "run", "trigger_id": "sys_pass_one_day"},
-      {"cmd": "run", "trigger_id": "sys_pass_one_day"},
-      {"cmd": "run", "trigger_id": "sys_pass_one_day"}
+      {"cmd": "run_if", "condition": "rest_mode == 1", "trigger_id_true": "sys_rest_day_pass3", "trigger_id_false": "class_manner_day_norm"}
     ]
   },
   {
@@ -329,6 +305,68 @@
     "id": "class_bonus_chm_2",
     "action": [
       {"cmd": "set_system_var", "var": "_chm", "val": "_chm + 2"}
+    ]
+  },
+  {
+    "id": "class_magic_day_norm",
+    "action": [
+      {"cmd": "run_if", "condition": "result == 1", "trigger_id_true": "class_magic_day_succ", "trigger_id_false": "class_magic_day_fail"},
+      {"cmd": "set_system_var", "var": "_fatigue", "val": "_fatigue + 6"},
+      {"cmd": "set_system_var", "var": "_stress", "val": "_stress + 3"},
+      {"cmd": "run", "trigger_id": "sys_pass_one_day"},
+      {"cmd": "run", "trigger_id": "sys_pass_one_day"},
+      {"cmd": "run", "trigger_id": "sys_pass_one_day"}
+    ]
+  },
+  {
+    "id": "class_trans_day_norm",
+    "action": [
+      {"cmd": "run_if", "condition": "result == 1", "trigger_id_true": "class_trans_day_succ", "trigger_id_false": "class_trans_day_fail"},
+      {"cmd": "set_system_var", "var": "_fatigue", "val": "_fatigue + 6"},
+      {"cmd": "set_system_var", "var": "_stress", "val": "_stress + 3"},
+      {"cmd": "run", "trigger_id": "sys_pass_one_day"},
+      {"cmd": "run", "trigger_id": "sys_pass_one_day"},
+      {"cmd": "run", "trigger_id": "sys_pass_one_day"}
+    ]
+  },
+  {
+    "id": "class_potion_day_norm",
+    "action": [
+      {"cmd": "run_if", "condition": "result == 1", "trigger_id_true": "class_potion_day_succ", "trigger_id_false": "class_potion_day_fail"},
+      {"cmd": "set_system_var", "var": "_fatigue", "val": "_fatigue + 6"},
+      {"cmd": "set_system_var", "var": "_stress", "val": "_stress + 6"},
+      {"cmd": "run", "trigger_id": "sys_pass_one_day"},
+      {"cmd": "run", "trigger_id": "sys_pass_one_day"},
+      {"cmd": "run", "trigger_id": "sys_pass_one_day"}
+    ]
+  },
+  {
+    "id": "class_flying_day_norm",
+    "action": [
+      {"cmd": "run_if", "condition": "result == 1", "trigger_id_true": "class_flying_day_succ", "trigger_id_false": "class_flying_day_fail"},
+      {"cmd": "set_system_var", "var": "_fatigue", "val": "_fatigue + 9"},
+      {"cmd": "run", "trigger_id": "sys_pass_one_day"},
+      {"cmd": "run", "trigger_id": "sys_pass_one_day"},
+      {"cmd": "run", "trigger_id": "sys_pass_one_day"}
+    ]
+  },
+  {
+    "id": "class_manner_day_norm",
+    "action": [
+      {"cmd": "run_if", "condition": "result == 1", "trigger_id_true": "class_manner_day_succ", "trigger_id_false": "class_manner_day_fail"},
+      {"cmd": "set_system_var", "var": "_fatigue", "val": "_fatigue + 3"},
+      {"cmd": "set_system_var", "var": "_stress", "val": "_stress + 6"},
+      {"cmd": "run", "trigger_id": "sys_pass_one_day"},
+      {"cmd": "run", "trigger_id": "sys_pass_one_day"},
+      {"cmd": "run", "trigger_id": "sys_pass_one_day"}
+    ]
+  },
+  {
+    "id": "sys_rest_day_pass3",
+    "action": [
+      {"cmd": "run", "trigger_id": "sys_pass_one_day"},
+      {"cmd": "run", "trigger_id": "sys_pass_one_day"},
+      {"cmd": "run", "trigger_id": "sys_pass_one_day"}
     ]
   }
 ]

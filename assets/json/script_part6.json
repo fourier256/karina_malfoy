@@ -123,7 +123,8 @@
       {"cmd": "set_dialog", "name": "트릴로니 교수", "mug": "trelawney_01", "text": "오오… 중립구역을 지나다 거대한 운명의 소용돌이에 이끌려 발길이 멈추었구나! 내 '내면의 눈'이 말포이 양의 미래를 읽어주길 원하고 있어. 복채는 학년당 10갈레온이면 충분하단다."},
       {"cmd": "wait_for_dialog_touch"},
       {"cmd": "add_dialog_button", "text": "복채(학년×10G)를 내고 미래 진로를 점친다", "trigger_id": "trelawney_fortune_pay"},
-      {"cmd": "add_dialog_button", "text": "미신이라며 정중히 돌려보낸다", "trigger_id": "trelawney_fortune_decline"}
+      {"cmd": "add_dialog_button", "text": "미신이라며 정중히 돌려보낸다", "trigger_id": "trelawney_fortune_decline"},
+      {"cmd": "wait_for_dialog_choice"}
     ]
   },
   {
@@ -223,7 +224,8 @@
       {"cmd": "set_dialog", "name": "어둠의 중개인", "mug": "dark_broker_01", "text": "실례하오, 젊은 서기 양반. 저 백금발 아가씨 안에 눈부시게 쌓여 있는 그 티 없이 맑은 '도덕심'이 너무나 탐이 나서 찾아왔소. 그 알량한 양심을 우리에게 전부 넘긴다면, 수치의 열 배에 달하는 거금을 당장 현찰로 지불하겠소만…"},
       {"cmd": "wait_for_dialog_touch"},
       {"cmd": "add_dialog_button", "text": "제안을 수락해 도덕심을 돈과 맞바꾼다", "trigger_id": "dark_broker_sell"},
-      {"cmd": "add_dialog_button", "text": "지팡이를 겨누며 당장 문밖으로 쫓아낸다", "trigger_id": "dark_broker_banish"}
+      {"cmd": "add_dialog_button", "text": "지팡이를 겨누며 당장 문밖으로 쫓아낸다", "trigger_id": "dark_broker_banish"},
+      {"cmd": "wait_for_dialog_choice"}
     ]
   },
   {
@@ -472,7 +474,8 @@
       {"cmd": "set_dialog", "name": "복도의 도전자", "mug": "challenger_01", "text": "당신이 그 유명한 카리나 말포이입니까? 제 덱이 어디까지 통하는지 한 수 가르침을 청합니다!"},
       {"cmd": "wait_for_dialog_touch"},
       {"cmd": "add_dialog_button", "text": "도전을 받아들여 1:1 카드 결투를 펼친다", "trigger_id": "corridor_challenger_fight"},
-      {"cmd": "add_dialog_button", "text": "바쁘다며 도전을 회피한다", "trigger_id": "corridor_challenger_flee"}
+      {"cmd": "add_dialog_button", "text": "바쁘다며 도전을 회피한다", "trigger_id": "corridor_challenger_flee"},
+      {"cmd": "wait_for_dialog_choice"}
     ]
   },
   {
@@ -492,6 +495,9 @@
       {"cmd": "set_var", "var": "random_card_reward_once", "val": 1},
       {"cmd": "toast", "text": "복도 결투 승리! 결투 평가 +10 / 품위 +5", "duration": 2},
       {"cmd": "run_if", "condition": "claimed_expelliarmus != 1", "trigger_id_true": "sys_grant_expelliarmus"},
+      {"cmd": "close_modal_slide"},
+      {"cmd": "hide_dialog"},
+      {"cmd": "set_var", "var": "fired_corridor_random_challenger", "val": 1},
       {"cmd": "run", "trigger_id": "set_idle"}
     ]
   },
@@ -505,6 +511,7 @@
       {"cmd": "set_var", "var": "eval_duel", "val": "eval_duel - 15"},
       {"cmd": "close_modal_slide"},
       {"cmd": "hide_dialog"},
+      {"cmd": "set_var", "var": "fired_corridor_random_challenger", "val": 1},
       {"cmd": "run", "trigger_id": "set_idle"}
     ]
   },
@@ -522,6 +529,7 @@
       {"cmd": "set_dialog", "name": "카리나 말포이", "mug": "karina_default", "text": "…어떻게 여기 있는 줄 알고 찾아왔어, 포터? 맨날 완벽해야 하고, 우아해야 하고, 가문 기대에 맞춰야 하는 게 너무 숨 막혀서… 다 버리고 도망치고 싶었단 말이야…"},
       {"cmd": "wait_for_dialog_touch"},
       {"cmd": "run_if", "condition": "_affection >= 70", "trigger_id_true": "karina_runaway_high"},
+      {"cmd": "set_var", "var": "fired_karina_runaway", "val": 1},
       {"cmd": "set_var", "var": "eval_magic", "val": "eval_magic - (eval_magic / 10)"},
       {"cmd": "set_var", "var": "eval_duel", "val": "eval_duel - (eval_duel / 10)"},
       {"cmd": "set_var", "var": "eval_social", "val": "eval_social - (eval_social / 10)"},
@@ -563,10 +571,11 @@
       {"cmd": "set_system_var", "var": "_cha", "val": 0},
       {"cmd": "set_var", "var": "fav_snape", "val": "fav_snape / 3"},
       {"cmd": "set_var", "var": "fav_mcgonagall", "val": "fav_mcgonagall / 3"},
-      {"cmd": "set_var", "var": "net_dumbledore", "val": "net_dumbledore / 3"},
+      {"cmd": "set_var", "var": "fav_dumbledore", "val": "fav_dumbledore / 3"},
       {"cmd": "set_system_var", "var": "_madness", "val": 0},
       {"cmd": "set_system_var", "var": "_stress", "val": 0},
       {"cmd": "set_var", "var": "robbery_count", "val": 0},
+      {"cmd": "set_var", "var": "fired_filch_detention_arrest", "val": 1},
       {"cmd": "close_modal_slide"},
       {"cmd": "hide_dialog"},
       {"cmd": "run", "trigger_id": "set_idle"}
@@ -586,7 +595,8 @@
       {"cmd": "set_dialog", "name": "도비", "mug": "dobby_01", "text": "서기님! 이 신비한 마법 알은 요리해서 드리면 전설적인 보양식이 된다고 책에 적혀 있어요! 어떻게 할까요?!"},
       {"cmd": "wait_for_dialog_touch"},
       {"cmd": "add_dialog_button", "text": "최고급 오믈렛 보양식으로 요리해 먹인다", "trigger_id": "phoenix_egg_cook"},
-      {"cmd": "add_dialog_button", "text": "한 달 동안 이불 속에서 품어 부화시킨다", "trigger_id": "phoenix_egg_incubate"}
+      {"cmd": "add_dialog_button", "text": "한 달 동안 이불 속에서 품어 부화시킨다", "trigger_id": "phoenix_egg_incubate"},
+      {"cmd": "wait_for_dialog_choice"}
     ]
   },
   {
@@ -655,7 +665,8 @@
       {"cmd": "set_dialog", "name": "카리나 말포이", "mug": "karina_angry", "text": "저기 말이야, 포터! 우리도 이제 어엿한 4학년 중견 학생이고 나도 숙녀가 다 됐는데, 언제까지 남녀가 이 중립 창고 방에서 칸막이 하나 두고 같이 지내야 하는 거야?! 남들이 오해하면 어쩔 건데?!"},
       {"cmd": "wait_for_dialog_touch"},
       {"cmd": "add_dialog_button", "text": "따뜻한 홍차와 마카롱을 대접하며 달랜다", "trigger_id": "year4_puberty_tea"},
-      {"cmd": "add_dialog_button", "text": "학칙과 계약서 조항을 들어 사무적으로 타이른다", "trigger_id": "year4_puberty_strict"}
+      {"cmd": "add_dialog_button", "text": "학칙과 계약서 조항을 들어 사무적으로 타이른다", "trigger_id": "year4_puberty_strict"},
+      {"cmd": "wait_for_dialog_choice"}
     ]
   },
   {
@@ -711,7 +722,8 @@
       {"cmd": "show_dialog"},
       {"cmd": "set_dialog", "name": "카리나 말포이", "mug": "karina_default", "text": "(한밤중, 앓는 소리와 함께 식은땀을 흘리는 해리 곁으로 잠옷 차림의 카리나가 살금살금 다가와 창백한 얼굴을 내려다본다.) …포터? 해리, 정신 차려 봐… 왜 이렇게 식은땀을 흘리면서 죽지 말라고 잠꼬대를 하는 거야…"},
       {"cmd": "wait_for_dialog_touch"},
-      {"cmd": "add_dialog_button", "text": "거친 숨을 고르며 눈앞의 카리나를 확인하고 안도한다", "trigger_id": "harry_war_nightmare_comfort"}
+      {"cmd": "add_dialog_button", "text": "거친 숨을 고르며 눈앞의 카리나를 확인하고 안도한다", "trigger_id": "harry_war_nightmare_comfort"},
+      {"cmd": "wait_for_dialog_choice"}
     ]
   },
   {

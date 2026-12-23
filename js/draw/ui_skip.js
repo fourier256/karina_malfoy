@@ -49,17 +49,18 @@
     },
 
     tick() {
-      // 시스템 변수 _skip_on 이 1 이면 무조건 노출 (텀 진행 중)
-      const D = global.GAME_DATA;
+      // 노출 조건(대칭): 시스템 변수 _skip_on == 1(텀 진행 중) 이거나 슬라이드 모달이 떠 있을 때만.
+      // 어느 쪽도 아니면 자동으로 내린다(이전에는 켜는 조건만 있고 내리는 조건이 없어 잔류했다).
+      let skipOn = false;
       try {
-        const on = Number(D && D.getSystemVar('_skip_on', true)) === 1;
-        if (on && !visible) { visible = true; pressed = false; showAt = t(); }
-      } catch (e) {}
-      // 슬라이드 모달(텀 연출)이 떠 있으면 자동 노출한다.
-      // 숨김은 hide_skip / close_modal_slide 에서만 일어난다(자동 숨김 없음).
+        const D = global.GAME_DATA;
+        skipOn = Number(D && D.getSystemVar('_skip_on', true)) === 1;
+      } catch (e) { skipOn = false; }
       const L = global.GAME_LAYERS;
-      const on = !!(L && L.visible && L.visible.modal && L.modalKind === 'slideshow');
-      if (on && !visible) { visible = true; pressed = false; showAt = t(); }
+      const slideOn = !!(L && L.visible && L.visible.modal && L.modalKind === 'slideshow');
+      const want = skipOn || slideOn;
+      if (want && !visible) { visible = true; pressed = false; showAt = t(); }
+      else if (!want && visible) { visible = false; pressed = false; }
     },
     trigger() {
       if (!visible) return false;

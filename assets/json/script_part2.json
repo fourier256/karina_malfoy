@@ -249,7 +249,8 @@
       {"cmd": "wait_for_dialog_touch"},
       {"cmd": "set_dialog", "name": "카리나 말포이", "mug": "karina_smile", "text": "잘 들어! 너는 이제부터 내가 힘들 때는 어깨도 빌려줘야 하고, 내 손이 차갑지 않게 꼭 손도 잡아줘야 해! 그리고… 가끔은 내가 오늘처럼 기습적으로 입맞춤을 해도, 절대 놀라서 밀어내서는 안 되는 거야! 도, 동의하지?!"},
       {"cmd": "wait_for_dialog_touch"},
-      {"cmd": "add_dialog_button", "text": "그녀의 시린 손을 감싸 쥐며 끄덕인다", "trigger_id": "yule_kiss_accept"}
+      {"cmd": "add_dialog_button", "text": "그녀의 시린 손을 감싸 쥐며 끄덕인다", "trigger_id": "yule_kiss_accept"},
+      {"cmd": "wait_for_dialog_choice"}
     ]
   },
   {
@@ -273,6 +274,7 @@
   {
     "id": "visit_locked_generic",
     "action": [
+      {"cmd": "set_var", "var": "social_this_month", "val": 0},
       {"cmd": "hide_control"},
       {"cmd": "hide_stand"},
       {"cmd": "show_hub"},
@@ -302,7 +304,8 @@
       {"cmd": "set_dialog", "name": "기숙사 반장", "mug": "prefect_01", "text": "흠, 1학년 카리나 말포이 양과… 그쪽은 룸메이트인 포터 군이군요. 규율 관리 시간이라 바쁜데 무슨 용건이죠?"},
       {"cmd": "wait_for_dialog_touch"},
       {"cmd": "add_dialog_button", "text": "가문의 위세로 당당하게 압박 (카리스마)", "trigger_id": "visit_prefect_1_press"},
-      {"cmd": "add_dialog_button", "text": "예의 바르고 논리적으로 부탁 (지력)", "trigger_id": "visit_prefect_1_polite"}
+      {"cmd": "add_dialog_button", "text": "예의 바르고 논리적으로 부탁 (지력)", "trigger_id": "visit_prefect_1_polite"},
+      {"cmd": "wait_for_dialog_choice"}
     ]
   },
   {
@@ -362,7 +365,8 @@
       {"cmd": "set_dialog", "name": "기숙사 반장", "mug": "prefect_01", "text": "마침 잘 왔어요, 말포이 양. 오늘 밤 3층 복도 야간 순찰 인원이 비었는데, 모범생으로서 나랑 같이 한 바퀴 돌지 않겠어요? 물론 포터 군도 서기로서 동행해도 좋습니다."},
       {"cmd": "wait_for_dialog_touch"},
       {"cmd": "add_dialog_button", "text": "순찰 동행을 수락한다", "trigger_id": "visit_prefect_2_accept"},
-      {"cmd": "add_dialog_button", "text": "피곤하다며 정중히 거절한다", "trigger_id": "visit_prefect_2_decline"}
+      {"cmd": "add_dialog_button", "text": "피곤하다며 정중히 거절한다", "trigger_id": "visit_prefect_2_decline"},
+      {"cmd": "wait_for_dialog_choice"}
     ]
   },
   {
@@ -448,7 +452,8 @@
       {"cmd": "set_dialog", "name": "퀴디치 주장", "mug": "captain_01", "text": "반장 녀석이 침이 마르게 칭찬하던 후배가 너냐? 여긴 말만 번지르르한 귀족 아가씨가 올 곳이 못 돼. 자, 이 전술판 봐라. 상대 수비가 투 블록으로 잠갔을 때 너라면 어떻게 뚫을 거지?"},
       {"cmd": "wait_for_dialog_touch"},
       {"cmd": "add_dialog_button", "text": "양 측면 추격꾼 총공세 진형", "trigger_id": "visit_captain_1_attack"},
-      {"cmd": "add_dialog_button", "text": "블러저 압박 후 역습 카운터", "trigger_id": "visit_captain_1_counter"}
+      {"cmd": "add_dialog_button", "text": "블러저 압박 후 역습 카운터", "trigger_id": "visit_captain_1_counter"},
+      {"cmd": "wait_for_dialog_choice"}
     ]
   },
   {
@@ -569,7 +574,8 @@
       {"cmd": "set_dialog", "name": "슬러그혼 교수", "mug": "slughorn_01", "text": "오호호! 어서 오게나, 카리나 양! 자네 조부인 아브락사스 말포이와도 막역한 사이였지만, 손녀 역시 멀리서도 빛이 나는구먼! 그래, 옆에 있는 조용한 소년은 그 유명한 해리 포터 군 아닌가! 두 사람이 한 방을 쓰며 주종 계약을 맺었다지?"},
       {"cmd": "wait_for_dialog_touch"},
       {"cmd": "add_dialog_button", "text": "가문의 사교계 영향력을 과시 (카리스마)", "trigger_id": "visit_slughorn_1_charisma"},
-      {"cmd": "add_dialog_button", "text": "마법약학 이론 지식을 어필 (지력)", "trigger_id": "visit_slughorn_1_intellect"}
+      {"cmd": "add_dialog_button", "text": "마법약학 이론 지식을 어필 (지력)", "trigger_id": "visit_slughorn_1_intellect"},
+      {"cmd": "wait_for_dialog_choice"}
     ]
   },
   {
@@ -689,7 +695,8 @@
       {"cmd": "set_dialog", "name": "스네이프 교수", "mug": "snape_01", "text": "…내 개인 연구실 문을 두드린 간 큰 학생이 누군가 했더니, 루시우스의 딸이로군. 그리고 그 뒤에 그림자처럼 붙어 서 있는 건… 거만하기 짝이 없는 포터인가. 내 귀한 시간을 빼앗은 이유가 실없는 잡담이라면 기숙사 감점부터 먹이겠다."},
       {"cmd": "wait_for_dialog_touch"},
       {"cmd": "add_dialog_button", "text": "해리를 핑계 삼아 불평한다", "trigger_id": "visit_snape_1_complain"},
-      {"cmd": "add_dialog_button", "text": "오직 마법약·주문 실력으로 대화 (마력·지력)", "trigger_id": "visit_snape_1_skill"}
+      {"cmd": "add_dialog_button", "text": "오직 마법약·주문 실력으로 대화 (마력·지력)", "trigger_id": "visit_snape_1_skill"},
+      {"cmd": "wait_for_dialog_choice"}
     ]
   },
   {
@@ -844,7 +851,8 @@
       {"cmd": "set_dialog", "name": "카리나 말포이", "mug": "karina_default", "text": "선생님, 오늘만큼은 솔직히 말씀해 주세요. 천 년 된 마법의 성 호그와트에서 유독 저희 학년 때만 방이 모자라 중립 창고를 내주셨다는 거… 지금 생각해도 앞뒤가 안 맞잖아요!"},
       {"cmd": "wait_for_dialog_touch"},
       {"cmd": "add_dialog_button", "text": "왜 둘을 창고에 묶었는지 집요하게 캐묻는다", "trigger_id": "visit_mcgonagall_2_press"},
-      {"cmd": "add_dialog_button", "text": "이제는 그 방이 제일 편하다고 당당히 말한다", "trigger_id": "visit_mcgonagall_2_proud"}
+      {"cmd": "add_dialog_button", "text": "이제는 그 방이 제일 편하다고 당당히 말한다", "trigger_id": "visit_mcgonagall_2_proud"},
+      {"cmd": "wait_for_dialog_choice"}
     ]
   },
   {
@@ -930,7 +938,8 @@
       {"cmd": "set_dialog", "name": "마법부 고위 관료", "mug": "official_01", "text": "슬러그혼 교수의 추천장을 보고 시간을 냈소, 카리나 말포이 양. 만약 그대가 마법부 핵심 부서를 지휘하게 된다면, 원칙과 법전을 우선하겠소, 아니면 가문과 파벌 간의 정치적 조율을 우선하겠소?"},
       {"cmd": "wait_for_dialog_touch"},
       {"cmd": "add_dialog_button", "text": "법과 원칙의 수호를 강조 (도덕·지력)", "trigger_id": "visit_official_1_law"},
-      {"cmd": "add_dialog_button", "text": "유연한 정치적 타협을 강조 (카리스마·매력)", "trigger_id": "visit_official_1_politics"}
+      {"cmd": "add_dialog_button", "text": "유연한 정치적 타협을 강조 (카리스마·매력)", "trigger_id": "visit_official_1_politics"},
+      {"cmd": "wait_for_dialog_choice"}
     ]
   },
   {
@@ -1050,7 +1059,8 @@
       {"cmd": "set_dialog", "name": "덤블도어", "mug": "dumbledore_01", "text": "어서 오렴, 카리나 양. 그리고 해리도 오랜만이구나. 책상 앞까지 오느라 목이 마를 텐데, 내가 아주 좋아하는 머글 과자인 레몬 셔벗을 하나씩 들어보지 않겠니?"},
       {"cmd": "wait_for_dialog_touch"},
       {"cmd": "add_dialog_button", "text": "해리가 먼저 집어 들며 권유한다", "trigger_id": "visit_dumbledore_1_eat"},
-      {"cmd": "add_dialog_button", "text": "사탕은 사양하고 정중히 인사만 올린다", "trigger_id": "visit_dumbledore_1_polite"}
+      {"cmd": "add_dialog_button", "text": "사탕은 사양하고 정중히 인사만 올린다", "trigger_id": "visit_dumbledore_1_polite"},
+      {"cmd": "wait_for_dialog_choice"}
     ]
   },
   {
@@ -1257,7 +1267,7 @@
   {
     "id": "visit_peeves_1",
     "action": [
-      {"cmd": "run_if", "condition": "peeves_meet_count < 7", "trigger_id_true": "visit_locked_generic", "trigger_id_false": "visit_peeves_1_main"}
+      {"cmd": "run_if", "condition": "peeves_meet_count < 7", "trigger_id_true": "visit_peeves_locked", "trigger_id_false": "visit_peeves_1_main"}
     ]
   },
   {
@@ -1292,7 +1302,7 @@
   {
     "id": "visit_peeves_2",
     "action": [
-      {"cmd": "run_if", "condition": "peeves_meet_count < 14", "trigger_id_true": "visit_locked_generic", "trigger_id_false": "visit_peeves_2_main"}
+      {"cmd": "run_if", "condition": "peeves_meet_count < 14", "trigger_id_true": "visit_peeves_locked", "trigger_id_false": "visit_peeves_2_main"}
     ]
   },
   {
@@ -1321,7 +1331,7 @@
   {
     "id": "visit_peeves_3",
     "action": [
-      {"cmd": "run_if", "condition": "peeves_meet_count < 21", "trigger_id_true": "visit_locked_generic", "trigger_id_false": "visit_peeves_3_main"}
+      {"cmd": "run_if", "condition": "peeves_meet_count < 21", "trigger_id_true": "visit_peeves_locked", "trigger_id_false": "visit_peeves_3_main"}
     ]
   },
   {
@@ -1363,7 +1373,8 @@
       {"cmd": "set_dialog", "name": "루시우스 말포이", "mug": "lucius_01", "text": "시간 맞춰 왔구나, 카리나. 이사회 안건 처리차 들렀다. 그래… 말포이의 피를 이은 딸로서 학업과 사교계의 고삐는 제대로 쥐고 있겠지? 그리고 그 뒤에 서 있는 소년이, 네가 편지마다 언급하던 전속 서기 해리 포터인가."},
       {"cmd": "wait_for_dialog_touch"},
       {"cmd": "add_dialog_button", "text": "카리나가 단독으로 후계자 면모 보고", "trigger_id": "visit_lucius_solo"},
-      {"cmd": "add_dialog_button", "text": "해리의 보좌 공로를 함께 언급", "trigger_id": "visit_lucius_together"}
+      {"cmd": "add_dialog_button", "text": "해리의 보좌 공로를 함께 언급", "trigger_id": "visit_lucius_together"},
+      {"cmd": "wait_for_dialog_choice"}
     ]
   },
   {
@@ -1432,7 +1443,8 @@
       {"cmd": "set_dialog", "name": "드레이코 말포이", "mug": "draco_01", "text": "잠깐 서 봐, 카리나! 요즘 네가 슬러그 클럽이니 교수진이니 혼자서 가문 점수를 다 독차지하고 다닌다면서? 게다가 아직도 저 흉터 난 포터 녀석을 서기랍시고 달고 다니는 거야? 말포이 체면 구기게!"},
       {"cmd": "wait_for_dialog_touch"},
       {"cmd": "add_dialog_button", "text": "품위 있게 비웃으며 말발로 압도 (카리스마)", "trigger_id": "visit_draco_talk"},
-      {"cmd": "add_dialog_button", "text": "지팡이를 뽑아 1:1 카드 결투로 서열 정리", "trigger_id": "visit_draco_duel"}
+      {"cmd": "add_dialog_button", "text": "지팡이를 뽑아 1:1 카드 결투로 서열 정리", "trigger_id": "visit_draco_duel"},
+      {"cmd": "wait_for_dialog_choice"}
     ]
   },
   {
@@ -2004,6 +2016,19 @@
       {"cmd": "set_dialog", "name": "카리나 말포이", "mug": "karina_neutral", "text": "…포터, 아까부터 교수님이 자꾸 내 뒤를 보고 말씀하시잖아. 으스스하니까 빨리 나가자."},
       {"cmd": "wait_for_dialog_touch"},
       {"cmd": "close_modal_slide"},
+      {"cmd": "hide_dialog"},
+      {"cmd": "run", "trigger_id": "set_idle"}
+    ]
+  },
+  {
+    "id": "visit_peeves_locked",
+    "action": [
+      {"cmd": "hide_control"},
+      {"cmd": "hide_stand"},
+      {"cmd": "show_hub"},
+      {"cmd": "show_dialog"},
+      {"cmd": "set_dialog", "name": "도비", "mug": "dobby_01", "text": "서기님, 피브스는 아직 아가씨랑 정이 덜 들었나 봐요! 장난기 많은 녀석이니까 다음 달에도 계속 놀아주면 언젠가 마음을 열 거예요."},
+      {"cmd": "wait_for_dialog_touch"},
       {"cmd": "hide_dialog"},
       {"cmd": "run", "trigger_id": "set_idle"}
     ]

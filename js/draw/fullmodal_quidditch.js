@@ -48,7 +48,12 @@
   let domFadeEl = null;     // DOM 호스트(퀴디치 오버레이·전투 iframe)까지 덮는 전체 검은 오버레이
 
   function isSlideCutscene() {
-    return !!(L && L.visible && L.visible.modal && L.modalKind === 'slideshow');
+    if (!(L && L.visible && L.visible.modal && L.modalKind === 'slideshow')) return false;
+    /* 월간 일정(sys_month_execute: 수업·알바·휴식·모험·정산) 중 슬라이드는 일정 배경 위에 그대로 띄운다.
+     * 퀴디치 이벤트 컷신용 검은 이벤트씬 전환(배경 black + 스탠드/HUD 숨김)은 일정 흐름 밖에서만 적용. */
+    const I = global.GAME_INTERP;
+    if (I && typeof I.isMonthRunning === 'function' && I.isMonthRunning()) return false;
+    return true;
   }
   function qdHostEl() { return document.getElementById('qdHost'); }
   function combatHostEl() { return document.getElementById('malfoy-combat-host'); }

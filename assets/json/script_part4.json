@@ -16,7 +16,8 @@
       {"cmd": "set_dialog", "name": "카리나 말포이", "mug": "karina_default", "text": "조용히 해 봐, 도비… 책장 틈새로 엄청난 고대 마법의 비밀이 비치고 있어. 핀스 부인이 오기 전에 딱 한 페이지만 넘겨보면 내 덱에 비장의 패를 넣을 수 있을 것 같은데…"},
       {"cmd": "wait_for_dialog_touch"},
       {"cmd": "add_dialog_button", "text": "망을 봐주며 주문을 베껴 적게 한다", "trigger_id": "job_library_whisper_copy"},
-      {"cmd": "add_dialog_button", "text": "단호히 책을 덮고 핀스 부인에게 보고", "trigger_id": "job_library_whisper_report"}
+      {"cmd": "add_dialog_button", "text": "단호히 책을 덮고 핀스 부인에게 보고", "trigger_id": "job_library_whisper_report"},
+      {"cmd": "wait_for_dialog_choice"}
     ]
   },
   {
@@ -59,18 +60,7 @@
   {
     "id": "job_infirmary_emergency",
     "action": [
-      {"cmd": "hide_control"},
-      {"cmd": "set_background", "background": "classroom"},
-      {"cmd": "set_system_var", "var": "_mood", "val": "'neutral'"},
-      {"cmd": "show_stand"},
-      {"cmd": "show_hub"},
-      {"cmd": "set_slide", "slide": "ev_job_infirmary_ward", "comment": "호그와트 병동 침대에 다친 학생이 실려 오고, 흰 간호 앞치마를 두른 카리나 말포이가 약품 선반 앞에서 긴박하게 물약병을 고르는 장면."},
-      {"cmd": "open_modal_slide"},
-      {"cmd": "show_dialog"},
-      {"cmd": "set_dialog", "name": "도비", "mug": "dobby_01", "text": "비상이에요! 폼프리 부인이 잠깐 자리를 비운 사이에 응급 환자가 실려 왔어요! 골절이랑 타박상이 심해요!"},
-      {"cmd": "wait_for_dialog_touch"},
-      {"cmd": "add_dialog_button", "text": "직접 배합 비율을 계산해 뼈 재생약 투여 (지력)", "trigger_id": "job_infirmary_potion"},
-      {"cmd": "add_dialog_button", "text": "기본 지혈만 맡고 폼프리 부인을 부른다", "trigger_id": "job_infirmary_call"}
+      {"cmd": "run_if", "condition": "fired_job_infirmary_emergency != 1", "trigger_id_true": "job_infirmary_emergency_main", "trigger_id_false": "adv_node_skip"}
     ]
   },
   {
@@ -120,6 +110,7 @@
     "action": [
       {"cmd": "close_modal_slide"},
       {"cmd": "hide_dialog"},
+      {"cmd": "set_var", "var": "fired_job_infirmary_emergency", "val": 1},
       {"cmd": "run", "trigger_id": "set_idle"}
     ]
   },
@@ -137,7 +128,8 @@
       {"cmd": "set_dialog", "name": "카리나 말포이", "mug": "karina_smile", "text": "잠깐 손 멈춰 봐, 포터! 납품 상자 밑에 최상급 야생 변종 독초가 섞여 들어왔어! 스네이프 교수님 장부에도 안 적힌 눈먼 재료인데, 이걸로 전투용 투척병을 만들면 엄청나겠는걸?"},
       {"cmd": "wait_for_dialog_touch"},
       {"cmd": "add_dialog_button", "text": "몰래 챙겨서 맹독 플라스크로 정제한다", "trigger_id": "job_potions_rare_herb_keep"},
-      {"cmd": "add_dialog_button", "text": "정직하게 스네이프 교수에게 보고한다", "trigger_id": "job_potions_rare_herb_report"}
+      {"cmd": "add_dialog_button", "text": "정직하게 스네이프 교수에게 보고한다", "trigger_id": "job_potions_rare_herb_report"},
+      {"cmd": "wait_for_dialog_choice"}
     ]
   },
   {
@@ -169,6 +161,7 @@
     "action": [
       {"cmd": "close_modal_slide"},
       {"cmd": "hide_dialog"},
+      {"cmd": "set_var", "var": "fired_job_potion_rare_herb", "val": 1},
       {"cmd": "run", "trigger_id": "set_idle"}
     ]
   },
@@ -188,7 +181,8 @@
       {"cmd": "set_dialog", "name": "카리나 말포이", "mug": "karina_default", "text": "하아… 부엌 재고 점검하러 내려왔더니 저 녀석들이 내 찻잔 문제로 주방을 전쟁터로 만들어놨네. 포터, 어떻게 정리할까?"},
       {"cmd": "wait_for_dialog_touch"},
       {"cmd": "add_dialog_button", "text": "서늘한 위엄으로 양쪽 모두 단숨에 제압", "trigger_id": "job_kitchen_elves_strict"},
-      {"cmd": "add_dialog_button", "text": "따뜻한 말로 양쪽을 부드럽게 중재", "trigger_id": "job_kitchen_elves_warm"}
+      {"cmd": "add_dialog_button", "text": "따뜻한 말로 양쪽을 부드럽게 중재", "trigger_id": "job_kitchen_elves_warm"},
+      {"cmd": "wait_for_dialog_choice"}
     ]
   },
   {
@@ -231,23 +225,7 @@
   {
     "id": "job_dorm_secret_stash",
     "action": [
-      {"cmd": "hide_control"},
-      {"cmd": "set_background", "background": "dorm"},
-      {"cmd": "set_system_var", "var": "_mood", "val": "'smile'"},
-      {"cmd": "show_stand"},
-      {"cmd": "show_hub"},
-      {"cmd": "set_slide", "slide": "ev_job_dorm_stash", "comment": "창고 호실의 삐걱이는 마룻바닥 나무판자를 들어 올리자 먼지 쌓인 비밀 공간 안에 옛날 갈레온 금화 주머니와 빛나는 주문 양피지가 나타난 장면."},
-      {"cmd": "open_modal_slide"},
-      {"cmd": "show_dialog"},
-      {"cmd": "set_dialog", "name": "카리나 말포이", "mug": "karina_smile", "text": "어머, 포터! 여기 흔들리는 나무판자 밑에 빈 공간이 있었어! 수십 년 전에 이 창고를 아지트로 쓰던 학생이 숨겨두고 졸업했나 봐!"},
-      {"cmd": "wait_for_dialog_touch"},
-      {"cmd": "set_dialog", "name": "도비", "mug": "dobby_01", "text": "만세예요!! 묵직한 옛날 갈레온 주머니랑 주문 강화 양피지가 고스란히 들어 있어요! 살림이 확 펐어요!"},
-      {"cmd": "wait_for_dialog_touch"},
-      {"cmd": "set_system_var", "var": "_coin", "val": "_coin + 150"},
-      {"cmd": "set_var", "var": "random_card_upgrade_gain", "val": 1},
-      {"cmd": "close_modal_slide"},
-      {"cmd": "hide_dialog"},
-      {"cmd": "run", "trigger_id": "set_idle"}
+      {"cmd": "run_if", "condition": "fired_job_dorm_secret_stash != 1", "trigger_id_true": "job_dorm_secret_stash_main", "trigger_id_false": "adv_node_skip"}
     ]
   },
   {
@@ -264,7 +242,8 @@
       {"cmd": "set_dialog", "name": "카리나 말포이", "mug": "karina_angry", "text": "꺄악! 이 징그러운 이빨 덩굴이 감히 내 교복 치맛자락을 물려고 해?! 포터, 뒤로 물러서!"},
       {"cmd": "wait_for_dialog_touch"},
       {"cmd": "add_dialog_button", "text": "미니 카드 결투로 덩굴을 베어낸다", "trigger_id": "job_greenhouse_fight"},
-      {"cmd": "add_dialog_button", "text": "도구를 버리고 온실 밖으로 도망친다", "trigger_id": "job_greenhouse_flee"}
+      {"cmd": "add_dialog_button", "text": "도구를 버리고 온실 밖으로 도망친다", "trigger_id": "job_greenhouse_flee"},
+      {"cmd": "wait_for_dialog_choice"}
     ]
   },
   {
@@ -378,7 +357,8 @@
       {"cmd": "set_dialog", "name": "카리나 말포이", "mug": "karina_angry", "text": "…이 더러운 손을 당장 치우시지 못해요?"},
       {"cmd": "wait_for_dialog_touch"},
       {"cmd": "add_dialog_button", "text": "우아하고 서늘한 화술로 압도 (카리스마·매력)", "trigger_id": "job_pub_drunkard_talk"},
-      {"cmd": "add_dialog_button", "text": "해리가 멱살을 잡아 눈밭으로 내던진다", "trigger_id": "job_pub_drunkard_harry"}
+      {"cmd": "add_dialog_button", "text": "해리가 멱살을 잡아 눈밭으로 내던진다", "trigger_id": "job_pub_drunkard_harry"},
+      {"cmd": "wait_for_dialog_choice"}
     ]
   },
   {
@@ -467,7 +447,8 @@
       {"cmd": "set_dialog", "name": "도비", "mug": "dobby_01", "text": "으아악!! 진열대 구석 장난감 폭죽이 연쇄 폭발을 일으키고 있어요! 손님들이 다 도망가겠어요!"},
       {"cmd": "wait_for_dialog_touch"},
       {"cmd": "add_dialog_button", "text": "폭발 불꽃을 환상 마법 쇼로 역이용 (매력·마력)", "trigger_id": "job_zonko_show"},
-      {"cmd": "add_dialog_button", "text": "물벼락 마법으로 불 끄고 변상 (100G)", "trigger_id": "job_zonko_water"}
+      {"cmd": "add_dialog_button", "text": "물벼락 마법으로 불 끄고 변상 (100G)", "trigger_id": "job_zonko_water"},
+      {"cmd": "wait_for_dialog_choice"}
     ]
   },
   {
@@ -523,7 +504,8 @@
       {"cmd": "set_dialog", "name": "망령의 기사", "mug": "wraith_knight_01", "text": "어리석은 산 자들이여… 수백 년 전 끝내지 못한 결투의 한이 이 밤을 떠돌고 있노라. 지팡이를 뽑아 내 무념을 풀어주든가, 아니면 내 이야기를 들어다오…"},
       {"cmd": "wait_for_dialog_touch"},
       {"cmd": "add_dialog_button", "text": "1:1 슬더스 카드 결투로 성불시킨다", "trigger_id": "job_graveyard_duel"},
-      {"cmd": "add_dialog_button", "text": "지팡이를 거두고 사연을 끝까지 경청 (도덕·매력)", "trigger_id": "job_graveyard_listen"}
+      {"cmd": "add_dialog_button", "text": "지팡이를 거두고 사연을 끝까지 경청 (도덕·매력)", "trigger_id": "job_graveyard_listen"},
+      {"cmd": "wait_for_dialog_choice"}
     ]
   },
   {
@@ -599,7 +581,8 @@
       {"cmd": "set_dialog", "name": "보진 씨", "mug": "borgin_01", "text": "크흐흐, 말포이 가문의 작은 아가씨께서 이 누추한 가게 일까지 봐주시니 영광입죠. 방금 들어온 이 고대 목걸이에 독한 저주가 엉켜 있는데, 아가씨 손으로 저주를 풀어서 팔면 떼돈을 벌 수 있을 겝니다만…"},
       {"cmd": "wait_for_dialog_touch"},
       {"cmd": "add_dialog_button", "text": "직접 저주를 풀어 처분 (마력·지력)", "trigger_id": "job_borgin_uncurse"},
-      {"cmd": "add_dialog_button", "text": "손대지 않고 기본 장부 정리만 마친다", "trigger_id": "job_borgin_safe"}
+      {"cmd": "add_dialog_button", "text": "손대지 않고 기본 장부 정리만 마친다", "trigger_id": "job_borgin_safe"},
+      {"cmd": "wait_for_dialog_choice"}
     ]
   },
   {
@@ -669,7 +652,8 @@
       {"cmd": "set_dialog", "name": "단속반 오러", "mug": "auror_01", "text": "거기 후드 쓴 미성년 학생 둘, 멈춰라! 호그와트 재학생이 이 시각에 녹턴 앨리 금지 구역엔 무슨 일이지?!"},
       {"cmd": "wait_for_dialog_touch"},
       {"cmd": "add_dialog_button", "text": "말포이 가문 이름을 대며 당당히 압박 (가문·카리스마)", "trigger_id": "job_knockturn_press"},
-      {"cmd": "add_dialog_button", "text": "해리가 나서 길을 잘못 들었다며 해명 (신뢰도·도덕)", "trigger_id": "job_knockturn_harry"}
+      {"cmd": "add_dialog_button", "text": "해리가 나서 길을 잘못 들었다며 해명 (신뢰도·도덕)", "trigger_id": "job_knockturn_harry"},
+      {"cmd": "wait_for_dialog_choice"}
     ]
   },
   {
@@ -763,6 +747,7 @@
       {"cmd": "set_system_var", "var": "_affection", "val": "_affection + 5"},
       {"cmd": "close_modal_slide"},
       {"cmd": "hide_dialog"},
+      {"cmd": "set_var", "var": "fired_job_common_harry_help", "val": 1},
       {"cmd": "run", "trigger_id": "set_idle"}
     ]
   },
@@ -821,6 +806,47 @@
     "action": [
       {"cmd": "set_var", "var": "claimed_devils_snare", "val": 1},
       {"cmd": "add_item", "item": "devils_snare_card", "tab": "magic"}
+    ]
+  },
+  {
+    "id": "job_dorm_secret_stash_main",
+    "action": [
+      {"cmd": "hide_control"},
+      {"cmd": "set_background", "background": "dorm"},
+      {"cmd": "set_system_var", "var": "_mood", "val": "'smile'"},
+      {"cmd": "show_stand"},
+      {"cmd": "show_hub"},
+      {"cmd": "set_slide", "slide": "ev_job_dorm_stash", "comment": "창고 호실의 삐걱이는 마룻바닥 나무판자를 들어 올리자 먼지 쌓인 비밀 공간 안에 옛날 갈레온 금화 주머니와 빛나는 주문 양피지가 나타난 장면."},
+      {"cmd": "open_modal_slide"},
+      {"cmd": "show_dialog"},
+      {"cmd": "set_dialog", "name": "카리나 말포이", "mug": "karina_smile", "text": "어머, 포터! 여기 흔들리는 나무판자 밑에 빈 공간이 있었어! 수십 년 전에 이 창고를 아지트로 쓰던 학생이 숨겨두고 졸업했나 봐!"},
+      {"cmd": "wait_for_dialog_touch"},
+      {"cmd": "set_dialog", "name": "도비", "mug": "dobby_01", "text": "만세예요!! 묵직한 옛날 갈레온 주머니랑 주문 강화 양피지가 고스란히 들어 있어요! 살림이 확 펐어요!"},
+      {"cmd": "wait_for_dialog_touch"},
+      {"cmd": "set_system_var", "var": "_coin", "val": "_coin + 150"},
+      {"cmd": "set_var", "var": "random_card_upgrade_gain", "val": 1},
+      {"cmd": "close_modal_slide"},
+      {"cmd": "hide_dialog"},
+      {"cmd": "set_var", "var": "fired_job_dorm_secret_stash", "val": 1},
+      {"cmd": "run", "trigger_id": "set_idle"}
+    ]
+  },
+  {
+    "id": "job_infirmary_emergency_main",
+    "action": [
+      {"cmd": "hide_control"},
+      {"cmd": "set_background", "background": "classroom"},
+      {"cmd": "set_system_var", "var": "_mood", "val": "'neutral'"},
+      {"cmd": "show_stand"},
+      {"cmd": "show_hub"},
+      {"cmd": "set_slide", "slide": "ev_job_infirmary_ward", "comment": "호그와트 병동 침대에 다친 학생이 실려 오고, 흰 간호 앞치마를 두른 카리나 말포이가 약품 선반 앞에서 긴박하게 물약병을 고르는 장면."},
+      {"cmd": "open_modal_slide"},
+      {"cmd": "show_dialog"},
+      {"cmd": "set_dialog", "name": "도비", "mug": "dobby_01", "text": "비상이에요! 폼프리 부인이 잠깐 자리를 비운 사이에 응급 환자가 실려 왔어요! 골절이랑 타박상이 심해요!"},
+      {"cmd": "wait_for_dialog_touch"},
+      {"cmd": "add_dialog_button", "text": "직접 배합 비율을 계산해 뼈 재생약 투여 (지력)", "trigger_id": "job_infirmary_potion"},
+      {"cmd": "add_dialog_button", "text": "기본 지혈만 맡고 폼프리 부인을 부른다", "trigger_id": "job_infirmary_call"},
+      {"cmd": "wait_for_dialog_choice"}
     ]
   }
 ]

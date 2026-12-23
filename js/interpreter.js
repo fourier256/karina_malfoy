@@ -35,6 +35,35 @@
   let idleHoldTimer = null;
   let idleGuardLog = [];
 
+  /* 자동 선택지 대기 예외: 버튼만 동적으로 덧붙이는 '버튼 추가 전용' 하위 트리거.
+   * 부모가 이들을 run_if 로 이어 호출한 뒤 자기 버튼들을 모두 붙이고 wait_for_dialog_choice 를 건다.
+   * (yule_partner → yule_partner_add_harry/noble, adv_west_abyss_altar → adv_west_altar_add_smart) */
+  const AUTO_CHOICE_EXEMPT = {
+    yule_partner_add_harry: 1,
+    yule_partner_add_noble: 1,
+    adv_west_altar_add_smart: 1,
+  };
+  /* 달력 루프(sys_check_calendar_events) 본체가 직접 부르는 set_idle 은 서브 호출 깊이에서도 진짜 idle 복귀다. */
+  const IDLE_REAL_CALLERS = { sys_check_calendar_events: 1 };
+  const COSMETIC_CMDS = { all_fade_in:1, all_fade_out:1, bg_fade_in:1, bg_fade_out:1, fg_fade_in:1, fg_fade_out:1 };
+
+  // 상위 프레임 중 아직 실행할(의미 있는) 액션이 남아 있는가 — 페이드 인/아웃 같은 마무리 연출은 무시.
+  function pendingWorkAbove(){
+    if(stack.length <= 1) return false;
+    for(let i = stack.length - 1; i >= 0; i--){
+      const fr = stack[i];
+      if(!fr || fr.kind === 'foreach') continue;
+      const acts = fr.actions || [];
+      for(let j = fr.pc; j < acts.length; j++){
+        const a = acts[j];
+        if(!a) continue;
+        if(COSMETIC_CMDS[a.cmd]) continue;
+        return true;
+      }
+    }
+    return false;
+  }
+
   function idleGuardReason(){
     if(!L) return null;
     if(L.visible && L.visible.full_modal) return 'full_modal';
@@ -56,6 +85,16 @@
       if(!id || id === 'set_idle') continue;
       if(IDLE_CHAIN_PARENTS[id]) return 'chain:' + id;
       if(id.indexOf('adv_') === 0) return 'adv_stack:' + id;
+    }
+    /* 서브 호출 상태(상위 부모 프레임이 남아 있음)에서 끝난 단위 이벤트의 set_idle 은
+     * 기숙사 배경·스탠드·허브·콘솔을 강제로 노출하지 않고 씬 정리만 한다.
+     * 단, (1) 달력 루프 본체의 정리용 set_idle, (2) 호출 흐름이 이 시점에서 끝나는
+     * 루트 단발 이벤트(사교 예방·인벤토리 등)는 예전처럼 진짜 idle 로 복귀한다. */
+    if(stack.length > 1){
+      const caller = stack[stack.length - 1];
+      const cid = caller && caller.id;
+      if(cid && IDLE_REAL_CALLERS[cid]) return null;
+      if(pendingWorkAbove()) return 'sub_call:' + (cid || '?');
     }
     return null;
   }
@@ -89,8 +128,11 @@
   }
 
   function runGuardedIdle(reason){
+    /* 서브 호출 상태에서 끝난 단위 이벤트의 set_idle: 진짜 idle 화면(기숙사 배경·스탠드·허브·콘솔)을
+     * 강제로 노출하지 않고 씬 정리(모달·대화창·버튼 닫기)만 수행한다.
+     * 배경은 스크립트가 세팅한 값을 그대로 둔다(일정 중 이벤트 배경/다음 정산 검은 배경을 덮지 않도록). */
     try {
-      L.closeModalKind('inventory'); L.closeModalKind('shop'); L.closeModalKind('schedule');
+      L.closeModalKind('inventory'); L.closeModalKind('shop'); L.closeModalKind('schedule'); L.closeModalKind('status');
     } catch(e){}
     /* 슬라이드 이벤트(이벤트씬) 도중이면 슬라이드·대화는 이벤트 연출 소유이므로 건드리지 않는다 */
     if(L.modalKind !== 'slideshow'){
@@ -102,11 +144,10 @@
         L.setVisible('dialog', false);
         global.DrawDialog.clear();
         global.DrawDialog.clearButtons();
+        if(global.DrawCustomButtons) global.DrawCustomButtons.clear();
       } catch(e){}
     }
     try { D.setSystemVar('_mood', 'auto'); } catch(e){}
-    applyDarkIdle();
-    holdDarkIdle(1200);
     idleGuardLog.push({ t: Math.round(performance.now()), reason, stack: stack.map(fr => fr && fr.id) });
     if(idleGuardLog.length > 300) idleGuardLog.splice(0, idleGuardLog.length - 200);
   }
@@ -209,7 +250,25 @@
       if(waiting) return;
       if(++guard > 100000){ console.error('인터프리터 무한루프 방지 중단'); running = false; return; }
       const fr = stack[stack.length - 1];
-      if(fr.pc >= fr.actions.length){ popFrame(); continue; }
+      /* run_foreach 순차 반복자 프레임: 앞 원소의 서브 트리거가 완전히 끝난 뒤 다음 원소를 하나씩 실행한다. */
+      if(fr.kind === 'foreach'){
+        if(fr.idx >= fr.list.length){ popFrame(); continue; }
+        const scope = {};
+        scope[fr.varName] = fr.list[fr.idx++];
+        if(!callSub(fr.subId, scope)){ popFrame(); continue; }
+        continue;
+      }
+      if(fr.pc >= fr.actions.length){
+        /* 안전장치: 프레임이 선택지 버튼을 남긴 채 끝났는데 대기가 없다면 자동으로 선택지 대기를 건다.
+         * (스크립트에서 wait_for_dialog_choice 를 빼먹어도 부모가 버튼을 덮어쓰지 않는다) */
+        if(!waiting && fr.id && !AUTO_CHOICE_EXEMPT[fr.id]
+           && global.DrawDialog && global.DrawDialog.buttons.length){
+          global.DrawDialog.setNudge(false);
+          waiting = isFast() ? { kind:'choice', auto:true } : { kind:'choice' };
+          return;
+        }
+        popFrame(); continue;
+      }
       const act = fr.actions[fr.pc++];
       exec(act);
     }
@@ -517,14 +576,13 @@
     },
     run_foreach(act){
       const listVal = typeof act.list === 'string' ? D.evalExpr(act.list) : act.list;
-      const arr = Array.isArray(listVal) ? listVal : [];
+      const arr = Array.isArray(listVal) ? listVal.slice() : [];
+      if(!arr.length) return;
       const varName = strKey(act, ['var']) || 'item';
       const subId = strResolve(act, ['trigger_id']);
-      for(let i = arr.length - 1; i >= 0; i--){
-        const scope = {};
-        scope[varName] = arr[i];
-        callSub(subId, scope);
-      }
+      /* 한꺼번에 스택에 밀어 넣지 않고 반복자 프레임을 두어 한 원소씩 순차 callSub 한다.
+       * 중간에 강제 휴식(rest_mode=1) 등으로 흐름이 바뀌어도 남은 회차가 이전 판정으로 오염되지 않는다. */
+      stack.push({ kind:'foreach', list: arr, idx:0, varName, subId, actions:[], pc:0, _hasScope:false, id:null });
     },
   };
 
@@ -669,6 +727,9 @@
     get instant(){ return instant; },
     set onIdle(fn){ onIdle = fn; },
     get running(){ return running; },
+    /* 월간 스케줄(sys_month_execute) 흐름이 진행 중인가 — 일정 중 슬라이드(수업/알바/휴식/정산)는
+     * 퀴디치 이벤트 컷신의 검은 화면 전환 대신 본편 배경을 그대로 보여준다. */
+    isMonthRunning(){ for(let i = stack.length - 1; i >= 0; i--){ const fr = stack[i]; if(fr && fr.id === 'sys_month_execute') return true; } return false; },
     get waiting(){ return waiting; },
     isWaitingTyping(){ return !!(waiting && waiting.kind === 'typing'); },
     isWaitingCrawlAnim(){ return !!(waiting && waiting.kind === 'crawl_anim'); },

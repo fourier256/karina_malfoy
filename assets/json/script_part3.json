@@ -475,7 +475,8 @@
       {"cmd": "set_dialog", "name": "도비", "mug": "dobby_01", "text": "꺄아악!! 불길 온도가 너무 높았어요! 가마솥이 터지려고 해요, 서기님!!"},
       {"cmd": "wait_for_dialog_touch"},
       {"cmd": "add_dialog_button", "text": "해리가 몸을 날려 폭발을 막아낸다", "trigger_id": "class_acc_cauldron_shield_harry"},
-      {"cmd": "add_dialog_button", "text": "즉시 방어 마법 전개 수신호 (마력)", "trigger_id": "class_acc_cauldron_protego"}
+      {"cmd": "add_dialog_button", "text": "즉시 방어 마법 전개 수신호 (마력)", "trigger_id": "class_acc_cauldron_protego"},
+      {"cmd": "wait_for_dialog_choice"}
     ]
   },
   {
@@ -532,6 +533,7 @@
     "action": [
       {"cmd": "close_modal_slide"},
       {"cmd": "hide_dialog"},
+      {"cmd": "set_var", "var": "fired_class_acc_potion_explode", "val": 1},
       {"cmd": "run", "trigger_id": "set_idle"}
     ]
   },
@@ -550,7 +552,8 @@
       {"cmd": "wait_for_dialog_touch"},
       {"cmd": "add_dialog_button", "text": "마력의 근원을 깨우는 비법 전수 (마력 +20%)", "trigger_id": "class_acc_snape_night_magic"},
       {"cmd": "add_dialog_button", "text": "고도의 지성적 마법 이론 전수 (지력 +20%)", "trigger_id": "class_acc_snape_night_int"},
-      {"cmd": "add_dialog_button", "text": "상대를 압도하는 위압감 전수 (카리스마 +20%)", "trigger_id": "class_acc_snape_night_cha"}
+      {"cmd": "add_dialog_button", "text": "상대를 압도하는 위압감 전수 (카리스마 +20%)", "trigger_id": "class_acc_snape_night_cha"},
+      {"cmd": "wait_for_dialog_choice"}
     ]
   },
   {
@@ -615,7 +618,8 @@
       {"cmd": "set_dialog", "name": "카리나 말포이", "mug": "karina_angry", "text": "헉…! 아, 아니야… 아버지, 전…!"},
       {"cmd": "wait_for_dialog_touch"},
       {"cmd": "add_dialog_button", "text": "어깨를 잡아주며 리디큘러스 유도 (매력·도덕)", "trigger_id": "class_acc_boggart_riddikulus"},
-      {"cmd": "add_dialog_button", "text": "순수 마력 일격으로 분쇄 지시 (마력)", "trigger_id": "class_acc_boggart_blast"}
+      {"cmd": "add_dialog_button", "text": "순수 마력 일격으로 분쇄 지시 (마력)", "trigger_id": "class_acc_boggart_blast"},
+      {"cmd": "wait_for_dialog_choice"}
     ]
   },
   {
@@ -671,6 +675,7 @@
     "action": [
       {"cmd": "close_modal_slide"},
       {"cmd": "hide_dialog"},
+      {"cmd": "set_var", "var": "fired_class_acc_boggart_appear", "val": 1},
       {"cmd": "run", "trigger_id": "set_idle"}
     ]
   },
@@ -688,7 +693,8 @@
       {"cmd": "set_dialog", "name": "도장 깨기 상급생", "mug": "student_bully_01", "text": "야, 요즘 결투 좀 친다고 소문난 말포이 꼬맹이가 여기 있다며? 창고 방에서 서기 놀이 할 시간에 내 지팡이 맛이나 좀 보시지! 도망치면 이 교실 문턱도 못 넘게 해줄 테다!"},
       {"cmd": "wait_for_dialog_touch"},
       {"cmd": "add_dialog_button", "text": "1:1 슬더스 카드 결투로 응징한다", "trigger_id": "class_acc_dojo_fight"},
-      {"cmd": "add_dialog_button", "text": "수준 낮은 도발은 무시하고 나간다", "trigger_id": "class_acc_dojo_ignore"}
+      {"cmd": "add_dialog_button", "text": "수준 낮은 도발은 무시하고 나간다", "trigger_id": "class_acc_dojo_ignore"},
+      {"cmd": "wait_for_dialog_choice"}
     ]
   },
   {
@@ -810,7 +816,8 @@
       {"cmd": "set_dialog", "name": "맥고나걸 교수", "mug": "mcgonagall_01", "text": "말포이 양, 오늘 실습 결과물의 형태미가 아주 뛰어나구나. 혹시 영구 고정 촉매제를 사용해 완벽한 마법 예술품으로 완성해 볼 생각이 있니?"},
       {"cmd": "wait_for_dialog_touch"},
       {"cmd": "add_dialog_button", "text": "고급 연금 촉매 비용(100G) 지불해 완성", "trigger_id": "class_acc_golden_goblet_buy"},
-      {"cmd": "add_dialog_button", "text": "추가 비용 없이 일반 과제로 마무리", "trigger_id": "class_acc_golden_goblet_pass"}
+      {"cmd": "add_dialog_button", "text": "추가 비용 없이 일반 과제로 마무리", "trigger_id": "class_acc_golden_goblet_pass"},
+      {"cmd": "wait_for_dialog_choice"}
     ]
   },
   {
@@ -842,6 +849,7 @@
     "action": [
       {"cmd": "close_modal_slide"},
       {"cmd": "hide_dialog"},
+      {"cmd": "set_var", "var": "fired_class_acc_transfig_goblet", "val": 1},
       {"cmd": "run", "trigger_id": "set_idle"}
     ]
   },
@@ -860,7 +868,8 @@
       {"cmd": "set_dialog", "name": "카리나 말포이", "mug": "karina_angry", "text": "이, 이 건방진 빗자루가 감히 누구를 태우고 날뛰는 거야?! 떨어지면 치마 구겨진단 말이야!!"},
       {"cmd": "wait_for_dialog_touch"},
       {"cmd": "add_dialog_button", "text": "끝까지 버텨 몸으로 길들이라고 신호 (체력)", "trigger_id": "class_acc_wild_broom_stamina"},
-      {"cmd": "add_dialog_button", "text": "정교한 제동 주문으로 길들이라고 지시 (마력)", "trigger_id": "class_acc_wild_broom_magic"}
+      {"cmd": "add_dialog_button", "text": "정교한 제동 주문으로 길들이라고 지시 (마력)", "trigger_id": "class_acc_wild_broom_magic"},
+      {"cmd": "wait_for_dialog_choice"}
     ]
   },
   {
@@ -915,6 +924,7 @@
     "action": [
       {"cmd": "close_modal_slide"},
       {"cmd": "hide_dialog"},
+      {"cmd": "set_var", "var": "fired_class_acc_broom_wild", "val": 1},
       {"cmd": "run", "trigger_id": "set_idle"}
     ]
   },
@@ -932,7 +942,8 @@
       {"cmd": "set_dialog", "name": "카리나 말포이", "mug": "karina_angry", "text": "거기 서!! 이 조그만 털뭉치 도둑놈아! 그 브로치가 얼마짜린 줄 알고 뱃속에 집어넣는 거야?! 포터, 저쪽 길목 막아!!"},
       {"cmd": "wait_for_dialog_touch"},
       {"cmd": "add_dialog_button", "text": "재빠르게 포위해 거꾸로 흔든다 (체력)", "trigger_id": "class_acc_niffler_chase"},
-      {"cmd": "add_dialog_button", "text": "금화(50G)를 굴려 은신처로 유인 (지력)", "trigger_id": "class_acc_niffler_lure"}
+      {"cmd": "add_dialog_button", "text": "금화(50G)를 굴려 은신처로 유인 (지력)", "trigger_id": "class_acc_niffler_lure"},
+      {"cmd": "wait_for_dialog_choice"}
     ]
   },
   {
@@ -1047,7 +1058,8 @@
       {"cmd": "set_dialog", "name": "카리나 말포이", "mug": "karina_angry", "text": "흥! 맨날 똑같은 칠판 글씨에 숨 막히는 모범생 노릇, 지겨워서 못 해 먹겠어! 말포이든 뭐든 오늘 하루쯤 내 맘대로 삐뚤어지면 안 돼?!"},
       {"cmd": "wait_for_dialog_touch"},
       {"cmd": "add_dialog_button", "text": "교과서를 집어 들며 엄격하게 훈계한다", "trigger_id": "class_acc_truancy_scold"},
-      {"cmd": "add_dialog_button", "text": "옆자리에 앉아 오늘 하루만 눈감아준다", "trigger_id": "class_acc_truancy_forgive"}
+      {"cmd": "add_dialog_button", "text": "옆자리에 앉아 오늘 하루만 눈감아준다", "trigger_id": "class_acc_truancy_forgive"},
+      {"cmd": "wait_for_dialog_choice"}
     ]
   },
   {

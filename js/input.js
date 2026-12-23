@@ -123,7 +123,10 @@
     }
 
     // 7-1. HUD 카드(우상단 상태 / 좌상단 날짜) → 능력치 상세 모달
-    if(L.visible.hub && global.DrawHub && !L.isAdvEventBlackout()){
+    //      진행 중인 트리거·대기(선택지 등)가 있으면 열지 않는다. I.run('ui_status') 가
+    //      메인 스택을 통째로 날려 진행 중인 월간 스케줄/이벤트를 증발시키기 때문.
+    if(L.visible.hub && global.DrawHub && !L.isAdvEventBlackout()
+       && !I.running && !I.waiting && L.visible.control){
       const s = global.DrawHub.statusRect();
       if(p.x>=s.x-10 && p.x<=s.x+s.w+10 && p.y>=s.y-10 && p.y<=s.y+s.h+18) return { kind:'hub-status' };
       const i = global.DrawHub.infoRect();

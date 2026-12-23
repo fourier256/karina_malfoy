@@ -866,13 +866,13 @@
   {
     "id": "pj_check_01",
     "action": [
-      {"cmd": "run_if", "condition": "_affection >= 95 && flag_clocktower == 1 && flag_guidance_of_time == 1 && flag_night_called_name == 1", "trigger_id_true": "partner_01", "trigger_id_false": "pj_check_02"}
+      {"cmd": "run_if", "condition": "_affection >= 95 && flag_clocktower == 1 && flag_guidance_of_time == 1 && flag_night_called_name == 1", "trigger_id_true": "partner_01", "trigger_id_false": "pj_check_07"}
     ]
   },
   {
     "id": "pj_check_02",
     "action": [
-      {"cmd": "run_if", "condition": "_affection >= 75", "trigger_id_true": "partner_02", "trigger_id_false": "pj_check_07"}
+      {"cmd": "run_if", "condition": "_affection >= 75", "trigger_id_true": "partner_02", "trigger_id_false": "pj_check_05"}
     ]
   },
   {
@@ -890,7 +890,7 @@
   {
     "id": "pj_check_04",
     "action": [
-      {"cmd": "run_if", "condition": "net_ministry >= 120 && eval_social >= 350", "trigger_id_true": "partner_04", "trigger_id_false": "pj_check_05"}
+      {"cmd": "run_if", "condition": "net_ministry >= 120 && eval_social >= 350", "trigger_id_true": "partner_04", "trigger_id_false": "pj_check_02"}
     ]
   },
   {

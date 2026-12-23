@@ -70,7 +70,7 @@
   {
     "id": "sys_pass_one_day_feb",
     "action": [
-      {"cmd": "run_if", "condition": "_day < 28", "trigger_id_true": "sys_inc_day_raw"}
+      {"cmd": "run_if", "condition": "_day < 28", "trigger_id_true": "sys_inc_day_raw", "trigger_id_false": "sys_feb_overflow_tick"}
     ]
   },
   {
@@ -85,16 +85,7 @@
       {"cmd": "set_var", "var": "mq_last_month", "val": "_month"},
       {"cmd": "run_if", "condition": "_fatigue >= 60", "trigger_id_true": "sys_enter_rest_mode"},
       {"cmd": "set_system_var", "var": "_day", "val": "_day + 1"},
-      {"cmd": "run_if", "condition": "cur_term_act == 'class_magic' && rest_mode != 1", "trigger_id_true": "sys_day_cost_class_magic"},
-      {"cmd": "run_if", "condition": "cur_term_act == 'class_trans' && rest_mode != 1", "trigger_id_true": "sys_day_cost_class_trans"},
-      {"cmd": "run_if", "condition": "cur_term_act == 'class_potion' && rest_mode != 1", "trigger_id_true": "sys_day_cost_class_potion"},
-      {"cmd": "run_if", "condition": "cur_term_act == 'class_flying' && rest_mode != 1", "trigger_id_true": "sys_day_cost_class_flying"},
-      {"cmd": "run_if", "condition": "cur_term_act == 'class_manner' && rest_mode != 1", "trigger_id_true": "sys_day_cost_class_manner"},
-      {"cmd": "run_if", "condition": "cur_term_act == 'work_clerk' && rest_mode != 1", "trigger_id_true": "sys_day_wage_work_clerk"},
-      {"cmd": "run_if", "condition": "cur_term_act == 'work_library' && rest_mode != 1", "trigger_id_true": "sys_day_wage_work_library"},
-      {"cmd": "run_if", "condition": "cur_term_act == 'work_herb' && rest_mode != 1", "trigger_id_true": "sys_day_wage_work_herb"},
-      {"cmd": "run_if", "condition": "cur_term_act == 'work_potion' && rest_mode != 1", "trigger_id_true": "sys_day_wage_work_potion"},
-      {"cmd": "run_if", "condition": "rest_mode == 1", "trigger_id_true": "sys_rest_day_tick"},
+      {"cmd": "run", "trigger_id": "sys_day_tick_effects"},
       {"cmd": "set_var", "var": "mq_month_changed", "val": "0"},
       {"cmd": "run_if", "condition": "mq_last_month != _month", "trigger_id_true": "sys_month_quip_go"}
     ]
@@ -2077,7 +2068,8 @@
     "id": "sys_sched_confirm_no",
     "action": [
       {"cmd": "set_dialog", "name": "도비", "mug": "dobby_01", "text": "알겠어요! 고치실 텀을 다시 골라 주세요."},
-      {"cmd": "run", "trigger_id": "sys_sched_close_btn_only"}
+      {"cmd": "run", "trigger_id": "sys_sched_close_btn_only"},
+      {"cmd": "hide_skip"}
     ]
   },
   {
@@ -2088,16 +2080,21 @@
       {"cmd": "close_modal_schedule"},
       {"cmd": "hide_dialog"},
       {"cmd": "hide_stand"},
+      {"cmd": "hide_control"},
       {"cmd": "show_hub"},
       {"cmd": "set_system_var", "var": "_term", "val": 1},
       {"cmd": "set_system_var", "var": "_day", "val": 1},
       {"cmd": "set_title_card", "title": "term_1_start"},
       {"cmd": "set_var", "var": "cur_term_act", "val": "_term1_act"},
       {"cmd": "set_var", "var": "cur_term_title", "val": "_term1_title"},
+      {"cmd": "show_hub"},
       {"cmd": "run", "trigger_id": "sys_dispatch_term_act"},
       {"cmd": "all_fade_out", "color": "black"},
       {"cmd": "close_modal_slide"},
       {"cmd": "hide_dialog"},
+      {"cmd": "hide_hub"},
+      {"cmd": "hide_stand"},
+      {"cmd": "hide_control"},
       {"cmd": "set_background", "background": "black"},
       {"cmd": "set_title_card", "title": "term_1_end"},
       {"cmd": "all_fade_in", "color": "black"},
@@ -2110,10 +2107,14 @@
       {"cmd": "set_title_card", "title": "term_2_start"},
       {"cmd": "set_var", "var": "cur_term_act", "val": "_term2_act"},
       {"cmd": "set_var", "var": "cur_term_title", "val": "_term2_title"},
+      {"cmd": "show_hub"},
       {"cmd": "run", "trigger_id": "sys_dispatch_term_act"},
       {"cmd": "all_fade_out", "color": "black"},
       {"cmd": "close_modal_slide"},
       {"cmd": "hide_dialog"},
+      {"cmd": "hide_hub"},
+      {"cmd": "hide_stand"},
+      {"cmd": "hide_control"},
       {"cmd": "set_background", "background": "black"},
       {"cmd": "set_title_card", "title": "term_2_end"},
       {"cmd": "all_fade_in", "color": "black"},
@@ -2126,10 +2127,14 @@
       {"cmd": "set_title_card", "title": "term_3_start"},
       {"cmd": "set_var", "var": "cur_term_act", "val": "_term3_act"},
       {"cmd": "set_var", "var": "cur_term_title", "val": "_term3_title"},
+      {"cmd": "show_hub"},
       {"cmd": "run", "trigger_id": "sys_dispatch_term_act"},
       {"cmd": "all_fade_out", "color": "black"},
       {"cmd": "close_modal_slide"},
       {"cmd": "hide_dialog"},
+      {"cmd": "hide_hub"},
+      {"cmd": "hide_stand"},
+      {"cmd": "hide_control"},
       {"cmd": "set_background", "background": "black"},
       {"cmd": "set_title_card", "title": "term_3_end"},
       {"cmd": "all_fade_in", "color": "black"},
@@ -2179,6 +2184,7 @@
       {"cmd": "set_var", "var": "rest_mode", "val": 0},
       {"cmd": "set_var", "var": "term_cost", "val": 0},
       {"cmd": "set_var", "var": "term_income", "val": 0},
+      {"cmd": "set_var", "var": "term_day_ticks", "val": 0},
       {"cmd": "set_var", "var": "_fast", "val": 0},
       {"cmd": "term_snapshot"},
       {"cmd": "clear_custom_buttons"},
@@ -2398,18 +2404,19 @@
   {
     "id": "sys_check_calendar_events",
     "action": [
+      {"cmd": "run", "trigger_id": "set_idle"},
+      {"cmd": "all_fade_in", "color": "black"},
       {"cmd": "run_if", "condition": "_month == 9", "trigger_id_true": "semester_start"},
-      {"cmd": "run_if", "condition": "_month == 6", "trigger_id_true": "birthday_main"},
+      {"cmd": "run_if", "condition": "_month == 6 || _month == 7", "trigger_id_true": "birthday_main"},
       {"cmd": "run_if", "condition": "_month == 5 && (_grade == 5 || _grade == 7)", "trigger_id_true": "national_exam_start"},
       {"cmd": "run_if", "condition": "_month == 12 && _grade >= 4 && fired_yule_ball_year != _year", "trigger_id_true": "sys_run_yule_ball_sequence"},
       {"cmd": "run", "trigger_id": "sys_check_special_milestones"},
-      {"cmd": "run", "trigger_id": "set_idle"},
-      {"cmd": "all_fade_in", "color": "black"},
       {"cmd": "run_if", "condition": "_month == 10", "trigger_id_true": "dual_prepare_entry"},
       {"cmd": "run_if", "condition": "_month == 11", "trigger_id_true": "quididch_r1"},
       {"cmd": "run_if", "condition": "_month == 2 && fired_quididch_r1 == 1", "trigger_id_true": "quididch_r2"},
       {"cmd": "run_if", "condition": "_month == 6 && fired_quididch_r2 == 1", "trigger_id_true": "quididch_r3"},
-      {"cmd": "run_if", "condition": "_month == 7", "trigger_id_true": "vacation_order"}
+      {"cmd": "run_if", "condition": "_month == 7", "trigger_id_true": "vacation_order"},
+      {"cmd": "run", "trigger_id": "set_idle"}
     ]
   },
   {
@@ -3156,7 +3163,8 @@
       {"cmd": "set_dialog", "name": "결투 클럽 진행요원", "mug": "karina_neutral", "text": "(결투 클럽 무대 뒤, 진행요원이 명단을 톡톡 친다.) 규정은 간단하네. 16강부터 시작해 한 번이라도 지면 끝. 이길 때마다 상품을 하나 고르고, 바로 다음 상대가 올라오지. …준비됐나, 말포이 양?"},
       {"cmd": "wait_for_dialog_touch"},
       {"cmd": "add_dialog_button", "text": "16강 시작", "trigger_id": "duel_club_start_round"},
-      {"cmd": "add_dialog_button", "text": "나가겠다", "trigger_id": "duel_club_quit"}
+      {"cmd": "add_dialog_button", "text": "나가겠다", "trigger_id": "duel_club_quit"},
+      {"cmd": "wait_for_dialog_choice"}
     ]
   },
   {
@@ -3193,7 +3201,8 @@
       {"cmd": "show_dialog"},
       {"cmd": "set_dialog", "name": "결투 클럽 진행요원", "mug": "karina_neutral", "text": "【16강】 웨일스 출신 4학년, 루시안 워렌. …가벼워 보이지만 방심은 금물이야. 시작하지."},
       {"cmd": "wait_for_dialog_touch"},
-      {"cmd": "add_dialog_button", "text": "전장으로", "trigger_id": "duel_club_fight"}
+      {"cmd": "add_dialog_button", "text": "전장으로", "trigger_id": "duel_club_fight"},
+      {"cmd": "wait_for_dialog_choice"}
     ]
   },
   {
@@ -3205,7 +3214,8 @@
       {"cmd": "show_dialog"},
       {"cmd": "set_dialog", "name": "결투 클럽 진행요원", "mug": "karina_neutral", "text": "【8강】 슬리데린 6학년, 도리스 카로우. 어둠의 마법을 제법 쓴다는 소문이야. 긴장돼?"},
       {"cmd": "wait_for_dialog_touch"},
-      {"cmd": "add_dialog_button", "text": "전장으로", "trigger_id": "duel_club_fight"}
+      {"cmd": "add_dialog_button", "text": "전장으로", "trigger_id": "duel_club_fight"},
+      {"cmd": "wait_for_dialog_choice"}
     ]
   },
   {
@@ -3217,7 +3227,8 @@
       {"cmd": "show_dialog"},
       {"cmd": "set_dialog", "name": "결투 클럽 진행요원", "mug": "karina_neutral", "text": "【4강】 오러 훈련생 출신, 알렉스 로우. 관중석이 꽉 찼어. 여기서 이기면 결승이야."},
       {"cmd": "wait_for_dialog_touch"},
-      {"cmd": "add_dialog_button", "text": "전장으로", "trigger_id": "duel_club_fight"}
+      {"cmd": "add_dialog_button", "text": "전장으로", "trigger_id": "duel_club_fight"},
+      {"cmd": "wait_for_dialog_choice"}
     ]
   },
   {
@@ -3229,7 +3240,8 @@
       {"cmd": "show_dialog"},
       {"cmd": "set_dialog", "name": "결투 클럽 진행요원", "mug": "karina_neutral", "text": "【결승】 작년 우승자, 세드릭 디고리. …포터, 이건 진짜 실력으로 붙는 거야. 도망치면 끝이야."},
       {"cmd": "wait_for_dialog_touch"},
-      {"cmd": "add_dialog_button", "text": "전장으로", "trigger_id": "duel_club_fight"}
+      {"cmd": "add_dialog_button", "text": "전장으로", "trigger_id": "duel_club_fight"},
+      {"cmd": "wait_for_dialog_choice"}
     ]
   },
   {
@@ -3255,7 +3267,8 @@
       {"cmd": "wait_for_dialog_touch"},
       {"cmd": "add_dialog_button", "text": "지식 — 지능 +3, 마법 +3", "trigger_id": "duel_club_pick_int"},
       {"cmd": "add_dialog_button", "text": "유물 — 행운의 물방울", "trigger_id": "duel_club_pick_relic"},
-      {"cmd": "add_dialog_button", "text": "상금 — 금화 +800, 스트레스 -5", "trigger_id": "duel_club_pick_gold"}
+      {"cmd": "add_dialog_button", "text": "상금 — 금화 +800, 스트레스 -5", "trigger_id": "duel_club_pick_gold"},
+      {"cmd": "wait_for_dialog_choice"}
     ]
   },
   {
@@ -3315,31 +3328,33 @@
   {
     "id": "birthday_main",
     "action": [
-      {"cmd": "run", "trigger_id": "set_idle"}
+      {"cmd": "run_if", "condition": "_month == 6", "trigger_id_true": "karina_birthday"},
+      {"cmd": "run_if", "condition": "_month == 7", "trigger_id_true": "harry_birthday"},
+      {"cmd": "run_if", "condition": "_month != 6 && _month != 7", "trigger_id_true": "set_idle"}
     ]
   },
   {
     "id": "class_acc_boggart_appear",
     "action": [
-      {"cmd": "run", "trigger_id": "set_idle"}
+      {"cmd": "run", "trigger_id": "class_acc_boggart"}
     ]
   },
   {
     "id": "class_acc_broom_wild",
     "action": [
-      {"cmd": "run", "trigger_id": "set_idle"}
+      {"cmd": "run", "trigger_id": "class_acc_wild_broom"}
     ]
   },
   {
     "id": "class_acc_potion_explode",
     "action": [
-      {"cmd": "run", "trigger_id": "set_idle"}
+      {"cmd": "run", "trigger_id": "class_acc_cauldron_boom"}
     ]
   },
   {
     "id": "class_acc_transfig_goblet",
     "action": [
-      {"cmd": "run", "trigger_id": "set_idle"}
+      {"cmd": "run", "trigger_id": "class_acc_golden_goblet"}
     ]
   },
   {
@@ -3411,13 +3426,14 @@
   {
     "id": "ending_router",
     "action": [
-      {"cmd": "run", "trigger_id": "ending_judge"}
+      {"cmd": "all_fade_in", "color": "black"},
+      {"cmd": "run_if", "condition": "fired_graduation != 1", "trigger_id_true": "graduation", "trigger_id_false": "ending_judge"}
     ]
   },
   {
     "id": "job_common_harry_help",
     "action": [
-      {"cmd": "run", "trigger_id": "set_idle"}
+      {"cmd": "run", "trigger_id": "job_common_harry_cover"}
     ]
   },
   {
@@ -3429,7 +3445,7 @@
   {
     "id": "job_potion_rare_herb",
     "action": [
-      {"cmd": "run", "trigger_id": "set_idle"}
+      {"cmd": "run", "trigger_id": "job_potions_rare_herb"}
     ]
   },
   {
@@ -3447,7 +3463,7 @@
   {
     "id": "semester_start",
     "action": [
-      {"cmd": "run", "trigger_id": "set_idle"}
+      {"cmd": "run_if", "condition": "fired_ev1_term_start_settlement != 1", "trigger_id_true": "ev1_term_start_settlement", "trigger_id_false": "set_idle"}
     ]
   },
   {
@@ -3459,12 +3475,14 @@
   {
     "id": "visit_lucius_1",
     "action": [
+      {"cmd": "set_var", "var": "fired_visit_lucius_1", "val": 1},
       {"cmd": "run", "trigger_id": "visit_lucius"}
     ]
   },
   {
     "id": "visit_lucius_2",
     "action": [
+      {"cmd": "set_var", "var": "fired_visit_lucius_2", "val": 1},
       {"cmd": "run", "trigger_id": "visit_lucius"}
     ]
   },
@@ -4390,6 +4408,28 @@
       {"cmd": "add_item", "item": "adv_relic_id", "tab": "relic"},
       {"cmd": "set_var", "var": "adv_relic_msg", "val": "'모험 유물 — ' + adv_relic_name + ' 획득! 마법 인벤토리에 영구 추가됐다'"},
       {"cmd": "toast", "text": "adv_relic_msg", "duration": 4}
+    ]
+  },
+  {
+    "id": "sys_day_tick_effects",
+    "action": [
+      {"cmd": "set_var", "var": "term_day_ticks", "val": "term_day_ticks + 1"},
+      {"cmd": "run_if", "condition": "cur_term_act == 'class_magic' && rest_mode != 1", "trigger_id_true": "sys_day_cost_class_magic"},
+      {"cmd": "run_if", "condition": "cur_term_act == 'class_trans' && rest_mode != 1", "trigger_id_true": "sys_day_cost_class_trans"},
+      {"cmd": "run_if", "condition": "cur_term_act == 'class_potion' && rest_mode != 1", "trigger_id_true": "sys_day_cost_class_potion"},
+      {"cmd": "run_if", "condition": "cur_term_act == 'class_flying' && rest_mode != 1", "trigger_id_true": "sys_day_cost_class_flying"},
+      {"cmd": "run_if", "condition": "cur_term_act == 'class_manner' && rest_mode != 1", "trigger_id_true": "sys_day_cost_class_manner"},
+      {"cmd": "run_if", "condition": "cur_term_act == 'work_clerk' && rest_mode != 1", "trigger_id_true": "sys_day_wage_work_clerk"},
+      {"cmd": "run_if", "condition": "cur_term_act == 'work_library' && rest_mode != 1", "trigger_id_true": "sys_day_wage_work_library"},
+      {"cmd": "run_if", "condition": "cur_term_act == 'work_herb' && rest_mode != 1", "trigger_id_true": "sys_day_wage_work_herb"},
+      {"cmd": "run_if", "condition": "cur_term_act == 'work_potion' && rest_mode != 1", "trigger_id_true": "sys_day_wage_work_potion"},
+      {"cmd": "run_if", "condition": "rest_mode == 1", "trigger_id_true": "sys_rest_day_tick"}
+    ]
+  },
+  {
+    "id": "sys_feb_overflow_tick",
+    "action": [
+      {"cmd": "run_if", "condition": "term_day_ticks < 9", "trigger_id_true": "sys_day_tick_effects"}
     ]
   }
 ]

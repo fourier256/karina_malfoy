@@ -179,7 +179,8 @@
       {"cmd": "wait_for_dialog_touch"},
       {"cmd": "add_dialog_button", "text": "고급 선물(100G)을 건넨다", "trigger_id": "karina_birthday_premium"},
       {"cmd": "add_dialog_button", "text": "직접 만든 소박한 선물(30G)", "trigger_id": "karina_birthday_handmade"},
-      {"cmd": "add_dialog_button", "text": "바쁜 척 그냥 넘어간다", "trigger_id": "karina_birthday_ignore"}
+      {"cmd": "add_dialog_button", "text": "바쁜 척 그냥 넘어간다", "trigger_id": "karina_birthday_ignore"},
+      {"cmd": "wait_for_dialog_choice"}
     ]
   },
   {
@@ -292,7 +293,8 @@
       {"cmd": "set_dialog", "name": "카리나 말포이", "mug": "karina_default", "text": "오, 오해하지 마! 내가 부리는 전속 서기의 생일 정도를 파악해 두는 건, 말포이 가문 고용주로서 지극히 당연한 인사 관리의 기본이니까! 네가 하도 해진 물건만 고집하길래 특별히 하사하는 복지 용품이야!"},
       {"cmd": "wait_for_dialog_touch"},
       {"cmd": "add_dialog_button", "text": "미소 지으며 소중히 받아 든다", "trigger_id": "harry_birthday_accept"},
-      {"cmd": "add_dialog_button", "text": "장난스레 상자를 흔들어 보인다", "trigger_id": "harry_birthday_tease"}
+      {"cmd": "add_dialog_button", "text": "장난스레 상자를 흔들어 보인다", "trigger_id": "harry_birthday_tease"},
+      {"cmd": "wait_for_dialog_choice"}
     ]
   },
   {
@@ -427,7 +429,8 @@
       {"cmd": "set_dialog", "name": "도비", "mug": "dobby_01", "text": "서기님, 벌써 7월 여름방학이에요! 말포이 본가에서 순수혈통 가문들의 여름 사교 연회에 오라며 마차를 보냈어요. 이번 여름 일정은 어떻게 할까요?"},
       {"cmd": "wait_for_dialog_touch"},
       {"cmd": "add_dialog_button", "text": "본가로 돌아가 사교 파티에 집중", "trigger_id": "vacation_manor"},
-      {"cmd": "add_dialog_button", "text": "학교·호그스미드에 잔류", "trigger_id": "vacation_stay"}
+      {"cmd": "add_dialog_button", "text": "학교·호그스미드에 잔류", "trigger_id": "vacation_stay"},
+      {"cmd": "wait_for_dialog_choice"}
     ]
   },
   {
@@ -502,7 +505,8 @@
       {"cmd": "wait_for_dialog_touch"},
       {"cmd": "add_dialog_button", "text": "베스트11 풀가동 & 전방 압박", "trigger_id": "quididch_r1_full"},
       {"cmd": "add_dialog_button", "text": "로테이션 & 체력 안배형", "trigger_id": "quididch_r1_rotate"},
-      {"cmd": "add_dialog_button", "text": "수비 고정 + 카리나 원맨 캐리", "trigger_id": "quididch_r1_ace"}
+      {"cmd": "add_dialog_button", "text": "수비 고정 + 카리나 원맨 캐리", "trigger_id": "quididch_r1_ace"},
+      {"cmd": "wait_for_dialog_choice"}
     ]
   },
   {
@@ -593,7 +597,8 @@
       {"cmd": "set_dialog", "name": "도비", "mug": "dobby_01", "text": "으아아, 폭설 때문에 패스 성공률이랑 시야가 확 떨어졌어요! 이대로면 후반전에 부상자가 쏟아질지도 몰라요, 서기님! 긴급 전술 수정을 지시할까요?!"},
       {"cmd": "wait_for_dialog_touch"},
       {"cmd": "add_dialog_button", "text": "폭설 역이용 하드 태클", "trigger_id": "quididch_r2_hard"},
-      {"cmd": "add_dialog_button", "text": "짧은 패스 & 기류 탐색", "trigger_id": "quididch_r2_safe"}
+      {"cmd": "add_dialog_button", "text": "짧은 패스 & 기류 탐색", "trigger_id": "quididch_r2_safe"},
+      {"cmd": "wait_for_dialog_choice"}
     ]
   },
   {
@@ -760,7 +765,8 @@
       {"cmd": "set_dialog", "name": "도비", "mug": "dobby_01", "text": "메디컬 리포트 긴급 보고예요, 서기님! 오늘 부딪힌 주전 추격꾼이 전치 16주 부상을 입었어요. 이대로면 다음 라운드 결장이 확정돼서 팀 전력이 크게 떨어져요!"},
       {"cmd": "wait_for_dialog_touch"},
       {"cmd": "add_dialog_button", "text": "최고급 회복약 지원 (200G)", "trigger_id": "quididch_injure_heal"},
-      {"cmd": "add_dialog_button", "text": "예산 아끼고 후보 콜업", "trigger_id": "quididch_injure_bench"}
+      {"cmd": "add_dialog_button", "text": "예산 아끼고 후보 콜업", "trigger_id": "quididch_injure_bench"},
+      {"cmd": "wait_for_dialog_choice"}
     ]
   },
   {
@@ -807,7 +813,8 @@
       {"cmd": "set_dialog", "name": "카리나 말포이", "mug": "karina_angry", "text": "아악, 정말 속 터져! 상대 시커 녀석 최신형 레이싱 모델 속도를 억지로 따라붙다가 빗자루의 마력이 다 뒤틀렸잖아! 이 구식 모델로는 급선회할 때마다 흔들려서 도저히 못 타겠어!"},
       {"cmd": "wait_for_dialog_touch"},
       {"cmd": "add_dialog_button", "text": "본가에 하이엔드 빗자루 요청 (무료)", "trigger_id": "quididch_broken_sponsor"},
-      {"cmd": "add_dialog_button", "text": "해리가 직접 밤새 조율 (50G)", "trigger_id": "quididch_broken_fix"}
+      {"cmd": "add_dialog_button", "text": "해리가 직접 밤새 조율 (50G)", "trigger_id": "quididch_broken_fix"},
+      {"cmd": "wait_for_dialog_choice"}
     ]
   },
   {
@@ -870,7 +877,8 @@
       {"cmd": "set_dialog", "name": "카리나 말포이", "mug": "karina_angry", "text": "하! 전술과 실력으로는 우리 팀을 못 뚫으니까 이런 추잡한 반칙을 써?! 포터, 벤치 사인 보내! 어떻게 대응할까!"},
       {"cmd": "wait_for_dialog_touch"},
       {"cmd": "add_dialog_button", "text": "심판진에게 규정 위반 공식 어필", "trigger_id": "quididch_foul_appeal"},
-      {"cmd": "add_dialog_button", "text": "더 거친 보복 플레이로 맞불", "trigger_id": "quididch_foul_revenge"}
+      {"cmd": "add_dialog_button", "text": "더 거친 보복 플레이로 맞불", "trigger_id": "quididch_foul_revenge"},
+      {"cmd": "wait_for_dialog_choice"}
     ]
   },
   {
@@ -934,7 +942,8 @@
       {"cmd": "set_dialog", "name": "카리나 말포이", "mug": "karina_default", "text": "(중요 경기를 앞둔 새벽, 전술 노트를 뒤적이며 잠 못 이루던 참에 해리가 조용히 빗자루 두 자루를 챙겨 들고 창밖의 고요한 구장을 가리킨다.)"},
       {"cmd": "wait_for_dialog_touch"},
       {"cmd": "add_dialog_button", "text": "새벽 비밀 비행 특훈에 나선다", "trigger_id": "quididch_secret_fly"},
-      {"cmd": "add_dialog_button", "text": "따뜻한 우유를 데워주고 휴식 권유", "trigger_id": "quididch_secret_rest"}
+      {"cmd": "add_dialog_button", "text": "따뜻한 우유를 데워주고 휴식 권유", "trigger_id": "quididch_secret_rest"},
+      {"cmd": "wait_for_dialog_choice"}
     ]
   },
   {
@@ -987,7 +996,8 @@
       {"cmd": "wait_for_dialog_touch"},
       {"cmd": "add_dialog_button", "text": "공격형 — 지팡이 마력 집중", "trigger_id": "dual_r1_bless_atk"},
       {"cmd": "add_dialog_button", "text": "방어형 — 프로테고 숙련", "trigger_id": "dual_r1_bless_def"},
-      {"cmd": "add_dialog_button", "text": "도박형 — 금기된 영감", "trigger_id": "dual_r1_bless_gamble"}
+      {"cmd": "add_dialog_button", "text": "도박형 — 금기된 영감", "trigger_id": "dual_r1_bless_gamble"},
+      {"cmd": "wait_for_dialog_choice"}
     ]
   },
   {
@@ -1042,7 +1052,8 @@
       {"cmd": "set_dialog", "name": "도비", "mug": "dobby_01", "text": "예선 1회전 돌파 축하해요! 준결승 강적을 만나기 전에 잠깐 정비 시간이 있어요. 체력을 회복할까요, 아니면 덱을 추려 강화할까요?"},
       {"cmd": "wait_for_dialog_touch"},
       {"cmd": "add_dialog_button", "text": "해리의 응급 처치로 숨을 고른다", "trigger_id": "dual_prepare_rest"},
-      {"cmd": "add_dialog_button", "text": "주문 덱을 조율한다", "trigger_id": "dual_prepare_deck"}
+      {"cmd": "add_dialog_button", "text": "주문 덱을 조율한다", "trigger_id": "dual_prepare_deck"},
+      {"cmd": "wait_for_dialog_choice"}
     ]
   },
   {
@@ -1168,7 +1179,8 @@
       {"cmd": "set_dialog", "name": "카리나 말포이", "mug": "karina_angry", "text": "하아, 하아… 방어도가 깨졌어… 내가, 말포이 가문의 카리나가 이런 자리에서 패배할 수는 없어…! 본가 금서고에서 보았던 이 파멸의 주문 카드만 손패에서 해방하면… 마력도 들이지 않고 단숨에 저 녀석을 짓뭉갤 수 있는데…!"},
       {"cmd": "wait_for_dialog_touch"},
       {"cmd": "add_dialog_button", "text": "어둠의 주문을 그대로 쓰게 둔다", "trigger_id": "dual_dark_use"},
-      {"cmd": "add_dialog_button", "text": "고개를 저으며 억누르도록 신호", "trigger_id": "dual_dark_suppress"}
+      {"cmd": "add_dialog_button", "text": "고개를 저으며 억누르도록 신호", "trigger_id": "dual_dark_suppress"},
+      {"cmd": "wait_for_dialog_choice"}
     ]
   },
   {
@@ -1215,7 +1227,8 @@
       {"cmd": "set_dialog", "name": "카리나 말포이", "mug": "karina_angry", "text": "분해…! 드로우 순서만 한 턴 안 꼬였어도, 방어도 1만 더 있었어도 내가 이기는 판이었는데!"},
       {"cmd": "wait_for_dialog_touch"},
       {"cmd": "add_dialog_button", "text": "올리밴더에게 지팡이 손질·조율 (100G)", "trigger_id": "dual_lose_tune"},
-      {"cmd": "add_dialog_button", "text": "호실로 돌아가 분을 삭이게 둔다", "trigger_id": "dual_lose_sulk"}
+      {"cmd": "add_dialog_button", "text": "호실로 돌아가 분을 삭이게 둔다", "trigger_id": "dual_lose_sulk"},
+      {"cmd": "wait_for_dialog_choice"}
     ]
   },
   {

@@ -461,11 +461,10 @@
     if (!d || d.type !== 'adv_rewards_ack') return;
     const res = Array.isArray(d.results) ? d.results.filter(Boolean) : [];
     if (!res.length) return;
-    /* 토스트 문구·표시는 adv_rewards_toast 트리거가 맡는다 */
-    D.setVar('adv_rewards_text', res.join(' · '));
-    const I = global.GAME_INTERP;
-    if (I && D.trigger('adv_rewards_toast')) I.jump('adv_rewards_toast');
-    else if (global.DrawToast && global.DrawToast.show) global.DrawToast.show(res.join(' · '), 4);
+    /* 토스트 문구·표시는 직접 띄운다 — I.jump() 는 진행 중인 모험/보스 waiting·콜스택을 깨뜨린다 */
+    const msg = res.join(' · ');
+    D.setVar('adv_rewards_text', msg);
+    if (global.DrawToast && global.DrawToast.show) global.DrawToast.show(msg, 4);
   });
 
   /* 모험 중 획득한 유물을 본편 인벤토리(relic 탭)에 영구 추가한다(중복 방지).
@@ -481,12 +480,14 @@
     const inv = (D.state.inventory && D.state.inventory.relic) || [];
     if (inv.some(v => v != null && String(v) === id)) return;   /* 이미 보유 중 — 중복 방지 */
     if (D.firstEmptySlot('relic') < 0) return;                  /* 유물 칸이 꽉 찼으면 추가하지 않는다 */
+    const name = it.name || id;
     D.setVar('adv_relic_id', id);
-    D.setVar('adv_relic_name', it.name || id);
-    /* 아이템 추가·획득 토스트는 adv_reward_relic_saved 트리거가 맡는다 */
-    const I = global.GAME_INTERP;
-    if (I && D.trigger('adv_reward_relic_saved')) I.jump('adv_reward_relic_saved');
-    else D.addItem(id, 'relic');
+    D.setVar('adv_relic_name', name);
+    /* 아이템 추가·토스트를 직접 처리 — I.jump() 는 진행 중인 보스전/모험 waiting·콜스택을 깨뜨린다 */
+    D.addItem(id, 'relic');
+    const msg = '모험 유물 — ' + name + ' 획득! 마법 인벤토리에 영구 추가됐다';
+    D.setVar('adv_relic_msg', msg);
+    if (global.DrawToast && global.DrawToast.show) global.DrawToast.show(msg, 4);
     try { global.dispatchEvent(new Event('adv_reward_relic_saved')); } catch (err) {}
   });
 

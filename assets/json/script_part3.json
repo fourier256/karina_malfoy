@@ -567,9 +567,9 @@
   {
     "id": "class_acc_cauldron_boom",
     "action": [
-      {"cmd": "scene_start", "bg": "classroom", "slide": "ev_acc_cauldron_unstable", "mood": "angry"},
+      {"cmd": "scene_start", "bg": "classroom", "slide": "class_potion_fail", "mood": "angry", "stand": false},
       {"cmd": "say", "name": "도비", "mug": "dobby_01", "text": "꺄아악!! 불길 온도가 너무 높았어요! 가마솥이 터지려고 해요, 서기님!!"},
-      {"cmd": "choice", "options": [{"text": "해리가 몸을 날려 폭발을 막아낸다", "then": [{"cmd": "set_system_var", "var": "_fatigue", "val": "_fatigue + 15"}, {"cmd": "set_slide", "slide": "ev_acc_cauldron_harry_hug"}, {"cmd": "show_dialog"}, {"cmd": "say", "name": "카리나 말포이", "mug": "karina_angry", "text": "(매캐한 연기가 걷히자, 해리의 망토 품속에 쏙 갇힌 카리나가 눈을 동그랗게 뜬 채 옷자락을 꽉 움켜쥐고 있다.) …바, 바보야!! 왜 네가 몸으로 막아?! 지팡이로 막으면 되잖아, 등 데었으면 어쩔 뻔했어!!"}, {"cmd": "set_system_var", "var": "_mood", "val": "'neutral'"}, {"cmd": "say", "name": "카리나 말포이", "mug": "karina_default", "text": "전속 서기가 내 허락도 없이 다치는 건 중대한 계약 위반이야! 당장 병동 가자, 내가 직접 연고 발라줄 테니까…!"}, {"cmd": "grant_reward", "stats": {"_affection": 10, "_mor": 5}}, {"cmd": "show_dialog"}, {"cmd": "set_dialog", "name": "도비", "mug": "dobby_01", "text": "피로도 +15 · 호감도 +10 · 도덕 +5"}, {"cmd": "wait_for_dialog_touch"}, {"cmd": "scene_end", "fired": "fired_class_acc_potion_explode", "mark": false}]}, {"text": "즉시 방어 마법 전개 수신호 (마력)", "then": [{"cmd": "if", "cond": "_mag >= 65", "then": [{"cmd": "set_system_var", "var": "_mood", "val": "'smile'"}, {"cmd": "set_slide", "slide": "ev_acc_cauldron_protego_ok"}, {"cmd": "show_dialog"}, {"cmd": "say", "name": "스네이프 교수", "mug": "snape_01", "text": "…폭발 직전의 순간에 반사적으로 프로테고를 전개하다니, 위기 대처 능력만큼은 인정해 주지."}, {"cmd": "set_var", "var": "eval_magic", "val": "eval_magic + 10"}, {"cmd": "grant_reward", "stats": {"_mag": 5}}, {"cmd": "show_dialog"}, {"cmd": "set_dialog", "name": "도비", "mug": "dobby_01", "text": "마법 +5"}, {"cmd": "wait_for_dialog_touch"}, {"cmd": "scene_end", "fired": "fired_class_acc_potion_explode", "mark": false}], "else": [{"cmd": "set_system_var", "var": "_mood", "val": "'angry'"}, {"cmd": "set_slide", "slide": "ev_acc_cauldron_boom_soot"}, {"cmd": "show_dialog"}, {"cmd": "say", "name": "카리나 말포이", "mug": "karina_angry", "text": "콜록, 콜록…! 으아앙, 내 앞머리랑 로브가 보라색으로 다 탔잖아!! 스네이프 교수님 눈초리 무서워 죽겠어!!"}, {"cmd": "set_system_var", "var": "_sta", "val": "_sta - 15"}, {"cmd": "set_system_var", "var": "_fatigue", "val": "_fatigue + 10"}, {"cmd": "set_system_var", "var": "_stress", "val": "_stress + 15"}, {"cmd": "show_dialog"}, {"cmd": "set_dialog", "name": "도비", "mug": "dobby_01", "text": "체력 -15 · 피로도 +10 · 스트레스 +15"}, {"cmd": "wait_for_dialog_touch"}, {"cmd": "scene_end", "fired": "fired_class_acc_potion_explode", "mark": false}]}]}]}
+      {"cmd": "choice", "options": [{"text": "해리가 몸을 날려 폭발을 막아낸다", "then": [{"cmd": "set_system_var", "var": "_fatigue", "val": "_fatigue + 15"}, {"cmd": "set_slide", "slide": "ev_acc_cauldron_harry_hug"}, {"cmd": "show_dialog"}, {"cmd": "say", "name": "카리나 말포이", "mug": "karina_angry", "text": "(매캐한 연기가 걷히자, 해리의 망토 품속에 쏙 갇힌 카리나가 눈을 동그랗게 뜬 채 옷자락을 꽉 움켜쥐고 있다.) …바, 바보야!! 왜 네가 몸으로 막아?! 지팡이로 막으면 되잖아, 등 데었으면 어쩔 뻔했어!!"}, {"cmd": "set_system_var", "var": "_mood", "val": "'neutral'"}, {"cmd": "say", "name": "카리나 말포이", "mug": "karina_default", "text": "전속 서기가 내 허락도 없이 다치는 건 중대한 계약 위반이야! 당장 병동 가자, 내가 직접 연고 발라줄 테니까…!"}, {"cmd": "grant_reward", "stats": {"_affection": 10, "_mor": 5}}, {"cmd": "show_dialog"}, {"cmd": "set_dialog", "name": "도비", "mug": "dobby_01", "text": "피로도 +15 · 호감도 +10 · 도덕 +5"}, {"cmd": "wait_for_dialog_touch"}, {"cmd": "scene_end", "fired": "fired_class_acc_potion_explode", "mark": false}]}, {"text": "즉시 방어 마법 전개 수신호 (마법)", "then": [{"cmd": "if", "cond": "_mag >= 65", "then": [{"cmd": "set_system_var", "var": "_mood", "val": "'smile'"}, {"cmd": "set_slide", "slide": "ev_acc_cauldron_protego_ok"}, {"cmd": "show_dialog"}, {"cmd": "say", "name": "스네이프 교수", "mug": "snape_01", "text": "…폭발 직전의 순간에 반사적으로 프로테고를 전개하다니, 위기 대처 능력만큼은 인정해 주지."}, {"cmd": "set_var", "var": "eval_magic", "val": "eval_magic + 10"}, {"cmd": "grant_reward", "stats": {"_mag": 5}}, {"cmd": "show_dialog"}, {"cmd": "set_dialog", "name": "도비", "mug": "dobby_01", "text": "마법 +5"}, {"cmd": "wait_for_dialog_touch"}, {"cmd": "scene_end", "fired": "fired_class_acc_potion_explode", "mark": false}], "else": [{"cmd": "set_system_var", "var": "_mood", "val": "'angry'"}, {"cmd": "set_slide", "slide": "ev_acc_cauldron_boom_soot"}, {"cmd": "show_dialog"}, {"cmd": "say", "name": "카리나 말포이", "mug": "karina_angry", "text": "콜록, 콜록…! 으아앙, 내 앞머리랑 로브가 보라색으로 다 탔잖아!! 스네이프 교수님 눈초리 무서워 죽겠어!!"}, {"cmd": "set_system_var", "var": "_sta", "val": "_sta - 15"}, {"cmd": "set_system_var", "var": "_fatigue", "val": "_fatigue + 10"}, {"cmd": "set_system_var", "var": "_stress", "val": "_stress + 15"}, {"cmd": "show_dialog"}, {"cmd": "set_dialog", "name": "도비", "mug": "dobby_01", "text": "체력 -15 · 피로도 +10 · 스트레스 +15"}, {"cmd": "wait_for_dialog_touch"}, {"cmd": "scene_end", "fired": "fired_class_acc_potion_explode", "mark": false}]}]}]}
     ]
   },
   {
@@ -585,8 +585,8 @@
       {"cmd": "show_dialog"},
       {"cmd": "set_dialog", "name": "스네이프 교수", "mug": "snape_01", "text": "…한 달 내내 다른 곳엔 눈길도 주지 않고 가마솥 앞만 지키다니, 지독한 집념이로군. 교과서의 낡아빠진 정석 주문으로는 닿을 수 없는 마력의 지름길이 여기 적혀 있다. 오늘 밤 딱 한 가지만 네 머릿속에 새겨가거라."},
       {"cmd": "wait_for_dialog_touch"},
-      {"cmd": "add_dialog_button", "text": "마력의 근원을 깨우는 비법 전수 (마력 +20%)"},
-      {"cmd": "add_dialog_button", "text": "고도의 지성적 마법 이론 전수 (지력 +20%)"},
+      {"cmd": "add_dialog_button", "text": "마력의 근원을 깨우는 비법 전수 (마법 +20%)"},
+      {"cmd": "add_dialog_button", "text": "고도의 지성적 마법 이론 전수 (지능 +20%)"},
       {"cmd": "add_dialog_button", "text": "상대를 압도하는 위압감 전수 (카리스마 +20%)"},
       {"cmd": "wait_for_dialog_button"},
       {"cmd": "switch", "var": "idx_selected", "cases": {
@@ -658,7 +658,7 @@
       {"cmd": "set_dialog", "name": "카리나 말포이", "mug": "karina_angry", "text": "헉…! 아, 아니야… 아버지, 전…!"},
       {"cmd": "wait_for_dialog_touch"},
       {"cmd": "add_dialog_button", "text": "어깨를 잡아주며 리디큘러스 유도 (매력·도덕)"},
-      {"cmd": "add_dialog_button", "text": "순수 마력 일격으로 분쇄 지시 (마력)"},
+      {"cmd": "add_dialog_button", "text": "순수 마력 일격으로 분쇄 지시 (마법)"},
       {"cmd": "wait_for_dialog_button"},
       {"cmd": "switch", "var": "idx_selected", "cases": {
         "0": [
@@ -927,7 +927,7 @@
       {"cmd": "set_dialog", "name": "카리나 말포이", "mug": "karina_angry", "text": "이, 이 건방진 빗자루가 감히 누구를 태우고 날뛰는 거야?! 떨어지면 치마 구겨진단 말이야!!"},
       {"cmd": "wait_for_dialog_touch"},
       {"cmd": "add_dialog_button", "text": "끝까지 버텨 몸으로 길들이라고 신호 (체력)"},
-      {"cmd": "add_dialog_button", "text": "정교한 제동 주문으로 길들이라고 지시 (마력)"},
+      {"cmd": "add_dialog_button", "text": "정교한 제동 주문으로 길들이라고 지시 (마법)"},
       {"cmd": "wait_for_dialog_button"},
       {"cmd": "switch", "var": "idx_selected", "cases": {
         "0": [
@@ -1006,7 +1006,7 @@
       {"cmd": "set_dialog", "name": "카리나 말포이", "mug": "karina_angry", "text": "거기 서!! 이 조그만 털뭉치 도둑놈아! 그 브로치가 얼마짜린 줄 알고 뱃속에 집어넣는 거야?! 포터, 저쪽 길목 막아!!"},
       {"cmd": "wait_for_dialog_touch"},
       {"cmd": "add_dialog_button", "text": "재빠르게 포위해 거꾸로 흔든다 (체력)"},
-      {"cmd": "add_dialog_button", "text": "금화(50G)를 굴려 은신처로 유인 (지력)", "need_coin": 50},
+      {"cmd": "add_dialog_button", "text": "금화(50G)를 굴려 은신처로 유인 (지능)", "need_coin": 50},
       {"cmd": "wait_for_dialog_button"},
       {"cmd": "switch", "var": "idx_selected", "cases": {
         "0": [

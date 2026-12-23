@@ -108,16 +108,18 @@
     const num = k => Number(D.getSystemVar(k, true)) || 0;
     const raw = String(D.getSystemVar('_mood', true) || 'auto').toLowerCase();
     const pm = String(D.getSystemVar('_potion_mood', true) || '').toLowerCase();
-    const MAP = { smile: 'Smiling', angry: 'Angry', neutral: 'Neutral', mad: 'Unstable', tired: 'Weary',
-                  calm: 'Calm', sad: 'Downcast', blush: 'Flustered' };
-    const pick = m => MAP[m] || (m ? m.charAt(0).toUpperCase() + m.slice(1) : 'Neutral');
+    /* HUD 상태 라벨은 한글 UI 와 통일한다(장식용 'Malfoy' 타이틀만 영문 유지). */
+    const MAP = { smile: '미소', angry: '화남', neutral: '평온', mad: '불안정', tired: '지침',
+                  calm: '차분', sad: '침울', blush: '수줍', unstable: '불안정', weary: '지침',
+                  irritable: '예민', smiling: '미소', flustered: '수줍', downcast: '침울' };
+    const pick = m => MAP[m] || (m ? (MAP[m] || '평온') : '평온');
     // 스탠드와 동일하게 _mood 는 무시하고 물약/실제 컨디션만 반영한다.
     if(pm) return pick(pm);
-    if(num('_madness') >= 60) return 'Unstable';
-    if(num('_fatigue') >= 80) return 'Weary';
-    if(num('_stress') >= 70) return 'Irritable';
-    if(num('_affection') >= 70) return 'Smiling';
-    return 'Neutral';
+    if(num('_madness') >= 60) return '불안정';
+    if(num('_fatigue') >= 60) return '지침';
+    if(num('_stress') >= 60) return '예민';
+    if(num('_affection') >= 70) return '미소';
+    return '평온';
   }
   // 아이콘 구멍 ↔ 능력치 대응의 단일 진실 원천은 config.statsMeta 다.
   //  (구멍 번호는 아이콘 시트 레이아웃이므로 여기 기본값을 두고 config 로 덮어쓴다)

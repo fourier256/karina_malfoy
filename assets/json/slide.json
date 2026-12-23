@@ -934,5 +934,9 @@
   "vac_beach_slide": {
     "image": "slideshow/vac_beach_slide.png",
     "comment": "에메랄드빛 해변의 줄무늬 파라솔 아래, 시원한 주스를 든 채 여유롭게 미소 짓는 카리나."
+  },
+  "ev_quidditch_champion": {
+    "image": "slideshow/ev_quidditch_champion.png",
+    "comment": "호그와트 퀴디치 경기장 관중석 앞, 슬리데린 퀴디치 로브 차림으로 빗자루를 든 채 황금 트로피를 높이 들어 올리며 환하게 웃는 카리나 말포이."
   }
 }

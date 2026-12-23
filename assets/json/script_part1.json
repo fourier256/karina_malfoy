@@ -179,7 +179,7 @@
       {"cmd": "wait_for_dialog_touch"},
       {"cmd": "set_system_var", "var": "_stress", "val": "_stress + 10"},
       {"cmd": "set_system_var", "var": "_affection", "val": "_affection - 5"},
-      {"cmd": "set_dialog", "name": "도비", "mug": "dobby_01", "text": "히익! 루시우스 주인님 눈매가 아직도 눈에 밟혀요… 서기님, 올해는 아가씨의 지력이랑 카리스마를 각별히 챙겨야겠어요!"},
+      {"cmd": "set_dialog", "name": "도비", "mug": "dobby_01", "text": "히익! 루시우스 주인님 눈매가 아직도 눈에 밟혀요… 서기님, 올해는 아가씨의 지능이랑 카리스마를 각별히 챙겨야겠어요!"},
       {"cmd": "wait_for_dialog_touch"},
       {"cmd": "show_dialog"},
       {"cmd": "set_dialog", "name": "도비", "mug": "dobby_01", "text": "【변동】 호감도 -5 · 스트레스 +10"},
@@ -388,7 +388,7 @@
       {"cmd": "wait_for_dialog_touch"},
       {"cmd": "set_dialog", "name": "카리나 말포이", "mug": "karina_smile", "text": "…그리고 이건, 본계약 외의 특별 연장 수당이야. 이 펜으로는 앞으로도 오직 내 일정과 내 이름만 적어야 해. 다른 여자애 이름을 적었다간… 그땐 정말 용서 안 해."},
       {"cmd": "wait_for_dialog_touch"},
-      {"cmd": "add_dialog_button", "text": "「서기관의 만년필」을 받는다."},
+      {"cmd": "add_dialog_button", "text": "손을 뻗어 「서기관의 만년필」을 건네받는다."},
       {"cmd": "wait_for_dialog_button"},
       {"cmd": "switch", "var": "idx_selected", "cases": {
         "0": [
@@ -431,7 +431,7 @@
       {"cmd": "show_stand"},
       {"cmd": "show_hub"},
       {"cmd": "show_dialog"},
-      {"cmd": "set_dialog", "name": "도비", "mug": "dobby_01", "text": "서기님! 드디어 마법부 시험관리국에서 국가 공인 마법 시험 성적표를 실은 부엉이 떼가 날아왔어요! 아가씨의 지력과 마력이 심판받는 날이에요!"},
+      {"cmd": "set_dialog", "name": "도비", "mug": "dobby_01", "text": "서기님! 드디어 마법부 시험관리국에서 국가 공인 마법 시험 성적표를 실은 부엉이 떼가 날아왔어요! 아가씨의 지능과 마법이 심판받는 날이에요!"},
       {"cmd": "wait_for_dialog_touch"},
       {"cmd": "run_if", "condition": "_grade == 7", "trigger_id_true": "national_exam_newt_judge", "trigger_id_false": "national_exam_owl_judge"}
     ]
@@ -463,7 +463,7 @@
       {"cmd": "set_system_var", "var": "_cha", "val": "_cha + 15"},
       {"cmd": "set_system_var", "var": "_coin", "val": "_coin + 1000"},
       {"cmd": "show_dialog"},
-      {"cmd": "set_dialog", "name": "도비", "mug": "dobby_01", "text": "【N.E.W.T. 우수 통과】 마력 +5 · 지력 +5 · 금화 +1000 · 카리스마 +15"},
+      {"cmd": "set_dialog", "name": "도비", "mug": "dobby_01", "text": "【N.E.W.T. 우수 통과】 마법 +5 · 지능 +5 · 금화 +1000 · 카리스마 +15"},
       {"cmd": "wait_for_dialog_touch"},
       {"cmd": "set_var", "var": "top_career_unlocked", "val": 1},
       {"cmd": "run", "trigger_id": "national_exam_end"}
@@ -833,12 +833,15 @@
     "id": "quididch_champ",
     "action": [
       {"cmd": "set_system_var", "var": "_mood", "val": "'smile'"},
+      {"cmd": "hide_stand"},
+      {"cmd": "set_slide", "slide": "ev_quidditch_champion"},
+      {"cmd": "open_modal_slide"},
       {"cmd": "show_dialog"},
       {"cmd": "set_dialog", "name": "도비", "mug": "dobby_01", "text": "경기 끝! 카리나 아가씨가 극적으로 스니치를 잡아서 승점 1위를 확정했어요! 올 시즌 호그와트 퀴디치 컵 챔피언이에요!"},
       {"cmd": "wait_for_dialog_touch"},
       {"cmd": "set_dialog", "name": "카리나 말포이", "mug": "karina_smile", "text": "하아, 하아… 해냈어, 포터! 1년 내내 로스터 짜고 부상자 관리하며 달려온 보람이 이 은빛 트로피 안에 다 들어 있어! 온 경기장이 내 이름을 부르는 소리 들려?!"},
       {"cmd": "wait_for_dialog_touch"},
-      {"cmd": "add_dialog_button", "text": "「퀴디치 컵 트로피」와 「골든 스너치 배지」를 받는다."},
+      {"cmd": "add_dialog_button", "text": "손을 뻗어 「퀴디치 컵 트로피」와 「골든 스너치 배지」를 건네받는다."},
       {"cmd": "wait_for_dialog_button"},
       {"cmd": "switch", "var": "idx_selected", "cases": {
         "0": [
@@ -891,6 +894,7 @@
   {
     "id": "quididch_r3_end",
     "action": [
+      {"cmd": "close_modal_slide"},
       {"cmd": "hide_dialog"},
       {"cmd": "set_var", "var": "season_qd_r3", "val": 1},
       {"cmd": "run", "trigger_id": "set_idle"}

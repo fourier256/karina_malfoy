@@ -122,7 +122,13 @@
     const income = fmtEvNum('term_income');
     const cost = fmtEvNum('term_cost');
     if(income > 0) line2 = (act === 'adv_arena' ? '투기장 상금으로 총 ' : '아르바이트로 총 ') + income + ' G를 벌었어요.';
-    if(cost > 0) line2 = '수업비로 총 ' + cost + ' G를 썼어요. 하루 ' + (cost / 10) + ' G씩 열흘이에요.';
+    if(cost > 0){
+      /* 실제 수업 단가: 마법학·변신술·비행술 = 20 G × 9일 = 한 텀(10일) 180 G, 마법약·제왕예절 = 25 G × 9일 = 225 G
+       * (script_system sys_sched_on_start 의 monthly_tuition 선결제 식과 동일). 오해 소지 있는 일일 단가 표기를
+       * 한 텀 총액으로 통일한다. */
+      const termRate = (act === 'class_potion' || act === 'class_manner') ? 225 : 180;
+      line2 = '수업비로 총 ' + cost + ' G를 썼어요. 한 텀(10일)에 ' + termRate + ' G예요.';
+    }
     const dcoin = fmtEvNum('_coin - term_t0_coin');
     const delta = dcoin >= 0 ? ('+' + dcoin) : ('-' + (0 - dcoin));
     return line1 + '\n' + line2 + '\n소지금 ' + delta + ' G → 현재 ' + fmtEv('_coin') + ' G예요.';
@@ -551,7 +557,7 @@
       if(map && (!sheet || !map[sheet])) return;
       L.showModal('slideshow');
     },
-    close_modal_slide(){ L.closeModalKind('slideshow'); if(global.SkipButton) global.SkipButton.hide(); },
+    close_modal_slide(){ L.closeModalKind('slideshow'); },
     open_modal_schedule(){ L.showModal('schedule'); },
     close_modal_schedule(){ L.closeModalKind('schedule'); },
     open_modal_status(){ L.showModal('status'); if(global.ModalStatus && global.ModalStatus.open) global.ModalStatus.open(); },
@@ -625,7 +631,6 @@
         /* 전용 일러스트가 없는 키: 엉뚱한 중복 그림이 뜨지 않게 장면을 비우고 열려 있던 슬라이드 모달은 닫는다 */
         global.DrawSlideshow.setSheet(null);
         if(L.modalKind === 'slideshow') L.closeModalKind('slideshow');
-        if(global.SkipButton) global.SkipButton.hide();
         return;
       }
       global.DrawSlideshow.setSheet(key);
@@ -706,9 +711,9 @@
       const on = pickRaw(act, ['on','value','val']);
       D.setVar('_fast', on === undefined ? 1 : (Number(D.evalExpr(on)) ? 1 : 0));
     },
-    show_skip(){ D.setSystemVar('_skip_on', 1); if(global.SkipButton) global.SkipButton.show(); },
-    set_skip_on(act){ const on = Number(D.evalExpr(pickRaw(act, ['on','value','val']) ?? 1)) ? 1 : 0; D.setSystemVar('_skip_on', on); if(global.SkipButton){ on ? global.SkipButton.show() : global.SkipButton.hide(); } },
-    hide_skip(){ D.setSystemVar('_skip_on', 0); if(global.SkipButton) global.SkipButton.hide(); },
+    show_skip(){ D.setSystemVar('_skip_on', 1); },
+    set_skip_on(act){ const on = Number(D.evalExpr(pickRaw(act, ['on','value','val']) ?? 1)) ? 1 : 0; D.setSystemVar('_skip_on', on); },
+    hide_skip(){ D.setSystemVar('_skip_on', 0); },
     end_skip(){ instant = false; },
     term_snapshot(){
       const keys = ['_coin','_int','_sta','_mag','_cha','_chm','_mor','_stress','_fatigue','_affection','_madness'];
@@ -923,6 +928,7 @@
         D.setSystemVar('_mood', m);
       }
       if(act.stand !== false) HANDLERS.show_stand();
+      else HANDLERS.hide_stand();   /* stand:false → 이미 떠 있던 스탠드도 확실히 숨긴다 */
       if(act.hub !== false) HANDLERS.show_hub();
       const slide = strResolve(act, ['slide']);
       if(slide != null && slide !== ''){

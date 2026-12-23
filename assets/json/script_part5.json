@@ -44,7 +44,7 @@
           {"cmd": "wait_for_dialog_touch"},
           {"cmd": "set_dialog", "name": "카리나 말포이", "mug": "karina_smile", "text": "…세상에, 순결한 처녀한테만 다가온다는 야생 유니콘이 내 손등에 인사를 했어, 포터! 가슴속에 낀 어두운 그늘까지 깨끗하게 씻겨 내려간 기분이야…"},
           {"cmd": "wait_for_dialog_touch"},
-          {"cmd": "add_dialog_button", "text": "「유니콘 은빛 갈기」를 받는다."},
+          {"cmd": "add_dialog_button", "text": "손을 뻗어 「유니콘 은빛 갈기」를 건네받는다."},
           {"cmd": "wait_for_dialog_button"},
           {"cmd": "switch", "var": "idx_selected", "cases": {
             "0": [
@@ -297,7 +297,7 @@
           {"cmd": "show_dialog"},
           {"cmd": "set_dialog", "name": "카리나 말포이", "mug": "karina_smile", "text": "어머, 간식 먹느라 정신 팔린 사이에 저절로 떨어진 마력 나뭇가지를 선물로 내밀어 주네! 지팡이의 마력을 북돋워 줄 보조재로 딱이야!"},
           {"cmd": "wait_for_dialog_touch"},
-          {"cmd": "add_dialog_button", "text": "「보우트러클 가지」를 받는다."},
+          {"cmd": "add_dialog_button", "text": "손을 뻗어 「보우트러클 가지」를 건네받는다."},
           {"cmd": "wait_for_dialog_button"},
           {"cmd": "switch", "var": "idx_selected", "cases": {
             "0": [
@@ -1036,7 +1036,7 @@
   {
     "id": "adv_west_altar_add_smart",
     "action": [
-      {"cmd": "add_dialog_button", "text": "잔은 거절하되 원하는 능력치 등가교환 (지력)", "trigger_id": "adv_west_altar_deal_menu"}
+      {"cmd": "add_dialog_button", "text": "잔은 거절하되 원하는 능력치 등가교환 (지능)", "trigger_id": "adv_west_altar_deal_menu"}
     ]
   },
   {
@@ -1046,8 +1046,8 @@
       {"cmd": "set_dialog", "name": "카리나 말포이", "mug": "karina_default", "text": "정신 흐려지는 수상한 음료는 사양이야! 대신 깔끔하게 계약으로 이야기하지. 내가 치를 대가만큼, 내 잠재력을 당장 깨워내 봐!"},
       {"cmd": "wait_for_dialog_touch"},
       {"cmd": "add_dialog_button", "text": "체력 +25 교환"},
-      {"cmd": "add_dialog_button", "text": "지력 +25 교환"},
-      {"cmd": "add_dialog_button", "text": "마력 +25 교환"},
+      {"cmd": "add_dialog_button", "text": "지능 +25 교환"},
+      {"cmd": "add_dialog_button", "text": "마법 +25 교환"},
       {"cmd": "add_dialog_button", "text": "매력 +25 교환"},
       {"cmd": "add_dialog_button", "text": "카리스마 +25 교환"},
       {"cmd": "wait_for_dialog_button"},
@@ -1280,7 +1280,7 @@
   {
     "id": "adv_west_dragon_dress_grant",
     "action": [
-      {"cmd": "add_dialog_button", "text": "「용비늘 드레스」를 받는다."},
+      {"cmd": "add_dialog_button", "text": "손을 뻗어 「용비늘 드레스」를 건네받는다."},
       {"cmd": "wait_for_dialog_button"},
       {"cmd": "switch", "var": "idx_selected", "cases": {
         "0": [
@@ -1647,7 +1647,7 @@
       {"cmd": "show_dialog"},
       {"cmd": "set_dialog", "name": "카리나 말포이", "mug": "karina_smile", "text": "내 행복한 기억들은 네 따위가 빨아먹을 수 없어! 포터랑 쌓은 시간이 얼마나 단단한 줄 알아?!"},
       {"cmd": "wait_for_dialog_touch"},
-      {"cmd": "add_dialog_button", "text": "「은빛 수호신 수정」을 받는다."},
+      {"cmd": "add_dialog_button", "text": "손을 뻗어 「은빛 수호신 수정」을 건네받는다."},
       {"cmd": "wait_for_dialog_button"},
       {"cmd": "switch", "var": "idx_selected", "cases": {
         "0": [
@@ -1698,7 +1698,7 @@
       {"cmd": "show_dialog"},
       {"cmd": "set_dialog", "name": "고대 수호 석상", "mug": "academia_statue_01", "text": "…경이롭도다. 천 년의 세월 동안 나의 모든 합을 깨뜨린 학생은 그대가 처음이니. 저 뒤편 창립자의 성소로 오르는 계단을 열겠노라!"},
       {"cmd": "wait_for_dialog_touch"},
-      {"cmd": "add_dialog_button", "text": "「균열의 거울」을 받는다."},
+      {"cmd": "add_dialog_button", "text": "손을 뻗어 「균열의 거울」을 건네받는다."},
       {"cmd": "wait_for_dialog_button"},
       {"cmd": "switch", "var": "idx_selected", "cases": {
         "0": [
@@ -1733,10 +1733,10 @@
       {"cmd": "show_dialog"},
       {"cmd": "set_dialog", "name": "창립자들의 메아리", "mug": "gryffindor_01", "text": "위대한 시련을 넘어 성소에 닿은 호그와트의 별이여. 혈통의 굴레를 넘어 스스로의 운명을 개척한 그대에게, 태초의 마법이 지닌 최상위 축복을 내리노라!"},
       {"cmd": "wait_for_dialog_touch"},
-      {"cmd": "add_dialog_button", "text": "지력 최대 각성 (+50)"},
+      {"cmd": "add_dialog_button", "text": "지능 최대 각성 (+50)"},
       {"cmd": "add_dialog_button", "text": "도덕 최대 각성 (+50)"},
       {"cmd": "add_dialog_button", "text": "체력 최대 각성 (+50)"},
-      {"cmd": "add_dialog_button", "text": "마력 최대 각성 (+50)"},
+      {"cmd": "add_dialog_button", "text": "마법 최대 각성 (+50)"},
       {"cmd": "add_dialog_button", "text": "매력 최대 각성 (+50)"},
       {"cmd": "add_dialog_button", "text": "카리스마 최대 각성 (+50)"},
       {"cmd": "wait_for_dialog_button"},

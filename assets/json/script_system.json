@@ -42,6 +42,24 @@
       {"cmd": "set_var", "var": "cnt_class_potion", "val": 0},
       {"cmd": "set_var", "var": "cnt_class_flying", "val": 0},
       {"cmd": "set_var", "var": "cnt_class_manner", "val": 0},
+      {"cmd": "set_var", "var": "cnt_work_clerk", "val": 0},
+      {"cmd": "set_var", "var": "cnt_work_library", "val": 0},
+      {"cmd": "set_var", "var": "cnt_work_herb", "val": 0},
+      {"cmd": "set_var", "var": "cnt_work_potion", "val": 0},
+      {"cmd": "set_var", "var": "cnt_work_bar", "val": 0},
+      {"cmd": "set_var", "var": "cnt_adv_south", "val": 0},
+      {"cmd": "set_var", "var": "cnt_adv_east", "val": 0},
+      {"cmd": "set_var", "var": "cnt_adv_north", "val": 0},
+      {"cmd": "set_var", "var": "cnt_adv_west", "val": 0},
+      {"cmd": "set_var", "var": "cnt_adv_forest", "val": 0},
+      {"cmd": "set_var", "var": "cnt_adv_duel", "val": 0},
+      {"cmd": "set_var", "var": "cnt_adv_arena", "val": 0},
+      {"cmd": "set_var", "var": "cnt_adv_any", "val": 0},
+      {"cmd": "set_var", "var": "term_extra_paid", "val": 0},
+      {"cmd": "set_var", "var": "fav_prefect", "val": 0},
+      {"cmd": "set_var", "var": "fav_captain", "val": 0},
+      {"cmd": "set_var", "var": "fav_official", "val": 0},
+      {"cmd": "set_var", "var": "fav_minister", "val": 0},
       {"cmd": "set_var", "var": "robbery_count", "val": 0},
       {"cmd": "set_var", "var": "ginny_wins", "val": 0},
       {"cmd": "set_var", "var": "mq_last_month", "val": "_month"},
@@ -350,7 +368,7 @@
       {"cmd": "set_system_var", "var": "_int", "val": "_int + 1"},
       {"cmd": "set_system_var", "var": "_affection", "val": "_affection + 2"},
       {"cmd": "show_dialog"},
-      {"cmd": "set_dialog", "name": "도비", "mug": "dobby_01", "text": "지력 +1 / 호감도 +2"},
+      {"cmd": "set_dialog", "name": "도비", "mug": "dobby_01", "text": "지능 +1 / 호감도 +2"},
       {"cmd": "wait_for_dialog_touch"}
     ]
   },
@@ -361,7 +379,7 @@
       {"cmd": "wait_for_dialog_touch"},
       {"cmd": "set_system_var", "var": "_int", "val": "_int + 1"},
       {"cmd": "show_dialog"},
-      {"cmd": "set_dialog", "name": "도비", "mug": "dobby_01", "text": "지력 +1"},
+      {"cmd": "set_dialog", "name": "도비", "mug": "dobby_01", "text": "지능 +1"},
       {"cmd": "wait_for_dialog_touch"}
     ]
   },
@@ -461,7 +479,7 @@
         ],
         "3": [
           {"cmd": "set_var", "var": "pending_shop_trig", "val": "'sys_shop_enter_book'"},
-          {"cmd": "set_dialog", "name": "카리나 말포이", "mug": "karina_neutral", "text": "플러리쉬 앤 블로츠 서점이야. 지력과 예절을 높여주는 희귀 원서들을 팔고 있어. 여기로 갈까?"},
+          {"cmd": "set_dialog", "name": "카리나 말포이", "mug": "karina_neutral", "text": "플러리쉬 앤 블로츠 서점이야. 지능과 예절을 높여주는 희귀 원서들을 팔고 있어. 여기로 갈까?"},
           {"cmd": "run", "trigger_id": "sys_outing_ask_yes_no"}
         ],
         "4": [
@@ -474,6 +492,7 @@
     "id": "sys_outing_return",
     "action": [
       {"cmd": "all_fade_out", "color": "black"},
+      {"cmd": "close_modal_slide"},
       {"cmd": "run", "trigger_id": "set_idle"},
       {"cmd": "all_fade_in", "color": "black"}
     ]
@@ -875,7 +894,7 @@
       {"cmd": "add_text_button", "x": 16, "y": 1624, "text": "'루시우스 본가'"},
       {"cmd": "add_text_button", "x": 372, "y": 1624, "text": "'헤르미온느'"},
       {"cmd": "add_text_button", "x": 728, "y": 1624, "text": "'스네이프 교수'"},
-      {"cmd": "add_text_button", "x": 16, "y": 1768, "text": "'마법부 장관'"},
+      {"cmd": "add_text_button", "x": 16, "y": 1768, "text": "'마법부·슬러그 클럽'"},
       {"cmd": "add_text_button", "x": 372, "y": 1768, "text": "'덤블도어 교장'"},
       {"cmd": "add_text_button", "x": 728, "y": 1768, "text": "'돌아가기'"},
       {"cmd": "wait_for_text_button"},
@@ -889,6 +908,9 @@
           {"cmd": "all_fade_out", "color": "black"},
           {"cmd": "set_background", "background": "classroom"},
           {"cmd": "all_fade_in", "color": "black"},
+          {"cmd": "hide_stand"},
+          {"cmd": "set_slide", "slide": "ev_rival_hermione_board"},
+          {"cmd": "open_modal_slide"},
           {"cmd": "set_dialog", "name": "헤르미온느 그레인저", "mug": "hermione_01", "text": "해리, 그리고 말포이 양? 고대 마법사 주석서를 찾고 있다면 내가 정리한 색인 목록을 빌려줄 수 있어."},
           {"cmd": "wait_for_dialog_touch"},
           {"cmd": "set_dialog", "name": "카리나 말포이", "mug": "karina_neutral", "text": "흥, 내용 정리가 꽤 치밀하긴 하네. 빚지는 건 싫으니까 다음번엔 내 쪽에서 희귀 문헌 노트를 공유해 주지."},
@@ -903,7 +925,7 @@
           {"cmd": "set_system_var", "var": "_mor", "val": "_mor + 2"},
           {"cmd": "set_system_var", "var": "_stress", "val": "_stress - 4"},
           {"cmd": "show_dialog"},
-          {"cmd": "set_dialog", "name": "도비", "mug": "dobby_01", "text": "학우 교류 — 지력 +2 · 도덕 +2 · 사교 평가 +5 · 스트레스 -4 · 학교 인맥 +4"},
+          {"cmd": "set_dialog", "name": "도비", "mug": "dobby_01", "text": "학우 교류 — 지능 +2 · 도덕 +2 · 사교 평가 +5 · 스트레스 -4 · 학교 인맥 +4"},
           {"cmd": "wait_for_dialog_touch"},
           {"cmd": "run", "trigger_id": "sys_outing_return"}
         ],
@@ -911,10 +933,12 @@
           {"cmd": "run_if", "condition": "fired_visit_snape_3 == 1", "trigger_id_true": "sys_social_snape", "trigger_id_false": "sys_social_snape_btn_chk"}
         ],
         "3": [
-          {"cmd": "run_if", "condition": "eval_social < 180 && net_house_family < 120", "trigger_id_true": "sys_social_minister_locked", "trigger_id_false": "sys_social_minister_gate"}
+          {"cmd": "set_var", "var": "social_this_month", "val": 1},
+          {"cmd": "run", "trigger_id": "sys_social_ministry_route"}
         ],
         "4": [
-          {"cmd": "run_if", "condition": "boss_relic_south == 1 && boss_relic_east == 1 && boss_relic_north == 1 && boss_relic_west == 1", "trigger_id_true": "sys_visit_dumbledore", "trigger_id_false": "sys_social_dumbledore_chk"}
+          {"cmd": "set_var", "var": "social_this_month", "val": 1},
+          {"cmd": "run_if", "condition": "visit_dumbledore_unlocked == 1", "trigger_id_true": "sys_social_open_dumbledore", "trigger_id_false": "sys_social_mcgonagall_route"}
         ],
         "5": [
           {"cmd": "run", "trigger_id": "set_idle"}
@@ -957,6 +981,8 @@
       {"cmd": "set_background", "background": "office"},
       {"cmd": "set_system_var", "var": "_mood", "val": "'neutral'"},
       {"cmd": "hide_stand"},
+      {"cmd": "set_slide", "slide": "ev_visit_minister_office"},
+      {"cmd": "open_modal_slide"},
       {"cmd": "all_fade_in", "color": "black"},
       {"cmd": "set_dialog", "name": "마법부 장관", "mug": "minister_01", "text": "카리나 양, 이번 달 자문 서한도 잘 읽었소. 그대의 정책 조언은 마법부 국장들 사이에서도 명성이 자자하오. 자문료와 함께 정계 인맥도 차곡차곡 쌓아두도록."},
       {"cmd": "wait_for_dialog_touch"},
@@ -992,6 +1018,8 @@
       {"cmd": "set_system_var", "var": "_mood", "val": "'neutral'"},
       {"cmd": "hide_stand"},
       {"cmd": "show_hub"},
+      {"cmd": "set_slide", "slide": "ev_visit_dumbledore_sherbet"},
+      {"cmd": "open_modal_slide"},
       {"cmd": "show_dialog"},
       {"cmd": "set_dialog", "name": "덤블도어", "mug": "dumbledore_01", "text": "또 찾아왔구나, 카리나 양. 오늘은 또 어떤 지혜를 나눠볼까? 레몬 셔벗은 언제나 환영이란다."},
       {"cmd": "wait_for_dialog_touch"},
@@ -1005,8 +1033,9 @@
       {"cmd": "set_var", "var": "fav_dumbledore", "val": "fav_dumbledore + 5"},
       {"cmd": "set_var", "var": "net_dumbledore", "val": "net_dumbledore + 5"},
       {"cmd": "show_dialog"},
-      {"cmd": "set_dialog", "name": "도비", "mug": "dobby_01", "text": "【방문 보상】 지력 +3 · 도덕성 +2 · 덤블도어 인맥 +5 · 덤블도어 교장 호감도 +5"},
+      {"cmd": "set_dialog", "name": "도비", "mug": "dobby_01", "text": "【방문 보상】 지능 +3 · 도덕성 +2 · 덤블도어 인맥 +5 · 덤블도어 교장 호감도 +5"},
       {"cmd": "wait_for_dialog_touch"},
+      {"cmd": "close_modal_slide"},
       {"cmd": "hide_dialog"},
       {"cmd": "run", "trigger_id": "set_idle"}
     ]
@@ -1234,6 +1263,9 @@
       {"cmd": "all_fade_out", "color": "black"},
       {"cmd": "set_background", "background": "office"},
       {"cmd": "all_fade_in", "color": "black"},
+      {"cmd": "hide_stand"},
+      {"cmd": "set_slide", "slide": "ev_visit_lucius_meeting"},
+      {"cmd": "open_modal_slide"},
       {"cmd": "set_dialog", "name": "루시우스 말포이", "mug": "lucius_01", "text": "벽난로 통신으로 안부를 전해오다니 기특하구나, 카리나. 말포이의 이름에 걸맞은 품위를 늘 잃지 말거라."},
       {"cmd": "wait_for_dialog_touch"},
       {"cmd": "set_dialog", "name": "카리나 말포이", "mug": "karina_neutral", "text": "명심하겠습니다, 아버지. 본가의 기대에 어긋나지 않는 성취를 보여드리겠어요."},
@@ -1244,7 +1276,7 @@
       {"cmd": "set_system_var", "var": "_cha", "val": "_cha + 2"},
       {"cmd": "set_system_var", "var": "_stress", "val": "_stress + 4"},
       {"cmd": "show_dialog"},
-      {"cmd": "set_dialog", "name": "도비", "mug": "dobby_01", "text": "가문 인맥 +5 / 품위 +2 / 스트레스 +4 · 본가 인맥 +5"},
+      {"cmd": "set_dialog", "name": "도비", "mug": "dobby_01", "text": "가문 인맥 +5 / 카리스마 +2 / 스트레스 +4 · 본가 인맥 +5"},
       {"cmd": "wait_for_dialog_touch"},
       {"cmd": "run", "trigger_id": "sys_outing_return"}
     ]
@@ -1256,6 +1288,9 @@
       {"cmd": "all_fade_out", "color": "black"},
       {"cmd": "set_background", "background": "classroom"},
       {"cmd": "all_fade_in", "color": "black"},
+      {"cmd": "hide_stand"},
+      {"cmd": "set_slide", "slide": "ev_visit_snape_office"},
+      {"cmd": "open_modal_slide"},
       {"cmd": "set_dialog", "name": "세베루스 스네이프", "mug": "snape_01", "text": "지하 연구실까지 찾아오다니… 마법약 교본에 의문이라도 생겼나, 말포이 양? 옆에 붙어 있는 포터가 사고나 안 치면 다행이군."},
       {"cmd": "wait_for_dialog_touch"},
       {"cmd": "set_var", "var": "net_faculty", "val": "net_faculty + 5"},
@@ -1263,7 +1298,7 @@
       {"cmd": "set_var", "var": "eval_magic", "val": "eval_magic + 4"},
       {"cmd": "set_system_var", "var": "_mag", "val": "_mag + 2"},
       {"cmd": "show_dialog"},
-      {"cmd": "set_dialog", "name": "도비", "mug": "dobby_01", "text": "교수진 인맥 +5 / 마력 +2 · 스네이프 교수 호감도 +5"},
+      {"cmd": "set_dialog", "name": "도비", "mug": "dobby_01", "text": "교수진 인맥 +5 / 마법 +2 · 스네이프 교수 호감도 +5"},
       {"cmd": "wait_for_dialog_touch"},
       {"cmd": "run", "trigger_id": "sys_outing_return"}
     ]
@@ -1292,7 +1327,7 @@
     "id": "ui_schedule",
     "action": [
       {"cmd": "hide_control"},
-      {"cmd": "run", "trigger_id": "sys_sched_clear_vars"},
+      {"cmd": "run_if", "condition": "_term1_act == null && _term2_act == null && _term3_act == null", "trigger_id_true": "sys_sched_clear_vars"},
       {"cmd": "set_system_var", "var": "_sched_hint", "val": "'터치하여 이 기간의 일정을 배정하세요.'"},
       {"cmd": "open_modal_schedule"},
       {"cmd": "show_dialog"},
@@ -1523,7 +1558,7 @@
     "action": [
       {"cmd": "set_var", "var": "sel_act", "val": "'class_magic'"},
       {"cmd": "set_var", "var": "sel_title", "val": "'마법학 수업'"},
-      {"cmd": "set_var", "var": "sel_desc", "val": "'마력·지력 상승 / 피로·스트레스 소폭 증가'"},
+      {"cmd": "set_var", "var": "sel_desc", "val": "'마법·지능 상승 / 피로·스트레스 소폭 증가'"},
       {"cmd": "set_var", "var": "sel_heavy", "val": 1},
       {"cmd": "set_dialog", "name": "도비", "mug": "dobby_01", "text": "마법학 수업 브리핑이에요. 지능이 높을수록 주문이 안정돼요. 성공하면 마법 +1, 두 번 성공할 때마다 지능이 더 올라요. 실패하면 스트레스가 올라요."},
       {"cmd": "show_dialog"},
@@ -1548,7 +1583,7 @@
     "action": [
       {"cmd": "set_var", "var": "sel_act", "val": "'class_trans'"},
       {"cmd": "set_var", "var": "sel_title", "val": "'변신술 수업'"},
-      {"cmd": "set_var", "var": "sel_desc", "val": "'지력·품위 상승 / 피로 증가'"},
+      {"cmd": "set_var", "var": "sel_desc", "val": "'지능·카리스마 상승 / 피로 증가'"},
       {"cmd": "set_var", "var": "sel_heavy", "val": 1},
       {"cmd": "set_dialog", "name": "도비", "mug": "dobby_01", "text": "변신술 수업 브리핑이에요. 지능이 필요해요. 성공하면 지능 +1, 두 번 성공할 때마다 카리스마가 더 올라요. 실패하면 스트레스가 쌓여요."},
       {"cmd": "show_dialog"},
@@ -1573,7 +1608,7 @@
     "action": [
       {"cmd": "set_var", "var": "sel_act", "val": "'class_potion'"},
       {"cmd": "set_var", "var": "sel_title", "val": "'마법약 수업'"},
-      {"cmd": "set_var", "var": "sel_desc", "val": "'지력·마력 상승 / 스트레스 증가'"},
+      {"cmd": "set_var", "var": "sel_desc", "val": "'지능·마법 상승 / 스트레스 증가'"},
       {"cmd": "set_var", "var": "sel_heavy", "val": 1},
       {"cmd": "set_dialog", "name": "도비", "mug": "dobby_01", "text": "마법약 수업 브리핑이에요. 마법과 지능이 필요해요. 성공하면 지능 +1, 두 번 성공할 때마다 마법이 더 올라요. 실패하면 스트레스가 올라요."},
       {"cmd": "show_dialog"},
@@ -1598,7 +1633,7 @@
     "action": [
       {"cmd": "set_var", "var": "sel_act", "val": "'class_flying'"},
       {"cmd": "set_var", "var": "sel_title", "val": "'비행술 훈련'"},
-      {"cmd": "set_var", "var": "sel_desc", "val": "'체력·품위 상승 / 피로 증가'"},
+      {"cmd": "set_var", "var": "sel_desc", "val": "'체력·카리스마 상승 / 피로 증가'"},
       {"cmd": "set_var", "var": "sel_heavy", "val": 1},
       {"cmd": "set_dialog", "name": "도비", "mug": "dobby_01", "text": "비행술 훈련 브리핑이에요. 체력이 필요해요. 성공하면 체력 +1, 두 번 성공할 때마다 카리스마가 더 올라요. 실패하면 스트레스가 크게 올라요."},
       {"cmd": "show_dialog"},
@@ -1623,7 +1658,7 @@
     "action": [
       {"cmd": "set_var", "var": "sel_act", "val": "'class_manner'"},
       {"cmd": "set_var", "var": "sel_title", "val": "'제왕예절 교육'"},
-      {"cmd": "set_var", "var": "sel_desc", "val": "'품위·매력 상승 / 스트레스 증가'"},
+      {"cmd": "set_var", "var": "sel_desc", "val": "'카리스마·매력 상승 / 스트레스 증가'"},
       {"cmd": "set_var", "var": "sel_heavy", "val": 1},
       {"cmd": "set_dialog", "name": "도비", "mug": "dobby_01", "text": "제왕예절 교육 브리핑이에요. 카리스마가 필요해요. 성공하면 카리스마 +1, 두 번 성공할 때마다 매력이 더 올라요. 실패하면 스트레스가 올라요."},
       {"cmd": "show_dialog"},
@@ -1648,7 +1683,7 @@
     "action": [
       {"cmd": "set_var", "var": "sel_act", "val": "'work_clerk'"},
       {"cmd": "set_var", "var": "sel_title", "val": "'서기실 실무'"},
-      {"cmd": "set_var", "var": "sel_desc", "val": "'보수 획득 / 지력·도덕 상승 / 피로 증가'"},
+      {"cmd": "set_var", "var": "sel_desc", "val": "'보수 획득 / 지능·도덕 상승 / 피로 증가'"},
       {"cmd": "set_var", "var": "sel_heavy", "val": 1},
       {"cmd": "set_dialog", "name": "도비", "mug": "dobby_01", "text": "서기실 실무 브리핑이에요. 지능이 필요해요. 성공하면 25 G, 실패해도 8 G를 받아요. 세 번 성공할 때마다 지능과 도덕성 보너스가 붙어요."},
       {"cmd": "show_dialog"},
@@ -1673,7 +1708,7 @@
     "action": [
       {"cmd": "set_var", "var": "sel_act", "val": "'work_library'"},
       {"cmd": "set_var", "var": "sel_title", "val": "'도서관 정리'"},
-      {"cmd": "set_var", "var": "sel_desc", "val": "'보수 획득 / 지력 상승 / 피로 소폭 증가'"},
+      {"cmd": "set_var", "var": "sel_desc", "val": "'보수 획득 / 지능 상승 / 피로 소폭 증가'"},
       {"cmd": "set_var", "var": "sel_heavy", "val": 1},
       {"cmd": "set_dialog", "name": "도비", "mug": "dobby_01", "text": "도서관 정리 브리핑이에요. 지능이 필요해요. 성공하면 22 G, 실패하면 5 G를 받아요. 세 번 성공할 때마다 지능 보너스가 붙어요."},
       {"cmd": "show_dialog"},
@@ -1723,7 +1758,7 @@
     "action": [
       {"cmd": "set_var", "var": "sel_act", "val": "'work_potion'"},
       {"cmd": "set_var", "var": "sel_title", "val": "'연금술 조수'"},
-      {"cmd": "set_var", "var": "sel_desc", "val": "'높은 보수 / 마력 상승 / 스트레스·피로 증가'"},
+      {"cmd": "set_var", "var": "sel_desc", "val": "'높은 보수 / 마법 상승 / 스트레스·피로 증가'"},
       {"cmd": "set_var", "var": "sel_heavy", "val": 1},
       {"cmd": "set_dialog", "name": "도비", "mug": "dobby_01", "text": "연금술 조수 브리핑이에요. 마법이 필요해요. 성공하면 40 G, 실패하면 5 G를 받아요. 세 번 성공할 때마다 마법 보너스가 붙어요."},
       {"cmd": "show_dialog"},
@@ -1867,7 +1902,7 @@
     "action": [
       {"cmd": "set_var", "var": "sel_act", "val": "'adv_forest'"},
       {"cmd": "set_var", "var": "sel_title", "val": "'금지된 숲 외곽'"},
-      {"cmd": "set_var", "var": "sel_desc", "val": "'전리품·마력 상승 / 피로 증가'"},
+      {"cmd": "set_var", "var": "sel_desc", "val": "'전리품·마법 상승 / 피로 증가'"},
       {"cmd": "set_var", "var": "sel_heavy", "val": 1},
       {"cmd": "set_dialog", "name": "도비", "mug": "dobby_01", "text": "금지된 숲 외곽 브리핑이에요. 금지된 숲으로 향해요. 위험하지만 성공하면 큰 보상이 따라요."},
       {"cmd": "show_dialog"},
@@ -1892,7 +1927,7 @@
     "action": [
       {"cmd": "set_var", "var": "sel_act", "val": "'adv_duel'"},
       {"cmd": "set_var", "var": "sel_title", "val": "'지하 결투 클럽'"},
-      {"cmd": "set_var", "var": "sel_desc", "val": "'상금·품위·마력 상승 / 피로·스트레스 증가'"},
+      {"cmd": "set_var", "var": "sel_desc", "val": "'상금·카리스마·마법 상승 / 피로·스트레스 증가'"},
       {"cmd": "set_var", "var": "sel_heavy", "val": 1},
       {"cmd": "set_dialog", "name": "도비", "mug": "dobby_01", "text": "지하 결투 클럽 브리핑이에요. 결투장에 서요. 상대 실력에 따라 승패가 갈려요."},
       {"cmd": "show_dialog"},
@@ -1970,7 +2005,7 @@
     "action": [
       {"cmd": "set_var", "var": "sel_act", "val": "'adv_east'"},
       {"cmd": "set_var", "var": "sel_title", "val": "'금지된 숲'"},
-      {"cmd": "set_var", "var": "sel_desc", "val": "'위험도 2 · 전리품·마력 상승'"},
+      {"cmd": "set_var", "var": "sel_desc", "val": "'위험도 2 · 전리품·마법 상승'"},
       {"cmd": "set_var", "var": "sel_heavy", "val": 1},
       {"cmd": "set_dialog", "name": "도비", "mug": "dobby_01", "text": "금지된 숲 브리핑이에요. 유니콘과 거미 떼가 사는 어둡고 깊은 숲이에요. 위험도 2예요!"},
       {"cmd": "show_dialog"},
@@ -1995,7 +2030,7 @@
     "action": [
       {"cmd": "set_var", "var": "sel_act", "val": "'adv_north'"},
       {"cmd": "set_var", "var": "sel_title", "val": "'호그와트 금역'"},
-      {"cmd": "set_var", "var": "sel_desc", "val": "'위험도 3 · 전리품·마력 상승'"},
+      {"cmd": "set_var", "var": "sel_desc", "val": "'위험도 3 · 전리품·마법 상승'"},
       {"cmd": "set_var", "var": "sel_heavy", "val": 1},
       {"cmd": "set_dialog", "name": "도비", "mug": "dobby_01", "text": "호그와트 금역 브리핑이에요. 고대 도서관과 에리즈의 거울이 있는 봉헌 구역이에요. 위험도 3이에요!"},
       {"cmd": "show_dialog"},
@@ -2020,7 +2055,7 @@
     "action": [
       {"cmd": "set_var", "var": "sel_act", "val": "'adv_west'"},
       {"cmd": "set_var", "var": "sel_title", "val": "'심연의 폐허'"},
-      {"cmd": "set_var", "var": "sel_desc", "val": "'위험도 4 · 전리품·마력 상승'"},
+      {"cmd": "set_var", "var": "sel_desc", "val": "'위험도 4 · 전리품·마법 상승'"},
       {"cmd": "set_var", "var": "sel_heavy", "val": 1},
       {"cmd": "set_dialog", "name": "도비", "mug": "dobby_01", "text": "심연의 폐허 브리핑이에요. 봉인된 망령과 바실리스크의 둥지가 잠든 폐허예요. 위험도 4, 가장 험한 곳이에요!"},
       {"cmd": "show_dialog"},
@@ -2247,6 +2282,7 @@
       {"cmd": "run", "trigger_id": "sys_advance_calendar"},
       {"cmd": "set_var", "var": "talked_this_month", "val": 0},
       {"cmd": "set_var", "var": "social_this_month", "val": 0},
+      {"cmd": "run", "trigger_id": "sys_sched_clear_vars"},
       {"cmd": "run", "trigger_id": "sys_check_graduation_or_events"}
     ]
   },
@@ -2292,6 +2328,7 @@
       {"cmd": "hide_skip"},
       {"cmd": "run_if", "condition": "cur_term_act != 'adv_forest' && cur_term_act != 'adv_duel' && cur_term_act != 'adv_south' && cur_term_act != 'adv_east' && cur_term_act != 'adv_north' && cur_term_act != 'adv_west' && cur_term_act != 'adv_arena' && cur_term_act != 'quid_prac_G' && cur_term_act != 'quid_prac_R' && cur_term_act != 'quid_prac_H'", "trigger_id_true": "sys_enable_term_skip"},
       {"cmd": "set_var", "var": "term_succ_count", "val": 0},
+      {"cmd": "set_var", "var": "term_extra_paid", "val": 0},
       {"cmd": "set_var", "var": "term_summary_line", "val": "'열흘간의 일정이 마무리되었습니다.'"},
       {"cmd": "run_if", "condition": "cur_term_act == 'class_magic'", "trigger_id_true": "sys_exec_class_magic"},
       {"cmd": "run_if", "condition": "cur_term_act == 'class_trans'", "trigger_id_true": "sys_exec_class_trans"},
@@ -2361,6 +2398,7 @@
     "id": "sys_exec_work_clerk",
     "action": [
       {"cmd": "run", "trigger_id": "work_clerk"},
+      {"cmd": "set_var", "var": "cnt_work_clerk", "val": "cnt_work_clerk + 1"},
       {"cmd": "set_var", "var": "eval_life", "val": "eval_life + term_succ_count * 3"}
     ]
   },
@@ -2368,6 +2406,7 @@
     "id": "sys_exec_work_library",
     "action": [
       {"cmd": "run", "trigger_id": "work_library"},
+      {"cmd": "set_var", "var": "cnt_work_library", "val": "cnt_work_library + 1"},
       {"cmd": "set_var", "var": "eval_life", "val": "eval_life + term_succ_count * 3"}
     ]
   },
@@ -2375,6 +2414,7 @@
     "id": "sys_exec_work_herb",
     "action": [
       {"cmd": "run", "trigger_id": "work_herb"},
+      {"cmd": "set_var", "var": "cnt_work_herb", "val": "cnt_work_herb + 1"},
       {"cmd": "set_var", "var": "eval_life", "val": "eval_life + term_succ_count * 3"}
     ]
   },
@@ -2382,6 +2422,7 @@
     "id": "sys_exec_work_potion",
     "action": [
       {"cmd": "run", "trigger_id": "work_potion"},
+      {"cmd": "set_var", "var": "cnt_work_potion", "val": "cnt_work_potion + 1"},
       {"cmd": "set_var", "var": "eval_life", "val": "eval_life + term_succ_count * 3"}
     ]
   },
@@ -2396,6 +2437,7 @@
     "id": "sys_exec_work_bar_go",
     "action": [
       {"cmd": "run", "trigger_id": "work_bar"},
+      {"cmd": "set_var", "var": "cnt_work_bar", "val": "cnt_work_bar + 1"},
       {"cmd": "set_var", "var": "eval_life", "val": "eval_life + term_succ_count * 3"}
     ]
   },
@@ -2419,6 +2461,8 @@
       {"cmd": "hide_dialog"},
       {"cmd": "all_fade_out", "color": "black"},
       {"cmd": "run", "trigger_id": "adv_pass_10days_fast"},
+      {"cmd": "set_var", "var": "cnt_adv_forest", "val": "cnt_adv_forest + 1"},
+      {"cmd": "set_var", "var": "cnt_adv_any", "val": "cnt_adv_any + 1"},
       {"cmd": "set_var", "var": "eval_duel", "val": "eval_duel + 6"},
       {"cmd": "open_adv_region", "region": "east"}
     ]
@@ -2427,6 +2471,8 @@
     "id": "sys_exec_adv_duel",
     "action": [
       {"cmd": "run", "trigger_id": "adv_duel"},
+      {"cmd": "set_var", "var": "cnt_adv_duel", "val": "cnt_adv_duel + 1"},
+      {"cmd": "set_var", "var": "cnt_adv_any", "val": "cnt_adv_any + 1"},
       {"cmd": "set_var", "var": "eval_duel", "val": "eval_duel + 8"}
     ]
   },
@@ -2442,6 +2488,8 @@
       {"cmd": "hide_dialog"},
       {"cmd": "all_fade_out", "color": "black"},
       {"cmd": "run", "trigger_id": "adv_pass_10days_fast"},
+      {"cmd": "set_var", "var": "cnt_adv_arena", "val": "cnt_adv_arena + 1"},
+      {"cmd": "set_var", "var": "cnt_adv_any", "val": "cnt_adv_any + 1"},
       {"cmd": "run", "trigger_id": "arena_tourney"}
     ]
   },
@@ -2457,6 +2505,8 @@
       {"cmd": "hide_dialog"},
       {"cmd": "all_fade_out", "color": "black"},
       {"cmd": "run", "trigger_id": "adv_pass_10days_fast"},
+      {"cmd": "set_var", "var": "cnt_adv_south", "val": "cnt_adv_south + 1"},
+      {"cmd": "set_var", "var": "cnt_adv_any", "val": "cnt_adv_any + 1"},
       {"cmd": "open_adv_region", "region": "south"}
     ]
   },
@@ -2472,6 +2522,8 @@
       {"cmd": "hide_dialog"},
       {"cmd": "all_fade_out", "color": "black"},
       {"cmd": "run", "trigger_id": "adv_pass_10days_fast"},
+      {"cmd": "set_var", "var": "cnt_adv_east", "val": "cnt_adv_east + 1"},
+      {"cmd": "set_var", "var": "cnt_adv_any", "val": "cnt_adv_any + 1"},
       {"cmd": "open_adv_region", "region": "east"}
     ]
   },
@@ -2487,6 +2539,8 @@
       {"cmd": "hide_dialog"},
       {"cmd": "all_fade_out", "color": "black"},
       {"cmd": "run", "trigger_id": "adv_pass_10days_fast"},
+      {"cmd": "set_var", "var": "cnt_adv_north", "val": "cnt_adv_north + 1"},
+      {"cmd": "set_var", "var": "cnt_adv_any", "val": "cnt_adv_any + 1"},
       {"cmd": "open_adv_region", "region": "north"}
     ]
   },
@@ -2502,6 +2556,8 @@
       {"cmd": "hide_dialog"},
       {"cmd": "all_fade_out", "color": "black"},
       {"cmd": "run", "trigger_id": "adv_pass_10days_fast"},
+      {"cmd": "set_var", "var": "cnt_adv_west", "val": "cnt_adv_west + 1"},
+      {"cmd": "set_var", "var": "cnt_adv_any", "val": "cnt_adv_any + 1"},
       {"cmd": "open_adv_region", "region": "west"}
     ]
   },
@@ -2527,6 +2583,8 @@
       {"cmd": "run_if", "condition": "prac_done == 1", "trigger_id_true": "sys_settle_brief_prac"},
       {"cmd": "run", "trigger_id": "sys_settle_brief_stats"},
       {"cmd": "wait_for_dialog_touch"},
+      {"cmd": "run_if", "condition": "term_succ_count == 3 && term_extra_paid != 1 && (cur_term_act == 'work_clerk' || cur_term_act == 'work_library' || cur_term_act == 'work_herb' || cur_term_act == 'work_potion' || cur_term_act == 'work_bar')", "trigger_id_true": "sys_settle_full_success_work"},
+      {"cmd": "run_if", "condition": "term_succ_count == 3 && term_extra_paid != 1 && (cur_term_act == 'class_magic' || cur_term_act == 'class_trans' || cur_term_act == 'class_potion' || cur_term_act == 'class_flying' || cur_term_act == 'class_manner')", "trigger_id_true": "sys_settle_full_success_class"},
       {"cmd": "run_if", "condition": "_fatigue >= 60 && _fatigue < 85", "trigger_id_true": "sys_settle_warn_fatigue"}
     ]
   },
@@ -2555,6 +2613,7 @@
     "id": "sys_post_term_sub_events",
     "action": [
       {"cmd": "run", "trigger_id": "sys_post_term_check_promo"},
+      {"cmd": "run", "trigger_id": "sys_post_term_visit_events"},
       {"cmd": "run_if", "condition": "_fatigue >= 95", "trigger_id_true": "fatigue_hospitalization", "trigger_id_false": "sys_post_term_check_rest"}
     ]
   },
@@ -2571,6 +2630,16 @@
       {"cmd": "run_if", "condition": "cur_term_act == 'class_flying' && cnt_class_flying >= 8 && _sta >= 75 && fired_class_promo_flying_master != 1", "trigger_id_true": "class_promo_flying_master"},
       {"cmd": "run_if", "condition": "cur_term_act == 'class_manner' && cnt_class_manner >= 4 && fired_class_promo_etiquette_mid != 1", "trigger_id_true": "class_promo_etiquette_mid"},
       {"cmd": "run_if", "condition": "cur_term_act == 'class_manner' && cnt_class_manner >= 8 && _cha >= 75 && fired_class_promo_etiquette_master != 1", "trigger_id_true": "class_promo_etiquette_master"},
+      {"cmd": "run_if", "condition": "cnt_work_herb >= 4 && fired_class_promo_herbology_mid != 1", "trigger_id_true": "class_promo_herbology_mid"},
+      {"cmd": "run_if", "condition": "cnt_work_herb >= 8 && fired_class_promo_herbology_mid == 1 && fired_class_promo_herbology_master != 1", "trigger_id_true": "class_promo_herbology_master"},
+      {"cmd": "run_if", "condition": "cnt_work_library >= 4 && fired_class_promo_runes_mid != 1", "trigger_id_true": "class_promo_runes_mid"},
+      {"cmd": "run_if", "condition": "cnt_work_library >= 8 && fired_class_promo_runes_mid == 1 && fired_class_promo_runes_master != 1", "trigger_id_true": "class_promo_runes_master"},
+      {"cmd": "run_if", "condition": "cnt_work_clerk >= 4 && fired_class_promo_astronomy_mid != 1", "trigger_id_true": "class_promo_astronomy_mid"},
+      {"cmd": "run_if", "condition": "cnt_work_clerk >= 8 && fired_class_promo_astronomy_mid == 1 && fired_class_promo_astronomy_master != 1", "trigger_id_true": "class_promo_astronomy_master"},
+      {"cmd": "run_if", "condition": "cnt_adv_any >= 4 && fired_class_promo_dada_mid != 1", "trigger_id_true": "class_promo_dada_mid"},
+      {"cmd": "run_if", "condition": "cnt_adv_any >= 8 && fired_class_promo_dada_mid == 1 && fired_class_promo_dada_master != 1", "trigger_id_true": "class_promo_dada_master"},
+      {"cmd": "run_if", "condition": "cnt_adv_east >= 6 && fired_class_promo_creatures_mid != 1", "trigger_id_true": "class_promo_creatures_mid"},
+      {"cmd": "run_if", "condition": "cnt_adv_east >= 12 && fired_class_promo_creatures_mid == 1 && fired_class_promo_creatures_master != 1", "trigger_id_true": "class_promo_creatures_master"},
       {"cmd": "eval_chance", "var": "term_random_ev_roll", "chance": 35, "multiple": 1},
       {"cmd": "run_if", "condition": "term_random_ev_roll == 1", "trigger_id_true": "sys_dispatch_term_random_event"}
     ]
@@ -2614,6 +2683,7 @@
       {"cmd": "run", "trigger_id": "sys_check_special_milestones"},
       {"cmd": "run_if", "condition": "_month == 12 || _month == 1 || _month == 4", "trigger_id_true": "sys_quidditch_sub_event_dispatch"},
       {"cmd": "run_if", "condition": "_month == 7 && fired_vacation_order_year != _year", "trigger_id_true": "vacation_order"},
+      {"cmd": "run_if", "condition": "cal_ev_fired == 0 && _month != 9 && peeves_heir_unlocked != 1", "trigger_id_true": "sys_peeves_corridor_event"},
       {"cmd": "run", "trigger_id": "set_idle"}
     ]
   },
@@ -4544,6 +4614,104 @@
     "id": "sys_post_term_check_rest",
     "action": [
       {"cmd": "run_if", "condition": "_fatigue >= 85 && _term < 3", "trigger_id_true": "harry_forced_rest_care"}
+    ]
+  },
+  {
+    "id": "sys_settle_full_success_work",
+    "action": [
+      {"cmd": "set_dialog", "name": "도비", "mug": "dobby_01", "text": "아가씨, 이번 열흘 알바 세 번의 판정을 모두 성공하셨어요! 열심히 일한 아가씨께 도비가 추가 보수를 준비했어요!"},
+      {"cmd": "wait_for_dialog_touch"},
+      {"cmd": "add_dialog_button", "text": "추가 보수를 받는다"},
+      {"cmd": "wait_for_dialog_button"},
+      {"cmd": "switch", "var": "idx_selected", "cases": {"0": [{"cmd": "run_if", "condition": "term_extra_paid != 1", "trigger_id_true": "sys_settle_full_success_work_grant"}]}}
+    ]
+  },
+  {
+    "id": "sys_settle_full_success_work_grant",
+    "action": [
+      {"cmd": "set_var", "var": "term_extra_paid", "val": 1},
+      {"cmd": "set_system_var", "var": "_coin", "val": "_coin + 60"},
+      {"cmd": "show_dialog"},
+      {"cmd": "set_dialog", "name": "도비", "mug": "dobby_01", "text": "【보상】 성실 추가 보수 — 금화 +60 G"},
+      {"cmd": "wait_for_dialog_touch"}
+    ]
+  },
+  {
+    "id": "sys_settle_full_success_class",
+    "action": [
+      {"cmd": "set_dialog", "name": "도비", "mug": "dobby_01", "text": "아가씨, 이번 열흘 수업 세 번의 판정을 모두 성공하셨어요! 우등생 아가씨께 도비가 장학 추가 보수를 준비했어요!"},
+      {"cmd": "wait_for_dialog_touch"},
+      {"cmd": "add_dialog_button", "text": "추가 보수를 받는다"},
+      {"cmd": "wait_for_dialog_button"},
+      {"cmd": "switch", "var": "idx_selected", "cases": {"0": [{"cmd": "run_if", "condition": "term_extra_paid != 1", "trigger_id_true": "sys_settle_full_success_class_grant"}]}}
+    ]
+  },
+  {
+    "id": "sys_settle_full_success_class_grant",
+    "action": [
+      {"cmd": "set_var", "var": "term_extra_paid", "val": 1},
+      {"cmd": "set_system_var", "var": "_coin", "val": "_coin + 50"},
+      {"cmd": "show_dialog"},
+      {"cmd": "set_dialog", "name": "도비", "mug": "dobby_01", "text": "【보상】 우등 장학 추가 보수 — 금화 +50 G"},
+      {"cmd": "wait_for_dialog_touch"}
+    ]
+  },
+  {
+    "id": "sys_social_ministry_route",
+    "action": [
+      {"cmd": "run_if", "condition": "fired_visit_minister_3 == 1", "trigger_id_true": "sys_social_minister_repeat"},
+      {"cmd": "run_if", "condition": "fired_visit_minister_3 != 1 && fired_visit_official_3 == 1", "trigger_id_true": "sys_visit_minister_chain"},
+      {"cmd": "run_if", "condition": "fired_visit_minister_3 != 1 && fired_visit_official_3 != 1 && fired_visit_slughorn_3 == 1", "trigger_id_true": "sys_visit_official_chain"},
+      {"cmd": "run_if", "condition": "fired_visit_minister_3 != 1 && fired_visit_official_3 != 1 && fired_visit_slughorn_3 != 1 && fired_visit_slughorn_2 == 1", "trigger_id_true": "visit_slughorn_3"},
+      {"cmd": "run_if", "condition": "fired_visit_minister_3 != 1 && fired_visit_official_3 != 1 && fired_visit_slughorn_3 != 1 && fired_visit_slughorn_2 != 1 && fired_visit_slughorn_1 == 1", "trigger_id_true": "visit_slughorn_2"},
+      {"cmd": "run_if", "condition": "fired_visit_minister_3 != 1 && fired_visit_official_3 != 1 && fired_visit_slughorn_3 != 1 && fired_visit_slughorn_2 != 1 && fired_visit_slughorn_1 != 1 && visit_slughorn_unlocked == 1", "trigger_id_true": "visit_slughorn_1"},
+      {"cmd": "run_if", "condition": "fired_visit_minister_3 != 1 && fired_visit_official_3 != 1 && fired_visit_slughorn_3 != 1 && fired_visit_slughorn_2 != 1 && fired_visit_slughorn_1 != 1 && visit_slughorn_unlocked != 1", "trigger_id_true": "sys_social_slughorn_locked"}
+    ]
+  },
+  {
+    "id": "sys_social_slughorn_locked",
+    "action": [
+      {"cmd": "set_var", "var": "social_this_month", "val": 0},
+      {"cmd": "show_dialog"},
+      {"cmd": "set_dialog", "name": "도비", "mug": "dobby_01", "text": "서기님, 슬러그혼 교수님 살롱에 초대받으려면 학내 인맥이 먼저 필요해요! 제왕예절 수업을 들으며 기숙사 반장님과 친해지면 추천을 받을 수 있을 거예요."},
+      {"cmd": "wait_for_dialog_touch"},
+      {"cmd": "run", "trigger_id": "set_idle"}
+    ]
+  },
+  {
+    "id": "sys_social_open_dumbledore",
+    "action": [
+      {"cmd": "run_if", "condition": "boss_relic_south == 1 && boss_relic_east == 1 && boss_relic_north == 1 && boss_relic_west == 1", "trigger_id_true": "sys_visit_dumbledore", "trigger_id_false": "sys_social_dumbledore_chk"}
+    ]
+  },
+  {
+    "id": "sys_social_mcgonagall_route",
+    "action": [
+      {"cmd": "run_if", "condition": "fired_visit_mcgonagall_2 == 1", "trigger_id_true": "visit_mcgonagall_3"},
+      {"cmd": "run_if", "condition": "fired_visit_mcgonagall_1 == 1 && fired_visit_mcgonagall_2 != 1", "trigger_id_true": "visit_mcgonagall_2"},
+      {"cmd": "run_if", "condition": "fired_visit_mcgonagall_1 != 1 && visit_mcgonagall_unlocked != 1 && _int < 65", "trigger_id_true": "sys_social_mcgonagall_locked"},
+      {"cmd": "run_if", "condition": "fired_visit_mcgonagall_1 != 1 && (visit_mcgonagall_unlocked == 1 || _int >= 65)", "trigger_id_true": "visit_mcgonagall_1"}
+    ]
+  },
+  {
+    "id": "sys_social_mcgonagall_locked",
+    "action": [
+      {"cmd": "set_var", "var": "social_this_month", "val": 0},
+      {"cmd": "show_dialog"},
+      {"cmd": "set_dialog", "name": "도비", "mug": "dobby_01", "text": "서기님, 교장실 가고일이 아직 아가씨에게 암호를 알려주지 않네요! 지능이 65 이상으로 자라거나 맥고나걸 교수님과 친해지면 먼저 다과에 초대받을 수 있어요."},
+      {"cmd": "wait_for_dialog_touch"},
+      {"cmd": "run", "trigger_id": "set_idle"}
+    ]
+  },
+  {
+    "id": "sys_post_term_visit_events",
+    "action": [
+      {"cmd": "run_if", "condition": "fired_visit_prefect_1 != 1 && cnt_class_manner >= 1", "trigger_id_true": "visit_prefect_1"},
+      {"cmd": "run_if", "condition": "fired_visit_prefect_2 != 1 && fired_visit_prefect_1 == 1 && cnt_class_manner >= 2", "trigger_id_true": "visit_prefect_2"},
+      {"cmd": "run_if", "condition": "fired_visit_prefect_3 != 1 && fired_visit_prefect_2 == 1 && cnt_class_manner >= 3", "trigger_id_true": "visit_prefect_3"},
+      {"cmd": "run_if", "condition": "visit_captain_unlocked == 1 && fired_visit_captain_1 != 1 && cnt_class_flying >= 1", "trigger_id_true": "visit_captain_1"},
+      {"cmd": "run_if", "condition": "fired_visit_captain_1 == 1 && fired_visit_captain_2 != 1 && cnt_class_flying >= 2", "trigger_id_true": "visit_captain_2"},
+      {"cmd": "run_if", "condition": "fired_visit_captain_2 == 1 && fired_visit_captain_3 != 1 && cnt_class_flying >= 3 && _grade >= 5 && fav_captain >= 40 && quididch_cup_wins >= 1", "trigger_id_true": "visit_captain_3"}
     ]
   }
 ]

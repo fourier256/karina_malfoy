@@ -19,7 +19,10 @@
   function applyArenaRegion() {
     let r = q.region;
     if (!r) { try { r = new URLSearchParams(location.search).get('region'); } catch (e) {} }
-    window.__ARENA_REGION = ['south', 'east', 'north', 'west'].indexOf(r) >= 0 ? r : 'south';
+    let reg = ['south', 'east', 'north', 'west'].indexOf(r) >= 0 ? r : 'south';
+    /* 녹턴앨리 지하 투기장(mode === 'arena')은 밝은 달빛 초원 대신 어두운 석조 폐허 톤(arena_west)을 쓴다 */
+    if (q.mode === 'arena' && !r) reg = 'west';
+    window.__ARENA_REGION = reg;
   }
   applyArenaRegion();
 

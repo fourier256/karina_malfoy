@@ -78,7 +78,7 @@
    "file": "ev_visit_mcgonagall_passcode.png"
   },
   "ev_visit_locked_door": {
-   "file": "ev_visit_ministry_official.png"
+   "file": "ev_visit_locked_door.png"
   },
   "ev_visit_prefect_1": {
    "file": "ev_visit_prefect_1.png"
@@ -117,19 +117,19 @@
    "file": "ev_visit_snape_acknowledge.png"
   },
   "ev_visit_official_consulting": {
-   "file": "ev_visit_mcgonagall_tea.png"
+   "file": "ev_visit_official_consulting.png"
   },
   "ev_visit_official_minister_pass": {
-   "file": "ev_visit_minister_envoy.png"
+   "file": "ev_visit_official_minister_pass.png"
   },
   "ev_visit_dumbledore_sherbet": {
-   "file": "ev_visit_dumbledore_destiny.png"
+   "file": "ev_visit_dumbledore_sherbet.png"
   },
   "ev_visit_dumbledore_fawkes": {
-   "file": "ev_visit_peeves_salute.png"
+   "file": "ev_visit_dumbledore_fawkes.png"
   },
   "ev_visit_dumbledore_destiny": {
-   "file": "ev_bless_ravenclaw_diadem.png"
+   "file": "ev_visit_dumbledore_destiny.png"
   },
   "ev_visit_minister_office": {
    "file": "ev_visit_minister_office.png"
@@ -138,19 +138,19 @@
    "file": "ev_visit_minister_banquet.png"
   },
   "ev_visit_minister_envoy": {
-   "file": "ev_visit_lucius_meeting.png"
+   "file": "ev_visit_minister_envoy.png"
   },
   "ev_visit_peeves_inkbomb": {
-   "file": "ev_visit_official_minister_pass.png"
+   "file": "ev_visit_peeves_inkbomb.png"
   },
   "ev_visit_peeves_brooch": {
    "file": "ev_visit_peeves_brooch.png"
   },
   "ev_visit_peeves_salute": {
-   "file": "ev_visit_dumbledore_sherbet.png"
+   "file": "ev_visit_peeves_salute.png"
   },
   "ev_visit_lucius_meeting": {
-   "file": "ev_visit_dumbledore_fawkes.png"
+   "file": "ev_visit_lucius_meeting.png"
   },
   "ev_visit_lucius_corridor_hand": {
    "file": "ev_visit_lucius_corridor_hand.png"
@@ -241,9 +241,6 @@
   },
   "ev_promo_etiquette_mid": {
    "file": "ev_adv_holy_font.png"
-  },
-  "ev_promo_astronomy_master": {
-   "file": "ev_promo_astronomy_master.png"
   },
   "ev_promo_etiquette_master": {
    "file": "ev_promo_etiquette_master.png"
@@ -674,6 +671,24 @@
   "vac_beach_slide": {
    "file": "vac_beach_slide.png",
    "kb": true
+  },
+  "ev_visit_mcgonagall_tea": {
+   "file": "ev_visit_mcgonagall_tea.png"
+  },
+  "ev_visit_mcgonagall_question": {
+   "file": "ev_visit_mcgonagall_question.png"
+  },
+  "ev_visit_mcgonagall_passcode": {
+   "file": "ev_visit_mcgonagall_passcode.png"
+  },
+  "ev_visit_ministry_official": {
+   "file": "ev_visit_ministry_official.png"
+  },
+  "ev_visit_fail_madness": {
+   "file": "ev_visit_fail_madness.png"
+  },
+  "ev_quidditch_champion": {
+   "file": "ev_quidditch_champion.png"
   }
  }
 }

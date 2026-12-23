@@ -318,16 +318,36 @@
         "col": 0,
         "row": 0
       },
-      "prof_manner": null,
+      "prof_manner": {
+        "file": "npc_prof_silhouette.png",
+        "col": 0,
+        "row": 0
+      },
       "dada_prof_01": {
         "file": "lupin_01.png",
         "col": 0,
         "row": 0
       },
-      "babbling_01": null,
-      "sinistra_01": null,
-      "tutor_01": null,
-      "trelawney_01": null,
+      "babbling_01": {
+        "file": "npc_prof_silhouette.png",
+        "col": 0,
+        "row": 0
+      },
+      "sinistra_01": {
+        "file": "npc_prof_silhouette.png",
+        "col": 0,
+        "row": 0
+      },
+      "tutor_01": {
+        "file": "npc_prof_silhouette.png",
+        "col": 0,
+        "row": 0
+      },
+      "trelawney_01": {
+        "file": "npc_prof_silhouette.png",
+        "col": 0,
+        "row": 0
+      },
       "student_bully_01": {
         "file": "student_rival_01.png",
         "col": 0,
@@ -353,7 +373,11 @@
         "col": 0,
         "row": 0
       },
-      "noble_suitor_01": null,
+      "noble_suitor_01": {
+        "file": "npc_student_silhouette.png",
+        "col": 0,
+        "row": 0
+      },
       "dragon_youth_human_01": {
         "file": "dragon_youth_01.png",
         "col": 0,

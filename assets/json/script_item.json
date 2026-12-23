@@ -83,7 +83,7 @@
   {
     "id": "inv_tab_msg_relic",
     "action": [
-      {"cmd": "set_dialog", "name": "카리나 말포이", "mug": "karina_neutral", "text": "마법 유물이랑 보조 장비들이네. 몸에 지니고 있으면 마력이나 지력에 도움이 될 거야."}
+      {"cmd": "set_dialog", "name": "카리나 말포이", "mug": "karina_neutral", "text": "마법 유물이랑 보조 장비들이네. 몸에 지니고 있으면 마법이나 지능에 도움이 될 거야."}
     ]
   },
   {

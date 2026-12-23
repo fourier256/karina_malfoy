@@ -53,8 +53,23 @@
         ctx.fillStyle='#000'; ctx.fillRect(0,0,SCENE_W,SCENE_H);
         return;
       }
-      // cover 중앙 정렬
       const iw = img.naturalWidth, ih = img.naturalHeight;
+      // 브리핑/튜토리얼 이미지(tutorial_*)는 하단 대화창(y 1324~1580)에 핵심 정보가 가리지 않도록
+      // y 0~1324 영역 안에 상단 정렬로 그린다(폭을 채우고 1324 아래는 잘라낸다).
+      if(curKey.indexOf('tutorial_') === 0){
+        const TOP_H = 1324;
+        const s = SCENE_W / iw;
+        const dw = iw * s, dh = ih * s;
+        const dx = (SCENE_W - dw) / 2;
+        ctx.save();
+        ctx.beginPath(); ctx.rect(0, 0, SCENE_W, TOP_H); ctx.clip();
+        ctx.fillStyle = '#000'; ctx.fillRect(0, 0, SCENE_W, SCENE_H);
+        ctx.drawImage(img, dx, 0, dw, dh);
+        ctx.restore();
+        strokeBox(ctx, 0, 0, SCENE_W, SCENE_H, this.color);
+        return;
+      }
+      // cover 중앙 정렬
       const s = Math.max(SCENE_W/iw, SCENE_H/ih);
       const dw = iw*s, dh = ih*s;
       const dx = (SCENE_W-dw)/2, dy = (SCENE_H-dh)/2;

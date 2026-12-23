@@ -469,7 +469,7 @@
       {"cmd": "show_dialog"},
       {"cmd": "set_dialog", "name": "도비", "mug": "dobby_01", "text": "으아악!! 진열대 구석 장난감 폭죽이 연쇄 폭발을 일으키고 있어요! 손님들이 다 도망가겠어요!"},
       {"cmd": "wait_for_dialog_touch"},
-      {"cmd": "add_dialog_button", "text": "폭발 불꽃을 환상 마법 쇼로 역이용 (매력·마력)"},
+      {"cmd": "add_dialog_button", "text": "폭발 불꽃을 환상 마법 쇼로 역이용 (매력·마법)"},
       {"cmd": "add_dialog_button", "text": "물벼락 마법으로 불 끄고 변상 (100G)", "need_coin": 100},
       {"cmd": "wait_for_dialog_button"},
       {"cmd": "switch", "var": "idx_selected", "cases": {
@@ -489,7 +489,7 @@
       {"cmd": "show_dialog"},
       {"cmd": "set_dialog", "name": "카리나 말포이", "mug": "karina_smile", "text": "자자, 놀라지 마세요 여러분! 종코 가게의 특별 마법 불꽃 시연회랍니다! …후훗, 손님들이 박수치면서 상자째로 사 가네! 사장님이 매출 최고 기록이라고 보너스랑 폭죽 샘플까지 챙겨주셨어!"},
       {"cmd": "wait_for_dialog_touch"},
-      {"cmd": "add_dialog_button", "text": "「위즐리 늪지 폭죽」을 받는다."},
+      {"cmd": "add_dialog_button", "text": "손을 뻗어 「위즐리 늪지 폭죽」을 건네받는다."},
       {"cmd": "wait_for_dialog_button"},
       {"cmd": "switch", "var": "idx_selected", "cases": {
         "0": [
@@ -631,7 +631,7 @@
       {"cmd": "wait_for_dialog_touch"},
       {"cmd": "set_dialog", "name": "보진 씨", "mug": "borgin_01", "text": "크흐흐, 말포이 가문의 작은 아가씨께서 이 누추한 가게 일까지 봐주시니 영광입죠. 방금 들어온 이 고대 목걸이에 독한 저주가 엉켜 있는데, 아가씨 손으로 저주를 풀어서 팔면 떼돈을 벌 수 있을 겝니다만…"},
       {"cmd": "wait_for_dialog_touch"},
-      {"cmd": "add_dialog_button", "text": "직접 저주를 풀어 처분 (마력·지력)"},
+      {"cmd": "add_dialog_button", "text": "직접 저주를 풀어 처분 (마법·지능)"},
       {"cmd": "add_dialog_button", "text": "손대지 않고 기본 장부 정리만 마친다"},
       {"cmd": "wait_for_dialog_button"},
       {"cmd": "switch", "var": "idx_selected", "cases": {
@@ -926,7 +926,7 @@
       {"cmd": "show_dialog"},
       {"cmd": "set_dialog", "name": "도비", "mug": "dobby_01", "text": "비상이에요! 폼프리 부인이 잠깐 자리를 비운 사이에 응급 환자가 실려 왔어요! 골절이랑 타박상이 심해요!"},
       {"cmd": "wait_for_dialog_touch"},
-      {"cmd": "add_dialog_button", "text": "직접 배합 비율을 계산해 뼈 재생약 투여 (지력)"},
+      {"cmd": "add_dialog_button", "text": "직접 배합 비율을 계산해 뼈 재생약 투여 (지능)"},
       {"cmd": "add_dialog_button", "text": "기본 지혈만 맡고 폼프리 부인을 부른다"},
       {"cmd": "wait_for_dialog_button"},
       {"cmd": "switch", "var": "idx_selected", "cases": {

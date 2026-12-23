@@ -149,9 +149,10 @@
     // 변신 물약(_potion_mood)과 실제 컨디션 수치(광기/피로/스트레스/호감도)만 반영.
     const pm = potionMood();
     if (pm) return pm;
+    /* 광기와 같은 기준(>= 60)으로 통일: 피로 60 이상이면 sick(k), 스트레스 60 이상이면 angry(a) */
     if (Number(D.getSystemVar('_madness')) >= 60) return 'mad';
-    if (Number(D.getSystemVar('_fatigue')) >= 80) return 'tired';
-    if (Number(D.getSystemVar('_stress')) >= 70) return 'angry';
+    if (Number(D.getSystemVar('_fatigue')) >= 60) return 'tired';
+    if (Number(D.getSystemVar('_stress')) >= 60) return 'angry';
     if (Number(D.getSystemVar('_affection')) >= 70) return 'smile';
     return 'neutral';
   }

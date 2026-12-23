@@ -181,7 +181,7 @@
       {"cmd": "wait_for_dialog_touch"},
       {"cmd": "set_dialog", "name": "카리나 말포이", "mug": "karina_smile", "text": "후훗, 너무나 당연한 결과지만 찬사는 기쁘게 받아주도록 하지. 어머, 이 수정 오르골 트로피 꽤 예쁘네! 포터, 떨어뜨리지 않게 잘 챙겨. 우리 방 가장 잘 보이는 선반에 올려둘 거니까!"},
       {"cmd": "wait_for_dialog_touch"},
-      {"cmd": "add_dialog_button", "text": "「율 볼 여왕의 티아라」를 받는다."},
+      {"cmd": "add_dialog_button", "text": "손을 뻗어 「율 볼 여왕의 티아라」를 건네받는다."},
       {"cmd": "wait_for_dialog_button"},
       {"cmd": "switch", "var": "idx_selected", "cases": {
         "0": [
@@ -339,7 +339,7 @@
       {"cmd": "set_dialog", "name": "기숙사 반장", "mug": "prefect_01", "text": "흠, 1학년 카리나 말포이 양과… 그쪽은 룸메이트인 포터 군이군요. 규율 관리 시간이라 바쁜데 무슨 용건이죠?"},
       {"cmd": "wait_for_dialog_touch"},
       {"cmd": "add_dialog_button", "text": "가문의 위세로 당당하게 압박 (카리스마)"},
-      {"cmd": "add_dialog_button", "text": "예의 바르고 논리적으로 부탁 (지력)"},
+      {"cmd": "add_dialog_button", "text": "예의 바르고 논리적으로 부탁 (지능)"},
       {"cmd": "wait_for_dialog_button"},
       {"cmd": "switch", "var": "idx_selected", "cases": {
         "0": [
@@ -626,7 +626,7 @@
       {"cmd": "set_dialog", "name": "슬러그혼 교수", "mug": "slughorn_01", "text": "오호호! 어서 오게나, 카리나 양! 자네 조부인 아브락사스 말포이와도 막역한 사이였지만, 손녀 역시 멀리서도 빛이 나는구먼! 그래, 옆에 있는 조용한 소년은 그 유명한 해리 포터 군 아닌가! 두 사람이 한 방을 쓰며 주종 계약을 맺었다지?"},
       {"cmd": "wait_for_dialog_touch"},
       {"cmd": "add_dialog_button", "text": "가문의 사교계 영향력을 과시 (카리스마)"},
-      {"cmd": "add_dialog_button", "text": "마법약학 이론 지식을 어필 (지력)"},
+      {"cmd": "add_dialog_button", "text": "마법약학 이론 지식을 어필 (지능)"},
       {"cmd": "wait_for_dialog_button"},
       {"cmd": "switch", "var": "idx_selected", "cases": {
         "0": [
@@ -647,7 +647,7 @@
           {"cmd": "show_dialog"},
           {"cmd": "set_dialog", "name": "카리나 말포이", "mug": "karina_default", "text": "교수님께서 최근 집필하신 문스톤 분말의 정제 수율 논문을 감명 깊게 읽었어요. 교반 시계 방향을 일곱 번에서 다섯 번으로 줄였을 때의 마력이 한결 골고루 어우러지던 게 정말 놀랍더군요."},
           {"cmd": "wait_for_dialog_touch"},
-          {"cmd": "set_dialog", "name": "슬러그혼 교수", "mug": "slughorn_01", "text": "세상에나! 학부생 수준에서 그 미세한 차이를 간파하다니! 자네 지력은 가히 천재적이야!"},
+          {"cmd": "set_dialog", "name": "슬러그혼 교수", "mug": "slughorn_01", "text": "세상에나! 학부생 수준에서 그 미세한 차이를 간파하다니! 자네 지능은 가히 천재적이야!"},
           {"cmd": "wait_for_dialog_touch"},
           {"cmd": "set_var", "var": "eval_social", "val": "eval_social + 10"},
           {"cmd": "set_var", "var": "net_slughorn", "val": "net_slughorn + 15"},
@@ -690,7 +690,7 @@
       {"cmd": "wait_for_dialog_touch"},
       {"cmd": "set_dialog", "name": "카리나 말포이", "mug": "karina_smile", "text": "어머, 펠릭스 펠리시스 원액이잖아요! 고맙게 쓰겠어요, 교수님. 포터, 다음 토너먼트나 보스전 갈 때 잊지 말고 챙겨!"},
       {"cmd": "wait_for_dialog_touch"},
-      {"cmd": "add_dialog_button", "text": "슬러그혼 교수에게 「펠릭스 펠리시스 원액」을 받는다."},
+      {"cmd": "add_dialog_button", "text": "슬러그혼 교수에게 「펠릭스 펠리시스 원액」을 건네받는다."},
       {"cmd": "wait_for_dialog_button"},
       {"cmd": "switch", "var": "idx_selected", "cases": {
         "0": [
@@ -761,7 +761,7 @@
       {"cmd": "set_dialog", "name": "스네이프 교수", "mug": "snape_01", "text": "…내 개인 연구실 문을 두드린 간 큰 학생이 누군가 했더니, 루시우스의 딸이로군. 그리고 그 뒤에 그림자처럼 붙어 서 있는 건… 거만하기 짝이 없는 포터인가. 내 귀한 시간을 빼앗은 이유가 실없는 잡담이라면 기숙사 감점부터 먹이겠다."},
       {"cmd": "wait_for_dialog_touch"},
       {"cmd": "add_dialog_button", "text": "해리를 핑계 삼아 불평한다"},
-      {"cmd": "add_dialog_button", "text": "오직 마법약·주문 실력으로 대화 (마력·지력)"},
+      {"cmd": "add_dialog_button", "text": "오직 마법약·주문 실력으로 대화 (마법·지능)"},
       {"cmd": "wait_for_dialog_button"},
       {"cmd": "switch", "var": "idx_selected", "cases": {
         "0": [
@@ -895,7 +895,7 @@
       {"cmd": "hide_control"},
       {"cmd": "set_background", "background": "office"},
       {"cmd": "set_system_var", "var": "_mood", "val": "'neutral'"},
-      {"cmd": "show_stand"},
+      {"cmd": "hide_stand"},
       {"cmd": "show_hub"},
       {"cmd": "set_slide", "slide": "ev_visit_mcgonagall_tea", "comment": "벽난로가 타오르는 부교장 집무실. 체크무늬 비스킷 틴케이스와 홍차 세트를 내어주며 온화하게 미소 짓는 맥고나걸 교수와 바른 자세로 앉은 카리나와 해리."},
       {"cmd": "open_modal_slide"},
@@ -922,7 +922,7 @@
   {
     "id": "visit_mcgonagall_2",
     "action": [
-      {"cmd": "run_if", "condition": "fav_mcgonagall < 50", "trigger_id_true": "visit_locked_generic", "trigger_id_false": "visit_mcgonagall_2_main"}
+      {"cmd": "run_if", "condition": "fav_mcgonagall < 10", "trigger_id_true": "visit_locked_generic", "trigger_id_false": "visit_mcgonagall_2_main"}
     ]
   },
   {
@@ -931,7 +931,7 @@
       {"cmd": "hide_control"},
       {"cmd": "set_background", "background": "office"},
       {"cmd": "set_system_var", "var": "_mood", "val": "'neutral'"},
-      {"cmd": "show_stand"},
+      {"cmd": "hide_stand"},
       {"cmd": "show_hub"},
       {"cmd": "set_slide", "slide": "ev_visit_mcgonagall_question", "comment": "맥고나걸 교수의 책상 앞에서 눈을 가늘게 뜨고 중립구역 창고 배정의 진실을 따져 묻는 카리나와, 찻잔 뒤로 살짝 시선을 피하며 미소 짓는 맥고나걸 교수."},
       {"cmd": "open_modal_slide"},
@@ -963,9 +963,10 @@
           {"cmd": "set_system_var", "var": "_cha", "val": "_cha + 10"},
           {"cmd": "set_system_var", "var": "_affection", "val": "_affection + 5"},
           {"cmd": "show_dialog"},
-          {"cmd": "set_dialog", "name": "도비", "mug": "dobby_01", "text": "【방문 보상】 카리스마 +10 · 호감도 +5"},
+          {"cmd": "set_dialog", "name": "도비", "mug": "dobby_01", "text": "【방문 보상】 카리스마 +10 · 호감도 +5 · 맥고나걸 교수 호감도 +5"},
           {"cmd": "wait_for_dialog_touch"},
           {"cmd": "set_var", "var": "dorm_warm_upgrade", "val": 1},
+          {"cmd": "set_var", "var": "fav_mcgonagall", "val": "fav_mcgonagall + 5"},
           {"cmd": "run", "trigger_id": "visit_mcgonagall_2_end"}
         ]
       }}
@@ -983,7 +984,7 @@
   {
     "id": "visit_mcgonagall_3",
     "action": [
-      {"cmd": "run_if", "condition": "fav_mcgonagall < 80", "trigger_id_true": "visit_locked_generic", "trigger_id_false": "visit_mcgonagall_3_main"}
+      {"cmd": "run_if", "condition": "fav_mcgonagall < 15", "trigger_id_true": "visit_locked_generic", "trigger_id_false": "visit_mcgonagall_3_main"}
     ]
   },
   {
@@ -992,7 +993,7 @@
       {"cmd": "hide_control"},
       {"cmd": "set_background", "background": "office"},
       {"cmd": "set_system_var", "var": "_mood", "val": "'smile'"},
-      {"cmd": "show_stand"},
+      {"cmd": "hide_stand"},
       {"cmd": "show_hub"},
       {"cmd": "set_slide", "slide": "ev_visit_mcgonagall_passcode", "comment": "창가로 햇살이 스며드는 부교장실에서 맥고나걸 교수가 대견한 눈빛으로 카리나의 어깨를 다독이며 교장실 가고일 암호를 알려주는 따뜻한 장면."},
       {"cmd": "open_modal_slide"},
@@ -1023,14 +1024,14 @@
       {"cmd": "hide_control"},
       {"cmd": "set_background", "background": "office"},
       {"cmd": "set_system_var", "var": "_mood", "val": "'neutral'"},
-      {"cmd": "show_stand"},
+      {"cmd": "hide_stand"},
       {"cmd": "show_hub"},
       {"cmd": "set_slide", "slide": "ev_visit_ministry_official", "comment": "종이비행기 메모들이 천장을 날아다니는 마법부 고위 관료의 중후한 집무실. 외알 안경을 쓴 고위 관료가 카리나의 정치 철학을 시험하듯 날카롭게 질문하는 모습."},
       {"cmd": "open_modal_slide"},
       {"cmd": "show_dialog"},
       {"cmd": "set_dialog", "name": "마법부 고위 관료", "mug": "official_01", "text": "슬러그혼 교수의 추천장을 보고 시간을 냈소, 카리나 말포이 양. 만약 그대가 마법부 핵심 부서를 지휘하게 된다면, 원칙과 법전을 우선하겠소, 아니면 가문과 파벌 간의 정치적 조율을 우선하겠소?"},
       {"cmd": "wait_for_dialog_touch"},
-      {"cmd": "add_dialog_button", "text": "법과 원칙의 수호를 강조 (도덕·지력)"},
+      {"cmd": "add_dialog_button", "text": "법과 원칙의 수호를 강조 (도덕·지능)"},
       {"cmd": "add_dialog_button", "text": "유연한 정치적 타협을 강조 (카리스마·매력)"},
       {"cmd": "wait_for_dialog_button"},
       {"cmd": "switch", "var": "idx_selected", "cases": {
@@ -1230,7 +1231,7 @@
       {"cmd": "wait_for_dialog_touch"},
       {"cmd": "set_dialog", "name": "카리나 말포이", "mug": "karina_smile", "text": "불사조의 깃털이 이렇게 따뜻하다니… 가슴속까지 맑아지는 기분이에요. 포터, 이 기운 느껴져?"},
       {"cmd": "wait_for_dialog_touch"},
-      {"cmd": "add_dialog_button", "text": "「폭스의 황금 깃털」을 받는다."},
+      {"cmd": "add_dialog_button", "text": "손을 뻗어 「폭스의 황금 깃털」을 건네받는다."},
       {"cmd": "wait_for_dialog_button"},
       {"cmd": "switch", "var": "idx_selected", "cases": {
         "0": [
@@ -1657,7 +1658,7 @@
     "id": "visit_draco_duel_lose",
     "action": [
       {"cmd": "set_system_var", "var": "_mood", "val": "'angry'"},
-      {"cmd": "show_stand"},
+      {"cmd": "hide_stand"},
       {"cmd": "set_slide", "slide": "ev_visit_draco_confront", "comment": "결투에서 패한 카리나를 내려다보며 의기양양하게 비웃는 드레이코 말포이."},
       {"cmd": "open_modal_slide"},
       {"cmd": "show_dialog"},
@@ -1715,6 +1716,7 @@
   {
     "id": "visit_fail_madness",
     "action": [
+      {"cmd": "hide_stand"},
       {"cmd": "set_slide", "slide": "ev_visit_fail_madness", "comment": "어두운 그늘이 드리운 카리나의 서늘한 눈빛에 겁을 먹은 문지기가 면회실 빗장을 걸어 잠그고, 도비가 발을 동동 구르는 장면."},
       {"cmd": "open_modal_slide"},
       {"cmd": "show_dialog"},
@@ -1832,7 +1834,7 @@
       {"cmd": "wait_for_dialog_touch"},
       {"cmd": "set_dialog", "name": "카리나 말포이", "mug": "karina_smile", "text": "크, 크흠! 방금 모자 아래 어쩌고 한 말은 못 들은 걸로 해, 포터! 아무튼 전설의 성물까지 손에 넣었으니 내 결투 덱은 이제 천하무적이야!"},
       {"cmd": "wait_for_dialog_touch"},
-      {"cmd": "add_dialog_button", "text": "「그리핀도르 수련 단검」을 받는다."},
+      {"cmd": "add_dialog_button", "text": "손을 뻗어 「그리핀도르 수련 단검」을 건네받는다."},
       {"cmd": "wait_for_dialog_button"},
       {"cmd": "switch", "var": "idx_selected", "cases": {
         "0": [
@@ -1956,7 +1958,7 @@
       {"cmd": "wait_for_dialog_touch"},
       {"cmd": "set_dialog", "name": "카리나 말포이", "mug": "karina_smile", "text": "로웨나 래번클로의 지혜가 깃든 서클릿 모형이라니…! 포터, 이제 기초 주문들은 마력 한 방울도 없이 물 흐르듯 연사할 수 있겠어!"},
       {"cmd": "wait_for_dialog_touch"},
-      {"cmd": "add_dialog_button", "text": "「레번클로 지혜의 머리띠」를 받는다."},
+      {"cmd": "add_dialog_button", "text": "손을 뻗어 「레번클로 지혜의 머리띠」를 건네받는다."},
       {"cmd": "wait_for_dialog_button"},
       {"cmd": "switch", "var": "idx_selected", "cases": {
         "0": [
@@ -2081,7 +2083,7 @@
       {"cmd": "wait_for_dialog_touch"},
       {"cmd": "set_dialog", "name": "카리나 말포이", "mug": "karina_smile", "text": "…포터, 향 어때? 사교계 사람들이 다 내 발밑에 홀린 듯 모여들 향이라는데… 전속 서기인 네가 제일 먼저 맡아보는 특권을 줄게. 딴 데 한눈팔 생각은 꿈도 꾸지 마."},
       {"cmd": "wait_for_dialog_touch"},
-      {"cmd": "add_dialog_button", "text": "「살라자르의 매혹 향수」를 받는다."},
+      {"cmd": "add_dialog_button", "text": "손을 뻗어 「살라자르의 매혹 향수」를 건네받는다."},
       {"cmd": "wait_for_dialog_button"},
       {"cmd": "switch", "var": "idx_selected", "cases": {
         "0": [
@@ -2198,7 +2200,7 @@
       {"cmd": "wait_for_dialog_touch"},
       {"cmd": "set_dialog", "name": "카리나 말포이", "mug": "karina_smile", "text": "…흥, 창립자님께서 직접 주신 주전자니까 맛이나 보라고 따라주는 거야. 늘 내 뒤치다꺼리하느라 피곤에 절어 있는 건 너잖아, 서기. 식기 전에 마셔."},
       {"cmd": "wait_for_dialog_touch"},
-      {"cmd": "add_dialog_button", "text": "「헬가의 황금 주전자」를 받는다."},
+      {"cmd": "add_dialog_button", "text": "손을 뻗어 「헬가의 황금 주전자」를 건네받는다."},
       {"cmd": "wait_for_dialog_button"},
       {"cmd": "switch", "var": "idx_selected", "cases": {
         "0": [

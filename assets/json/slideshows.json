@@ -573,6 +573,13 @@
   },
   "vac_rest_slide": {
    "file": "vac_rest_slide.png",
+   "files": [
+    "vac_rest_slide.png",
+    "vac_rest_01.png",
+    "vac_rest_02.png",
+    "vac_rest_03.png"
+   ],
+   "shuffle": true,
    "kb": true
   },
   "vac_outing_slide": {

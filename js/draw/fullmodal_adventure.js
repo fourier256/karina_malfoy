@@ -260,6 +260,8 @@
         global.GAME_INTERP.releaseHold();
         return;
       }
+      /* 중단(Esc)은 패배로 기록 — 직전 전투의 _adventure_result 가 남아 승리로 처리되지 않게 */
+      D.setSystemVar('_adventure_result', 0);
       global.GAME_INTERP.resumeFromFullModal();
       return;
     }

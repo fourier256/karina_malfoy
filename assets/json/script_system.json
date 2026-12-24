@@ -3691,7 +3691,8 @@
   {
     "id": "duel_club_fight",
     "action": [
-      {"cmd": "open_full_modal_adventure"}
+      {"cmd": "open_full_modal_adventure"},
+      {"cmd": "run", "trigger_id": "duel_club_result"}
     ]
   },
   {

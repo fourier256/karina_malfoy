@@ -116,8 +116,13 @@
   }
   const EVENT_HIDDEN_LAYERS = { stand: 1, hub: 1, control: 1 };
 
+  /* 슬라이드쇼 모달이 떠 있는 동안에는 스탠드 레이어를 그리지 않는다(레이어 레벨 근본 차단).
+   * visible.stand 플래그는 그대로 두므로 슬라이드가 닫히면 원래 상태로 자동 복귀한다. */
+  function slideshowHidesStand(){ return !!(visible.modal && modalKind === 'slideshow'); }
+
   // "논리적으로" 지금 켜져 있어야 하는가
   function logicalOn(name){
+    if(name === 'stand' && slideshowHidesStand()) return false;
     switch(name){
       case 'modal':      return !!(visible.modal && modalKind);
       case 'dialog_btn': return !!(global.DrawDialog && global.DrawDialog.buttons.length);
@@ -204,6 +209,7 @@
 
   function drawFxLayer(ctx, name){
     if(EVENT_HIDDEN_LAYERS[name] && isAdvEventBlackout()) return;
+    if(name === 'stand' && slideshowHidesStand()) return;   // 슬라이드 중 스탠드(고스트 포함) 렌더 스킵
     if(!FX.enabled){
       if(logicalOn(name)) painters[name](ctx);
       return;

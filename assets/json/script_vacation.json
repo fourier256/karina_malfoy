@@ -11,7 +11,9 @@
     "action": [
       {"cmd": "set_background", "background": "dorm"},
       {"cmd": "hide_stand"},
-      {"cmd": "set_slide", "slide": "vac_rest_slide"},
+      {"cmd": "if", "cond": "_cloth == 'black_slip'", "then": [{"cmd": "set_slide", "slide": "vac_rest_slip_slide"}], "else": [
+        {"cmd": "if", "cond": "_cloth == 'silk_pajama'", "then": [{"cmd": "set_slide", "slide": "vac_rest_pajama_slide"}], "else": [{"cmd": "set_slide", "slide": "vac_rest_slide"}]}
+      ]},
       {"cmd": "open_modal_slide"},
       {"cmd": "show_dialog"},
       {"cmd": "all_fade_in", "color": "black"},
@@ -24,8 +26,18 @@
     "id": "vac_rest_day",
     "action": [
       {"cmd": "run_if", "condition": "d_idx % 2 == 1", "trigger_id_true": "vac_rest_day_odd", "trigger_id_false": "vac_rest_day_even"},
-      {"cmd": "set_system_var", "var": "_fatigue", "val": "_fatigue - 18"},
-      {"cmd": "set_system_var", "var": "_stress", "val": "_stress - 12"},
+      {"cmd": "if", "cond": "_cloth == 'black_slip'", "then": [
+        {"cmd": "set_system_var", "var": "_fatigue", "val": "_fatigue - 16"},
+        {"cmd": "set_system_var", "var": "_stress", "val": "_stress - 12"}
+      ], "else": [
+        {"cmd": "if", "cond": "_cloth == 'silk_pajama'", "then": [
+          {"cmd": "set_system_var", "var": "_fatigue", "val": "_fatigue - 13"},
+          {"cmd": "set_system_var", "var": "_stress", "val": "_stress - 8"}
+        ], "else": [
+          {"cmd": "set_system_var", "var": "_fatigue", "val": "_fatigue - 9"},
+          {"cmd": "set_system_var", "var": "_stress", "val": "_stress - 3"}
+        ]}
+      ]},
       {"cmd": "run", "trigger_id": "sys_pass_one_day"},
       {"cmd": "run", "trigger_id": "sys_pass_one_day"},
       {"cmd": "run", "trigger_id": "sys_pass_one_day"}
@@ -211,8 +223,24 @@
       {"cmd": "set_var", "var": "vac_days", "val": "[1, 2, 3]"},
       {"cmd": "set_var", "var": "term_succ_count", "val": 5},
       {"cmd": "run_foreach", "var": "d_idx", "list": "vac_days", "trigger_id": "vac_rest_day"},
-      {"cmd": "set_system_var", "var": "_fatigue", "val": "_fatigue - 6"},
-      {"cmd": "set_system_var", "var": "_stress", "val": "_stress - 4"},
+      {"cmd": "if", "cond": "_cloth == 'black_slip'", "then": [
+        {"cmd": "set_system_var", "var": "_fatigue", "val": "_fatigue - 7"},
+        {"cmd": "set_system_var", "var": "_stress", "val": "_stress - 6"},
+        {"cmd": "set_dialog", "name": "도비", "mug": "dobby_01", "text": "【변동】 피로도 -55 · 스트레스 -42 (블랙슬립 보너스!)"},
+        {"cmd": "wait_for_dialog_touch"}
+      ], "else": [
+        {"cmd": "if", "cond": "_cloth == 'silk_pajama'", "then": [
+          {"cmd": "set_system_var", "var": "_fatigue", "val": "_fatigue - 6"},
+          {"cmd": "set_system_var", "var": "_stress", "val": "_stress - 4"},
+          {"cmd": "set_dialog", "name": "도비", "mug": "dobby_01", "text": "【변동】 피로도 -45 · 스트레스 -28 (실크파자마 보너스!)"},
+          {"cmd": "wait_for_dialog_touch"}
+        ], "else": [
+          {"cmd": "set_system_var", "var": "_fatigue", "val": "_fatigue - 3"},
+          {"cmd": "set_system_var", "var": "_stress", "val": "_stress - 3"},
+          {"cmd": "set_dialog", "name": "도비", "mug": "dobby_01", "text": "【변동】 피로도 -30 · 스트레스 -12 (실크파자마·블랙슬립을 입으면 스트레스가 훨씬 더 잘 풀려요!)"},
+          {"cmd": "wait_for_dialog_touch"}
+        ]}
+      ]},
       {"cmd": "set_system_var", "var": "_day", "val": "_day + 1"},
       {"cmd": "toast", "text": "기숙사에서 충분한 휴식을 취했습니다!", "duration": 2}
     ]

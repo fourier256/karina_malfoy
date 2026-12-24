@@ -646,3 +646,14 @@ Boss: 청동 자동인형 300 / 수집가 282 / 챔피언 420 / 깨어난 자 30
 
 ## 2026-12-24 10:44 기숙사 휴식(vac_rest_slide) 4장 셔플 켄번즈 슬라이드쇼
 - **추가 사용자 지시 — `vac_rest_slide` 4장 셔플 켄번즈**: 첨부 JPG 3장(1024×1024 RGB)을 리사이즈 없이 동일 크기 RGB PNG 로 변환해 `assets/image/slide/vac_rest_01.png`(소파에 기대어 잠든 모습)·`vac_rest_02.png`(찻잔 마시는 모습)·`vac_rest_03.png`(하품·기지개)로 저장(기존 `vac_rest_slide.png` 유지). `slideshows.json` `vac_rest_slide` 에 `files`(4장)·`shuffle: true`·`kb: true` 설정(`fb0c63a` 다중 이미지 랜덤 켄번즈 그대로 활용). 검증: JSON 파싱 OK, Playwright `/workspace/work/vac_rest_20261224/verify_rest.py` **13/13 PASS** — `vac_rest_dorm` 진입 시 `hide_stand` 유지·slideshow modal·4장 로드(1024×1024)·켄번즈 이동·셔플 전환·4장 한 바퀴 순환 후 반복·flow 종료 후 `set_idle` 복귀, console.error 0·pageerror 0·HTTP≥400 0·crash 0. 스크린샷 `shots/rest_01_first.png`·`rest_02_second.png`·`rest_03_cycle.png`.
+
+## 2026-12-24 11:11 복장별 기숙사 휴식 밸런스 + 실크파자마·블랙슬립 전용 셔플 켄번즈 슬라이드
+1) **슬라이드 이미지 8장 추가 (1088×1088 RGB PNG, 리사이즈 없음)**: 첨부 JPG를 그대로 RGB PNG로 변환해 `assets/image/slide/`에 저장 — `silk_pajama`: `vac_rest_pajama_00.png`(잠든 모습)·`vac_rest_pajama_01.png`(하품·기지개)·`vac_rest_pajama_02.png`(찻잔 들고 응시)·`vac_rest_pajama_03.png`(차 마시는 모습), `black_slip`: `vac_rest_slip_00.png`(차 마시는 모습)·`vac_rest_slip_01.png`(하품·기지개)·`vac_rest_slip_02.png`(찻잔 들고 응시)·`vac_rest_slip_03.png`(잠든 모습 — 추가 지시로 4번째 컷 추가).
+2) **`assets/json/slideshows.json`**: `vac_rest_pajama_slide`(4장)·`vac_rest_slip_slide`(4장) 추가, 각각 `shuffle: true`·`kb: true`. 기존 `vac_rest_slide`(4장)는 일반 복장용으로 유지.
+3) **`assets/json/script_vacation.json` 복장별 슬라이드 선택**: `vac_rest_dorm`은 `hide_stand` 유지, `_cloth`에 따라 `black_slip` → `vac_rest_slip_slide` / `silk_pajama` → `vac_rest_pajama_slide` / 그 외 → `vac_rest_slide`.
+4) **기숙사 휴식 회복량 개편** (기존 합계 피로 -60·스트레스 -40에서 일반 복장을 완화):
+   - 일반 복장: 1턴 피로 -9·스트레스 -3 ×3 + 마무리 -3/-3 = **피로 -30 · 스트레스 -12**
+   - `silk_pajama`: 1턴 -13/-8 ×3 + 마무리 -6/-4 = **피로 -45 · 스트레스 -28**
+   - `black_slip`: 1턴 -16/-12 ×3 + 마무리 -7/-6 = **피로 -55 · 스트레스 -42**
+   - 도비 마무리 대사(정확한 수치 + 복장 팁): 일반 `"【변동】 피로도 -30 · 스트레스 -12 (실크파자마·블랙슬립을 입으면 스트레스가 훨씬 더 잘 풀려요!)"` / 실크파자마 `"【변동】 피로도 -45 · 스트레스 -28 (실크파자마 보너스!)"` / 블랙슬립 `"【변동】 피로도 -55 · 스트레스 -42 (블랙슬립 보너스!)"`, 토스트 문구는 유지.
+- **검증**: JSON 파싱 OK, `tools/lint_triggers.js` **치명 오류 0** (트리거 1,099·경고 207, 기존 수준). Playwright `/workspace/work/vac_rest_outfit_20261224/verify_outfits.py` **53/53 PASS** — 일반/`silk_pajama`/`black_slip` 3복장 실진입(`vac_rest`→`vac_rest_dorm`): 복장별 정확한 슬라이드 키·`hide_stand`·slideshow modal·다중 켄번즈·4장 로드(일반 1024×1024 / 파자마·슬립 1088×1088)·셔플 전환·4장 한 바퀴 순환 후 반복·셔플 다양성, 실제 `_fatigue`/`_stress` 차감 `-30/-12`·`-45/-28`·`-55/-42` 일치·도비 마무리 대사 정확 일치·토스트·`set_idle` 복귀. `black_slip`은 비패스트(실시간 클릭) 흐름으로도 `-55/-42`·마무리 대사·토스트 확인. 전 세션 console.error 0·pageerror 0·HTTP≥400 0·crash 0. 스크린샷 `/workspace/work/vac_rest_outfit_20261224/shots/` — `rest_uniform_01..04_end.png`·`rest_silk_pajama_01..04_end.png`·`rest_black_slip_01..04_end.png`·`rest_black_slip_04_summary.png`.

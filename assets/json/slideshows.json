@@ -582,6 +582,28 @@
    "shuffle": true,
    "kb": true
   },
+  "vac_rest_pajama_slide": {
+   "file": "vac_rest_pajama_00.png",
+   "files": [
+    "vac_rest_pajama_00.png",
+    "vac_rest_pajama_01.png",
+    "vac_rest_pajama_02.png",
+    "vac_rest_pajama_03.png"
+   ],
+   "shuffle": true,
+   "kb": true
+  },
+  "vac_rest_slip_slide": {
+   "file": "vac_rest_slip_00.png",
+   "files": [
+    "vac_rest_slip_00.png",
+    "vac_rest_slip_01.png",
+    "vac_rest_slip_02.png",
+    "vac_rest_slip_03.png"
+   ],
+   "shuffle": true,
+   "kb": true
+  },
   "vac_outing_slide": {
    "file": "vac_outing_slide.png",
    "kb": true

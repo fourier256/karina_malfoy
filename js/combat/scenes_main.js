@@ -59,6 +59,11 @@ class TitleScene extends Phaser.Scene {
       for (var _mj = 0; _mj < _mi.length; _mj++) {
         _one('../assets/image/combat/enemies/normal/' + _mi[_mj] + '.png');
       }
+      /* 지역 런 양피지 지도 배경 — 4지역 배경(본편 sys_exec_adv_* 와 동일 */
+      var _mbg = ['forest_south', 'forest_east', 'ruins_north', 'dungeon_west'];
+      for (var _mk = 0; _mk < _mbg.length; _mk++) {
+        _one('../assets/image/background/' + _mbg[_mk] + '.png');
+      }
     }
     var _list = (window.ASSETS || []);
     var _cap = _needArt ? _list.length : 0;

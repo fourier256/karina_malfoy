@@ -172,6 +172,8 @@
  *   · 캠프/보물은 내장 Rest/Chest 씬을 열고 맵으로 돌아온다.
  *   · 전투 노드는 같은 앱의 Combat 씬을 바로 띄운다.
  * ══════════════════════════════════════════════════════════════════════ */
+/* 지역 런 양피지 지도 밑에 깔리는 배경 — 본편 sys_exec_adv_* 의 set_background 와 같은 4지역 배경 */
+const REGION_MAP_BG = { south: 'forest_south', east: 'forest_east', north: 'ruins_north', west: 'dungeon_west' };
 class RegionRunScene extends Phaser.Scene {
   constructor() { super('RegionRun'); }
 
@@ -309,16 +311,62 @@ class RegionRunScene extends Phaser.Scene {
     const g = this.add.graphics();
     g.fillGradientStyle(0x14110c, 0x14110c, 0x070604, 0x070604, 1);
     g.fillRect(0, 0, GW, GH);
-    const PX0 = 40, PX1 = GW - 40;
-    g.fillStyle(0xc6bda9, 1); g.fillRoundedRect(PX0, 148, PX1 - PX0, GH - 250, 16);
-    g.lineStyle(4, 0x4b3f2c, 0.9); g.strokeRoundedRect(PX0, 148, PX1 - PX0, GH - 250, 16);
     this.root.add(g);
+
+    /* ── 양피지 지도 패널 (둥근 모서리 유지) ──
+     * 지역 배경(cover 크롭·세피아 틴트) 위에 따뜻한 베이지 레이어를 덮어 양피지 지도처럼 보이게 한다.
+     * 배경·레이어·비네트는 모두 geometryMask 로 잘라 패널 밖으로 삐져나오지 않는다. */
+    const PX0 = 40, PX1 = GW - 40, PY0 = 148, PH = GH - 250, PR = 16;
+    const PW = PX1 - PX0;
+    const maskShape = this.make.graphics({ x: 0, y: 0, add: false });
+    maskShape.fillStyle(0xffffff, 1);
+    maskShape.fillRoundedRect(PX0, PY0, PW, PH, PR);
+    const panelMask = maskShape.createGeometryMask();
+
+    // 모서리 바탕(마스크 경계 안전용) — 양피지 기본색
+    const base = this.add.graphics();
+    base.fillStyle(0xd8ccb0, 1); base.fillRoundedRect(PX0, PY0, PW, PH, PR);
+    this.root.add(base);
+
+    const bgKey = '../assets/image/background/' + (REGION_MAP_BG[rr.region] || 'forest_south') + '.png';
+    if (this.textures.exists(bgKey)) {
+      const im = this.add.image((PX0 + PX1) / 2, PY0 + PH / 2, bgKey);
+      im.setScale(Math.max(PW / im.width, PH / im.height));   // cover 크롭
+      im.setTint(0xcbb48a);                                    // 은은한 세피아 톤
+      im.setMask(panelMask);
+      this.root.add(im);
+    }
+
+    // 따뜻한 베이지 양피지 레이어
+    const wash = this.add.graphics();
+    wash.fillStyle(0xd8ccb0, 0.76); wash.fillRect(PX0, PY0, PW, PH);
+    wash.setMask(panelMask);
+    this.root.add(wash);
+
+    // 가장자리 세피아 비네트(상·하·좌·우)
+    const VIG = 0x4a3a24;
+    const vig = this.add.graphics();
+    vig.fillGradientStyle(VIG, VIG, VIG, VIG, 0.32, 0.32, 0, 0);
+    vig.fillRect(PX0, PY0, PW, 150);
+    vig.fillGradientStyle(VIG, VIG, VIG, VIG, 0, 0, 0.34, 0.34);
+    vig.fillRect(PX0, PY0 + PH - 190, PW, 190);
+    vig.fillGradientStyle(VIG, VIG, VIG, VIG, 0.26, 0, 0.26, 0);
+    vig.fillRect(PX0, PY0, 110, PH);
+    vig.fillGradientStyle(VIG, VIG, VIG, VIG, 0, 0.26, 0, 0.26);
+    vig.fillRect(PX1 - 110, PY0, 110, PH);
+    vig.setMask(panelMask);
+    this.root.add(vig);
+
+    // 짙은 세피아 테두리
+    const border = this.add.graphics();
+    border.lineStyle(4, 0x4b3f2c, 0.95); border.strokeRoundedRect(PX0, PY0, PW, PH, PR);
+    this.root.add(border);
     this.root.add(UI.topBar(this));
 
     const meta = (q.regions && q.regions[rr.region]) || {};
     const label = meta.label || rr.region;
-    this.root.add(UI.label(this, GW / 2, 162, label, 34, '#3d3423', { origin: [0.5, 0], bold: true, serif: true }));
-    this.root.add(UI.label(this, GW / 2, 204, '? 노드에서만 이벤트가 일어납니다 · 보스를 처치하면 탐사 완료', 17, '#5a4c34', { origin: [0.5, 0] }));
+    this.root.add(UI.label(this, GW / 2, 162, label, 34, '#2f2617', { origin: [0.5, 0], bold: true, serif: true, stroke: '#e6d9b8', strokeW: 4 }));
+    this.root.add(UI.label(this, GW / 2, 204, '? 노드에서만 이벤트가 일어납니다 · 보스를 처치하면 탐사 완료', 17, '#473a26', { origin: [0.5, 0] }));
 
     const M = rr.map;
     const x0 = 120, x1 = GW - 120;
@@ -343,7 +391,7 @@ class RegionRunScene extends Phaser.Scene {
           const ax = px(x) + jitter(n), ay = py(y);
           const bx = px(nx) + jitter(nn), by = py(ny);
           const live = cur && (cur.id === n.id || reachIds.indexOf(id) >= 0);
-          lg.lineStyle(live ? 4 : 2.5, live ? 0x8a6a1c : 0x3a3835, live ? 0.95 : 0.4);
+          lg.lineStyle(live ? 4.5 : 2.5, live ? 0x7a5510 : 0x5b4b36, live ? 0.95 : 0.6);
           lg.beginPath(); lg.moveTo(ax, ay); lg.lineTo(bx, by); lg.strokePath();
         });
       }
@@ -364,19 +412,24 @@ class RegionRunScene extends Phaser.Scene {
 
         if (isReach) {
           const rg = this.add.graphics();
-          rg.fillStyle(0xf0d489, 0.3); rg.fillCircle(X, Y, isBoss ? 56 : 36);
-          rg.lineStyle(3, 0x8a6a1c, 0.95); rg.strokeCircle(X, Y, isBoss ? 56 : 36);
+          rg.fillStyle(0xf0d489, 0.34); rg.fillCircle(X, Y, isBoss ? 56 : 38);
+          rg.lineStyle(3.5, 0x7a5510, 0.98); rg.strokeCircle(X, Y, isBoss ? 56 : 38);
           this.root.add(rg);
         }
+        /* 양피지 메달리온: 잉크 아이콘 뒤 은은한 크림 원으로 가독성 확보 */
+        const hg = this.add.graphics();
+        hg.fillStyle(0xe9dfc2, (visited && !isCur) ? 0.38 : (isReach || isCur || isBoss) ? 0.78 : 0.56);
+        hg.fillCircle(X, Y, isBoss ? 46 : 30);
+        this.root.add(hg);
         if (t.img && this.textures.exists(t.img)) {
           const im = this.add.image(X, Y, t.img);
           im.setScale(sz / Math.max(im.width, im.height));
-          im.setAlpha(visited && !isCur ? 0.4 : (isReach || isCur || isBoss) ? 1 : 0.62);
+          im.setAlpha(visited && !isCur ? 0.4 : (isReach || isCur || isBoss) ? 1 : 0.68);
           this.root.add(im);
         } else {
           const cg = this.add.graphics();
           cg.fillStyle(t.col, 1); cg.fillCircle(X, Y, sz / 2);
-          cg.setAlpha(visited && !isCur ? 0.4 : (isReach || isCur || isBoss) ? 1 : 0.62);
+          cg.setAlpha(visited && !isCur ? 0.4 : (isReach || isCur || isBoss) ? 1 : 0.68);
           this.root.add(cg);
           this.root.add(UI.label(this, X, Y, String(t.n || '?').slice(0, 1), 22, '#ffffff', { origin: [0.5, 0.5], bold: true }));
         }
@@ -392,16 +445,21 @@ class RegionRunScene extends Phaser.Scene {
     legend.forEach((k, i) => {
       const lx = 82 + i * 140, ly = GH - 56;
       const t = MAPGEN.TYPES[k];
+      /* 어두운 바깥 여백 위에서도 잉크 아이콘이 보이도록 작은 양피지 메달리온을 깔아 준다 */
+      const med = this.add.graphics();
+      med.fillStyle(0xd8ccb0, 1); med.fillCircle(lx - 26, ly, 20);
+      med.lineStyle(2, 0x8a6a1c, 0.9); med.strokeCircle(lx - 26, ly, 20);
+      this.root.add(med);
       if (t.img && this.textures.exists(t.img)) {
         const im = this.add.image(lx - 26, ly, t.img);
-        im.setScale(28 / Math.max(im.width, im.height));
+        im.setScale(30 / Math.max(im.width, im.height));
         this.root.add(im);
       } else {
         const cg = this.add.graphics();
         cg.fillStyle(t.col, 1); cg.fillCircle(lx - 26, ly, 12);
         this.root.add(cg);
       }
-      this.root.add(UI.label(this, lx - 6, ly, t.n, 15, '#c9b98f', { origin: [0, 0.5] }));
+      this.root.add(UI.label(this, lx - 2, ly, t.n, 15, '#e0cfa2', { origin: [0, 0.5] }));
     });
   }
 

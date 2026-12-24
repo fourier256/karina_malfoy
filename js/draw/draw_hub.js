@@ -24,6 +24,7 @@
   const COIN_STEP_MS = 16, COIN_MIN_STEP = 1, COIN_SPAN_FRAMES = 40;
 
   let lastInfoCoin = NaN, lastYearNo = null, lastDate = null, infoDrawn = false;
+  let seasonalHidden = false, lastSeasonalHidden = false;   // 모달이 열리면 시즌 예고 줄을 숨긴다
 
   function convergeCoin() {
     const target = Number(D.coin) || 0;
@@ -49,7 +50,7 @@
     goldText(ctx, fmtDate(D.date), 104, 140, 32, TITLE_FONT, { align: 'center', baseline: 'middle', weight: 700 });
     goldText(ctx, fmtCoin(shownCoin ?? (Number(D.coin) || 0)), 256, 140, 32, TITLE_FONT, { align: 'left', baseline: 'middle', weight: 700 });
 
-    const up = D.upcomingSeasonal ? D.upcomingSeasonal(6) : null;
+    const up = (!seasonalHidden && D.upcomingSeasonal) ? D.upcomingSeasonal(6) : null;
     if (up) {
       const txt = up.monthsAway === 0
         ? `${up.ev.label} · 이번 달`
@@ -72,10 +73,12 @@
     const dirty = !infoDrawn
       || sc !== lastInfoCoin
       || D.yearNo !== lastYearNo
-      || D.date !== lastDate;
+      || D.date !== lastDate
+      || seasonalHidden !== lastSeasonalHidden;
     if (dirty) {
       paintInfo();
       lastInfoCoin = sc; lastYearNo = D.yearNo; lastDate = D.date; infoDrawn = true;
+      lastSeasonalHidden = seasonalHidden;
     }
     return infoBuf.canvas;
   }
@@ -394,6 +397,8 @@
     // 0 = full, 1 = small. layers.js 가 매 프레임 호출한다.
     setCompact(v) { compact = v < 0 ? 0 : v > 1 ? 1 : v; },
     get compact() { return compact; },
+    /* 모달이 HUD 시즌 예고 줄을 가리지 않도록 모달 열림 동안 숨김 */
+    setSeasonalHidden(v) { seasonalHidden = !!v; },
 
     snapCoin()   { shownCoin = Number(D.coin) || 0; infoDrawn = false; },
     snapStatus() { shown = D.finalHexArray().slice(); stDrawn = false; },

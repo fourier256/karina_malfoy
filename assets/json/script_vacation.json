@@ -10,6 +10,7 @@
     "id": "vac_rest_dorm",
     "action": [
       {"cmd": "set_background", "background": "dorm"},
+      {"cmd": "hide_stand"},
       {"cmd": "set_slide", "slide": "vac_rest_slide"},
       {"cmd": "open_modal_slide"},
       {"cmd": "show_dialog"},

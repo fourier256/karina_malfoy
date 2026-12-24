@@ -538,4 +538,41 @@
       try { parent.postMessage({ type: 'adv_rewards_ack', results: results }, '*'); } catch (err) {}
     }
   });
+
+  /* ── 포인터 좌표 변환 하드닝 ─────────────────────────────────────────────
+   * Phaser 기본 변환은 부트 때 캐시한 canvasBounds 와 displayScale 에 의존한다.
+   * iframe/호스트 크기·레이아웃이 바뀐 뒤 캐시가 낡으면 클릭 좌표가 "표시 배율만큼"
+   * 밀려 버튼이 안 눌리는 일이 생긴다(턴 종료·게임오버 버튼 등).
+   * 매 포인터 이벤트마다 
+   * live getBoundingClientRect() 로 직접 환산해 그런 어긋남을 원천 차단한다. */
+  (function installRobustPointerTransform(){
+    function patch(){
+      var g = window.GAME;
+      if (!g || !g.input || !g.scale || !g.scale.canvas) return false;
+      if (g.input.__robustPointer) return true;
+      var sm = g.scale;
+      g.input.transformPointer = function(pointer, pageX, pageY, wasMove){
+        var pos = pointer.position, prev = pointer.prevPosition;
+        if (!pos || !prev) return;
+        prev.x = pos.x; prev.y = pos.y;
+        var r = sm.canvas.getBoundingClientRect();
+        var bw = (sm.baseSize && sm.baseSize.width) || window.GW || 1080;
+        var bh = (sm.baseSize && sm.baseSize.height) || window.GH || 1920;
+        var rw = r.width || bw, rh = r.height || bh;
+        var x = (pageX - r.left - (window.pageXOffset || 0)) * (bw / rw);
+        var y = (pageY - r.top - (window.pageYOffset || 0)) * (bh / rh);
+        var h = pointer.smoothFactor;
+        if (wasMove && h !== 0) { pos.x = x * h + prev.x * (1 - h); pos.y = y * h + prev.y * (1 - h); }
+        else { pos.x = x; pos.y = y; }
+      };
+      g.input.__robustPointer = true;
+      return true;
+    }
+    if (!patch()) {
+      var tries = 0;
+      var t = setInterval(function(){
+        if (patch() || ++tries > 400) clearInterval(t);
+      }, 40);
+    }
+  })();
 })();

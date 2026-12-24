@@ -300,7 +300,7 @@
     "id": "work_bar",
     "action": [
       {"cmd": "set_background", "background": "knockturn_alley"},
-      {"cmd": "set_slide", "slide": "work_bar_progress"},
+      {"cmd": "run", "trigger_id": "work_bar_pick_progress"},
       {"cmd": "open_modal_slide"},
       {"cmd": "show_dialog"},
       {"cmd": "all_fade_in", "color": "black"},
@@ -320,12 +320,12 @@
   {
     "id": "work_bar_day_succ",
     "action": [
-      {"cmd": "set_slide", "slide": "work_bar_progress"},
+      {"cmd": "run", "trigger_id": "work_bar_pick_progress"},
       {"cmd": "set_dialog", "name": "카리나 말포이", "mug": "karina_neutral", "text": "오늘 무대의 주인공은 나야. 잔을 비워 주지."},
       {"cmd": "wait", "time": 3},
       {"cmd": "set_dialog", "name": "녹턴앨리 주점 주인", "mug": "smuggler_01", "text": "어서 오시죠, 말포이 아가씨. 오늘 밤 손님들은 목이 바짝 마르셨답니다."},
       {"cmd": "wait", "time": 3},
-      {"cmd": "set_slide", "slide": "work_bar_success"},
+      {"cmd": "run", "trigger_id": "work_bar_pick_success"},
       {"cmd": "set_dialog", "name": "카리나 말포이", "mug": "karina_smile", "text": "완벽해. 팁은 두둑한 걸로 챙겨 두도록."},
       {"cmd": "wait", "time": 3},
       {"cmd": "set_dialog", "name": "녹턴앨리 주점 주인", "mug": "smuggler_01", "text": "허허! 아가씨가 한 잔 따르니 마법이 따로 없군요. 팁까지 얹어 드리지요."},
@@ -337,12 +337,12 @@
   {
     "id": "work_bar_day_fail",
     "action": [
-      {"cmd": "set_slide", "slide": "work_bar_progress"},
+      {"cmd": "run", "trigger_id": "work_bar_pick_progress"},
       {"cmd": "set_dialog", "name": "카리나 말포이", "mug": "karina_neutral", "text": "이번 손님, 내 눈에 차지 않네. 오늘은 좀 벌어 보자고."},
       {"cmd": "wait", "time": 3},
       {"cmd": "set_dialog", "name": "녹턴앨리 주점 주인", "mug": "smuggler_01", "text": "어서 오시죠, 말포이 아가씨. 오늘 밤 손님들은 목이 바짝 마르셨답니다."},
       {"cmd": "wait", "time": 3},
-      {"cmd": "set_slide", "slide": "work_bar_fail"},
+      {"cmd": "run", "trigger_id": "work_bar_pick_fail"},
       {"cmd": "set_dialog", "name": "카리나 말포이", "mug": "karina_blush", "text": "…작은 실수가 있었어."},
       {"cmd": "wait", "time": 3},
       {"cmd": "set_dialog", "name": "녹턴앨리 주점 주인", "mug": "smuggler_01", "text": "이런, 잔을 엎질러 홀까지 젖었군요. 오늘 팁은 글렀습니다."},
@@ -367,6 +367,63 @@
     "action": [
       {"cmd": "set_system_var", "var": "_chm", "val": "_chm + 1"},
       {"cmd": "set_system_var", "var": "_cha", "val": "_cha + 1"}
+    ]
+  },
+  {
+    "id": "work_bar_pick_progress",
+    "action": [
+      {"cmd": "eval_chance", "var": "work_bar_slide_roll", "chance": 50, "multiple": 1},
+      {"cmd": "run_if", "condition": "work_bar_slide_roll == 1", "trigger_id_true": "work_bar_progress_00", "trigger_id_false": "work_bar_progress_01"}
+    ]
+  },
+  {
+    "id": "work_bar_progress_00",
+    "action": [
+      {"cmd": "set_slide", "slide": "work_bar_progress_00"}
+    ]
+  },
+  {
+    "id": "work_bar_progress_01",
+    "action": [
+      {"cmd": "set_slide", "slide": "work_bar_progress_01"}
+    ]
+  },
+  {
+    "id": "work_bar_pick_success",
+    "action": [
+      {"cmd": "eval_chance", "var": "work_bar_slide_roll", "chance": 50, "multiple": 1},
+      {"cmd": "run_if", "condition": "work_bar_slide_roll == 1", "trigger_id_true": "work_bar_success_00", "trigger_id_false": "work_bar_success_01"}
+    ]
+  },
+  {
+    "id": "work_bar_success_00",
+    "action": [
+      {"cmd": "set_slide", "slide": "work_bar_success_00"}
+    ]
+  },
+  {
+    "id": "work_bar_success_01",
+    "action": [
+      {"cmd": "set_slide", "slide": "work_bar_success_01"}
+    ]
+  },
+  {
+    "id": "work_bar_pick_fail",
+    "action": [
+      {"cmd": "eval_chance", "var": "work_bar_slide_roll", "chance": 50, "multiple": 1},
+      {"cmd": "run_if", "condition": "work_bar_slide_roll == 1", "trigger_id_true": "work_bar_fail_00", "trigger_id_false": "work_bar_fail_01"}
+    ]
+  },
+  {
+    "id": "work_bar_fail_00",
+    "action": [
+      {"cmd": "set_slide", "slide": "work_bar_fail_00"}
+    ]
+  },
+  {
+    "id": "work_bar_fail_01",
+    "action": [
+      {"cmd": "set_slide", "slide": "work_bar_fail_01"}
     ]
   }
 ]

@@ -105,10 +105,12 @@
     AUX = (c && Array.isArray(c.aux) && c.aux.length) ? c.aux : DEFAULT_META.aux;
   }
 
-  // 다음 주요 일정 기본값 (config.events 로 덮어쓸 수 있다)
+  // 다음 주요 일정 기본값 (config.events 로 덮어쓸 수 있다) — config.json events 와 같은 날짜
   const DEFAULT_EVENTS = [
-    { label: '퀴디치컵 1차전',     month: 11, day: 20 },
-    { label: '결투 클럽 토너먼트',  month: 10, day: 15 },
+    { label: '퀴디치컵 1차전',      month: 11, day: 20 },
+    { label: '퀴디치컵 2차전',      month: 2,  day: 20 },
+    { label: '퀴디치컵 결승',       month: 6,  day: 20 },
+    { label: '결투 클럽 토너먼트',  month: 10, day: 30 },
     { label: '크리스마스 무도회',   month: 12, day: 24 },
   ];
 
@@ -230,9 +232,11 @@
     ctx.beginPath(); ctx.moveTo(PAD + tw + 16, EV_HEAD_Y); ctx.lineTo(W() - PAD, EV_HEAD_Y); ctx.stroke();
     ctx.restore();
 
-    list.forEach((ev, i) => {
+    /* 가까운 일정(D-day 오름차순)부터 표시한다 */
+    const rows = list.map((ev, idx) => ({ ev, idx, n: nextEvent(ev) }))
+      .sort((a, b) => (a.n.days - b.n.days) || (a.idx - b.idx));
+    rows.forEach(({ ev, n }, i) => {
       const y = EV_FIRST_Y + i * EV_ROW_H;
-      const n = nextEvent(ev);
       const mon = String(ev.month).padStart(2, '0'), dd = String(ev.day).padStart(2, '0');
 
       goldText(ctx, ev.label, PAD, y, 22, TITLE_FONT, { align: 'left', baseline: 'middle', weight: 700 });
@@ -309,6 +313,23 @@
         { align: 'center', baseline: 'middle', weight: 700 });
       if (bt) drawBonus(ctx, HEX[i].key, numX + 22, ly - 22, 19);
       drawBadge(ctx, iconIdxOf(HEX[i], th), lx, ly + 18, BADGE_R_HEX);
+      /* 축 한글 이름 — 아이콘 바깥쪽(오른쪽/왼쪽)에 작게 표시해 수치·레이더와 겹치지 않게 한다 */
+      const rightSide = (i <= 3);
+      const lab = (HEX[i] && HEX[i].label) || '';
+      if (lab) {
+        ctx.save();
+        ctx.font = `600 18px ${BODY_FONT}`;
+        ctx.textAlign = rightSide ? 'left' : 'right';
+        ctx.textBaseline = 'middle';
+        ctx.lineJoin = 'round';
+        ctx.lineWidth = 3;
+        ctx.strokeStyle = 'rgba(0,20,8,0.88)';
+        const tx = lx + (rightSide ? BADGE_R_HEX + 10 : -(BADGE_R_HEX + 10));
+        ctx.strokeText(lab, tx, ly + 19);
+        ctx.fillStyle = 'rgba(226,238,228,0.95)';
+        ctx.fillText(lab, tx, ly + 19);
+        ctx.restore();
+      }
     });
   }
 

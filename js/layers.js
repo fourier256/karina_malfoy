@@ -62,7 +62,7 @@
   // 각 레이어를 주어진 ctx(논리좌표계)에 그리는 함수
   const painters = {
     stand:      c => global.DrawStand.draw(c),
-    hub:        c => { global.DrawHub.setCompact(smooth(hubSmall)); global.DrawHub.draw(c); },
+    hub:        c => { global.DrawHub.setCompact(smooth(hubSmall)); if(global.DrawHub.setSeasonalHidden) global.DrawHub.setSeasonalHidden(logicalOn('modal')); global.DrawHub.draw(c); },
     control:    c => global.DrawConsol.draw(c),
     modal:      c => paintModal(c),
     dialog:     c => { const D = global.DrawDialog; if(D.drawBox) D.drawBox(c); else D.draw(c); },
@@ -253,6 +253,8 @@
     v = !!v;
     if(!v && visible[k] && fx[k]) hideFx(k);   // 플래그를 바꾸기 전에 스냅샷
     visible[k] = v;
+    /* 크롤 레이어를 내릴 때는 넛지 표시·라인을 반드시 비운다(잔상 방지) */
+    if(k === 'text_crawl' && !v && global.DrawTextCrawl && global.DrawTextCrawl.clear) global.DrawTextCrawl.clear();
   }
   function isVisible(name){ return !!visible[normLayerName(name)]; }
 
@@ -343,7 +345,15 @@
     draw(ctx){
       if(!toasts.length) return;
       const now = performance.now();
-      let curY = 36;
+      /* 상단 HUD(좌상단 날짜 카드·우상단 상태 카드) 아래로 배치해 HUD 를 가리지 않는다 */
+      let startY = 36;
+      const L = global.GAME_LAYERS;
+      if(L && L.isVisible && L.isVisible('hub') && !(L.isAdvEventBlackout && L.isAdvEventBlackout()) && global.DrawHub){
+        const ir = global.DrawHub.infoRect();
+        const sr = global.DrawHub.statusRect();
+        startY = Math.max(ir.y + ir.h + 54, sr.y + sr.h) + 14;
+      }
+      let curY = startY;
       const fontSize = 30, padX = 36, padY = 20, lineGap = 8, maxW = SCENE_W - 160;
       const fontStr = `${fontSize}px ${BODY_FONT}`;
 
@@ -364,7 +374,7 @@
         const bw = Math.ceil(textW + padX * 2);
         const bh = Math.ceil(lines.length * fontSize + (lines.length - 1) * lineGap + padY * 2);
         const bx = Math.round((SCENE_W - bw) / 2);
-        const slideOffset = (1 - alpha) * -16;
+        const slideOffset = (1 - alpha) * -10;
         const by = Math.round(curY + slideOffset);
 
         ctx.globalAlpha = alpha;
@@ -384,7 +394,7 @@
           ty += fontSize + lineGap;
         }
         ctx.restore();
-        curY += bh + 12;
+        curY += bh + 16;
       }
     },
   };

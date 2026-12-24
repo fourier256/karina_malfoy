@@ -52,6 +52,8 @@
   // 타이밍
   const HOLD=2600, TRANS=1000, CYCLE=HOLD+TRANS, ANIM=CYCLE+TRANS;
   const KB_SINGLE_DUR = 9000;   // 단일 이미지 켄번즈: 0→1(또는 1→0)에 걸리는 시간
+  const MULTI_HOLD    = 4800;   // 다중 이미지(files) 랜덤 켄번즈: 한 장을 보여 주는 시간
+  const MULTI_XFADE   = 900;    // 다중 이미지 장면 간 디졸브 시간
   const DISSOLVE_MS   = 900;    // 장면 전환 디졸브 시간
 
   // ── 시트 상태 ──
@@ -59,8 +61,15 @@
   let kenburns=false;               // cols/rows 가 지정된 시트 항목만 true
   let singleKB=false;               // kb:true 단일 이미지 항목
   let kbCell=null, kbStart=0;
+  /* 다중 이미지(files + shuffle + kb): 한 장씩 랜덤 순서로 켄번즈 + 디졸브 */
+  let multiKB=false, multiFiles=[], multiOrder=[], multiIdx=0, multiStart=0, multiCell=null, multiNextCell=null, multiNextIdx=-1;
   const imgCache = {};
   let start = 0;
+
+  function shuffleArr(a){
+    for(let i=a.length-1;i>0;i--){ const j=(Math.random()*(i+1))|0; const t=a[i]; a[i]=a[j]; a[j]=t; }
+    return a;
+  }
 
   // ── 디졸브 상태 ──
   let dissolve = null;              // { snap:<canvas>, t0:number|null }
@@ -87,11 +96,22 @@
     const entry = (map && map.map && key) ? map.map[key] : null;
     if(entry){
       kenburns = (entry.cols != null || entry.rows != null);
-      singleKB = !kenburns && !!entry.kb;
+      const filesArr = Array.isArray(entry.files) ? entry.files.filter(Boolean) : null;
+      multiKB = !kenburns && !!entry.kb && !!filesArr && filesArr.length > 1;
+      singleKB = !kenburns && !multiKB && !!entry.kb;
       cols = entry.cols||1; rows = entry.rows||1;
-      const file = entry.file;
-      sheetImg = getImg(map, file);
-    } else { kenburns=false; singleKB=false; cols=1; rows=1; sheetImg=null; }
+      if(multiKB){
+        multiFiles = filesArr.slice();
+        multiOrder = (entry.shuffle === false) ? multiFiles.slice() : shuffleArr(multiFiles.slice());
+        multiIdx = 0; multiStart = 0; multiCell = null; multiNextCell = null; multiNextIdx = -1;
+        multiFiles.forEach(f => getImg(map, f));
+        sheetImg = getImg(map, multiOrder[0]);
+      } else {
+        multiFiles = []; multiOrder = []; multiIdx = 0; multiCell = null; multiNextCell = null; multiNextIdx = -1;
+        const file = entry.file || (filesArr && filesArr[0]);
+        sheetImg = getImg(map, file);
+      }
+    } else { kenburns=false; singleKB=false; multiKB=false; cols=1; rows=1; sheetImg=null; multiFiles=[]; multiOrder=[]; multiIdx=0; multiCell=null; multiNextCell=null; multiNextIdx=-1; }
     count = cols*rows;
     cells = null; kbCell = null; kbStart = 0; start = 0;
     warmSiblings(map, key);
@@ -173,6 +193,52 @@
     paintCell(ctx, kbCell, prog, img);
   }
 
+  function makeMultiCell(img){
+    if(!img || !img.naturalWidth) return null;
+    return Object.assign({ sx:0, sy:0, sw:img.naturalWidth, sh:img.naturalHeight }, makeKB(true));
+  }
+
+  /* 다중 이미지 랜덤 켄번즈: 셔플된 순서대로 한 장씩 켄번즈 → 디졸브로 다음 장 → 끝나면 다시 섞어 반복 */
+  function renderMulti(ctx){
+    const map = sheetMap();
+    const now = performance.now();
+    if(!multiStart){ multiStart = now; multiCell = makeMultiCell(sheetImg); }
+    const PER = MULTI_HOLD + MULTI_XFADE;
+    let t = now - multiStart;
+    if(t >= PER){
+      /* 다음 장으로 교체(진행 중이던 디졸브 도착점과 같은 이미지) */
+      multiIdx = (multiIdx + 1) % multiOrder.length;
+      sheetImg = getImg(map, multiOrder[multiIdx]);
+      multiCell = makeMultiCell(sheetImg); multiNextCell = null; multiNextIdx = -1;
+      multiStart += PER; t = now - multiStart;
+      /* 한 바퀴 다 돌았으면 현재 장을 첫 자리에 두고 나머지를 다시 섞는다 */
+      if(multiIdx === 0 && multiOrder.length > 2){
+        const rest = shuffleArr(multiOrder.slice(1));
+        multiOrder = [multiOrder[0]].concat(rest);
+      }
+    }
+    ctx.fillStyle='#000'; ctx.fillRect(0,0,VW,VH);
+    if(t < MULTI_HOLD){
+      if(!multiCell) multiCell = makeMultiCell(sheetImg);
+      if(multiCell) paintCell(ctx, multiCell, ease(Math.min(1, t / MULTI_HOLD)), sheetImg);
+      return;
+    }
+    /* 디졸브 구간: 현재 장 끝 프레임 위로 다음 장이 페이드인 */
+    ensureBufs();
+    const xp = ease(Math.min(1, (t - MULTI_HOLD) / MULTI_XFADE));
+    if(!multiCell) multiCell = makeMultiCell(sheetImg);
+    if(multiCell) paintCell(bctxA, multiCell, 1, sheetImg);
+    ctx.globalAlpha = 1; ctx.drawImage(bufA, 0, 0);
+    const nIdx = (multiIdx + 1) % multiOrder.length;
+    const nImg = getImg(map, multiOrder[nIdx]);
+    if(nIdx !== multiNextIdx || !multiNextCell){ multiNextIdx = nIdx; multiNextCell = makeMultiCell(nImg); }
+    if(multiNextCell && nImg && nImg.naturalWidth){
+      const np = ease(Math.min(1, (t - MULTI_HOLD) / MULTI_HOLD));
+      paintCell(bctxB, multiNextCell, np, nImg);
+      ctx.globalAlpha = xp; ctx.drawImage(bufB, 0, 0); ctx.globalAlpha = 1;
+    }
+  }
+
   // 출력 버퍼
   const out = new C.Buffer(VW, VH);
 
@@ -191,9 +257,13 @@
       const loaded = !!(sheetImg && sheetImg.naturalWidth);
 
       // ── 정적 모드: cols/rows·kb 없음 → 한 장을 프레임에 맞춰 표시 ──
-      if(!kenburns && !singleKB){
+      if(!kenburns && !singleKB && !multiKB){
         drawStatic(ctx, sheetImg);
         renderedKey = sheetKey; renderedOk = loaded;
+      } else if(multiKB){
+        // ── 다중 이미지 랜덤 켄번즈 모드 ──
+        renderMulti(ctx);
+        renderedKey = sheetKey; renderedOk = !!(sheetImg && sheetImg.naturalWidth);
       } else if(singleKB){
         // ── 단일 이미지 켄번즈 모드 ──
         drawSingleKB(ctx, sheetImg);
@@ -255,10 +325,11 @@
     // 디버그/검증용: 현재 전환·켄번즈 상태
     get debugState(){
       return {
-        sheetKey, kenburns, singleKB, dissolving: !!dissolve,
+        sheetKey, kenburns, singleKB, multiKB, dissolving: !!dissolve,
         dissolveT0: dissolve ? dissolve.t0 : null,
         kbCell: kbCell ? { z0:kbCell.z0, z1:kbCell.z1, fx0:kbCell.fx0, fx1:kbCell.fx1 } : null,
         kbStart,
+        multi: multiKB ? { idx: multiIdx, order: multiOrder.slice(), current: multiOrder[multiIdx] || null } : null,
       };
     },
   };

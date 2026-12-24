@@ -9,9 +9,29 @@
 
   const W = 1048, H = 96;
 
+  function rr(ctx, x, y, w, h, r){
+    ctx.beginPath();
+    ctx.moveTo(x+r, y);
+    ctx.arcTo(x+w, y, x+w, y+h, r);
+    ctx.arcTo(x+w, y+h, x, y+h, r);
+    ctx.arcTo(x, y+h, x, y, r);
+    ctx.arcTo(x, y, x+w, y, r);
+    ctx.closePath();
+  }
+
   global.ChipButtonDialog = {
     W, H,
     draw(ctx, x, y, text, pushed, disabled){
+      /* 시인성 보강: 까만 화면 위에서도 버튼으로 보이도록 반투명 둥근 배경 + 얇은 금테를 깐다.
+       * (btn_dialog.png 는 양끝이 투명하게 사라지는 검은 그라데이션 이미지라 테두리가 없음) */
+      ctx.save();
+      rr(ctx, x + 6, y + 4, W - 12, H - 8, 16);
+      ctx.fillStyle = disabled ? 'rgba(8,8,8,0.42)' : (pushed ? 'rgba(52,40,16,0.66)' : 'rgba(8,12,10,0.56)');
+      ctx.fill();
+      ctx.lineWidth = 1.8;
+      ctx.strokeStyle = disabled ? 'rgba(120,108,80,0.35)' : (pushed ? 'rgba(255,232,160,0.95)' : 'rgba(212,175,95,0.62)');
+      ctx.stroke();
+      ctx.restore();
       const base = (pushed && !disabled) ? (IMG.btn_dialog_push || IMG.btn_dialog) : IMG.btn_dialog;
       ctx.save();
       if(disabled) ctx.filter = 'saturate(0.10) brightness(0.42)';

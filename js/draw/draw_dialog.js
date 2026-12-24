@@ -279,6 +279,9 @@
     }
   }
 
+  const NO_LINE_START = new Set(Array.from(')]}）】》」』〉”’、。,.!?…·:;%~\'"'));
+  const NO_LINE_END = new Set(Array.from('([{（【《「『〈“‘'));
+
   function drawColoredBody(ctx, visibleCount, anchorX, anchorY){
     const n = Math.min(Math.max(0, visibleCount), chars.length);
     ctx.save();
@@ -290,19 +293,30 @@
     while(i < n){
       let paraEnd = i;
       while(paraEnd < n && chars[paraEnd] !== '\n') paraEnd++;
-      let lineStart = i, lineEnd = i, lineText = '';
+      let lineStart = i, lineText = '';
       for(let k = i; k < paraEnd; k++){
         const ch = chars[k];
         const t = lineText + ch;
         if(lineText && ctx.measureText(t).width > BODY_MAX_W){
-          drawColorLine(ctx, lineStart, lineEnd, anchorX, yy);
+          /* 금칙 처리: 닫는 문장부호가 다음 줄 맨 앞에 오지 않도록 직전 글자를 함께 넘긴다 */
+          let breakAt = k;
+          if(NO_LINE_START.has(ch)){
+            let b = k - 1;
+            while(b > lineStart && NO_LINE_START.has(chars[b])) b--;
+            if(b > lineStart) breakAt = b;
+            else if(k - 1 > lineStart) breakAt = k - 1;
+          } else if(k - 1 > lineStart && NO_LINE_END.has(chars[k-1])){
+            breakAt = k - 1;
+          }
+          drawColorLine(ctx, lineStart, breakAt, anchorX, yy);
           yy += BODY_SIZE + BODY_LINE_GAP;
-          lineStart = k; lineEnd = k + 1; lineText = ch;
+          lineStart = breakAt;
+          lineText = chars.slice(lineStart, k + 1).join('');
         } else {
-          lineText = t; lineEnd = k + 1;
+          lineText = t;
         }
       }
-      drawColorLine(ctx, lineStart, lineEnd, anchorX, yy);
+      drawColorLine(ctx, lineStart, paraEnd, anchorX, yy);
       yy += BODY_SIZE + BODY_LINE_GAP;
       i = paraEnd + 1;
     }

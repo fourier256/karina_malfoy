@@ -651,7 +651,7 @@
    "file": "end_cookie_dumbledore_gift.png"
   },
   "end_hidden_karina_return": {
-   "file": "end_hidden_karina_return.png"
+   "file": "end_career_20_archwitch.png"
   },
   "ev_visit_dumbledore_4thwall": {
    "file": "ev_visit_dumbledore_4thwall.png"
@@ -660,16 +660,51 @@
    "file": "work_bar_progress.png",
    "kb": true
   },
+  "work_bar_progress_00": {
+   "file": "work_bar_progress_00.png",
+   "kb": true
+  },
+  "work_bar_progress_01": {
+   "file": "work_bar_progress_01.png",
+   "kb": true
+  },
   "work_bar_success": {
    "file": "work_bar_success.png",
+   "kb": true
+  },
+  "work_bar_success_00": {
+   "file": "work_bar_success_00.png",
+   "kb": true
+  },
+  "work_bar_success_01": {
+   "file": "work_bar_success_01.png",
    "kb": true
   },
   "work_bar_fail": {
    "file": "work_bar_fail.png",
    "kb": true
   },
+  "work_bar_fail_00": {
+   "file": "work_bar_fail_00.png",
+   "kb": true
+  },
+  "work_bar_fail_01": {
+   "file": "work_bar_fail_01.png",
+   "kb": true
+  },
   "vac_beach_slide": {
-   "file": "vac_beach_slide.png",
+   "file": "vac_beach_00.png",
+   "files": [
+    "vac_beach_00.png",
+    "vac_beach_01.png",
+    "vac_beach_02.png",
+    "vac_beach_03.png",
+    "vac_beach_04.png",
+    "vac_beach_05.png",
+    "vac_beach_06.png",
+    "vac_beach_07.png"
+   ],
+   "shuffle": true,
    "kb": true
   },
   "ev_visit_mcgonagall_tea": {
@@ -688,7 +723,7 @@
    "file": "ev_visit_fail_madness.png"
   },
   "ev_quidditch_champion": {
-   "file": "ev_quidditch_champion.png"
+   "file": "ev_promo_flying_wronski.png"
   }
  }
 }

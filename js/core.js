@@ -146,7 +146,13 @@
     ctx.save(); ctx.globalAlpha=alpha; ctx.drawImage(tmp,dx,dy); ctx.restore();
   }
 
+  // 한글 줄바꿈 금칙: 줄 맨 앞에 오면 안 되는 닫는 괄호·문장부호
+  const NO_LINE_START = new Set(Array.from(')]}）】》」』〉”’、。,.!?…·:;%~\'"'));
+  // 줄 맨 끝에 오면 안 되는 여는 괄호
+  const NO_LINE_END = new Set(Array.from('([{（【《「『〈“‘'));
+
   // 본문 텍스트 (대사·설명용, 자동 줄바꿈). byChar=true면 글자 단위 래핑(한글).
+  //  글자 단위 래핑에서도 닫는 문장부호가 다음 줄 맨 앞으로 떨어지지 않게 금칙 처리를 한다.
   function bodyText(ctx, text, x, y, size, font, maxWidth, lineGap, byChar){
     if(!text) return;
     ctx.save();
@@ -156,12 +162,24 @@
     let yy = y;
     // 명시적 개행(\n) 우선 분해 후 각 줄을 폭 기준으로 재래핑
     for(const para of String(text).split('\n')){
-      let line='';
       const units = byChar ? Array.from(para) : para.split(' ');
-      for(const u of units){
+      let line = '';
+      for(let i = 0; i < units.length; i++){
+        const u = units[i];
         const t = byChar ? (line+u) : (line ? line+' '+u : u);
         if(ctx.measureText(t).width > maxWidth && line){
-          ctx.fillText(line, x, yy); yy += size+lineGap; line = u;
+          let outLine = line, carry = '';
+          if(byChar){
+            /* 다음 줄 첫 글자가 닫는 문장부호면, 직전 글자(들)를 함께 다음 줄로 넘긴다 */
+            if(NO_LINE_START.has(u)){
+              let cut = outLine.length;
+              while(cut > 2 && NO_LINE_START.has(outLine[cut-1])) cut--;
+              if(cut > 1){ carry = outLine.slice(cut-1); outLine = outLine.slice(0, cut-1); }
+            } else if(outLine.length > 1 && NO_LINE_END.has(outLine[outLine.length-1])){
+              carry = outLine[outLine.length-1]; outLine = outLine.slice(0, -1);
+            }
+          }
+          ctx.fillText(outLine, x, yy); yy += size+lineGap; line = carry + u;
         } else line = t;
       }
       ctx.fillText(line, x, yy); yy += size+lineGap;

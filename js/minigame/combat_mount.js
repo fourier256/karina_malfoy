@@ -109,6 +109,20 @@
     ensureDom();
     if (on && open) syncHostRect();
     host.style.display = (on && open) ? 'block' : 'none';
+    /* 다시 보일 때 Phaser 캔버스 경계를 새로 읽게 해 클릭 좌표가 어긋나지 않게 한다.
+     * 숨겨져 있던 동안 iframe 뷰포트가 0이 되어 Phaser 가 parentSize=0 으로 캔버스를 접어 버리므로
+     * 강제 레이아웃 뒤 getParentBounds→refresh 로 크기를 되살린다. */
+    if (on && open) {
+      try {
+        var w = frame && frame.contentWindow;
+        if (w && w.GAME && w.GAME.scale) {
+          void host.offsetWidth;
+          var sm = w.GAME.scale;
+          if (typeof sm.getParentBounds === 'function') sm.getParentBounds(true);
+          if (typeof sm.refresh === 'function') sm.refresh();
+        }
+      } catch (e) {}
+    }
   }
 
   function onMessage(e) {
@@ -205,7 +219,7 @@
           reuseTimer = setTimeout(function () {
             reuseTimer = null;
             if (open) loadFrame(pendingParams);
-          }, 1200);
+          }, 2500);
           return;
         }
       }

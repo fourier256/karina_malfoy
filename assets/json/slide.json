@@ -923,20 +923,44 @@
     "image": "slideshow/work_bar_progress.png",
     "comment": "녹턴앨리 어둠 속 주점 카운터에서 무대의상을 갖춰 입고 보랏빛·에메랄드빛 마법 칵테일을 잔에 따르는 카리나."
   },
+  "work_bar_progress_00": {
+    "image": "slideshow/work_bar_progress_00.png",
+    "comment": "녹턴앨리 술집 알바 진행 장면 (변형 00)."
+  },
+  "work_bar_progress_01": {
+    "image": "slideshow/work_bar_progress_01.png",
+    "comment": "녹턴앨리 술집 알바 진행 장면 (변형 01)."
+  },
   "work_bar_success": {
     "image": "slideshow/work_bar_success.png",
     "comment": "불꽃이 일렁이는 마법 칵테일을 내밀며 금화가 쏟아진 팁 주머니 앞에서 도도하게 미소 짓는 카리나."
+  },
+  "work_bar_success_00": {
+    "image": "slideshow/work_bar_success_00.png",
+    "comment": "녹턴앨리 술집 알바 성공 장면 (변형 00)."
+  },
+  "work_bar_success_01": {
+    "image": "slideshow/work_bar_success_01.png",
+    "comment": "녹턴앨리 술집 알바 성공 장면 (변형 01)."
   },
   "work_bar_fail": {
     "image": "slideshow/work_bar_fail.png",
     "comment": "흔든 칵테일이 거품과 함께 넘쳐 카운터를 적시자 얼굴이 붉어져 당황하는 카리나."
   },
+  "work_bar_fail_00": {
+    "image": "slideshow/work_bar_fail_00.png",
+    "comment": "녹턴앨리 술집 알바 실패 장면 (변형 00)."
+  },
+  "work_bar_fail_01": {
+    "image": "slideshow/work_bar_fail_01.png",
+    "comment": "녹턴앨리 술집 알바 실패 장면 (변형 01)."
+  },
   "vac_beach_slide": {
-    "image": "slideshow/vac_beach_slide.png",
-    "comment": "에메랄드빛 해변의 줄무늬 파라솔 아래, 시원한 주스를 든 채 여유롭게 미소 짓는 카리나."
+    "image": "slideshow/vac_beach_00.png",
+    "comment": "에메랄드빛 해변에서 여유롭게 즐기는 카리나 (8장 랜덤 켄번즈)."
   },
   "ev_quidditch_champion": {
-    "image": "slideshow/ev_quidditch_champion.png",
+    "image": "slideshow/ev_promo_flying_wronski.png",
     "comment": "호그와트 퀴디치 경기장 관중석 앞, 슬리데린 퀴디치 로브 차림으로 빗자루를 든 채 황금 트로피를 높이 들어 올리며 환하게 웃는 카리나 말포이."
   }
 }

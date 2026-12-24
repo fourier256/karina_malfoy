@@ -114,8 +114,9 @@
    *  이름 규칙 / 시스템 변수 → 클립 조합
    * ==================================================================== */
   const AGE_YOUNG_MAX = 13;                                    // 11~13 young, 14~17 old
-  /* b(무대의상) 전용 webm 8개가 아직 없어 404 를 유발하므로 로드 목록에서 제외 — 드레스 클립을 공유한다 */
-  const AGES = ['y', 'o'], CLOTHS = ['u', 'd', 'l', 's'], MOODS = ['n', 'a', 's', 'k'];
+  /* 바니걸 무대의상(b) 전용 클립은 adult(o) 4종(obn/oba/obs/obk)만 존재 — young(y) b 클립은 없으므로 y 분기를 두지 않고 o로 폴백한다 */
+  const AGES = ['y', 'o'], CLOTHS = ['u', 'd', 'l', 's', 'b'], MOODS = ['n', 'a', 's', 'k'];
+  const CLOTH_AGES = { b: ['o'] };                             // 복장별로 실제 클립이 있는 나이 접두사 (b는 o 전용)
   const KINDS = ['b', 's0', 's1', 's2'];                       // 영상 안의 구간 순서 (start 앵커 i ↔ KINDS[i])
   // 숫자 id(0 교복 / 1 드레스)와 문자열 id(옷가게 6종) 모두 대응.
   //  u=교복, d=드레스, l=슬립/잠옷, s=수영복 — 웹툰 클립은 이 4계열만 존재하므로
@@ -128,7 +129,7 @@
     slip: 'l', silk_pajama: 'l', black_slip: 'l',
     swim: 's', swimsuit: 's',
     sports_swimsuit: 's', bikini: 's',
-    stage_costume: 'd',   // 전용 클립(b) 확보 전까지 드레스 클립 공유
+    stage_costume: 'b',   // 바니걸 무대의상 전용 클립(obn/oba/obs/obk)
   };
   const MOOD_CODE = { neutral: 'n', calm: 'n', angry: 'a', smile: 's', sick: 'k', tired: 'k', mad: 'a' };
 
@@ -170,7 +171,8 @@
   function currentPrefix() {
     const cloth = CLOTH_CODE[currentCloth().toLowerCase()] || 'u';
     const mood = MOOD_CODE[currentMood().toLowerCase()] || 'n';
-    return ageCode() + cloth + mood;
+    const age = CLOTH_AGES[cloth] ? CLOTH_AGES[cloth][0] : ageCode();   // b(무대의상)는 o(adult) 전용 — y(young) 분기 없음
+    return age + cloth + mood;
   }
 
   /* ====================================================================
@@ -180,6 +182,7 @@
    * ==================================================================== */
   const CLIPS = {};
   for (const a of AGES) for (const cl of CLOTHS) for (const m of MOODS) {
+    if (CLOTH_AGES[cl] && !CLOTH_AGES[cl].includes(a)) continue;   // yb* 처럼 없는 클립은 등록하지 않음(404 방지)
     const name = a + cl + m;
     CLIPS[name] = {
       name, prefix: name, state: 'idle', url: null, size: 0, duration: 0,

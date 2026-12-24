@@ -2,7 +2,7 @@
 /* draw_text_crawl.js — text_crawl 레이어(전체화면 내레이션).
  *  텍스트 리스트를 받아 화면 중앙에 줄마다 순차적으로 슬라이드업 + 페이드인 연출.
  *  다 올라오면 다음 액션으로 진행되며, wait_for_text_crawl_touch 시 깜빡이는 삼각형으로 넛지.
- *  밝은 일러스트 위에서도 읽히도록 반투명 암막 판 + 밝은 금색/진한 외곽선으로 그린다.
+ *  밝은 일러스트 위에서도 읽히도록 밝은 금색 + 얇은 진한 외곽선/그림자로 그린다. (암막 판 없음)
  */
 (function (global) {
   const C = global.GAME_CORE;
@@ -21,7 +21,6 @@
   const LINE_GAP     = 30;
   const MIN_SIZE     = 24;    // 자동 축소 시 최소 폰트 크기 (너무 작아지지 않게)
   const MAX_TEXT_W   = SCENE_W - 96;   // 좌우 48px 여백 — 넘치는 줄은 폰트 자동 축소
-  const FRAME_PAD_X  = 44, FRAME_PAD_Y = 34;
 
   function normalizeLines(input){
     if(Array.isArray(input)){
@@ -51,28 +50,7 @@
     return fs;
   }
 
-  /* 반투명 암막 판 — 밝은 그림 위에서도 2·3번째 줄까지 읽히게 */
-  function drawPlate(ctx, cx, top, w, h, alpha){
-    if(alpha <= 0) return;
-    ctx.save();
-    ctx.globalAlpha = alpha;
-    const x = cx - w / 2, r = 28;
-    ctx.beginPath();
-    ctx.moveTo(x + r, top);
-    ctx.arcTo(x + w, top, x + w, top + h, r);
-    ctx.arcTo(x + w, top + h, x, top + h, r);
-    ctx.arcTo(x, top + h, x, top, r);
-    ctx.arcTo(x, top, x + w, top, r);
-    ctx.closePath();
-    ctx.fillStyle = 'rgba(0,0,0,0.56)';
-    ctx.fill();
-    ctx.lineWidth = 1.5;
-    ctx.strokeStyle = 'rgba(212,175,95,0.28)';
-    ctx.stroke();
-    ctx.restore();
-  }
-
-  /* 밝은 금색 + 진한 외곽선/그림자 텍스트 */
+  /* 밝은 금색 + 얇은 진한 외곽선/그림자 텍스트 */
   function drawCrawlLine(ctx, text, cx, y, size, alpha){
     if(alpha <= 0) return;
     ctx.save();
@@ -86,11 +64,11 @@
     g.addColorStop(0.76, '#e2b657');
     g.addColorStop(1, '#b3822e');
     ctx.lineJoin = 'round';
-    ctx.lineWidth = Math.max(4, size * 0.13);
-    ctx.strokeStyle = 'rgba(8,5,1,0.92)';
-    ctx.shadowColor = 'rgba(0,0,0,0.85)';
-    ctx.shadowBlur = 10;
-    ctx.shadowOffsetY = 3;
+    ctx.lineWidth = Math.max(3, size * 0.1);
+    ctx.strokeStyle = 'rgba(8,5,1,0.86)';
+    ctx.shadowColor = 'rgba(0,0,0,0.7)';
+    ctx.shadowBlur = 7;
+    ctx.shadowOffsetY = 2;
     ctx.strokeText(text, cx, y);
     ctx.shadowColor = 'transparent';
     ctx.shadowBlur = 0;
@@ -163,22 +141,9 @@
       const totalH = lines.length * (LINE_SIZE + LINE_GAP) - LINE_GAP;
       const firstY = SCENE_H / 2 - totalH / 2 + LINE_SIZE / 2;
 
-      /* 줄별 폰트 크기·폭을 먼저 계산해 암막 판 크기를 잡는다 */
-      const sizes = [], widths = [];
-      let maxW = 0;
-      for(let i = 0; i < lines.length; i++){
-        const fs = sizeForLine(ctx, lines[i]);
-        sizes.push(fs);
-        ctx.save(); ctx.font = `700 ${fs}px ${TITLE_FONT}`;
-        const w = ctx.measureText(lines[i]).width; ctx.restore();
-        widths.push(w);
-        if(w > maxW) maxW = w;
-      }
-      const plateAlpha = instantDone ? 1 : smooth(el / LINE_DUR);
-      const plateW = Math.min(SCENE_W - 24, Math.max(360, maxW + FRAME_PAD_X * 2));
-      const plateTop = firstY - LINE_SIZE / 2 - FRAME_PAD_Y;
-      const plateH = totalH + FRAME_PAD_Y * 2;
-      drawPlate(ctx, SCENE_W / 2, plateTop, plateW, plateH, plateAlpha);
+      /* 줄별 폰트 크기 계산 (넘치는 줄만 축소) */
+      const sizes = [];
+      for(let i = 0; i < lines.length; i++) sizes.push(sizeForLine(ctx, lines[i]));
 
       let baseY = firstY;
       for(let i = 0; i < lines.length; i++){

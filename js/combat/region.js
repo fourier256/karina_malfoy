@@ -411,16 +411,12 @@ class RegionRunScene extends Phaser.Scene {
         const sz = isBoss ? 88 : 54;
 
         if (isReach) {
+          /* 클릭 가능한 다음 노드는 외곽 금색 링만으로 표시한다(안쪽 채우기 없음) */
           const rg = this.add.graphics();
-          rg.fillStyle(0xf0d489, 0.34); rg.fillCircle(X, Y, isBoss ? 56 : 38);
           rg.lineStyle(3.5, 0x7a5510, 0.98); rg.strokeCircle(X, Y, isBoss ? 56 : 38);
           this.root.add(rg);
         }
-        /* 양피지 메달리온: 잉크 아이콘 뒤 은은한 크림 원으로 가독성 확보 */
-        const hg = this.add.graphics();
-        hg.fillStyle(0xe9dfc2, (visited && !isCur) ? 0.38 : (isReach || isCur || isBoss) ? 0.78 : 0.56);
-        hg.fillCircle(X, Y, isBoss ? 46 : 30);
-        this.root.add(hg);
+        /* 노드 메달리온(크림 원) 제거: 잉크 아이콘을 양피지 배경 바로 위에 직접 그린다 */
         if (t.img && this.textures.exists(t.img)) {
           const im = this.add.image(X, Y, t.img);
           im.setScale(sz / Math.max(im.width, im.height));

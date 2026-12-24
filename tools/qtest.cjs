@@ -3,7 +3,7 @@
  *  node tools/qtest.cjs
  */
 const fs = require('fs'), path = require('path');
-const ROOT = path.resolve(__dirname, '../..');
+const ROOT = path.resolve(__dirname, '..');  // 저장소 루트 (tools/ 의 상위)
 const noop = () => {};
 let RND = null; // null = 실제 Math.random
 const realRandom = Math.random;
@@ -28,8 +28,8 @@ const win = {};
 win.GAME_QD = null;
 win.document = { createElement: () => ({ width: 0, height: 0, getContext: () => ctxStub({ width: 0, height: 0 }) }) };
 
-const cfg = JSON.parse(fs.readFileSync(path.join(ROOT, 'qwork/config.json'), 'utf8'));
-const src = fs.readFileSync(path.join(ROOT, 'qwork/quidditch_core.js'), 'utf8');
+const cfg = JSON.parse(fs.readFileSync(path.join(ROOT, 'assets/json/quidditch.json'), 'utf8'));
+const src = fs.readFileSync(path.join(ROOT, 'js/minigame/quidditch_core.js'), 'utf8');
 new Function('window', src)(win);
 const QD = win.GAME_QD;
 
@@ -144,26 +144,23 @@ check('슛 속도에 2배 보정 적용', Math.abs(speed - expect) < 0.5, `speed
 const origExpect = 265 + 0.8 * 45;
 check('원본(1배) 대비 증가', speed > origExpect + 20, `${speed.toFixed(1)} > ${origExpect.toFixed(1)}`);
 
-console.log('\n[6] 카리나 체력·카리스마 → 팀 전원 보정');
-QD.setKarina(10, 10);
+console.log('\n[6] 카리나 체력·지능·카리스마 → 팀 전원 보정');
+QD.setKarina(1, 1, 1);   // setKarina(sta, int, cha) — 이동속도 보정은 지능 기준
 QD.startMatch(LINEUP, 'G');
 const low = QD.state().teams[0].map(p => p.maxSpd);
 const lowBuff = QD.buff();
-QD.setKarina(100, 100);
+QD.setKarina(100, 100, 100);
 QD.startMatch(LINEUP, 'G');
 const high = QD.state().teams[0].map(p => p.maxSpd);
 const highBuff = QD.buff();
 const ratio = high[0] / low[0];
-check('체력·카리스마 상승 시 팀 이동속도 증가', ratio > 1.2, `×${ratio.toFixed(3)}`);
+check('체력·지능·카리스마 상승 시 팀 이동속도 증가', ratio > 1.2, `×${ratio.toFixed(3)}`);
 check('팀 전원(7명) 동일 비율 보정', high.every((v, i) => Math.abs(v / low[i] - ratio) < 1e-6), `${high.length}명`);
 check('보정 수치 표시', highBuff.pct > lowBuff.pct, `+${lowBuff.pct}% → +${highBuff.pct}%`);
 const highSta = QD.state().teams[0][0].staMax;
-QD.setKarina(10, 10); QD.startMatch(LINEUP, 'G');
+QD.setKarina(1, 1, 1); QD.startMatch(LINEUP, 'G');
 const lowSta = QD.state().teams[0][0].staMax;
 check('체력이 스태미나 총량도 보정', highSta > lowSta, `${lowSta.toFixed(1)} → ${highSta.toFixed(1)}`);
-
-// 정리
-const fail = results.filter(r => !r.ok);
 
 console.log('\n[7] 골 리셋 — 체력 회복 + 전투불능 해제');
 QD.startMatch(LINEUP);
@@ -178,6 +175,7 @@ const cards7 = QD.cards()[0], st7 = QD.state().teams[0];
 check('골 리셋 후: 전투불능 전원 해제', cards7.every(c => !c.down), `down=${cards7.filter(c => c.down).length}`);
 check('골 리셋 후: 체력 100%', cards7.every(c => c.stPct > 99.9), `min=${Math.min.apply(null, cards7.map(c => c.stPct)).toFixed(1)}%`);
 check('골 리셋 후: 이동 가능(ctrl=1)', st7.every(p => p.ctrl && !p.down && p.st >= p.staMax - 0.01));
+const fail = results.filter(r => !r.ok);
 console.log('\n══════════════════════════════');
 console.log(`총 ${results.length}개 · 통과 ${results.length - fail.length} · 실패 ${fail.length}`);
 if (fail.length) { fail.forEach(f => console.log('  ✗ ' + f.name + ' ' + (f.detail || ''))); process.exit(1); }

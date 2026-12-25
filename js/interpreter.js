@@ -8,6 +8,7 @@
   let stack = [];
   let waiting = null;
   let running = false;
+  let pumping = false;   // pump() 실행 중 — 루트 리셋을 pump 재귀 호출 없이 현재 루프에 맡긴다
   let onIdle = null;
   let instant = false;   // 텀 건너뛰기: 대기/타이핑을 즉시 통과
   let heldDepth = -1;    // 지역 런(open_adv_region) 진행 중: 이 스택 깊이로 돌아오면 다시 붙잡아 둔다
@@ -237,6 +238,21 @@
    * sub_call 가드에 걸려 스탠드·허브·콘솔이 숨은 채 idle 이 먹통이 되는 것을 막는다). */
   const ROOT_RESET_TRIGGERS = { mainmenu_ng_plus: 1, mainmenu_new_game: 1, ui_main_menu: 1, mainmenu_continue: 1 };
 
+  /* 진행 중인 스택이 있어도 외부 run() 이 루트를 새로 시작해도 되는 모달 UI 갱신 트리거.
+   * 상점(ModalShop)·소유품(ModalInventory)·일정(ModalSchedule) 모달이 자기 버튼/대화
+   * 대기(text_btn 등)를 풀고 화면을 다시 그리려고 GAME_INTERP.run/chooseButton 으로 부른다.
+   * 어드벤처 지역 런에서 결투 클럽 토너먼트로 넘어갈 때도 루트 전환이 필요하다.
+   * 이 목록과 ROOT_RESET_TRIGGERS 에 없는 트리거는 진행 중 메인 흐름을 끊을 수 없다
+   * (예: 진행 중에 부르는 ui_status 는 스택을 날리지 않고 무시된다). */
+  const ACTIVE_UI_RESTART_TRIGGERS = {
+    sys_shop_tab_switch: 1, sys_shop_idle_buttons: 1, sys_shop_exit_to_street: 1,
+    sys_shop_sold_out: 1, sys_shop_on_item_click: 1,
+    inv_on_tab_change: 1, inv_close: 1, inv_locked_spell_click: 1,
+    inv_on_item_click: 1, inv_on_empty_click: 1,
+    sys_sched_on_term_click: 1, sys_sched_on_reset: 1, sys_sched_on_start: 1,
+    duel_club_tourney: 1,
+  };
+
   // 상위 프레임 중 아직 실행할(의미 있는) 액션이 남아 있는가 — 페이드 인/아웃 같은 마무리 연출은 무시.
   function pendingWorkAbove(){
     if(stack.length <= 1) return false;
@@ -379,16 +395,13 @@
     return D.resolveStringOrVar(raw);
   }
 
-  function run(triggerId){
-    if(triggerId === 'set_idle'){
-      const why = idleGuardReason();
-      if(why){ runGuardedIdle(why); return; }
-      idleEpoch++; idleHoldUntil = 0;
-      D.flushSave();   // 체크포인트: idle 복귀 시 즉시 기록
-    }
-    if(triggerSkipReason(triggerId)) return;
+  /* 루트 프레임으로 스택 교체 — run() 과 callSub() 가 공유하는 단일 구현.
+   * 액션 핸들러(run 커맨드) 안에서 불려도(pumping) pump() 를 재귀 호출하지 않고
+   * 현재 pump 루프가 새 루트 프레임을 이어서 실행한다(무한 재귀 방지). */
+  function startRoot(triggerId){
+    if(triggerSkipReason(triggerId)) return true;
     const actions = getTriggerActions(triggerId);
-    if(!actions){ console.warn('트리거 없음:', triggerId); return; }
+    if(!actions){ console.warn('트리거 없음:', triggerId); return false; }
     markOnceFire(triggerId);
     D.clearScopes();
     inlineTriggers.clear();   // 새 루트 실행마다 이전 인라인(choice.then / if.then·else) 프레임 정리
@@ -396,7 +409,26 @@
     waiting = null;
     heldDepth = -1;
     running = true;
-    pump();
+    if(!pumping) pump();
+    return true;
+  }
+
+  function run(triggerId){
+    if(triggerId === 'set_idle'){
+      const why = idleGuardReason();
+      if(why){ runGuardedIdle(why); return; }
+      idleEpoch++; idleHoldUntil = 0;
+      D.flushSave();   // 체크포인트: idle 복귀 시 즉시 기록
+    }
+    /* 루트 리셋 가드: 진행 중인 흐름(running/waiting/스택)은 루트 전환이 허용된
+     * 트리거(ROOT_RESET_TRIGGERS · ACTIVE_UI_RESTART_TRIGGERS)만 교체할 수 있다.
+     * set_idle 은 자체 idleGuardReason 가드로 처리하므로 여기서는 예외. */
+    if(triggerId !== 'set_idle' && (running || waiting || stack.length)
+       && !ROOT_RESET_TRIGGERS[triggerId] && !ACTIVE_UI_RESTART_TRIGGERS[triggerId]){
+      console.warn('진행 중인 흐름 보호 — 루트 리셋 차단:', triggerId);
+      return;
+    }
+    startRoot(triggerId);
   }
 
   function callSub(triggerId, scope){
@@ -407,6 +439,9 @@
       idleEpoch++; idleHoldUntil = 0;
       D.flushSave();   // 체크포인트: idle 복귀 시 즉시 기록
     }
+    /* 루트 전환 트리거는 어느 경로(run 커맨드·run_if·run_foreach·버튼 등)로 불려도
+     * 하위 프레임으로 넣지 않고 루트 단일 프레임으로 교체한다. */
+    if(ROOT_RESET_TRIGGERS[triggerId]) return startRoot(triggerId);
     if(triggerSkipReason(triggerId)) return true;
     const actions = getTriggerActions(triggerId);
     if(!actions){ console.warn('서브 트리거 없음:', triggerId); return false; }
@@ -447,6 +482,14 @@
 
   function pump(){
     if(!running) return;
+    pumping = true;
+    let finished = false;
+    try { finished = pumpLoop(); }
+    finally { pumping = false; }
+    if(finished && onIdle) onIdle();
+  }
+
+  function pumpLoop(){
     let guard = 0;
     while(stack.length){
       // 지역 런 진행 중: 이벤트 서브 트리거가 끝나 원래 깊이로 돌아오면 다시 붙잡아 둔다
@@ -483,7 +526,7 @@
     running = false;
     D.clearScopes();
     inlineTriggers.clear();   // 유휴(onIdle) 시점에 인라인 프레임 정리
-    if(onIdle) onIdle();
+    return true;
   }
 
   function exec(act){
@@ -884,18 +927,7 @@
     // 11. 흐름 제어 --------------------------------------------------
     run(act){
       const id = strResolve(act, ['trigger_id','id']);
-      if(id && ROOT_RESET_TRIGGERS[id]){
-        if(triggerSkipReason(id)) return;
-        const actions = getTriggerActions(id);
-        if(!actions){ console.warn('트리거 없음:', id); return; }
-        markOnceFire(id);
-        D.clearScopes();
-        inlineTriggers.clear();
-        stack = [ frame(actions, false, isInlineId(id) ? null : id) ];
-        waiting = null;
-        heldDepth = -1;
-        return;   // 현재 pump 루프가 새 루트 프레임으로 이어서 실행한다
-      }
+      /* ROOT_RESET_TRIGGERS 는 callSub 안에서 루트 교체로 처리된다(중복 로직 제거). */
       callSub(id);
     },
     run_if(act){

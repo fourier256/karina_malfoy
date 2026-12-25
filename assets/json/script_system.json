@@ -830,8 +830,8 @@
     "id": "sys_shop_pitch_wand",
     "action": [
       {"cmd": "set_var", "var": "shop_pitch_wand", "val": "['헤헤, 지팡이 손질은 아무나 하는 게 아니지요. 좋은 마도구 하나가 주문 하나를 살리는 법입니다.', '방금 들어온 은빛 반지 말인가요? 말포이 양의 지팡이에 얹으면 마력이 연주하듯 흐를 겁니다.', '지팡이는 평생의 벗이라 했습니다. 벗에게 좋은 옷 한 벌 입혀 주시지요.', '값은 정직하게 받고 있사옵니다. 지팡이가 알아보지 못할 물건은 애초에 여기 올리지도 않지요.']"},
-      {"cmd": "set_var", "var": "shop_pitch_i", "val": "(shop_pitch_i + 1) % 4"},
-      {"cmd": "set_var", "var": "shop_pitch_text", "val": "shop_pitch_wand[shop_pitch_i]"},
+      {"cmd": "set_var", "var": "shop_pitch_text", "val": "shop_pitch_wand[shop_pitch_wand_i || 0]"},
+      {"cmd": "set_var", "var": "shop_pitch_wand_i", "val": "((shop_pitch_wand_i || 0) + 1) % 4"},
       {"cmd": "set_dialog", "name": "올리밴더", "mug": "keeper_wand", "text": "shop_pitch_text"}
     ]
   },
@@ -839,8 +839,8 @@
     "id": "sys_shop_pitch_potion",
     "action": [
       {"cmd": "set_var", "var": "shop_pitch_potion", "val": "['오늘 갓 달인 물약들은 향부터 다릅니다! 한 병만 잡아 보세요, 금방 아시게 될 겁니다.', '수험 기간엔 진정제 물약이 필수죠! 마음이 차분해야 주문도 제대로 나가는 법이니까요.', '활력 마법약 한 병이면 밤샘 작업도 거뜬합니다! 귀에서 김이 나도 효능은 확실하답니다.', '재료는 최상급, 값은 착하게! 약방 주인이 직접 엄선한 물건들입니다.']"},
-      {"cmd": "set_var", "var": "shop_pitch_i", "val": "(shop_pitch_i + 1) % 4"},
-      {"cmd": "set_var", "var": "shop_pitch_text", "val": "shop_pitch_potion[shop_pitch_i]"},
+      {"cmd": "set_var", "var": "shop_pitch_text", "val": "shop_pitch_potion[shop_pitch_potion_i || 0]"},
+      {"cmd": "set_var", "var": "shop_pitch_potion_i", "val": "((shop_pitch_potion_i || 0) + 1) % 4"},
       {"cmd": "set_dialog", "name": "약방 주인", "mug": "keeper_potion", "text": "shop_pitch_text"}
     ]
   },
@@ -848,8 +848,8 @@
     "id": "sys_shop_pitch_cloth",
     "action": [
       {"cmd": "set_var", "var": "shop_pitch_cloth", "val": "['어머, 이번 시즌 신작은 하나같이 눈에 띄는 것들뿐이에요. 실크드레스 한 벌 입어 보시겠어요?', '말포이 아가씨라면 역시 벨벳 예복이죠! 어깨선 한 번만 펴 보시면 모두가 넋을 잃을걸요.', '수영복도 새로 들어왔답니다. 비행 연습 끝나고 물가에서 한 컷 찍기 딱 좋아요!', '잠옷까지 챙겨 가시면 기숙사 밤이 훨씬 우아해질 거예요. 오늘 한정으로 사드려요!']"},
-      {"cmd": "set_var", "var": "shop_pitch_i", "val": "(shop_pitch_i + 1) % 4"},
-      {"cmd": "set_var", "var": "shop_pitch_text", "val": "shop_pitch_cloth[shop_pitch_i]"},
+      {"cmd": "set_var", "var": "shop_pitch_text", "val": "shop_pitch_cloth[shop_pitch_cloth_i || 0]"},
+      {"cmd": "set_var", "var": "shop_pitch_cloth_i", "val": "((shop_pitch_cloth_i || 0) + 1) % 4"},
       {"cmd": "set_dialog", "name": "마담 말킨", "mug": "keeper_cloth", "text": "shop_pitch_text"}
     ]
   },
@@ -857,8 +857,8 @@
     "id": "sys_shop_pitch_book",
     "action": [
       {"cmd": "set_var", "var": "shop_pitch_book", "val": "['플러리시 앤 블로츠의 신간이 막 도착했습니다! 고대 룬 원서는 구경만 해도 공부가 되지요.', '사교계를 꿈꾸신다면 예절 교본을 빼놓을 수 없습니다. 품위는 곧 무기니까요.', '책은 가장 조용한 선생님이라지요. 오늘 한 권만 집어 드셔도 한 해가 달라집니다.', '말포이 양의 안목이라면 이 두 권 정도는 금방 넘어오실 겁니다. 천천히 골라 보시지요.']"},
-      {"cmd": "set_var", "var": "shop_pitch_i", "val": "(shop_pitch_i + 1) % 4"},
-      {"cmd": "set_var", "var": "shop_pitch_text", "val": "shop_pitch_book[shop_pitch_i]"},
+      {"cmd": "set_var", "var": "shop_pitch_text", "val": "shop_pitch_book[shop_pitch_book_i || 0]"},
+      {"cmd": "set_var", "var": "shop_pitch_book_i", "val": "((shop_pitch_book_i || 0) + 1) % 4"},
       {"cmd": "set_dialog", "name": "서점 주인", "mug": "keeper_book", "text": "shop_pitch_text"}
     ]
   },

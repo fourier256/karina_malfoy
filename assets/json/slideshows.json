@@ -743,13 +743,13 @@
    "kb": true
   },
   "ev_visit_mcgonagall_tea": {
-   "file": "ev_visit_mcgonagall_tea.png"
+   "file": "ev_visit_mcgonagall_office.png"
   },
   "ev_visit_mcgonagall_question": {
-   "file": "ev_visit_mcgonagall_question.png"
+   "file": "ev_visit_mcgonagall_office.png"
   },
   "ev_visit_mcgonagall_passcode": {
-   "file": "ev_visit_mcgonagall_passcode.png"
+   "file": "ev_visit_mcgonagall_office.png"
   },
   "ev_visit_ministry_official": {
    "file": "ev_visit_ministry_official.png"

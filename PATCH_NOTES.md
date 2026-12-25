@@ -854,3 +854,14 @@ Boss: 청동 자동인형 300 / 수집가 282 / 챔피언 420 / 깨어난 자 30
   - `assets/json/slideshows.json` 변경 없음: `ev_quidditch_champion`은 2026-12-24 10:55 패치에서 이미 `ev_promo_flying_wronski.png`를 가리키고 있음(고해상도 원본 재사용 유지). 새 파일 추가·기존 파일 덮어쓰기 없음.
   - `malfoy.html`: BUILD_TAG `20261225-2348` → `20261226-0000`
 - **검증**: `assets/json/*.json` 파싱 OK, 슬라이드 맵 키 240·매핑 파일 누락 0. 브라우저 코어 린터(`TriggerLinter.analyze`) — 치명 오류 0(트리거 1,090개, 경고 196·슬라이드 누락키 6 그대로). Playwright `malfoy.html`에서 `ev_quidditch_champion` → `ev_promo_flying_wronski.png` 로드·표시 캡처(`/workspace/work/quidditch_champ_20261225/quidditch_champ.png`), `console.error` 0 · `pageerror` 0 · HTTP≥400 0.
+
+
+## 2026-12-26 00:07 맥고나걸 방문 3종 슬라이드 교체 (`ev_visit_mcgonagall_tea/question/passcode` → 새 `ev_visit_mcgonagall_office.png`)
+
+- **배경**: 사용자가 맥고나걸 이미지를 업로드(`attachments/2026-12-26/39410-6a4078db522f41c48a74fb42db569c88.jpg`, 768×768 RGB JPEG, 114,379 bytes)하며 "멕고나갈 3종은 세개 다 이걸로때워".
+- **기존 에셋 대조**: `assets/image/slide/*.png` 235장 전체와 32×32 RGB MAE — 일치 후보 없음(최소 MAE 32.67 = `ev_visit_lucius_corridor_hand.png`, 다음 33.02 = `ev_visit_dumbledore_destiny.png`; 기존 `ev_visit_mcgonagall_tea.png` 38.24 · `_question.png` 35.15 · `_passcode.png` 40.29). 육안으로도 새 그림(찻잔을 건네는 맥고나걸과 책상에 기대 앉은 금발 슬리데린 학생).
+- **변경 내용**:
+  - `assets/image/slide/ev_visit_mcgonagall_office.png` 신규 추가: 업로드 JPG(768×768)를 리사이즈 없이 RGB PNG로 변환(657,963 bytes). 기존 `ev_visit_mcgonagall_*.png` 3장은 덮어쓰지 않고 그대로 보존(`059ccad`에서 `ev_visit_official_consulting`이 `ev_visit_mcgonagall_tea.png`를 공유, `ev_yule_partner_noble`→`ev_visit_mcgonagall_question.png`, `ev_yule_clocktower_kiss`→`ev_visit_mcgonagall_passcode.png`도 같은 파일을 참조 중).
+  - `assets/json/slideshows.json`: `map`의 `ev_visit_mcgonagall_tea`, `ev_visit_mcgonagall_question`, `ev_visit_mcgonagall_passcode` 3키만 `ev_visit_mcgonagall_office.png`로 변경(3줄 diff). `ev_visit_official_consulting` 등 다른 키·참조는 변경 없음.
+  - `malfoy.html`: BUILD_TAG `20261226-0000` → `20261226-0007`
+- **검증**: `assets/json/slideshows.json` 파싱 OK, 슬라이드 맵 키 240·매핑 파일 누락 0. 브라우저 코어 린터(`TriggerLinter.analyze`) — 치명 오류 0(트리거 1,090개, JSON·중복 ID·깨진 참조·선택지 대기 누락·잘못된 switch·에셋 누락 0, 경고 196·슬라이드 누락키 6 그대로). Playwright `malfoy.html`에서 3키 모두 `ev_visit_mcgonagall_office.png`(transferSize 658,263) 로드·표시 PASS, `ev_visit_official_consulting`은 기존 `ev_visit_mcgonagall_tea.png`(1,293,665) 유지 PASS, 캡처 `/workspace/work/mcgonagall_20261226/mcgonagall.png`(2×2 몽타주, 개별 `shots/*.png`), 전 세션 `console.error` 0 · `pageerror` 0 · HTTP≥400 0.

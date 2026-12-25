@@ -826,3 +826,12 @@ Boss: 청동 자동인형 300 / 수집가 282 / 챔피언 420 / 깨어난 자 30
   - `assets/image/slide/end_partner_05_rivals_bond_v2.png` 삭제(`git rm`) — 이제 어느 키도 참조하지 않음
   - 다른 4개 슬라이드(헤르미온느 방문·해리 결혼·도서관·다크제너럴) 및 `ev_visit_hermione_library` 매핑·`script_system.json` 변경은 그대로 유지
 - **검증**: JSON 파싱 OK(맵 키 240, 매핑 파일 누락 0, `_v2` 참조 0). 브라우저 코어 린터(`TriggerLinter.analyze`) 치명 오류 0. Playwright `malfoy.html`에서 `end_partner_05_rivals_bond` → `end_partner_05_rivals_bond.png` 로드·표시 캡처(`/workspace/work/rivals_bond_revert_20261225/rivals_bond.png`), `console.error` 0 · `pageerror` 0 · HTTP≥400 0. `malfoy.html` BUILD_TAG `20261225-2338`.
+
+## 2026-12-25 23:44 라이벌 본드 엔딩 슬라이드 교체 (새 업로드본으로 `end_partner_05_rivals_bond.png` 직접 교체)
+
+- **배경**: 사용자가 라이벌 본드 엔딩 이미지를 다시 업로드(`39407-95ebdaae987d4d2981f17c2646c3a648.jpg`, 768×768, 116.9 KB)하며 "이게 좀 더 좋겠다 이걸로 해줘."
+- **기존 에셋 대조**: 235장 전체와 32×32 RGB MAE — 일치 후보 없음(최소 MAE 40.81 = `ev_rival_ginny_sky.png`, 직전 원본 `end_partner_05_rivals_bond.png`와는 MAE 45.05). 육안으로도 다른 구도(정면에서 와인잔을 든 금발 여성 1인 클로즈업).
+- **변경 내용**:
+  - `assets/image/slide/end_partner_05_rivals_bond.png`: 업로드 JPG(768×768)를 리사이즈 없이 RGB PNG로 변환해 기존 파일을 그대로 교체(1,398,404 → 669,207 bytes). 이 파일명을 참조하는 키는 `end_partner_05_rivals_bond` 하나뿐(다른 키·`_v2` 참조 없음)이라 별도 파일명 없이 덮어씀. 구 파일은 git 이력(직전 커밋)에 남아 있음.
+  - `malfoy.html`: BUILD_TAG `20261225-2338` → `20261225-2344`
+- **검증**: JSON 26개 파일 파싱 OK. 브라우저 코어 린터(`TriggerLinter.analyze`) — 치명 오류 0(트리거 1,090개, JSON·중복 ID·깨진 참조·선택지 대기 누락·잘못된 switch·에셋 누락 0, 경고 196·슬라이드 누락키 6 그대로). Playwright `malfoy.html`에서 `end_partner_05_rivals_bond` → `end_partner_05_rivals_bond.png` 로드·표시 캡처(`/workspace/work/rivals_bond_toast_20261225/rivals_bond.png`), `console.error` 0 · `pageerror` 0 · HTTP≥400 0.

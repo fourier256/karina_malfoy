@@ -487,6 +487,9 @@
   "ev_rival_cedric_card": {
    "file": "ev_rival_cedric_card.png"
   },
+  "ev_visit_hermione_library": {
+   "file": "end_career_10_azkaban.png"
+  },
   "ev_rival_hermione_board": {
    "file": "ev_rival_hermione_board.png"
   },
@@ -563,7 +566,7 @@
    "file": "end_partner_04_ministry_elite.png"
   },
   "end_partner_05_rivals_bond": {
-   "file": "end_partner_05_rivals_bond.png"
+   "file": "end_partner_05_rivals_bond_v2.png"
   },
   "end_partner_06_dragon_bride": {
    "file": "ev_adv_wild_hippogriff.png"

@@ -909,7 +909,7 @@
           {"cmd": "set_background", "background": "classroom"},
           {"cmd": "all_fade_in", "color": "black"},
           {"cmd": "hide_stand"},
-          {"cmd": "set_slide", "slide": "ev_rival_hermione_board"},
+          {"cmd": "set_slide", "slide": "ev_visit_hermione_library"},
           {"cmd": "open_modal_slide"},
           {"cmd": "set_dialog", "name": "헤르미온느 그레인저", "mug": "hermione_01", "text": "해리, 그리고 말포이 양? 고대 마법사 주석서를 찾고 있다면 내가 정리한 색인 목록을 빌려줄 수 있어."},
           {"cmd": "wait_for_dialog_touch"},

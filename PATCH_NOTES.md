@@ -801,3 +801,18 @@ Boss: 청동 자동인형 300 / 수집가 282 / 챔피언 420 / 깨어난 자 30
   - 🟡 `ev_adv_pixie_chest` → `adv_forest_slide.png` (이끼 낀 바위 틈 보석·금화 발견)
   - 🟡 `ev_job_whisper_book` → `work_library_success.png` (서가에서 금빛으로 빛나는 책을 펼쳐 든 카리나 — 보랏빛은 아님)
 - **검증**: JSON 파싱 OK(맵 키 227→239, 매핑 파일 누락 0, 신규 12키 모두 `assets/image/slide/`에 파일 존재). `node` 없어 브라우저 코어 린터(`TriggerLinter.analyze`) — **치명 오류 0**(트리거 1,090, JSON·중복 ID·깨진 참조·선택지 대기 누락·잘못된 switch·에셋 누락 0), 경고 209→196, 슬라이드 누락 경고 19→6회(고유 18→6키: `ev_adv_bowtruckle`·`ev_adv_moonherb_hill`·`ev_adv_redcap_stud`·`ev_job_borgin_necklace`·`ev_job_dorm_stash`·`ev_job_kitchen_elves`). Playwright `malfoy.html`에서 17개 키 전부 `GAME_LAYERS.showModal('slideshow')` + `DrawSlideshow.setSheet(key)` 후 `debugState.sheetKey` 일치·해당 파일 리소스 로드·스크린샷 표시 확인(`/workspace/work/slide_reuse_20261225/verify_slides.py`, `verify_results.json`, `shots/`, 모음판 `verify_17_montage.jpg`), `console.error` 0 · `pageerror` 0 · HTTP≥400 0. `malfoy.html` BUILD_TAG `20261225-2156`.
+
+## 2026-12-25 23:30 업로드 슬라이드 5장 대조·반영 (기존 4장 재사용 + 라이벌 본드 엔딩 1장 신규)
+
+- **배경**: 사용자가 슬라이드 이미지 5장을 업로드("헤르미온느 방문 / 해리와 결혼엔딩 / 도서관 이벤트 / 다크제너럴 엔딩 / 라이벌 본드 엔딩 이미지야. 이걸로 쓰면 돼. 기존에 에셋에 있던 이미지인지 확인해보고 기존에 있던거라면 매핑만 추가해주면 되고, 없으면 업로드 해 준 이미지로 추가 해.").
+- **기존 에셋 대조**(업로드 5장 768×768 JPG ↔ `assets/image/slide/*.png` 235장, 32×32 RGB MAE + 육안 대조):
+  - 헤르미온느 방문 → 기존 `end_career_10_azkaban.png`(1024×1024)와 동일 그림 (MAE 6.01, 상위 후보; 128px 상관 0.98) → 업로드본 미추가, 기존 PNG 재사용
+  - 해리와 결혼엔딩 → 기존 `ev_adv_firenze_stars.png`(1024×1024)와 동일 (MAE 4.70) → 기존 `end_partner_01_wedding_harry` 연결 그대로
+  - 도서관 이벤트 → 기존 `ev_adv_cat_sith.png`(1024×1024)와 동일 (MAE 3.12) → 기존 `ev_adv_ancient_library` 연결 그대로
+  - 다크제너럴 엔딩 → 기존 `end_career_20_archwitch.png`(1024×1024)와 동일 (MAE 3.67) → 기존 `end_career_dark_general` 연결 그대로 (`end_hidden_karina_return`과 공유 유지)
+  - 라이벌 본드 엔딩 → 기존 235장에 일치 후보 없음(최소 MAE 39.85 = `ev_promo_flying_mid.png`) → 업로드 JPG를 리사이즈 없이 RGB PNG로 변환해 신규 `end_partner_05_rivals_bond_v2.png`(768×768, 648 KB) 추가, `end_partner_05_rivals_bond` 매핑 교체(기존 `end_partner_05_rivals_bond.png`는 덮어쓰지 않고 파일 유지)
+- **변경 내용**:
+  - `assets/json/slideshows.json`: `ev_visit_hermione_library` 키 신규 추가 → `end_career_10_azkaban.png`(기존 `ev_rival_hermione_thesis`와 파일 공유), `end_partner_05_rivals_bond` → `end_partner_05_rivals_bond_v2.png`
+  - `assets/json/script_system.json`: `sys_social_open_menu` `case "1"`(사교 '헤르미온느' 방문)의 `set_slide`를 `ev_rival_hermione_board` → `ev_visit_hermione_library`로 변경 (보드 대결 그림은 `rival_hermione_1/2_main`에 그대로 유지)
+  - `assets/image/slide/end_partner_05_rivals_bond_v2.png` 신규 추가
+- **검증**: JSON 파싱 OK(맵 키 239→240, 매핑 파일 누락 0). 브라우저 코어 린터(`TriggerLinter.analyze`) — 치명 오류 0(트리거 1,090개, 경고 196 유지, 슬라이드 누락키 6 그대로). Playwright `malfoy.html`에서 5개 키 전부 `showModal('slideshow')` + `DrawSlideshow.setSheet(key)` 후 `debugState.sheetKey` 일치·실제 리소스 로드·스크린샷 표시 확인(`/workspace/work/slide_upload5_20261225/verify_slides.py`, `verify_results.json`, `shots/`, 모음판 `verify_5_montage.jpg`), `console.error` 0 · `pageerror` 0 · HTTP≥400 0. `malfoy.html` BUILD_TAG `20261225-2330`.

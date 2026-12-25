@@ -1041,90 +1041,6 @@
     ]
   },
   {
-    "id": "sys_social_special_page1",
-    "action": [
-      {"cmd": "show_dialog"},
-      {"cmd": "set_dialog", "name": "도비", "mug": "dobby_01", "text": "격식을 갖춰 공식 면담을 청할 사람을 골라 주세요! (1/2)"},
-      {"cmd": "add_text_button", "x": 16, "y": 1624, "text": "'덤블도어 교장'"},
-      {"cmd": "add_text_button", "x": 372, "y": 1624, "text": "'맥고나걸 부교장'"},
-      {"cmd": "add_text_button", "x": 728, "y": 1624, "text": "'스네이프 사감'"},
-      {"cmd": "add_text_button", "x": 16, "y": 1768, "text": "'슬러그혼 교수'"},
-      {"cmd": "add_text_button", "x": 372, "y": 1768, "text": "'다음 목록'"},
-      {"cmd": "add_text_button", "x": 728, "y": 1768, "text": "'이전으로'"},
-      {"cmd": "wait_for_text_button"},
-      {"cmd": "switch", "var": "idx_pushed_btn", "cases": {
-        "0": [
-          {"cmd": "run", "trigger_id": "sys_visit_dumbledore"}
-        ],
-        "1": [
-          {"cmd": "set_var", "var": "social_this_month", "val": 1},
-          {"cmd": "run_if", "condition": "fired_visit_mcgonagall_2 == 1", "trigger_id_true": "visit_mcgonagall_3", "trigger_id_false": "sys_visit_mcgonagall_chk2"}
-        ],
-        "2": [
-          {"cmd": "run", "trigger_id": "sys_visit_snape"}
-        ],
-        "3": [
-          {"cmd": "set_var", "var": "social_this_month", "val": 1},
-          {"cmd": "run_if", "condition": "fired_visit_slughorn_2 == 1", "trigger_id_true": "visit_slughorn_3", "trigger_id_false": "sys_visit_slughorn_chk2"}
-        ],
-        "4": [
-          {"cmd": "run", "trigger_id": "sys_social_special_page2"}
-        ],
-        "5": [
-          {"cmd": "run", "trigger_id": "sys_social_open_menu"}
-        ]
-      }}
-    ]
-  },
-  {
-    "id": "sys_social_special_page2",
-    "action": [
-      {"cmd": "show_dialog"},
-      {"cmd": "set_dialog", "name": "도비", "mug": "dobby_01", "text": "학내외 유력 인사랑 가문 관계자 예방 목록이에요! (2/2)"},
-      {"cmd": "add_text_button", "x": 16, "y": 1624, "text": "'기숙사 반장·주장'"},
-      {"cmd": "add_text_button", "x": 372, "y": 1624, "text": "'마법부 관료·장관'"},
-      {"cmd": "add_text_button", "x": 728, "y": 1624, "text": "'루시우스·드레이코'"},
-      {"cmd": "add_text_button", "x": 16, "y": 1768, "text": "'폴터가이스트 피브스'"},
-      {"cmd": "add_text_button", "x": 372, "y": 1768, "text": "'맥고나걸 다과'"},
-      {"cmd": "add_text_button", "x": 728, "y": 1768, "text": "'이전 목록'"},
-      {"cmd": "wait_for_text_button"},
-      {"cmd": "switch", "var": "idx_pushed_btn", "cases": {
-        "0": [
-          {"cmd": "set_var", "var": "social_this_month", "val": 1},
-          {"cmd": "run_if", "condition": "fired_visit_prefect_3 == 1", "trigger_id_true": "sys_visit_captain_chain", "trigger_id_false": "sys_visit_prefect_chain"}
-        ],
-        "1": [
-          {"cmd": "set_var", "var": "social_this_month", "val": 1},
-          {"cmd": "run_if", "condition": "fired_visit_official_3 == 1", "trigger_id_true": "sys_visit_minister_chain", "trigger_id_false": "sys_visit_official_chain"}
-        ],
-        "2": [
-          {"cmd": "run", "trigger_id": "sys_visit_malfoy_kin"}
-        ],
-        "3": [
-          {"cmd": "run", "trigger_id": "sys_visit_peeves"}
-        ],
-        "4": [
-          {"cmd": "set_var", "var": "social_this_month", "val": 1},
-          {"cmd": "all_fade_out", "color": "black"},
-          {"cmd": "set_background", "background": "office"},
-          {"cmd": "all_fade_in", "color": "black"},
-          {"cmd": "set_dialog", "name": "미네르바 맥고나걸", "mug": "mcgonagall_01", "text": "임시 호실 생활에 불편함은 없느냐? 두 기숙사 학생이 모범적으로 화합하는 모습이 참으로 대견하구나."},
-          {"cmd": "wait_for_dialog_touch"},
-          {"cmd": "set_var", "var": "net_faculty", "val": "net_faculty + 5"},
-          {"cmd": "set_var", "var": "fav_mcgonagall", "val": "fav_mcgonagall + 5"},
-          {"cmd": "set_system_var", "var": "_mor", "val": "_mor + 2"},
-          {"cmd": "show_dialog"},
-          {"cmd": "set_dialog", "name": "도비", "mug": "dobby_01", "text": "교수진 인맥 +5 / 도덕 +2 · 맥고나걸 교수 호감도 +5"},
-          {"cmd": "wait_for_dialog_touch"},
-          {"cmd": "run", "trigger_id": "sys_outing_return"}
-        ],
-        "5": [
-          {"cmd": "run", "trigger_id": "sys_social_special_page1"}
-        ]
-      }}
-    ]
-  },
-  {
     "id": "sys_visit_dumbledore",
     "action": [
       {"cmd": "set_var", "var": "social_this_month", "val": 1},
@@ -1229,42 +1145,6 @@
     "id": "sys_visit_lucius_chk2",
     "action": [
       {"cmd": "run_if", "condition": "fired_visit_lucius_1 == 1", "trigger_id_true": "visit_lucius_2", "trigger_id_false": "visit_lucius_1"}
-    ]
-  },
-  {
-    "id": "sys_visit_peeves",
-    "action": [
-      {"cmd": "run_if", "condition": "fired_visit_peeves_3 == 1", "trigger_id_true": "sys_visit_peeves_done", "trigger_id_false": "sys_visit_peeves_chk3"}
-    ]
-  },
-  {
-    "id": "sys_visit_peeves_chk3",
-    "action": [
-      {"cmd": "set_var", "var": "peeves_meet_count", "val": "peeves_meet_count + 1"},
-      {"cmd": "run_if", "condition": "fired_visit_peeves_2 == 1", "trigger_id_true": "visit_peeves_3", "trigger_id_false": "sys_visit_peeves_chk2"}
-    ]
-  },
-  {
-    "id": "sys_visit_peeves_done",
-    "action": [
-      {"cmd": "hide_control"},
-      {"cmd": "hide_stand"},
-      {"cmd": "set_background", "background": "corridor"},
-      {"cmd": "set_system_var", "var": "_mood", "val": "'smile'"},
-      {"cmd": "show_hub"},
-      {"cmd": "show_dialog"},
-      {"cmd": "set_dialog", "name": "피브스", "mug": "peeves_01", "text": "낄낄낄! 말포이 아가씨랑 서기 도련님, 우리 놀이는 이미 끝났잖아! 이제 장난은 호그와트 금역에서나 칠 테니 기대하라고!"},
-      {"cmd": "wait_for_dialog_touch"},
-      {"cmd": "set_dialog", "name": "카리나 말포이", "mug": "karina_smile", "text": "흥, 복도가 한결 조용해져서 좋네. 포터, 금역에서 저 녀석을 또 만나면 그때 놀아 주자."},
-      {"cmd": "wait_for_dialog_touch"},
-      {"cmd": "hide_dialog"},
-      {"cmd": "run", "trigger_id": "set_idle"}
-    ]
-  },
-  {
-    "id": "sys_visit_peeves_chk2",
-    "action": [
-      {"cmd": "run_if", "condition": "fired_visit_peeves_1 == 1", "trigger_id_true": "visit_peeves_2", "trigger_id_false": "visit_peeves_1"}
     ]
   },
   {

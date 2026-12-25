@@ -816,3 +816,13 @@ Boss: 청동 자동인형 300 / 수집가 282 / 챔피언 420 / 깨어난 자 30
   - `assets/json/script_system.json`: `sys_social_open_menu` `case "1"`(사교 '헤르미온느' 방문)의 `set_slide`를 `ev_rival_hermione_board` → `ev_visit_hermione_library`로 변경 (보드 대결 그림은 `rival_hermione_1/2_main`에 그대로 유지)
   - `assets/image/slide/end_partner_05_rivals_bond_v2.png` 신규 추가
 - **검증**: JSON 파싱 OK(맵 키 239→240, 매핑 파일 누락 0). 브라우저 코어 린터(`TriggerLinter.analyze`) — 치명 오류 0(트리거 1,090개, 경고 196 유지, 슬라이드 누락키 6 그대로). Playwright `malfoy.html`에서 5개 키 전부 `showModal('slideshow')` + `DrawSlideshow.setSheet(key)` 후 `debugState.sheetKey` 일치·실제 리소스 로드·스크린샷 표시 확인(`/workspace/work/slide_upload5_20261225/verify_slides.py`, `verify_results.json`, `shots/`, 모음판 `verify_5_montage.jpg`), `console.error` 0 · `pageerror` 0 · HTTP≥400 0. `malfoy.html` BUILD_TAG `20261225-2330`.
+
+## 2026-12-25 23:38 라이벌 본드 엔딩 슬라이드 원복 (상위 업로드분이 기존 고해상도 원본과 동일 → v2 제거)
+
+- **배경**: 사용자가 라이벌 본드 엔딩 이미지를 다시 업로드(`39406-9e997a2c10a24a898451e3cef348b478.jpg`, 768×768)하며 "라이벌본드 이걸로 해줘."
+- **대조 결과**: 새 업로드본은 직전 커밋(`c704996`)에서 `_v2`로 넣었던 악수 장면(768×768, MAE 46.05)이 아니라, 기존 고해상도 `assets/image/slide/end_partner_05_rivals_bond.png`(1024×1024, 12-22 배포분)와 같은 그림(32×32 RGB MAE 5.85, 64px 상관 0.97, 육안 일치 — 금발 슬리데린 교복·장갑·와인잔·호그와트 전경)이다.
+- **변경 내용**:
+  - `assets/json/slideshows.json`: `end_partner_05_rivals_bond` → `end_partner_05_rivals_bond.png`로 원복 (기존 해상도 높은 원본 사용)
+  - `assets/image/slide/end_partner_05_rivals_bond_v2.png` 삭제(`git rm`) — 이제 어느 키도 참조하지 않음
+  - 다른 4개 슬라이드(헤르미온느 방문·해리 결혼·도서관·다크제너럴) 및 `ev_visit_hermione_library` 매핑·`script_system.json` 변경은 그대로 유지
+- **검증**: JSON 파싱 OK(맵 키 240, 매핑 파일 누락 0, `_v2` 참조 0). 브라우저 코어 린터(`TriggerLinter.analyze`) 치명 오류 0. Playwright `malfoy.html`에서 `end_partner_05_rivals_bond` → `end_partner_05_rivals_bond.png` 로드·표시 캡처(`/workspace/work/rivals_bond_revert_20261225/rivals_bond.png`), `console.error` 0 · `pageerror` 0 · HTTP≥400 0. `malfoy.html` BUILD_TAG `20261225-2338`.

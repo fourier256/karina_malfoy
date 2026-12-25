@@ -1252,7 +1252,7 @@ class CombatScene extends Phaser.Scene {
     this._shakeByDamage(un);
   }
 
-  _report(win) {
+  _report(win, extra) {
     const q = window.COMBAT_PARAMS || {};
     if (!q.embed) return false;
     const payload = {
@@ -1266,6 +1266,7 @@ class CombatScene extends Phaser.Scene {
       dmg: (RUN.stats && RUN.stats.dmgDealt) || 0,
       merges: (RUN.stats && RUN.stats.merges) || 0,
     };
+    if (extra && typeof extra === 'object') Object.assign(payload, extra);
     try { parent.postMessage(payload, '*'); } catch (e) {}
     return true;
   }
@@ -1306,6 +1307,17 @@ class CombatScene extends Phaser.Scene {
       window.__rewardResumeRegion = true;
       rr.busy = true;
       this.scene.start('Reward', { enc: this.enc });
+      return;
+    }
+    /* 결투 클럽 토너먼트 · 지하 투기장: 모험모드 전투 승리처럼 인벤토리 보유 주문 3택 1 보상 화면을 거친다 */
+    if (q.embed && (q.mode === 'duel_tourney' || q.mode === 'arena')) {
+      const cands = (typeof ENG.skillPool === 'function') ? ENG.skillPool(1) : [];
+      if (cands.length) {
+        this.scene.start('Reward', { enc: this.enc, duelReward: true });
+      } else {
+        /* 보상 후보가 될 보유 주문이 없으면 카드 보상만 건너뛰고 승리 보고 */
+        this._report(true, { pickedCard: null, codexExtra: duelCodexExtra() });
+      }
       return;
     }
     if (this._report(true)) return;

@@ -730,3 +730,33 @@ Boss: 청동 자동인형 300 / 수집가 282 / 챔피언 420 / 깨어난 자 30
 - **`assets/json/script_part5.json` `adv_north_peeves`**: `fired_visit_peeves_2/3`을 쓰던 분기 조건을 `peeves_heir_unlocked != 1`로 단순화(사교 체인 삭제로 `fired_visit_peeves_2`는 항상 미설정 → 기존 동작과 동일: 브로치 미보유 시 `adv_north_peeves_relic`, `peeves_heir_unlocked == 1`이면 `adv_north_peeves_repeat`).
 - **미변경**: `slideshows.json`·`ev_visit_peeves_*` 이미지, JS 파일, `sys_social_open_menu`·`sys_visit_prefect_chain` 등 다른 트리거 전부 유지.
 - **검증**: `node` 없어 브라우저 코어 린터(`TriggerLinter.analyze`) — **치명 오류 0**(트리거 1,103 → 1,090, JSON·중복 ID·깨진 참조·선택지 대기 누락·잘못된 switch·에셋 누락 0). 경고 207 → 210: 고아 67 → 71(삭제 페이지에서만 호출되던 `sys_visit_captain_chain`·`sys_visit_mcgonagall_chk2`·`sys_visit_prefect_chain`·`sys_visit_slughorn_chk2`가 새 고아로 잡힘 — 이들도 삭제 전부터 루트에서 도달 불가였고 지시대로 유지), writeOnly 89 → 88(`peeves_forest_shortcut`), 나머지(슬라이드 누락키 20·firedWO 27·readOnly 4) 동일. 12개 `script_*.json` 파싱 OK. Playwright `malfoy.html` 로드: 트리거 1,090개·삭제 ID 0·유지 ID 존재·`ui_social` 실행 시 사교 메뉴 6버튼 정상, `console.error`·`pageerror`·HTTP≥400 0. 스크린샷 `/workspace/work/peeves_dead_cleanup_20261225/smoke_social_menu.png`. `malfoy.html` BUILD_TAG `20261225-1758`.
+
+
+## 2026-12-25 17:59 결투 클럽 토너먼트·지하 투기장 승리 3택 1 보유주문 보상
+
+- **요청**: "결투클럽 토너먼트나 지하투기장의 경우, 승리 보상이 모험모드 전투승리와 같이 3장의 주문중에 하나만 선택하는 식이야. 여기서 보상으로 등장 가능한 주문은 인벤토리에 있는 습득한 주문 중에서만 나와야 하고."
+- **원인**:
+  - `js/combat/combatui.js` `onVictory()` 가 `_report(true)`(→ `combat_result`)를 먼저 보내고 끝나서, `duel_tourney`·`arena` 는 모험모드의 `Reward`(3택 1 주문 보상) 화면을 거치지 않았다.
+  - `js/draw/fullmodal_adventure.js` `buildParams()` 가 `arena` 면 `pool: []` 로 비워 버렸고(투기장은 보상 풀·드래프트·유물 없음), `duel_tourney` 의 `pool` 도 기본 세트가 섞인 `runPool` 이라 "인벤토리 습득 주문만"이라는 조건이 보장되지 않았다.
+  - 서로 다른 주문이 같은 심볼을 쓰면 교체 확인 팝업(`코덱스 주문 교체`, `RewardScene._confirming`)이 뜨는데, Phaser 씬 인스턴스가 재시작돼도 `_confirming` 이 초기화되지 않아 한 번 확인한 뒤로는 다음 보상 화면 카드 클릭이 무시됐다(연승 중 2번째 교체에서 막힘).
+- **수정**:
+  - `js/draw/fullmodal_adventure.js`:
+    - `buildParams()`: 토너먼트·투기장(`tourney`)이면 `pool = 인벤토리 마법 중 전투 카드로 존재하는 보유 주문(중복 제거)` 만 넘긴다(모험 모드는 기존 `runPool = 기본 세트 ∪ 습득 주문` 유지). `arena` 라고 `pool` 을 비우지 않는다.
+    - `duelCarry { key, codex }` 모듈 상태 추가: 라운드 승리 시 자식이 보낸 `codexExtra`(기본 코덱스 외에 이번 런에 고른 보상 주문들)를 `done()` 에서 받아 저장하고, 다음 라운드 `buildParams().codex` 로 인계한다. 라운드 0(새 대회 시작) 또는 모드 변경 시 초기화. 시작 드래프트(지능)로 고른 주문도 같은 경로로 인계된다.
+  - `js/combat/combatui.js`:
+    - `onVictory()`: `q.embed && (q.mode === 'duel_tourney' || q.mode === 'arena')` 이면 `Reward` 씬(`duelReward:true`)으로 간다. 보상 후보가 0장이면 화면 없이 `_report(true, {pickedCard:null, codexExtra})` 로 승리 보고(무한 대기 없음).
+    - `_report(win, extra)`: 추가 필드 병합 지원.
+  - `js/combat/scenes_main.js`:
+    - `duelCodexExtra()`·`finishDuelReward(scene, pickedId)`: 보상 선택/건너뛰기 후 `combat_result { win:true, hp, gold, pickedCard, codexExtra }` 를 부모로 보내 기존 `duel_club_result` / `arena_result` 흐름으로 복귀.
+    - `leaveReward(scene, pickedId)`: 토너먼트·투기장이면 `finishDuelReward` 로 분기(모험·지역 런 동작은 그대로).
+    - `RewardScene`: `duel_tourney`·`arena` 은 **보유 주문 3장 중 1장 선택**(부족하면 있는 만큼, 중복 없음) 화면 — 골드 자동획득·유물 보상 없음, 안내 문구 "인벤토리에 습득한 주문 중 1개를 선택하세요", 건너뛰기 버튼·같은 심볼 교체 확인은 모험모드와 동일. `init()` 에서 `_confirming = false` 초기화. 모험모드 보상(스킬 2 + 엘리트/보스 유물 1)은 변경 없음.
+  - `js/combat/bridge.js`:
+    - `arena`·`duel_tourney` 에서 `ENG.skillPool()` 을 감싸 후보를 `q.pool`(인벤토리 보유 주문) 밖으로 못 나가게 제한, `__combatReset` 때 `updateRewardOnly()` 재계산. 보상 후보가 미습득 주문으로 폴백하는 경로 없음(보유 0장이면 빈 배열 → 카드 보상 스킵).
+- **검증**: `node` 없어 브라우저 코어 린터 — **치명 오류 0**(트리거 1,090, JSON·중복·깨진 참조·선택지 대기 누락·에셋 누락 0). 수정 JS 4개 `new Function` 파싱 OK. Playwright `/workspace/work/duel_reward_tests/verify.py`:
+  - 결투 클럽 토너먼트 16→8→4→결승 **82/82 PASS**: 매 라운드 `mode=duel_tourney`·`pool ⊆ 인벤토리 보유 주문`·`skillPool` 120회 샘플 전부 보유 주문·Reward 3장 표시(전부 보유 주문·중복 0·현재 코덱스 제외)·같은 심볼 교체 확인 후에도 다음 라운드 클릭 정상·선택 주문(교체 반영) 다음 라운드 `codex` 인계·우승(`_tourney_active=0`, 매력 +10, 스트레스 -10, `dual_cup_wins+1`) 후 idle 복귀.
+  - 지하 투기장 4연승 **80/80 PASS**: 동일 항목 + 우승 상금 1,500 G(`_coin 5000→6500`)·`_arena_active=0`.
+  - 엣지 **23/23 PASS**: 보유 2장(arena) → 2장만 표시 → 1장 → 후보 0이면 Reward 없이 부모 복귀·보유 0장(tourney) → 즉시 승리 흐름·중복 3개 저장 → 1장만 표시.
+  - 지능 드래프트(지능 45) **16/16 PASS**: Draft 후보 3장 전부 보유 주문 → 선택 주문 코덱스 등록·Reward 후보에서 제외·건너뛰기(pickedCard null, codexExtra 유지)·다음 라운드 인계.
+  - 실제 카드 플레이(정책 전투) arena 승리 → Reward **9/9 PASS**.
+  - 전 세션 `console.error` 0·`pageerror` 0·HTTP ≥400 0. 스크린샷 `/workspace/work/duel_reward_tests/shots/` — `tourney_1_reward.png`~`tourney_4_reward.png`, `arena_1_reward.png`~`arena_4_reward.png`, `edge2_reward.png`, `extra_draft.png`, `real_arena_reward.png`.
+  - 참고: 모험모드 전투 승리 보상은 기존에도 일반전 주문 2장(정예·보스는 주문 2 + 유물 1)이라, 사용자가 말한 "3장"과 다른 점은 보고서에 적음(이번 변경은 토너먼트·투기장만 3장, 모험모드는 그대로). `malfoy.html` BUILD_TAG `20261225-1759`.

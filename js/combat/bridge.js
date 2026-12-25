@@ -27,6 +27,31 @@
   applyArenaRegion();
 
   let POOL   = Array.isArray(q.pool) ? q.pool : null;             // 기본 주문 + 본편에서 습득한 주문
+  /* 결투 클럽 토너먼트·지하 투기장: 승리 보상 후보를 '인벤토리에 습득한 주문'(q.pool)으로만 제한한다.
+   * 풀 필터(applyPoolFilter)는 스탯 보정 때문에 기본 세트까지 통과시키므로, 보상 후보는 skillPool 단계에서
+   * 한 번 더 좁혀 미습득·기본 세트 주문이 섞이지 않게 한다. */
+  let REWARD_ONLY = null;
+  function updateRewardOnly() {
+    if (q.mode === 'arena' || q.mode === 'duel_tourney') {
+      const set = {};
+      (Array.isArray(q.pool) ? q.pool : []).forEach(id => { set[String(id)] = 1; });
+      REWARD_ONLY = set;
+    } else {
+      REWARD_ONLY = null;
+    }
+  }
+  updateRewardOnly();
+  const origSkillPool = ENG.skillPool;
+  ENG.skillPool = function (count) {
+    if (!REWARD_ONLY) return origSkillPool.call(ENG, count);
+    const cur = {};
+    Object.keys((window.RUN && window.RUN.codex) || {}).forEach(k => { cur[window.RUN.codex[k].i] = 1; });
+    const before = ENG.SKILLS;
+    ENG.SKILLS = (before || []).filter(s => s && REWARD_ONLY[s.i] && !cur[s.i]);
+    let out = [];
+    try { out = origSkillPool.call(ENG, count); } finally { ENG.SKILLS = before; }
+    return out;
+  };
   let MODS   = q.statMods || null;
   let RAW_CARDS = null, RAW_TIPS = null;                          // iframe 재사용 시 카드 데이터 재구축용
   window.__RELIC_NAMES = q.relicNames || {};                      // 본편 유물 이름/설명(전투 패시브 없는 스토리 유물 표시용)
@@ -446,6 +471,7 @@
     /* q 객체 참조 유지: TARGET_HAND 등이 q.handSize 를 클로저로 읽는다 */
     Object.assign(q, np);
     POOL = np.pool; MODS = np.statMods;
+    updateRewardOnly();
     window.__RELIC_NAMES = np.relicNames || {};
     applyArenaRegion();
     window.__HAND = q.handSize || 6;

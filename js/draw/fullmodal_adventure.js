@@ -10,6 +10,7 @@
   let launched = false;
   let advBusy = false;
   let regionRun = null;   // 스케줄 모험: { active, region, awaitFight } — 보스/게임오버까지 유지
+  let duelCarry = { key: '', codex: [] };   // 결투 클럽 토너먼트·지하 투기장 라운드 간 인계 코덱스(보상으로 고른 주문)
 
   function fmCfg() {
     const fm = D.masters.config && D.masters.config.fullmodal;
@@ -204,22 +205,30 @@
     const starterMap = {};
     starters.forEach(id => { starterMap[id] = 1; });
 
-    /* 본편 인벤토리에서 습득한 전투 지원 주문 */
-    const owned = ownedSpells().map(String).filter(id => spellSet[id]);
+    /* 본편 인벤토리에서 습득한 전투 지원 주문 (중복 제거) */
+    const owned = Array.from(new Set(ownedSpells().map(String).filter(id => spellSet[id])));
     const ownedSet = {};
     owned.forEach(id => { ownedSet[id] = 1; });
-
-    /* 이번 모험에서 보상·시작 드래프트로 등장 가능한 풀 = 기본 세트 ∪ 습득한 주문 */
-    const runPool = starters.slice();
-    owned.forEach(id => { if (!starterMap[id]) runPool.push(id); });
-
-    /* 보스/결투 최종 승리 시 본편 인벤토리에 새로 해금해 줄 미습득 주문 풀 */
 
     const regionMode = Number(D.getSystemVar('_adv_region_mode')) === 1;
     if (regionMode) D.setSystemVar('_adv_region_mode', 0);
     const tourney = (inTourney() || inArena()) && !regionMode && !runRegion;
     const arenaMode = inArena() && !regionMode && !runRegion;
     const tr = tourney ? tourneyRound() : null;
+
+    /* 이번 모험에서 보상·시작 드래프트로 등장 가능한 풀 = 기본 세트 ∪ 습득한 주문 */
+    const runPool = starters.slice();
+    owned.forEach(id => { if (!starterMap[id]) runPool.push(id); });
+    /* 결투 클럽 토너먼트·지하 투기장: 승리 보상으로 등장 가능한 주문 = 인벤토리에 습득한 주문만 */
+    const duelPool = owned.slice();
+    /* 연승 중에는 앞 라운드에서 고른 보상 주문을 다음 라운드 코덱스로 인계한다.
+     * 새 대회 시작(라운드 0)이거나 모드가 바뀌면 인계 목록을 비운다. */
+    let duelCodex = [];
+    if (tourney) {
+      const ck = arenaMode ? 'arena' : 'tourney';
+      if (tr.idx === 0 || duelCarry.key !== ck) duelCarry = { key: ck, codex: [] };
+      duelCodex = duelCarry.codex.slice();
+    }
     const encRun = (tourney && tr.cfg && tr.cfg.enemies)
       ? { enemies: tr.cfg.enemies, kind: tr.cfg.kind || 'normal' }
       : (encFor(runRegion || curRegion) || cfg.enc || { enemies: [{ id: 'CULTIST' }] });
@@ -235,11 +244,11 @@
       hp: tourney ? Math.max(1, carried > 0 ? carried : startHp()) : startHp(),
       gold: Math.max(0, Number(D.getSystemVar('_coin')) || 0),
       handSize: handSize(),
-      /* 투기장은 오직 골드 보상만 — 시작 드래프트·보상 풀·유물 드랍을 모두 비운다 */
+      /* 투기장은 시작 드래프트 없음 — 보상 풀은 토너먼트와 같이 인벤토리 보유 주문만 */
       draft: arenaMode ? 0 : draftCount(),          // 지능 기반 시작 추가 마법 선택 횟수 (0~4)
       enc: encRun,
-      codex: [],                    // 시작 코덱스는 항상 starterCodex 고정!
-      pool: arenaMode ? [] : runPool,                // 본편에서 배운 주문만 모험 보상 후보로 등장 가능
+      codex: duelCodex,             // 시작 코덱스는 starterCodex 고정 + 토너먼트/투기장 연승 중 고른 보상 주문 인계
+      pool: tourney ? duelPool : runPool,            // 토너먼트·투기장은 인벤토리 보유 주문만 보상 후보 / 모험은 기본 세트 ∪ 습득 주문
       relics: ownedRelics(),        // 본편 인벤토리의 유물을 전부 들고 시작 (유물 양방향 영구 연동)
       relicNames: relicNameMap(ownedRelics()),
       statMods: {
@@ -268,6 +277,10 @@
     D.setSystemVar('_adventure_result', win ? 1 : 0);
     if (payload) {
       if (payload.hp != null) D.setSystemVar('_hp_left', Math.max(0, Math.round(payload.hp)));
+      /* 결투 클럽 토너먼트·지하 투기장: 보상으로 고른 주문이 든 코덱스를 다음 라운드로 인계 */
+      if (win && Array.isArray(payload.codexExtra) && (inTourney() || inArena())) {
+        duelCarry.codex = payload.codexExtra.map(String).filter(Boolean);
+      }
     }
     global.GAME_LAYERS.showFullModal(null);
     const I = global.GAME_INTERP;

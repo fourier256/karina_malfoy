@@ -330,8 +330,40 @@ class MapScene extends Phaser.Scene {
 }
 
 /* ── 전투 보상: 골드 자동 → 제안 중 1개 선택 → 즉시 맵 복귀 ── */
+/* 결투 클럽 토너먼트·지하 투기장: 이번 런 코덱스에 새로 새긴(기본 코덱스 외) 주문 id 목록.
+ * 부모가 다음 라운드 코덱스로 인계한다. */
+function duelCodexExtra() {
+  const starters = {};
+  (ENG.STARTER_CODEX || []).forEach(id => { starters[id] = 1; });
+  const out = [];
+  Object.keys((RUN && RUN.codex) || {}).forEach(k => {
+    const sk = RUN.codex[k];
+    if (sk && sk.i && !starters[sk.i]) out.push(sk.i);
+  });
+  return out;
+}
+/* 결투 클럽 토너먼트·지하 투기장 승리: 주문 보상 선택(또는 건너뛰기)을 마치면 부모로 승리 결과를 보낸다 */
+function finishDuelReward(scene, pickedId) {
+  const payload = {
+    type: 'combat_result', win: true,
+    hp: Math.max(1, Math.round(RUN.hp)), maxhp: RUN.maxhp, gold: RUN.gold,
+    turns: (RUN.stats && RUN.stats.turns) || 0,
+    kills: (RUN.stats && RUN.stats.kills) || 0,
+    dmg: (RUN.stats && RUN.stats.dmgDealt) || 0,
+    merges: (RUN.stats && RUN.stats.merges) || 0,
+    pickedCard: pickedId || null,
+    codexExtra: duelCodexExtra()
+  };
+  try { parent.postMessage(payload, '*'); } catch (e) {}
+}
 /* 보상 화면 종료: 지역 '이벤트 노드' 전투였다면 부모에 결과를 통지한 뒤 지역 맵으로 돌아간다 */
-function leaveReward(scene) {
+function leaveReward(scene, pickedId) {
+  const q = window.COMBAT_PARAMS || {};
+  /* 결투 클럽 토너먼트·지하 투기장: 보상 화면을 거친 뒤 부모의 duel_club_result / arena_result 흐름으로 복귀 */
+  if (q.embed && (q.mode === 'duel_tourney' || q.mode === 'arena')) {
+    finishDuelReward(scene, pickedId || null);
+    return;
+  }
   if (window.__rewardResumeRegion) {
     window.__rewardResumeRegion = false;
     try {
@@ -370,13 +402,24 @@ function confirmCodexReplace(scene, sk, onYes, onNo) {
 
 class RewardScene extends Phaser.Scene {
   constructor() { super('Reward'); }
-  init(d) { this.enc = (d && d.enc) || {}; }
+  init(d) {
+    this.enc = (d && d.enc) || {}; this.duelReward = !!(d && d.duelReward);
+    /* 씬 재시작 시 인스턴스가 재사용되므로 교체 확인 플래그를 매번 초기화한다(안 하면 한 번 확인 후 클릭이 막힘) */
+    this._confirming = false;
+  }
   create() {
+    const qp = window.COMBAT_PARAMS || {};
+    /* 결투 클럽 토너먼트·지하 투기장: 승리 보상은 모험모드처럼 주문 3택 1.
+     * 후보는 인벤토리에 습득한 주문에서만 나오고(bridge.js 가 skillPool 을 제한), 골드·유물 보상은 없다. */
+    const duelish = this.duelReward || (qp.embed && (qp.mode === 'duel_tourney' || qp.mode === 'arena'));
     const kind = this.enc.kind || 'normal';
-    const gold = kind === 'boss' ? 95 + Math.floor(RUN.rng() * 20)
-      : kind === 'elite' ? 45 + Math.floor(RUN.rng() * 20)
-        : 18 + Math.floor(RUN.rng() * 15);
-    ENG.gainGold(gold);
+    let gold = 0;
+    if (!duelish) {
+      gold = kind === 'boss' ? 95 + Math.floor(RUN.rng() * 20)
+        : kind === 'elite' ? 45 + Math.floor(RUN.rng() * 20)
+          : 18 + Math.floor(RUN.rng() * 15);
+      ENG.gainGold(gold);
+    }
 
     const g = this.add.graphics();
     g.fillGradientStyle(0x14110c, 0x14110c, 0x06070b, 0x06070b, 1);
@@ -385,26 +428,34 @@ class RewardScene extends Phaser.Scene {
     const root = this.add.container(0, 0);
     root.add(UI.topBar(this));
     root.add(UI.label(this, GW / 2, 176, '전투 승리', 44, '#f0d489', { origin: [0.5, 0], bold: true, serif: true }));
-    root.add(UI.label(this, GW / 2, 254, '골드 +' + gold + ' (자동 획득) · 아래에서 보상 1개를 선택하세요', 22, '#cfd8e6', { origin: [0.5, 0], bold: true }));
+    root.add(UI.label(this, GW / 2, 254,
+      duelish ? '인벤토리에 습득한 주문 중 1개를 선택하세요' : ('골드 +' + gold + ' (자동 획득) · 아래에서 보상 1개를 선택하세요'),
+      22, '#cfd8e6', { origin: [0.5, 0], bold: true }));
 
-    /* 제안: 코덱스 스킬 2 + (엘리트/보스면 유물 1) */
+    /* 제안: 코덱스 스킬 2 + (엘리트/보스면 유물 1) / 결투 클럽·투기장은 습득 주문 3장 */
     const opts = [];
-    const pool = ENG.skillPool(2);
-    pool.forEach(sk => opts.push({ type: 'skill', sk: sk }));
-    if (kind === 'elite' || kind === 'boss') {
-      const relPool = Object.keys(ENG.RELIC_EFFECTS).filter(id => RUN.relics.indexOf(id) < 0 && !!UI.relicIconKey(this, id));
-      if (relPool.length) opts.push({ type: 'relic', rid: relPool[Math.floor(RUN.rng() * relPool.length)] });
-    }
-    /* 안전망: 어떤 경우에도 보상 칸이 비지 않도록 보충 — 단, 아직 배우지 않은 주문(_ALL_SKILLS)은 절대 넣지 않는다 */
-    if (!opts.length) {
-      const inCodex = {};
-      Object.keys(RUN.codex).forEach(k => { inCodex[RUN.codex[k].i] = 1; });
-      const sk = (ENG.SKILLS || []).filter(s => !s.inf && s.ra !== 'B' && !inCodex[s.i])[0];
-      if (sk) opts.push({ type: 'skill', sk: sk });
-    }
-    if (!opts.length) {
-      const relAll = Object.keys(ENG.RELIC_EFFECTS || {}).filter(id => RUN.relics.indexOf(id) < 0);
-      if (relAll.length) opts.push({ type: 'relic', rid: relAll[Math.floor(RUN.rng() * relAll.length)] });
+    if (duelish) {
+      const pool = ENG.skillPool(3);
+      pool.forEach(sk => opts.push({ type: 'skill', sk: sk }));
+      if (!opts.length) { finishDuelReward(this, null); return; }
+    } else {
+      const pool = ENG.skillPool(2);
+      pool.forEach(sk => opts.push({ type: 'skill', sk: sk }));
+      if (kind === 'elite' || kind === 'boss') {
+        const relPool = Object.keys(ENG.RELIC_EFFECTS).filter(id => RUN.relics.indexOf(id) < 0 && !!UI.relicIconKey(this, id));
+        if (relPool.length) opts.push({ type: 'relic', rid: relPool[Math.floor(RUN.rng() * relPool.length)] });
+      }
+      /* 안전망: 어떤 경우에도 보상 칸이 비지 않도록 보충 — 단, 아직 배우지 않은 주문(_ALL_SKILLS)은 절대 넣지 않는다 */
+      if (!opts.length) {
+        const inCodex = {};
+        Object.keys(RUN.codex).forEach(k => { inCodex[RUN.codex[k].i] = 1; });
+        const sk = (ENG.SKILLS || []).filter(s => !s.inf && s.ra !== 'B' && !inCodex[s.i])[0];
+        if (sk) opts.push({ type: 'skill', sk: sk });
+      }
+      if (!opts.length) {
+        const relAll = Object.keys(ENG.RELIC_EFFECTS || {}).filter(id => RUN.relics.indexOf(id) < 0);
+        if (relAll.length) opts.push({ type: 'relic', rid: relAll[Math.floor(RUN.rng() * relAll.length)] });
+      }
     }
 
     const n = opts.length;
@@ -441,7 +492,7 @@ class RewardScene extends Phaser.Scene {
             /* 같은 심볼에 다른 주문이 이미 있으면 응/아니 확인 팝업 */
             this._confirming = true;
             confirmCodexReplace(this, o.sk,
-              () => { if (window.__grantCardReward) window.__grantCardReward(o.sk.i); else ENG.registerCodex(o.sk.i); leaveReward(this); },
+              () => { if (window.__grantCardReward) window.__grantCardReward(o.sk.i); else ENG.registerCodex(o.sk.i); leaveReward(this, o.sk.i); },
               () => { this._confirming = false; });
             return;
           }
@@ -452,12 +503,12 @@ class RewardScene extends Phaser.Scene {
           RUN.relics.push(o.rid); ENG.relicOnPickup(o.rid);
           if (window.__notifyRelic) window.__notifyRelic(o.rid);
         }
-        leaveReward(this);
+        leaveReward(this, o.type === 'skill' ? o.sk.i : null);
       });
       root.add(z);
     });
 
-    root.add(UI.btn(this, GW / 2 - 160, 940, 320, 76, '건너뛰기', () => leaveReward(this), { size: 24 }));
+    root.add(UI.btn(this, GW / 2 - 160, 940, 320, 76, '건너뛰기', () => leaveReward(this, null), { size: 24 }));
   }
 }
 

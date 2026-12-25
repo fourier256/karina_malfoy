@@ -129,50 +129,6 @@
     ]
   },
   {
-    "id": "adv_forest",
-    "action": [
-      {"cmd": "set_background", "background": "forest"},
-      {"cmd": "set_slide", "slide": "adv_forest_slide"},
-      {"cmd": "open_modal_slide"},
-      {"cmd": "show_dialog"},
-      {"cmd": "all_fade_in", "color": "black"},
-      {"cmd": "set_dialog", "name": "카리나 말포이", "mug": "karina_neutral", "text": "금지된 숲 외곽 구역에 진입했어. 지팡이 단단히 쥐고 내 뒤에서 시야 확보해, 포터!"},
-      {"cmd": "wait", "time": 3},
-      {"cmd": "run", "trigger_id": "adv_pass_10days_fast"},
-      {"cmd": "open_full_modal_adventure"},
-      {"cmd": "run_if", "condition": "_adventure_result == 1", "trigger_id_true": "adv_forest_win", "trigger_id_false": "adv_forest_lose"}
-    ]
-  },
-  {
-    "id": "adv_forest_win",
-    "action": [
-      {"cmd": "set_var", "var": "term_succ_count", "val": 8},
-      {"cmd": "set_system_var", "var": "_mag", "val": "_mag + 4"},
-      {"cmd": "set_system_var", "var": "_sta", "val": "_sta + 3"},
-      {"cmd": "set_system_var", "var": "_coin", "val": "_coin + 180"},
-      {"cmd": "set_system_var", "var": "_fatigue", "val": "_fatigue + 18"},
-      {"cmd": "set_dialog", "name": "카리나 말포이", "mug": "karina_smile", "text": "실전 마법 감각이 한층 날카로워졌어! 수확한 희귀 마법 재료들도 꽤 비싸게 팔리겠는데?"},
-      {"cmd": "wait", "time": 3},
-      {"cmd": "show_dialog"},
-      {"cmd": "set_dialog", "name": "도비", "mug": "dobby_01", "text": "탐색 성공! 마법 +4 / 체력 +3 / 전리품 +180 G · 피로도 +18"},
-      {"cmd": "wait_for_dialog_touch"}
-    ]
-  },
-  {
-    "id": "adv_forest_lose",
-    "action": [
-      {"cmd": "set_var", "var": "term_succ_count", "val": 2},
-      {"cmd": "set_system_var", "var": "_mag", "val": "_mag + 1"},
-      {"cmd": "set_system_var", "var": "_fatigue", "val": "_fatigue + 25"},
-      {"cmd": "set_system_var", "var": "_stress", "val": "_stress + 12"},
-      {"cmd": "set_dialog", "name": "카리나 말포이", "mug": "karina_angry", "text": "으으… 안개가 너무 짙어서 퇴각할 수밖에 없었어. 다음번엔 철저히 준비해서 다시 올 거야!"},
-      {"cmd": "wait", "time": 3},
-      {"cmd": "show_dialog"},
-      {"cmd": "set_dialog", "name": "도비", "mug": "dobby_01", "text": "탐색 철수… 마법 +1 / 피로·스트레스 증가 · 스트레스 +12 · 피로도 +25"},
-      {"cmd": "wait_for_dialog_touch"}
-    ]
-  },
-  {
     "id": "adv_duel",
     "action": [
       {"cmd": "set_background", "background": "classroom"},

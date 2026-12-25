@@ -876,3 +876,28 @@ Boss: 청동 자동인형 300 / 수집가 282 / 챔피언 420 / 깨어난 자 30
   - `assets/json/slideshows.json`: `map`의 `ev_visit_ministry_official` 1키만 `ev_visit_ministry_official_tea.png`로 변경(1줄 diff). `ev_visit_locked_door`·`ev_visit_fail_madness`는 `ev_visit_ministry_official.png` 유지.
   - `malfoy.html`: BUILD_TAG `20261226-0007` → `20261226-0012`
 - **검증**: `assets/json/*.json` 파싱 OK, 슬라이드 맵 키 240·매핑 파일 누락 0. 브라우저 코어 린터(`TriggerLinter.analyze`) — 치명 오류 0(트리거 1,090개, JSON·중복 ID·깨진 참조·선택지 대기 누락·잘못된 switch·에셋 누락 0, 경고 196·슬라이드 누락키 6 그대로). Playwright `malfoy.html`에서 `ev_visit_ministry_official` → `ev_visit_ministry_official_tea.png`(transferSize 660,714) 로드·표시 PASS, `ev_visit_locked_door`·`ev_visit_fail_madness` → `ev_visit_ministry_official.png`(1,161,650) 유지 PASS, 캡처 `/workspace/work/ministry_official_20261226/ministry_official.png`(1×3 몽타주, 개별 `shots/*.png`), 전 세션 `console.error` 0 · `pageerror` 0 · HTTP≥400 0.
+
+
+## 2026-12-26 00:37 고아 트리거 153개 정리 + 슬라이드 흰색 띠 19장 크롭 + 결투 클럽 배경 페이드·승리 보상 다이얼로그 간소화
+
+### A) 죽은 고아 트리거 153개 삭제 (`assets/json/script_*.json`)
+- 요청: "죽은 고아 트리거는 싹 정리해줘". 브라우저 코어 `TriggerLinter.analyze`의 `warnings.orphans.list`(71개) 기준 → 삭제 후 새로 고아가 되는 자식까지 **fixed-point 반복**(round1 71 → round2 61 → round3 19 → round4 2)으로 총 **153개** 제거. 텍스트 범위 삭제(들여쓰기·서식 유지, 삭제 2,325줄 / 추가 0줄).
+- 파일별: `script_part1.json` 18(`OWL`·`NEWT`·`dual_*` 16) · `script_part2.json` 3(`visit_fail*`) · `script_part3.json` 20(`class_acc_*`) · `script_part4.json` 40(`job_*`) · `script_part5.json` 4(`adv_west_water_spirit_repay`·`adv_common_*`) · `script_part6.json` 16(`season_*`·`winter_lake_outing_gag`·`visit_trelawney_fortune`·`dobby_urgent_warning`·`delinquent_temptation`·`corrupt_sponsor_offer`·`phoenix_egg_choice`) · `script_system.json` 49(`sys_talk_*`·`sys_social_minister_*`·`sys_visit_*_chk2`·`sys_settle_*`·`sys_menu_help`·`class_*_high/mid`·`quididch_match_entry`·`adv_rewards_toast` 등) · `script_vacation.json` 3(`adv_forest*`). 전체 ID 목록: `work/cleanup_20261226/removed_orphans.txt`.
+- 삭제 전 안전 확인: 153개 ID 모두 `js/**`·`config.json`·`items.json`·`slideshows.json`·`talks.json`·`shops.json`·`tools/editor.html`·`combat/` 등 전 파일에서 문자열 참조 0건(유일한 히트 `tools/editor.html`의 skip 정규식은 표시용 · 무해), `dynamicRefs` 대상(`sys_skip_term` 등) 아님, `run` 명령의 `id` 폴백 필드 사용 0건. 살아 있는 모험 이벤트 33+건·`config.json` 참조 87·JS 참조 38·루트 `opening`/`set_idle`는 그대로.
+- 린터: 트리거 1,090 → **935**, 경고 196 → 94, 고아 71 → **0**, 슬라이드 키 없음 6 → **3**(`adv_east_bowtruckle`·`adv_south_moonherb_hill`·`adv_south_redcap_win`만 잔여 — 살아 있는 모험 이벤트, 전용 일러스트 없음 폴백), 치명 오류 0.
+
+### B) 슬라이드 가장자리 흰색 띠 제거 (`assets/image/slide/*.png` 19장)
+- 요청: "슬라이드 중에 가장자리 흰색 띠 남아있는거는 띠 제거해줘 깔끔하게 / 그림이 좀 잘려도 좋으니까". `js/draw/draw_slideshow.js` 확인 결과 표시 영역은 960×960 정사각(정적 `contain`, 켄번즈 `cover`) → **1:1 정사각 유지**로 중앙 기준 크롭.
+- 237장 전수 스캔(상·하·좌·우 가장자리 40px, 행/열 평균 밝기·표준편차·흰 픽셀 비율). "가장자리에 붙은 균일하고 주변보다 확 밝은 1~7px 띠(안티앨리어싱 꼬리 포함)" 검출 → **흰 띠 18장 + 밝은 회색 테두리 1장(`adv_forest_slide.png`)**. 띠 깊이 + 2px 여유 크롭, 반대쪽 축은 정사각 유지용 대칭 크롭. RGB PNG 무손실 저장.
+- 오탐 제외: `ev_adv_erised_blush.png`(상단 설경)·`ev_promo_flying_wronski.png`(상단 안갯빛)·`vac_beach_03/07.png`(우측 하늘/머리카락)·`ev_acc_mandrake_scream.png`·`ev_acc_cauldron_harry_hug.png` 등 자연스러운 밝은 배경은 육안 확인 후 미수정.
+- 목록(전→후, 띠 방향): `end_partner_05_rivals_bond` 768→760(B,R) · `ev_visit_mcgonagall_office` 768→760(B,R) · `ev_visit_ministry_official_tea` 768→758(T,B,L,R) · `ev_visit_minister_envoy` 1024→1015(B,R) · `ev_visit_dumbledore_destiny` 1024→1016(B,L) · `ev_visit_captain_tactics` 1024→1018(R) · `ev_visit_snape_acknowledge` 1024→1018(R) · `ev_visit_snape_office` 1024→1018(R) · `ev_visit_draco_confront` 1024→1019(R) · `ev_visit_draco_defeated` 1024→1019(R) · `ev_visit_peeves_salute` 1024→1019(R) · `ev_visit_captain_scout` 1024→1019(L) · `class_potion_success` 1024→1019(R) · `class_potion_fail` 1024→1019(L) · `adv_duel_slide` 1024→1019(B) · `class_flying_progress` 1024→1020(R) · `work_library_progress` 1024→1020(R) · `work_library_success` 1024→1021(R) · `adv_forest_slide` 1024→1020(B, 회색 1~2px). 크롭 후 재스캔 잔여 띠 0건, before/after 모음 `work/cleanup_20261226/white_border_before_after.jpg`.
+
+### C) 결투 클럽 토너먼트 진입 배경 페이드 + 라운드 승리 다이얼로그 선택지 제거 (`assets/json/script_system.json`)
+- 요청1: "결투클럽 토너먼트 경기에 입장 다이얼로그 버튼 누르면 페이드 아웃-인으로 결투클럽 배경으로 넘어가서 배경을 dual club으로". `duel_club_tourney`의 `"16강 시작"` 분기(`idx_selected` 0)에 표준 방식으로 `all_fade_out(black)` → `set_background(duel_club)` → `all_fade_in(black)` → `duel_club_start_round` 추가. 진행요원 대사도 "이길 때마다 주문 보상을 하나 고르고"로 문구 정리. "나가겠다"·`set_idle`(dorm 복귀)은 그대로.
+- 요청2: "결투클럽 토너먼트 매 경기마다 지능+3같은 지능 다이얼로그 박스로 선택하는거 없애버려. 각 라운드 승리 보상은 주문 혹은 회복 둘 중 하나야 결국". `duel_club_victory`에서 `add_dialog_button` 3종([지식 — 지능 +3, 마법 +3]/[유물 — 펠릭스 펠리시스 원액]/[상금 — 금화 +800, 스트레스 -5])·`wait_for_dialog_button`·`switch`와 미사용 `duel_club_relic_grant`·`duel_club_relic_dup` 트리거 삭제. 승리 대사("…다음 상대가 기다리고 있네.") → `duel_club_next`로 바로 이어짐. 라운드 보상은 전투 `Reward` 씬의 **인벤토리 보유 주문 3택 1(또는 건너뛰기)** 하나만 남음(12-25 `9beff2d` 구현 그대로). 결투 클럽은 원래 라운드 간 체력 회복 요소가 없어(체력 이월만) 회복 선택지는 추가하지 않음. 우승 보상(매력 +10·스트레스 -10·챔피언의 일격 플래그)과 `arena`(지하 투기장) 흐름은 변경 없음.
+- 트리거 수 937 → 935(삭제 2개), 치명 오류 0·고아 0.
+
+### 검증
+- JSON 파싱 OK, `node tools/lint_triggers.js` · 브라우저 코어 `TriggerLinter.analyze` — 치명 오류 0, 트리거 935, 고아 0, 슬라이드 키 없음 3, 경고 94.
+- Playwright `malfoy.html?debug=0`: 슬라이드 8키 라이브 표시(모음 `work/cleanup_20261226/cropped_live_verify.jpg`) 흰 띠 없음, 사교·일정·외출→지팡이 상점·메뉴·대화 스모크 정상, 결투 클럽 토너먼트 실제 16→8→4→결승 4라운드 65/65 PASS(진입 페이드 alpha 0→1→0·암전 중 `duel_club` 전환·16강 대사, 라운드마다 주문 3택1 Reward·지식/유물/상금 선택지 0회·스탯 변화 0·우승 보상·idle 복귀). 전 세션 `console.error` 0·`pageerror` 0·HTTP ≥400 0.
+- `malfoy.html`: BUILD_TAG `20261226-0012` → `20261226-0037`.

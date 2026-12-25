@@ -1565,58 +1565,6 @@
     ]
   },
   {
-    "id": "visit_fail",
-    "action": [
-      {"cmd": "hide_control"},
-      {"cmd": "set_background", "background": "office"},
-      {"cmd": "set_system_var", "var": "_mood", "val": "'angry'"},
-      {"cmd": "show_stand"},
-      {"cmd": "show_hub"},
-      {"cmd": "run_if", "condition": "_madness >= 50", "trigger_id_true": "visit_fail_madness", "trigger_id_false": "visit_fail_gaffe"}
-    ]
-  },
-  {
-    "id": "visit_fail_gaffe",
-    "action": [
-      {"cmd": "set_slide", "slide": "ev_visit_fail_slammed", "comment": "고위 인사의 집무실 문이 코앞에서 쾅 닫히고, 당황해 얼굴이 새빨개진 채 옆에 선 해리에게 화풀이하는 카리나 말포이."},
-      {"cmd": "open_modal_slide"},
-      {"cmd": "show_dialog"},
-      {"cmd": "set_dialog", "name": "카리나 말포이", "mug": "karina_default", "text": "어머, 그러니까 선생님께서는 결국 덤블도어 교장 선생님의… 그, 일종의 2인자 따까리(?) 같은 직책이신 거네요?"},
-      {"cmd": "wait_for_dialog_touch"},
-      {"cmd": "set_dialog", "name": "상위 면회 인물", "mug": "official_01", "text": "…뭐라고 했나 지금? 참으로 무례하고 교양이 덜 된 아가씨로군! 당장 내 방에서 나가거라! 쾅!!"},
-      {"cmd": "wait_for_dialog_touch"},
-      {"cmd": "set_dialog", "name": "카리나 말포이", "mug": "karina_angry", "text": "앗…! 아, 아니 그게 아니라 실세라는 뜻으로 한 말이었는데!! 포터, 네가 옆에서 기침이라도 해서 말렸어야지!!"},
-      {"cmd": "wait_for_dialog_touch"},
-      {"cmd": "set_system_var", "var": "_stress", "val": "_stress + 10"},
-      {"cmd": "set_system_var", "var": "_cha", "val": "_cha - 5"},
-      {"cmd": "show_dialog"},
-      {"cmd": "set_dialog", "name": "도비", "mug": "dobby_01", "text": "【변동】 카리스마 -5 · 스트레스 +10"},
-      {"cmd": "wait_for_dialog_touch"},
-      {"cmd": "close_modal_slide"},
-      {"cmd": "hide_dialog"},
-      {"cmd": "run", "trigger_id": "set_idle"}
-    ]
-  },
-  {
-    "id": "visit_fail_madness",
-    "action": [
-      {"cmd": "hide_stand"},
-      {"cmd": "set_slide", "slide": "ev_visit_fail_madness", "comment": "어두운 그늘이 드리운 카리나의 서늘한 눈빛에 겁을 먹은 문지기가 면회실 빗장을 걸어 잠그고, 도비가 발을 동동 구르는 장면."},
-      {"cmd": "open_modal_slide"},
-      {"cmd": "show_dialog"},
-      {"cmd": "set_dialog", "name": "도비", "mug": "dobby_01", "text": "아이고, 서기님! 요즘 아가씨 눈빛에 위험한 광기가 어른거린다는 소문이 파다해서 문지기가 문도 안 열어 줘요! 먼저 마음의 안정이랑 도덕성부터 회복해야겠어요!"},
-      {"cmd": "wait_for_dialog_touch"},
-      {"cmd": "set_system_var", "var": "_stress", "val": "_stress + 10"},
-      {"cmd": "set_system_var", "var": "_cha", "val": "_cha - 5"},
-      {"cmd": "show_dialog"},
-      {"cmd": "set_dialog", "name": "도비", "mug": "dobby_01", "text": "【변동】 카리스마 -5 · 스트레스 +10"},
-      {"cmd": "wait_for_dialog_touch"},
-      {"cmd": "close_modal_slide"},
-      {"cmd": "hide_dialog"},
-      {"cmd": "run", "trigger_id": "set_idle"}
-    ]
-  },
-  {
     "id": "bress_of_g_r1",
     "action": [
       {"cmd": "hide_control"},

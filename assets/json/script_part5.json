@@ -989,32 +989,6 @@
     ]
   },
   {
-    "id": "adv_west_water_spirit_repay",
-    "action": [
-      {"cmd": "hide_control"},
-      {"cmd": "set_background", "background": "dorm"},
-      {"cmd": "set_system_var", "var": "_mood", "val": "'smile'"},
-      {"cmd": "show_stand"},
-      {"cmd": "show_hub"},
-      {"cmd": "set_slide", "slide": "ev_adv_water_spirit_repay", "comment": "창고 호실 창문으로 찾아온 물의 정령이 영롱한 진주빛 거품과 함께 황금 보물함을 내밀며 카리나의 머리 위로 축복의 물방울 왕관을 흩뿌리는 아름다운 보은 장면."},
-      {"cmd": "open_modal_slide"},
-      {"cmd": "show_dialog"},
-      {"cmd": "set_dialog", "name": "물의 정령", "mug": "water_spirit_01", "text": "(창고 호실 창문을 두드리는 맑은 물방울 소리와 함께 1년 전의 정령이 찾아온다!) 1년 전 은혜를 갚으러 왔어요, 고운 아가씨와 서기님! 호수 깊은 곳에서 모은 보물과 축복을 받아주세요!"},
-      {"cmd": "wait_for_dialog_touch"},
-      {"cmd": "set_dialog", "name": "도비", "mug": "dobby_01", "text": "세, 세상에!! 무려 2,000갈레온에 눈부신 정령의 가호까지! 착한 일을 하니까 이런 복이 굴러들어와요!!"},
-      {"cmd": "wait_for_dialog_touch"},
-      {"cmd": "set_system_var", "var": "_coin", "val": "_coin + 2000"},
-      {"cmd": "set_system_var", "var": "_chm", "val": "_chm + 35"},
-      {"cmd": "show_dialog"},
-      {"cmd": "set_dialog", "name": "도비", "mug": "dobby_01", "text": "【보상】 매력 +35 · 소지금 +2000 G"},
-      {"cmd": "wait_for_dialog_touch"},
-      {"cmd": "close_modal_slide"},
-      {"cmd": "hide_dialog"},
-      {"cmd": "set_var", "var": "fired_adv_west_water_spirit_repay", "val": 1},
-      {"cmd": "run", "trigger_id": "set_idle"}
-    ]
-  },
-  {
     "id": "adv_west_abyss_altar",
     "action": [
       {"cmd": "hide_control"},
@@ -1795,66 +1769,6 @@
       {"cmd": "close_modal_slide"},
       {"cmd": "hide_dialog"},
       {"cmd": "set_var", "var": "fired_adv_north_founders_sanctuary", "val": 1},
-      {"cmd": "run", "trigger_id": "set_idle"}
-    ]
-  },
-  {
-    "id": "adv_common_find_loot",
-    "action": [
-      {"cmd": "hide_control"},
-      {"cmd": "set_system_var", "var": "_mood", "val": "'smile'"},
-      {"cmd": "show_stand"},
-      {"cmd": "show_hub"},
-      {"cmd": "set_slide", "slide": "adv_forest_slide", "comment": "이끼 낀 바위 틈새에서 반짝이는 마법 보석과 금화 주머니를 발견하고 미소 짓는 카리나 말포이."},
-      {"cmd": "open_modal_slide"},
-      {"cmd": "show_dialog"},
-      {"cmd": "set_dialog", "name": "카리나 말포이", "mug": "karina_smile", "text": "잠깐 멈춰 봐, 포터! 저기 이끼 낀 바위 틈에 누군가 흘리고 간 물건이 반짝이잖아!"},
-      {"cmd": "wait_for_dialog_touch"},
-      {"cmd": "set_dialog", "name": "도비", "mug": "dobby_01", "text": "역시 아가씨 눈썰미는 매보다 날카로워요! 마법 보석이랑 금화 주머니를 주웠어요!"},
-      {"cmd": "wait_for_dialog_touch"},
-      {"cmd": "set_system_var", "var": "_coin", "val": "_coin + 100"},
-      {"cmd": "set_var", "var": "random_ground_loot_bonus", "val": 1},
-      {"cmd": "show_dialog"},
-      {"cmd": "set_dialog", "name": "도비", "mug": "dobby_01", "text": "【보상】 소지금 +100 G"},
-      {"cmd": "wait_for_dialog_touch"},
-      {"cmd": "close_modal_slide"},
-      {"cmd": "hide_dialog"},
-      {"cmd": "run", "trigger_id": "set_idle"}
-    ]
-  },
-  {
-    "id": "adv_common_hagrid_congrats",
-    "action": [
-      {"cmd": "run_if", "condition": "hagrid_congrats_done == 1 || any_boss_cleared_once != 1", "trigger_id_true": "adv_node_skip", "trigger_id_false": "adv_common_hagrid_main"}
-    ]
-  },
-  {
-    "id": "adv_common_hagrid_main",
-    "action": [
-      {"cmd": "hide_control"},
-      {"cmd": "set_var", "var": "hagrid_congrats_done", "val": 1},
-      {"cmd": "set_background", "background": "dorm"},
-      {"cmd": "set_system_var", "var": "_mood", "val": "'smile'"},
-      {"cmd": "show_stand"},
-      {"cmd": "show_hub"},
-      {"cmd": "set_slide", "slide": "ev_adv_hagrid_gift", "comment": "창고 호실 문 앞에 찾아온 덩치 큰 해그리드가 투박한 바위 케이크 접시와 튼튼한 가죽 마법 주머니를 선물로 건네고 카리나가 난감하면서도 반갑게 웃는 장면."},
-      {"cmd": "open_modal_slide"},
-      {"cmd": "show_dialog"},
-      {"cmd": "set_dialog", "name": "해그리드", "mug": "hagrid_01", "text": "허허허! 해리, 그리고 말포이 아가씨! 금지된 숲 끝자락 보스까지 거뜬히 돌고 왔다며? 1학년 때부터 창고 방에서 투닥거리더니 어느새 이렇게 든든한 모험가가 다 됐구먼유!"},
-      {"cmd": "wait_for_dialog_touch"},
-      {"cmd": "set_dialog", "name": "해그리드", "mug": "hagrid_01", "text": "자, 내가 직접 구운 축하용 바위 케이크랑 금화가 들어찬 튼튼한 마법 주머니니께 탐험 갈 때 요긴하게 쓰슈!"},
-      {"cmd": "wait_for_dialog_touch"},
-      {"cmd": "set_dialog", "name": "카리나 말포이", "mug": "karina_smile", "text": "어머… 케이크는 포크가 튕겨 나갈 것 같지만… 금화가 가득 든 이 가방은 정말 실용적이네요! 고마워요, 해그리드!"},
-      {"cmd": "wait_for_dialog_touch"},
-      {"cmd": "set_system_var", "var": "_coin", "val": "_coin + 200"},
-      {"cmd": "set_system_var", "var": "_mor", "val": "_mor + 5"},
-      {"cmd": "set_system_var", "var": "_stress", "val": "_stress - 10"},
-      {"cmd": "show_dialog"},
-      {"cmd": "set_dialog", "name": "도비", "mug": "dobby_01", "text": "【보상】 도덕 +5 · 스트레스 -10 · 소지금 +200 G"},
-      {"cmd": "wait_for_dialog_touch"},
-      {"cmd": "close_modal_slide"},
-      {"cmd": "hide_dialog"},
-      {"cmd": "set_var", "var": "fired_adv_common_hagrid_congrats", "val": 1},
       {"cmd": "run", "trigger_id": "set_idle"}
     ]
   },

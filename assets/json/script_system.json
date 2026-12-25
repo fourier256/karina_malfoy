@@ -239,185 +239,6 @@
     ]
   },
   {
-    "id": "sys_talk_interest",
-    "action": [
-      {"cmd": "set_var", "var": "talked_this_month", "val": 1},
-      {"cmd": "run_if", "condition": "_stress >= 65 || _fatigue >= 65", "trigger_id_true": "sys_talk_interest_tired", "trigger_id_false": "sys_talk_interest_check_aff"},
-      {"cmd": "run", "trigger_id": "set_idle"}
-    ]
-  },
-  {
-    "id": "sys_talk_interest_tired",
-    "action": [
-      {"cmd": "set_dialog", "name": "카리나 말포이", "mug": "karina_angry", "text": "요즘 내 최대 관심사는 폭신한 베개랑 숙면 마법약이야. 누가 스케쥴을 이렇게 빡빡하게 짜 놨는지 몰라도 온몸이 천근만근이라고!"},
-      {"cmd": "wait_for_dialog_touch"},
-      {"cmd": "set_system_var", "var": "_stress", "val": "_stress - 3"},
-      {"cmd": "show_dialog"},
-      {"cmd": "set_dialog", "name": "도비", "mug": "dobby_01", "text": "투정을 들어주어 스트레스가 소폭 감소했습니다 (-3)"},
-      {"cmd": "wait_for_dialog_touch"}
-    ]
-  },
-  {
-    "id": "sys_talk_interest_check_aff",
-    "action": [
-      {"cmd": "run_if", "condition": "_affection >= 60", "trigger_id_true": "sys_talk_interest_high", "trigger_id_false": "sys_talk_interest_low"}
-    ]
-  },
-  {
-    "id": "sys_talk_interest_high",
-    "action": [
-      {"cmd": "set_dialog", "name": "카리나 말포이", "mug": "karina_smile", "text": "다이건 앨리에 새로 들어온 은세공 브로치 카탈로그를 보고 있었어. …다음 외출 때 네가 옆에서 안목 좀 발휘해 봐, 서기."},
-      {"cmd": "wait_for_dialog_touch"},
-      {"cmd": "set_system_var", "var": "_affection", "val": "_affection + 3"},
-      {"cmd": "set_system_var", "var": "_stress", "val": "_stress - 5"},
-      {"cmd": "show_dialog"},
-      {"cmd": "set_dialog", "name": "도비", "mug": "dobby_01", "text": "호감도 +3 / 스트레스 -5"},
-      {"cmd": "wait_for_dialog_touch"}
-    ]
-  },
-  {
-    "id": "sys_talk_interest_low",
-    "action": [
-      {"cmd": "set_dialog", "name": "카리나 말포이", "mug": "karina_neutral", "text": "사교계 동향이랑 고대 룬 문자 해독이지. 말포이 후계자라면 유행에도 학문에도 뒤처질 수 없으니까."},
-      {"cmd": "wait_for_dialog_touch"},
-      {"cmd": "set_system_var", "var": "_affection", "val": "_affection + 2"},
-      {"cmd": "show_dialog"},
-      {"cmd": "set_dialog", "name": "도비", "mug": "dobby_01", "text": "호감도 +2"},
-      {"cmd": "wait_for_dialog_touch"}
-    ]
-  },
-  {
-    "id": "sys_talk_harry",
-    "action": [
-      {"cmd": "set_var", "var": "talked_this_month", "val": 1},
-      {"cmd": "run_if", "condition": "_fatigue >= 70", "trigger_id_true": "sys_talk_harry_tired", "trigger_id_false": "sys_talk_harry_check_aff"},
-      {"cmd": "run", "trigger_id": "set_idle"}
-    ]
-  },
-  {
-    "id": "sys_talk_harry_tired",
-    "action": [
-      {"cmd": "set_dialog", "name": "카리나 말포이", "mug": "karina_angry", "text": "너에 대해 어떻게 생각하냐고? 고용주 체력 관리도 제대로 못 하는 무심한 서기라고 생각하는데, 불만 있어?"},
-      {"cmd": "wait_for_dialog_touch"},
-      {"cmd": "set_system_var", "var": "_affection", "val": "_affection - 1"},
-      {"cmd": "show_dialog"},
-      {"cmd": "set_dialog", "name": "도비", "mug": "dobby_01", "text": "피로 누적으로 호감도가 감소했습니다 (-1)"},
-      {"cmd": "wait_for_dialog_touch"}
-    ]
-  },
-  {
-    "id": "sys_talk_harry_check_aff",
-    "action": [
-      {"cmd": "run_if", "condition": "_affection >= 65", "trigger_id_true": "sys_talk_harry_high", "trigger_id_false": "sys_talk_harry_low"}
-    ]
-  },
-  {
-    "id": "sys_talk_harry_high",
-    "action": [
-      {"cmd": "set_dialog", "name": "카리나 말포이", "mug": "karina_smile", "text": "갑자기 무슨 이상한 질문이야…! 뭐, 처음엔 성가신 룸메이트였지만… 지금은 네가 옆에 없으면 일정표 한 장도 허전할 것 같긴 해."},
-      {"cmd": "wait_for_dialog_touch"},
-      {"cmd": "set_dialog", "name": "카리나 말포이", "mug": "karina_smile", "text": "크흠! 방금 말은 장부에 적지 마! 어디 가서 소문내면 가만 안 둘 줄 알아."},
-      {"cmd": "wait_for_dialog_touch"},
-      {"cmd": "set_system_var", "var": "_affection", "val": "_affection + 4"},
-      {"cmd": "show_dialog"},
-      {"cmd": "set_dialog", "name": "도비", "mug": "dobby_01", "text": "호감도 +4"},
-      {"cmd": "wait_for_dialog_touch"}
-    ]
-  },
-  {
-    "id": "sys_talk_harry_low",
-    "action": [
-      {"cmd": "set_dialog", "name": "카리나 말포이", "mug": "karina_neutral", "text": "적어도 게으름 피우지 않고 시간 약속 잘 지키는 점 하나는 인정해 줄게. 앞으로도 지금처럼만 보좌하도록 해, 포터."},
-      {"cmd": "wait_for_dialog_touch"},
-      {"cmd": "set_system_var", "var": "_affection", "val": "_affection + 2"},
-      {"cmd": "show_dialog"},
-      {"cmd": "set_dialog", "name": "도비", "mug": "dobby_01", "text": "호감도 +2"},
-      {"cmd": "wait_for_dialog_touch"}
-    ]
-  },
-  {
-    "id": "sys_talk_study",
-    "action": [
-      {"cmd": "set_var", "var": "talked_this_month", "val": 1},
-      {"cmd": "run_if", "condition": "_stress >= 65", "trigger_id_true": "sys_talk_study_stressed", "trigger_id_false": "sys_talk_study_check_stat"},
-      {"cmd": "run", "trigger_id": "set_idle"}
-    ]
-  },
-  {
-    "id": "sys_talk_study_stressed",
-    "action": [
-      {"cmd": "set_dialog", "name": "카리나 말포이", "mug": "karina_angry", "text": "방 안에서도 공부 얘기야?! 양피지 글자만 봐도 현기증이 난단 말이야. 가끔은 숨 좀 돌리게 해 줘!"},
-      {"cmd": "wait_for_dialog_touch"},
-      {"cmd": "set_system_var", "var": "_stress", "val": "_stress + 3"},
-      {"cmd": "show_dialog"},
-      {"cmd": "set_dialog", "name": "도비", "mug": "dobby_01", "text": "학업 압박으로 스트레스가 증가했습니다 (+3)"},
-      {"cmd": "wait_for_dialog_touch"}
-    ]
-  },
-  {
-    "id": "sys_talk_study_check_stat",
-    "action": [
-      {"cmd": "run_if", "condition": "_int + _mag >= 90", "trigger_id_true": "sys_talk_study_good", "trigger_id_false": "sys_talk_study_normal"}
-    ]
-  },
-  {
-    "id": "sys_talk_study_good",
-    "action": [
-      {"cmd": "set_dialog", "name": "카리나 말포이", "mug": "karina_smile", "text": "요즘 주문 영창 속도가 눈에 띄게 빨라졌어. 교수님들도 내 시범을 교본 삼으실 정도라니까. 다 네가 정리해 준 노트 덕분이기도 하고."},
-      {"cmd": "wait_for_dialog_touch"},
-      {"cmd": "set_system_var", "var": "_int", "val": "_int + 1"},
-      {"cmd": "set_system_var", "var": "_affection", "val": "_affection + 2"},
-      {"cmd": "show_dialog"},
-      {"cmd": "set_dialog", "name": "도비", "mug": "dobby_01", "text": "지능 +1 / 호감도 +2"},
-      {"cmd": "wait_for_dialog_touch"}
-    ]
-  },
-  {
-    "id": "sys_talk_study_normal",
-    "action": [
-      {"cmd": "set_dialog", "name": "카리나 말포이", "mug": "karina_neutral", "text": "이론은 그럭저럭 따라가고 있는데 실기 완성도가 아직 성에 안 차. 다음 달 수업 배정을 조금 신경 써 줘."},
-      {"cmd": "wait_for_dialog_touch"},
-      {"cmd": "set_system_var", "var": "_int", "val": "_int + 1"},
-      {"cmd": "show_dialog"},
-      {"cmd": "set_dialog", "name": "도비", "mug": "dobby_01", "text": "지능 +1"},
-      {"cmd": "wait_for_dialog_touch"}
-    ]
-  },
-  {
-    "id": "sys_talk_lecture",
-    "action": [
-      {"cmd": "set_var", "var": "talked_this_month", "val": 1},
-      {"cmd": "run_if", "condition": "_stress >= 60 || _affection < 30", "trigger_id_true": "sys_talk_lecture_rebel", "trigger_id_false": "sys_talk_lecture_accept"},
-      {"cmd": "run", "trigger_id": "set_idle"}
-    ]
-  },
-  {
-    "id": "sys_talk_lecture_rebel",
-    "action": [
-      {"cmd": "set_dialog", "name": "카리나 말포이", "mug": "karina_angry", "text": "하! 전속 서기 주제에 감히 말포이 가문의 영애한테 훈계를 늘어놓겠다고? 잔소리할 시간에 거울이나 보시지!"},
-      {"cmd": "wait_for_dialog_touch"},
-      {"cmd": "set_system_var", "var": "_mor", "val": "_mor + 2"},
-      {"cmd": "set_system_var", "var": "_stress", "val": "_stress + 8"},
-      {"cmd": "set_system_var", "var": "_affection", "val": "_affection - 2"},
-      {"cmd": "show_dialog"},
-      {"cmd": "set_dialog", "name": "도비", "mug": "dobby_01", "text": "도덕 +2 / 스트레스 +8 / 호감도 -2"},
-      {"cmd": "wait_for_dialog_touch"}
-    ]
-  },
-  {
-    "id": "sys_talk_lecture_accept",
-    "action": [
-      {"cmd": "set_dialog", "name": "카리나 말포이", "mug": "karina_neutral", "text": "으으… 알았어, 알았다고! 내가 조금 오만하게 굴긴 했어. 네가 그렇게 진지한 얼굴로 말하면 반박하기 껄끄럽잖아…"},
-      {"cmd": "wait_for_dialog_touch"},
-      {"cmd": "set_system_var", "var": "_mor", "val": "_mor + 4"},
-      {"cmd": "set_system_var", "var": "_madness", "val": "_madness - 3"},
-      {"cmd": "set_system_var", "var": "_stress", "val": "_stress + 3"},
-      {"cmd": "show_dialog"},
-      {"cmd": "set_dialog", "name": "도비", "mug": "dobby_01", "text": "도덕 +4 / 광기 -3 / 스트레스 +3"},
-      {"cmd": "wait_for_dialog_touch"}
-    ]
-  },
-  {
     "id": "ui_outing",
     "action": [
       {"cmd": "hide_control"},
@@ -959,22 +780,6 @@
     ]
   },
   {
-    "id": "sys_social_minister_locked",
-    "action": [
-      {"cmd": "show_dialog"},
-      {"cmd": "set_dialog", "name": "도비", "mug": "dobby_01", "text": "서기님, 아직 학부생 신분으로 마법부 장관실 직통 면담을 청하긴 이르다면서 문지기가 고개를 젓네요! 사교 평가가 180 이상이거나 가문 인맥이 120 이상 쌓이면 그때 직접 뵐 수 있을 거예요."},
-      {"cmd": "wait_for_dialog_touch"},
-      {"cmd": "run", "trigger_id": "set_idle"}
-    ]
-  },
-  {
-    "id": "sys_social_minister_gate",
-    "action": [
-      {"cmd": "set_var", "var": "social_this_month", "val": 1},
-      {"cmd": "run_if", "condition": "fired_visit_minister_3 == 1", "trigger_id_true": "sys_social_minister_repeat", "trigger_id_false": "sys_visit_minister_chain"}
-    ]
-  },
-  {
     "id": "sys_social_minister_repeat",
     "action": [
       {"cmd": "all_fade_out", "color": "black"},
@@ -1062,12 +867,6 @@
     ]
   },
   {
-    "id": "sys_visit_mcgonagall_chk2",
-    "action": [
-      {"cmd": "run_if", "condition": "fired_visit_mcgonagall_1 == 1", "trigger_id_true": "visit_mcgonagall_2", "trigger_id_false": "visit_mcgonagall_1"}
-    ]
-  },
-  {
     "id": "sys_visit_snape",
     "action": [
       {"cmd": "set_var", "var": "social_this_month", "val": 1},
@@ -1078,36 +877,6 @@
     "id": "sys_visit_snape_chk2",
     "action": [
       {"cmd": "run_if", "condition": "fired_visit_snape_1 == 1", "trigger_id_true": "visit_snape_2", "trigger_id_false": "visit_snape_1"}
-    ]
-  },
-  {
-    "id": "sys_visit_slughorn_chk2",
-    "action": [
-      {"cmd": "run_if", "condition": "fired_visit_slughorn_1 == 1", "trigger_id_true": "visit_slughorn_2", "trigger_id_false": "visit_slughorn_1"}
-    ]
-  },
-  {
-    "id": "sys_visit_prefect_chain",
-    "action": [
-      {"cmd": "run_if", "condition": "fired_visit_prefect_2 == 1", "trigger_id_true": "visit_prefect_3", "trigger_id_false": "sys_visit_prefect_chk2"}
-    ]
-  },
-  {
-    "id": "sys_visit_prefect_chk2",
-    "action": [
-      {"cmd": "run_if", "condition": "fired_visit_prefect_1 == 1", "trigger_id_true": "visit_prefect_2", "trigger_id_false": "visit_prefect_1"}
-    ]
-  },
-  {
-    "id": "sys_visit_captain_chain",
-    "action": [
-      {"cmd": "run_if", "condition": "fired_visit_captain_2 == 1", "trigger_id_true": "visit_captain_3", "trigger_id_false": "sys_visit_captain_chk2"}
-    ]
-  },
-  {
-    "id": "sys_visit_captain_chk2",
-    "action": [
-      {"cmd": "run_if", "condition": "fired_visit_captain_1 == 1", "trigger_id_true": "visit_captain_2", "trigger_id_false": "visit_captain_1"}
     ]
   },
   {
@@ -1202,26 +971,6 @@
       {"cmd": "set_system_var", "var": "_mag", "val": "_mag + 2"},
       {"cmd": "show_dialog"},
       {"cmd": "set_dialog", "name": "도비", "mug": "dobby_01", "text": "교수진 인맥 +5 / 마법 +2 · 스네이프 교수 호감도 +5"},
-      {"cmd": "wait_for_dialog_touch"},
-      {"cmd": "run", "trigger_id": "sys_outing_return"}
-    ]
-  },
-  {
-    "id": "sys_social_pansy",
-    "action": [
-      {"cmd": "set_var", "var": "social_this_month", "val": 1},
-      {"cmd": "all_fade_out", "color": "black"},
-      {"cmd": "set_background", "background": "dining"},
-      {"cmd": "all_fade_in", "color": "black"},
-      {"cmd": "set_dialog", "name": "팬시 파킨슨", "mug": "pansy_01", "text": "카리나! 마침 홍차를 우리던 참이야. 이번 주말 슬리데린 티파티의 상석은 당연히 네 자리로 비워뒀어!"},
-      {"cmd": "wait_for_dialog_touch"},
-      {"cmd": "set_var", "var": "net_dorm", "val": "net_dorm + 5"},
-      {"cmd": "set_var", "var": "net_school", "val": "net_school + 5"},
-      {"cmd": "set_var", "var": "eval_social", "val": "eval_social + 5"},
-      {"cmd": "set_system_var", "var": "_chm", "val": "_chm + 2"},
-      {"cmd": "set_system_var", "var": "_stress", "val": "_stress - 4"},
-      {"cmd": "show_dialog"},
-      {"cmd": "set_dialog", "name": "도비", "mug": "dobby_01", "text": "기숙사 인맥 +5 / 매력 +2 / 스트레스 -4 · 학교 인맥 +5"},
       {"cmd": "wait_for_dialog_touch"},
       {"cmd": "run", "trigger_id": "sys_outing_return"}
     ]
@@ -1793,56 +1542,6 @@
         ],
         "5": [
           {"cmd": "run", "trigger_id": "sys_sched_cat_etc"}
-        ],
-        "-1": [
-          {"cmd": "run", "trigger_id": "set_idle"}
-        ]
-      }}
-    ]
-  },
-  {
-    "id": "sys_pick_adv_forest",
-    "action": [
-      {"cmd": "set_var", "var": "sel_act", "val": "'adv_forest'"},
-      {"cmd": "set_var", "var": "sel_title", "val": "'금지된 숲 외곽'"},
-      {"cmd": "set_var", "var": "sel_desc", "val": "'전리품·마법 상승 / 피로 증가'"},
-      {"cmd": "set_var", "var": "sel_heavy", "val": 1},
-      {"cmd": "set_dialog", "name": "도비", "mug": "dobby_01", "text": "금지된 숲 외곽 브리핑이에요. 금지된 숲으로 향해요. 위험하지만 성공하면 큰 보상이 따라요."},
-      {"cmd": "show_dialog"},
-      {"cmd": "add_text_button", "x": 728, "y": 1624, "text": "'이 활동으로'"},
-      {"cmd": "add_text_button", "x": 728, "y": 1768, "text": "'뒤로'"},
-      {"cmd": "wait_for_text_button"},
-      {"cmd": "switch", "var": "idx_pushed_btn", "cases": {
-        "2": [
-          {"cmd": "run", "trigger_id": "sys_sched_assign_selected"}
-        ],
-        "5": [
-          {"cmd": "run", "trigger_id": "sys_sched_cat_adventure"}
-        ],
-        "-1": [
-          {"cmd": "run", "trigger_id": "set_idle"}
-        ]
-      }}
-    ]
-  },
-  {
-    "id": "sys_pick_adv_duel",
-    "action": [
-      {"cmd": "set_var", "var": "sel_act", "val": "'adv_duel'"},
-      {"cmd": "set_var", "var": "sel_title", "val": "'지하 결투 클럽'"},
-      {"cmd": "set_var", "var": "sel_desc", "val": "'상금·카리스마·마법 상승 / 피로·스트레스 증가'"},
-      {"cmd": "set_var", "var": "sel_heavy", "val": 1},
-      {"cmd": "set_dialog", "name": "도비", "mug": "dobby_01", "text": "지하 결투 클럽 브리핑이에요. 결투장에 서요. 상대 실력에 따라 승패가 갈려요."},
-      {"cmd": "show_dialog"},
-      {"cmd": "add_text_button", "x": 728, "y": 1624, "text": "'이 활동으로'"},
-      {"cmd": "add_text_button", "x": 728, "y": 1768, "text": "'뒤로'"},
-      {"cmd": "wait_for_text_button"},
-      {"cmd": "switch", "var": "idx_pushed_btn", "cases": {
-        "2": [
-          {"cmd": "run", "trigger_id": "sys_sched_assign_selected"}
-        ],
-        "5": [
-          {"cmd": "run", "trigger_id": "sys_sched_cat_adventure"}
         ],
         "-1": [
           {"cmd": "run", "trigger_id": "set_idle"}
@@ -2492,27 +2191,6 @@
     ]
   },
   {
-    "id": "sys_settle_check_mid",
-    "action": [
-      {"cmd": "settle_brief"}
-    ]
-  },
-  {
-    "id": "sys_settle_great",
-    "action": [
-    ]
-  },
-  {
-    "id": "sys_settle_normal",
-    "action": [
-    ]
-  },
-  {
-    "id": "sys_settle_poor",
-    "action": [
-    ]
-  },
-  {
     "id": "sys_post_term_sub_events",
     "action": [
       {"cmd": "run", "trigger_id": "sys_post_term_check_promo"},
@@ -2782,13 +2460,6 @@
     ]
   },
   {
-    "id": "sys_menu_help",
-    "action": [
-      {"cmd": "tooltip", "x": 200, "y": 560, "text": "[전속 서기 업무 지침]\n1. 한 달은 3개 텀(각 10일)으로 진행됩니다.\n2. 대화와 사교는 매달 1회씩 수행할 수 있습니다.\n3. 피로와 스트레스가 누적되면 수업 성공률이 떨어지니 휴식을 병행하세요.\n4. 9월 개강식, 12월 무도회(4학년~), 5월 국가시험, 1998년 7월 졸업 심사가 진행됩니다."},
-      {"cmd": "run", "trigger_id": "set_idle"}
-    ]
-  },
-  {
     "id": "sys_day_cost_class_magic",
     "action": [
       {"cmd": "set_system_var", "var": "_coin", "val": "_coin - 20"},
@@ -2932,18 +2603,6 @@
     ]
   },
   {
-    "id": "sys_sched_on_start_skip_add",
-    "action": [
-      {"cmd": "clear_custom_buttons"}
-    ]
-  },
-  {
-    "id": "sys_forced_rest_day",
-    "action": [
-      {"cmd": "run", "trigger_id": "sys_pass_one_day"}
-    ]
-  },
-  {
     "id": "sys_force_rest_terms",
     "action": [
       {"cmd": "run_if", "condition": "_term < 2", "trigger_id_true": "sys_force_rest_t2"},
@@ -2966,13 +2625,6 @@
       {"cmd": "set_system_var", "var": "_term3_title", "val": "'기숙사 휴식'"},
       {"cmd": "set_system_var", "var": "_term3_desc", "val": "'비용 무료 / 피로·스트레스 대폭 회복'"},
       {"cmd": "set_var", "var": "term3_heavy", "val": 0}
-    ]
-  },
-  {
-    "id": "sys_enter_rest_mode",
-    "action": [
-      {"cmd": "set_var", "var": "rest_mode", "val": 1},
-      {"cmd": "run", "trigger_id": "sys_force_rest_terms"}
     ]
   },
   {
@@ -3477,13 +3129,16 @@
       {"cmd": "wait_for_dialog_touch"},
       {"cmd": "set_dialog", "name": "카리나 말포이", "mug": "karina_smile", "text": "흥, 이번 달은 결투 클럽 토너먼트구나. 좋아, 내가 누군지 똑똑히 보여 주지. 포터, 따라와!"},
       {"cmd": "wait_for_dialog_touch"},
-      {"cmd": "set_dialog", "name": "결투 클럽 진행요원", "mug": "official_01", "text": "(결투 클럽 무대 뒤, 진행요원이 명단을 톡톡 친다.) 규정은 간단하네. 16강부터 시작해 한 번이라도 지면 끝. 이길 때마다 상품을 하나 고르고, 바로 다음 상대가 올라오지. …준비됐나, 말포이 양?"},
+      {"cmd": "set_dialog", "name": "결투 클럽 진행요원", "mug": "official_01", "text": "(결투 클럽 무대 뒤, 진행요원이 명단을 톡톡 친다.) 규정은 간단하네. 16강부터 시작해 한 번이라도 지면 끝. 이길 때마다 주문 보상을 하나 고르고, 바로 다음 상대가 올라오지. …준비됐나, 말포이 양?"},
       {"cmd": "wait_for_dialog_touch"},
       {"cmd": "add_dialog_button", "text": "16강 시작"},
       {"cmd": "add_dialog_button", "text": "나가겠다"},
       {"cmd": "wait_for_dialog_button"},
       {"cmd": "switch", "var": "idx_selected", "cases": {
         "0": [
+          {"cmd": "all_fade_out", "color": "black"},
+          {"cmd": "set_background", "background": "duel_club"},
+          {"cmd": "all_fade_in", "color": "black"},
           {"cmd": "run", "trigger_id": "duel_club_start_round"}
         ],
         "1": [
@@ -3603,52 +3258,7 @@
       {"cmd": "show_stand"},
       {"cmd": "show_hub"},
       {"cmd": "show_dialog"},
-      {"cmd": "set_dialog", "name": "결투 클럽 진행요원", "mug": "official_01", "text": "(상대의 지팡이가 튕겨 나가 바닥을 굴렀다.) 승리다! 숨을 고르게, 말포이 양. 상품을 하나 고를 수 있네."},
-      {"cmd": "wait_for_dialog_touch"},
-      {"cmd": "add_dialog_button", "text": "지식 — 지능 +3, 마법 +3"},
-      {"cmd": "add_dialog_button", "text": "유물 — 펠릭스 펠리시스 원액"},
-      {"cmd": "add_dialog_button", "text": "상금 — 금화 +800, 스트레스 -5"},
-      {"cmd": "wait_for_dialog_button"},
-      {"cmd": "switch", "var": "idx_selected", "cases": {
-        "0": [
-          {"cmd": "set_system_var", "var": "_int", "val": "_int + 3"},
-          {"cmd": "set_system_var", "var": "_mag", "val": "_mag + 3"},
-          {"cmd": "show_dialog"},
-          {"cmd": "set_dialog", "name": "도비", "mug": "dobby_01", "text": "【보상】 지능 +3 · 마법 +3"},
-          {"cmd": "wait_for_dialog_touch"},
-          {"cmd": "run", "trigger_id": "duel_club_next"}
-        ],
-        "1": [
-          {"cmd": "run_if", "condition": "dual_felix_owned != 1 && fired_visit_slughorn_2 != 1", "trigger_id_true": "duel_club_relic_grant", "trigger_id_false": "duel_club_relic_dup"}
-        ],
-        "2": [
-          {"cmd": "set_system_var", "var": "_coin", "val": "_coin + 800"},
-          {"cmd": "set_system_var", "var": "_stress", "val": "_stress - 5"},
-          {"cmd": "show_dialog"},
-          {"cmd": "set_dialog", "name": "도비", "mug": "dobby_01", "text": "【보상】 스트레스 -5 · 소지금 +800 G"},
-          {"cmd": "wait_for_dialog_touch"},
-          {"cmd": "run", "trigger_id": "duel_club_next"}
-        ]
-      }}
-    ]
-  },
-  {
-    "id": "duel_club_relic_grant",
-    "action": [
-      {"cmd": "add_item", "item": "felix_felicis_drop", "tab": "relic"},
-      {"cmd": "set_var", "var": "dual_felix_owned", "val": 1},
-      {"cmd": "show_dialog"},
-      {"cmd": "set_dialog", "name": "도비", "mug": "dobby_01", "text": "【보상】 「펠릭스 펠리시스 원액」 획득"},
-      {"cmd": "wait_for_dialog_touch"},
-      {"cmd": "run", "trigger_id": "duel_club_next"}
-    ]
-  },
-  {
-    "id": "duel_club_relic_dup",
-    "action": [
-      {"cmd": "set_system_var", "var": "_coin", "val": "_coin + 300"},
-      {"cmd": "show_dialog"},
-      {"cmd": "set_dialog", "name": "도비", "mug": "dobby_01", "text": "이미 「펠릭스 펠리시스 원액」을 가지고 있네요! 대신 상금 300 G로 바꿔 드릴게요!"},
+      {"cmd": "set_dialog", "name": "결투 클럽 진행요원", "mug": "official_01", "text": "(상대의 지팡이가 튕겨 나가 바닥을 굴렀다.) 승리다! 숨을 고르게, 말포이 양. 다음 상대가 기다리고 있네."},
       {"cmd": "wait_for_dialog_touch"},
       {"cmd": "run", "trigger_id": "duel_club_next"}
     ]
@@ -3720,66 +3330,6 @@
     ]
   },
   {
-    "id": "class_charms_high",
-    "action": [
-      {"cmd": "run", "trigger_id": "set_idle"}
-    ]
-  },
-  {
-    "id": "class_charms_mid",
-    "action": [
-      {"cmd": "run", "trigger_id": "set_idle"}
-    ]
-  },
-  {
-    "id": "class_etiquette_high",
-    "action": [
-      {"cmd": "run", "trigger_id": "set_idle"}
-    ]
-  },
-  {
-    "id": "class_etiquette_mid",
-    "action": [
-      {"cmd": "run", "trigger_id": "set_idle"}
-    ]
-  },
-  {
-    "id": "class_flying_high",
-    "action": [
-      {"cmd": "run", "trigger_id": "set_idle"}
-    ]
-  },
-  {
-    "id": "class_flying_mid",
-    "action": [
-      {"cmd": "run", "trigger_id": "set_idle"}
-    ]
-  },
-  {
-    "id": "class_potions_high",
-    "action": [
-      {"cmd": "run", "trigger_id": "set_idle"}
-    ]
-  },
-  {
-    "id": "class_potions_mid",
-    "action": [
-      {"cmd": "run", "trigger_id": "set_idle"}
-    ]
-  },
-  {
-    "id": "class_transfiguration_high",
-    "action": [
-      {"cmd": "run", "trigger_id": "set_idle"}
-    ]
-  },
-  {
-    "id": "class_transfiguration_mid",
-    "action": [
-      {"cmd": "run", "trigger_id": "set_idle"}
-    ]
-  },
-  {
     "id": "dual_prepare_entry",
     "action": [
       {"cmd": "run", "trigger_id": "duel_club_tourney"}
@@ -3814,12 +3364,6 @@
     "id": "national_exam_start",
     "action": [
       {"cmd": "run", "trigger_id": "national_exam"}
-    ]
-  },
-  {
-    "id": "quididch_match_entry",
-    "action": [
-      {"cmd": "run", "trigger_id": "quididch_r1_play"}
     ]
   },
   {
@@ -4438,13 +3982,6 @@
     "action": [
       {"cmd": "toast", "text": "품절된 상품입니다.", "duration": 1.8},
       {"cmd": "run", "trigger_id": "sys_shop_idle_buttons"}
-    ]
-  },
-  {
-    "id": "adv_rewards_toast",
-    "action": [
-      {"cmd": "set_var", "var": "adv_rewards_msg", "val": "'이벤트 보상 — ' + adv_rewards_text"},
-      {"cmd": "toast", "text": "adv_rewards_msg", "duration": 4}
     ]
   },
   {

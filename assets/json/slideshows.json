@@ -129,7 +129,7 @@
    "file": "ev_visit_peeves_salute.png"
   },
   "ev_visit_dumbledore_destiny": {
-   "file": "ev_visit_dumbledore_destiny.png"
+   "file": "ev_visit_lucius_corridor_hand.png"
   },
   "ev_visit_minister_office": {
    "file": "ev_visit_minister_office.png"
@@ -141,7 +141,7 @@
    "file": "ev_visit_lucius_meeting.png"
   },
   "ev_visit_peeves_inkbomb": {
-   "file": "ev_visit_peeves_inkbomb.png"
+   "file": "ev_visit_official_minister_pass.png"
   },
   "ev_visit_peeves_brooch": {
    "file": "ev_visit_peeves_brooch.png"
@@ -240,7 +240,7 @@
    "file": "ev_visit_locked_door.png"
   },
   "ev_promo_etiquette_mid": {
-   "file": "ev_adv_holy_font.png"
+   "file": "ev_promo_etiquette_master.png"
   },
   "ev_promo_etiquette_master": {
    "file": "ev_promo_etiquette_master.png"
@@ -282,7 +282,7 @@
    "file": "ev_promo_etiquette_mid.png"
   },
   "ev_acc_truancy_tree": {
-   "file": "ev_promo_etiquette_master.png"
+   "file": "ev_acc_cauldron_unstable.png"
   },
   "ev_acc_truancy_candy": {
    "file": "ev_acc_cauldron_unstable.png"
@@ -752,10 +752,46 @@
    "file": "ev_visit_ministry_official.png"
   },
   "ev_visit_fail_madness": {
-   "file": "ev_visit_fail_madness.png"
+   "file": "ev_visit_ministry_official.png"
   },
   "ev_quidditch_champion": {
    "file": "ev_promo_flying_wronski.png"
+  },
+  "ev_acc_cauldron_boom_soot": {
+   "file": "class_potion_fail.png"
+  },
+  "ev_adv_erised_blush": {
+   "file": "ev_adv_smuggler.png"
+  },
+  "ev_job_owlery_tame": {
+   "file": "ev_job_owlery_peck.png"
+  },
+  "ev_job_pub_drunkard": {
+   "file": "ev_job_pub_harry_guard.png"
+  },
+  "ev_job_tentacula_attack": {
+   "file": "ev_promo_herbology_master.png"
+  },
+  "ev_job_wraith_knight": {
+   "file": "end_career_life_general.png"
+  },
+  "ev_job_zonko_fireworks": {
+   "file": "end_career_45_joke_ceo.png"
+  },
+  "ev_promo_astronomy_master": {
+   "file": "ev_visit_locked_door.png"
+  },
+  "ev_acc_cauldron_protego_ok": {
+   "file": "class_magic_success.png"
+  },
+  "ev_adv_bounty_banista": {
+   "file": "ev_adv_bounty_castille.png"
+  },
+  "ev_adv_pixie_chest": {
+   "file": "adv_forest_slide.png"
+  },
+  "ev_job_whisper_book": {
+   "file": "work_library_success.png"
   }
  }
 }

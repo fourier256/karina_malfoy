@@ -776,3 +776,28 @@ Boss: 청동 자동인형 300 / 수집가 282 / 챔피언 420 / 깨어난 자 30
   - `ev_visit_minister_envoy` → `ev_visit_lucius_meeting.png` (장관이 액자 임명장+문서 수여 — 해리 대신 스네이프가 뒤에 서지만 황금 승강기 패스보다 장면 일치)
   - `ev_season_heatwave` 키 신규 추가 → `ev_adv_holy_font.png` (성벽에서 손부채질 — `ev_promo_etiquette_mid`가 쓰던 파일과 공유, 맵에서 누락돼 슬라이드가 뜨지 않던 키)
 - **검증**: JSON 파싱 OK(맵 키 226→227, 매핑 파일 누락 0). `node` 없어 브라우저 코어 린터(`TriggerLinter.analyze`) — **치명 오류 0**(트리거 1,090, JSON·중복 ID·깨진 참조·선택지 대기 누락·잘못된 switch·에셋 누락 0), 슬라이드 누락 경고 19→18키. Playwright `malfoy.html`에서 9개 키 전부 `DrawSlideshow.setSheet` 후 모달 표시·해당 그림 로드 확인(`/workspace/work/slide_swap_20261225/verify_slides.py`, 스크린샷 `shots/`·`verify_montage.jpg`), `console.error`·`pageerror`·HTTP≥400 모두 0. `malfoy.html` BUILD_TAG `20261225-1814`.
+
+
+## 2026-12-25 21:56 슬라이드 재활용 17건 반영 (추천 11 + 임시 6, 새 그림 없이 기존 슬라이드 재연결·누락 키 추가)
+
+- **배경**: 사용자 요청 "임시6건까지 때워줘". `work/slide_swap_20261225/REUSE_CANDIDATES.md`의 🟢 재활용 추천 11건 + 🟡 임시 가능 6건을 `assets/json/slideshows.json` `map`에 반영(이미지 파일명/파일은 변경·삭제 없음).
+- **기존 키 덮어쓰기 5건**:
+  - 🟢 `ev_visit_fail_madness` → `ev_visit_ministry_official.png` (닫힌 문 앞 도비·카리나·해리)
+  - 🟢 `ev_acc_truancy_tree` → `ev_acc_cauldron_unstable.png` (벤치에 앉은 카리나에게 해리가 알사탕)
+  - 🟢 `ev_visit_peeves_inkbomb`(미호출 키, `d7382e2` 사교 체인 삭제) → `ev_visit_official_minister_pass.png` (피브스가 샹들리에 거꾸로 매달려 검은 풍선, 카리나가 검지로 받침)
+  - 🟡 `ev_visit_dumbledore_destiny` → `ev_visit_lucius_corridor_hand.png` (복도에서 카리나가 해리 손끝을 잡음 — 계단·깍지는 아님)
+  - 🟡 `ev_promo_etiquette_mid` → `ev_promo_etiquette_master.png` (그레이트홀 예복 차림, 같은 예법 시리즈 — 찻잔·교사 없음)
+- **누락 키 신규 추가 12건** (맵 키 227 → 239):
+  - 🟢 `ev_acc_cauldron_boom_soot` → `class_potion_fail.png` (가마솥 검은 연기, 같은 트리거 `scene_start` 그림)
+  - 🟢 `ev_adv_erised_blush` → `ev_adv_smuggler.png` (소망의 거울 앞 카리나·해리, 같은 트리거 직전 컷)
+  - 🟢 `ev_job_owlery_tame` → `ev_job_owlery_peck.png` (눈 내리는 부엉이 탑 창가)
+  - 🟢 `ev_job_pub_drunkard` → `ev_job_pub_harry_guard.png` (눈 내리는 거리, 해리 등 뒤에 바짝 붙은 카리나)
+  - 🟢 `ev_job_tentacula_attack` → `ev_promo_herbology_master.png` (온실 악마의 덫 덩굴이 카리나를 감쌈)
+  - 🟢 `ev_job_wraith_knight` → `end_career_life_general.png` (푸른 영혼 등불을 받아 드는 카리나)
+  - 🟢 `ev_job_zonko_fireworks` → `end_career_45_joke_ceo.png` (마법 장난감 가게 진열창 앞 폭죽)
+  - 🟢 `ev_promo_astronomy_master` → `ev_visit_locked_door.png` (천문학 탑 황동 망원경·성좌도 — `astronomy_mid` 그림 공유)
+  - 🟡 `ev_acc_cauldron_protego_ok` → `class_magic_success.png` (교실 지팡이 녹색 마법광 성공 컷)
+  - 🟡 `ev_adv_bounty_banista` → `ev_adv_bounty_castille.png` (폐허에서 수배 흑마법사와 거래/결전 — 늪지 아님)
+  - 🟡 `ev_adv_pixie_chest` → `adv_forest_slide.png` (이끼 낀 바위 틈 보석·금화 발견)
+  - 🟡 `ev_job_whisper_book` → `work_library_success.png` (서가에서 금빛으로 빛나는 책을 펼쳐 든 카리나 — 보랏빛은 아님)
+- **검증**: JSON 파싱 OK(맵 키 227→239, 매핑 파일 누락 0, 신규 12키 모두 `assets/image/slide/`에 파일 존재). `node` 없어 브라우저 코어 린터(`TriggerLinter.analyze`) — **치명 오류 0**(트리거 1,090, JSON·중복 ID·깨진 참조·선택지 대기 누락·잘못된 switch·에셋 누락 0), 경고 209→196, 슬라이드 누락 경고 19→6회(고유 18→6키: `ev_adv_bowtruckle`·`ev_adv_moonherb_hill`·`ev_adv_redcap_stud`·`ev_job_borgin_necklace`·`ev_job_dorm_stash`·`ev_job_kitchen_elves`). Playwright `malfoy.html`에서 17개 키 전부 `GAME_LAYERS.showModal('slideshow')` + `DrawSlideshow.setSheet(key)` 후 `debugState.sheetKey` 일치·해당 파일 리소스 로드·스크린샷 표시 확인(`/workspace/work/slide_reuse_20261225/verify_slides.py`, `verify_results.json`, `shots/`, 모음판 `verify_17_montage.jpg`), `console.error` 0 · `pageerror` 0 · HTTP≥400 0. `malfoy.html` BUILD_TAG `20261225-2156`.

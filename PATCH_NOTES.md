@@ -844,3 +844,13 @@ Boss: 청동 자동인형 300 / 수집가 282 / 챔피언 420 / 깨어난 자 30
   - `assets/image/slide/ev_proposal_dragon_youth.png`: 업로드 JPG(661×649)를 리사이즈 없이 RGB PNG로 변환해 기존 파일을 그대로 교체(1,231,170 → 676,145 bytes, 디코딩 픽셀 동일). 이 파일명을 참조하는 키는 `ev_proposal_dragon_youth` 하나뿐(다른 키·스크립트 참조 0)이라 별도 파일명 없이 덮어씀. 구 파일은 git 이력(직전 커밋)에 남아 있음. `slideshows.json` 매핑은 변경 없음.
   - `malfoy.html`: BUILD_TAG `20261225-2344` → `20261225-2348`
 - **검증**: `assets/json/*.json` 23개 파일 파싱 OK, 슬라이드 맵 키 240·매핑 파일 누락 0. 브라우저 코어 린터(`TriggerLinter.analyze`) — 치명 오류 0(트리거 1,090개, JSON·중복 ID·깨진 참조·선택지 대기 누락·잘못된 switch·에셋 누락 0, 경고 196·슬라이드 누락키 6 그대로). Playwright `malfoy.html`에서 `ev_proposal_dragon_youth` → `ev_proposal_dragon_youth.png` 로드·표시 캡처(`/workspace/work/dragon_youth_20261225/dragon_youth.png`), `console.error` 0 · `pageerror` 0 · HTTP≥400 0.
+
+
+## 2026-12-26 00:00 퀴디치 우승 슬라이드 업로드본 확인 (`ev_quidditch_champion` → 기존 `ev_promo_flying_wronski.png` 1024×1024 유지)
+
+- **배경**: 사용자가 퀴디치 우승 이미지를 업로드(`attachments/2026-12-25/39409-3763268cd39947e49196a3043f448069.jpg`, 768×768 RGB JPEG, 120,542 bytes)하며 "퀴디치 우승은 이걸로 때워".
+- **기존 에셋 대조**: `assets/image/slide/*.png` 235장 전체와 32×32 RGB MAE — 최소 MAE **2.27** = `ev_promo_flying_wronski.png`(1024×1024 RGB, 1,250,501 bytes), 다음 후보 `class_flying_fail.png` MAE 33.26. 768px 정렬 비교(위상상관 −1.45/+1.46px)에서도 같은 그림(육안 일치 — 금발 슬리데린 교복·장갑·빗자루를 든 카리나 말포이의 급강하 앵글, 호그와트 전경). 업로드본은 같은 그림의 768 JPEG 축소본으로 판단.
+- **변경 내용**:
+  - `assets/json/slideshows.json` 변경 없음: `ev_quidditch_champion`은 2026-12-24 10:55 패치에서 이미 `ev_promo_flying_wronski.png`를 가리키고 있음(고해상도 원본 재사용 유지). 새 파일 추가·기존 파일 덮어쓰기 없음.
+  - `malfoy.html`: BUILD_TAG `20261225-2348` → `20261226-0000`
+- **검증**: `assets/json/*.json` 파싱 OK, 슬라이드 맵 키 240·매핑 파일 누락 0. 브라우저 코어 린터(`TriggerLinter.analyze`) — 치명 오류 0(트리거 1,090개, 경고 196·슬라이드 누락키 6 그대로). Playwright `malfoy.html`에서 `ev_quidditch_champion` → `ev_promo_flying_wronski.png` 로드·표시 캡처(`/workspace/work/quidditch_champ_20261225/quidditch_champ.png`), `console.error` 0 · `pageerror` 0 · HTTP≥400 0.

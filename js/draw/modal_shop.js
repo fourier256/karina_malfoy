@@ -42,7 +42,9 @@
     return false;
   }
   function entries(){
-    if(tab === 'buy') return (D.shopItems || []).filter(e => !isOwned(e.itemId));
+    // 포션·소모품은 이미 보유 중이어도 다시 살 수 있다(수량은 가방의 별도 칸으로 쌓인다).
+    // 장비·의상·주문서·유물 등 비소모품은 기존대로 중복 보유 시 구매 목록에서 숨긴다.
+    if(tab === 'buy') return (D.shopItems || []).filter(e => D.isConsumableItem(e.itemId) || !isOwned(e.itemId));
     const inv = D.invTab('valuable');
     const list = [];
     inv.forEach((id, slot)=>{

@@ -919,8 +919,8 @@
       const id = (raw !== undefined) ? D.resolveStringOrVar(raw) : D.getSystemVar('_shop_selected_item', true);
       const it = D.itemById(id);
       const tab = (act && act.tab) || (it && it.tab) || 'relic';
-      const arr = D.invTab(tab);
-      const ok = D.firstEmptySlot(tab) >= 0 || arr.some(v => v != null && String(v) === String(id));
+      // 소모품 중복 구매도 가방의 새 칸을 쓰므로, 보유 중이라는 이유만으로 빈칸 검사를 건너뛰지 않는다.
+      const ok = D.firstEmptySlot(tab) >= 0;
       D.setVar('inv_space_ok', ok ? 1 : 0);
     },
 

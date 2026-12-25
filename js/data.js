@@ -501,6 +501,15 @@
     return s;
   }
 
+  // 소모품(포션) 판별 — items.json 스키마 기준.
+  //  변신약 6종은 `potion` 필드, 회복약 4종은 `karinaModeInv: 'use_*'` 모드.
+  //  약방 상점(sys_shop_enter_potion)이 파는 10종과 정확히 일치한다 — 중복 구매를 허용할 대상.
+  function isConsumableItem(itemId){
+    const it = (itemId && typeof itemId === 'object') ? itemId : itemById(itemId);
+    if(!it) return false;
+    return !!it.potion || /^use_/.test(String(it.karinaModeInv || ''));
+  }
+
   // ── 인벤토리 & 장착 ──
   function invTab(tab){ return state.inventory[tab] || []; }
   function firstEmptySlot(tab){ return invTab(tab).findIndex(v=>v===null); }
@@ -619,7 +628,7 @@
     pushScope, popScope, clearScopes,
     resolve, testCond, evalExpr, evalSysExpr,
 
-    invTab, firstEmptySlot, addItem, removeItem,
+    invTab, firstEmptySlot, addItem, removeItem, isConsumableItem,
     equipSlotForTab, equippedInTab, toggleEquip,
     resetShopItems, addShopItem,
   };

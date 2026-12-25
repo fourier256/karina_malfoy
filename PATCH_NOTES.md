@@ -760,3 +760,19 @@ Boss: 청동 자동인형 300 / 수집가 282 / 챔피언 420 / 깨어난 자 30
   - 실제 카드 플레이(정책 전투) arena 승리 → Reward **9/9 PASS**.
   - 전 세션 `console.error` 0·`pageerror` 0·HTTP ≥400 0. 스크린샷 `/workspace/work/duel_reward_tests/shots/` — `tourney_1_reward.png`~`tourney_4_reward.png`, `arena_1_reward.png`~`arena_4_reward.png`, `edge2_reward.png`, `extra_draft.png`, `real_arena_reward.png`.
   - 참고: 모험모드 전투 승리 보상은 기존에도 일반전 주문 2장(정예·보스는 주문 2 + 유물 1)이라, 사용자가 말한 "3장"과 다른 점은 보고서에 적음(이번 변경은 토너먼트·투기장만 3장, 모험모드는 그대로). `malfoy.html` BUILD_TAG `20261225-1759`.
+
+
+## 2026-12-25 18:14 슬라이드 매핑 교체 (새 그림 없이 기존 슬라이드 재연결 8건 + 폭염 키 누락 1건)
+
+- **배경**: 전체 슬라이드 235장 전수 대조 감사(`work/slide_full_audit_20261225/AUDIT_SLIDES.md`)에서 `ev_visit_*` 방문 이벤트 15개 등이 한 칸씩 밀린 그림을 달고 있던 것 중, 저장소 안에 실제 장면 그림이 이미 있는 키를 새 그림 없이 교체.
+- **`assets/json/slideshows.json` `map`만 수정**(이미지 파일명/파일은 변경·삭제 없음):
+  - `ev_visit_dumbledore_fawkes` → `ev_visit_peeves_salute.png` (불사조 퍽스+황금 깃털)
+  - `ev_visit_dumbledore_sherbet` → `ev_visit_dumbledore_destiny.png` (덤블도어+사탕 그릇)
+  - `ev_visit_peeves_salute` → `ev_visit_dumbledore_sherbet.png` (피브스 방울모자 경례)
+  - `ev_visit_official_minister_pass` → `ev_visit_minister_envoy.png` (황금 승강기+직통 패스)
+  - `ev_visit_locked_door` → `ev_visit_ministry_official.png` (닫힌 문 앞 카리나·해리·집요정)
+  - `ev_visit_official_consulting` → `ev_visit_mcgonagall_tea.png` (법전+금화 자문료 주머니)
+  - `ev_visit_lucius_meeting` → `ev_visit_dumbledore_fawkes.png` (은 장식 지팡이 짚은 검은 로브 남성과 카리나 대면 — 백금발·해리 없음이지만 상장 수여식보다 근접)
+  - `ev_visit_minister_envoy` → `ev_visit_lucius_meeting.png` (장관이 액자 임명장+문서 수여 — 해리 대신 스네이프가 뒤에 서지만 황금 승강기 패스보다 장면 일치)
+  - `ev_season_heatwave` 키 신규 추가 → `ev_adv_holy_font.png` (성벽에서 손부채질 — `ev_promo_etiquette_mid`가 쓰던 파일과 공유, 맵에서 누락돼 슬라이드가 뜨지 않던 키)
+- **검증**: JSON 파싱 OK(맵 키 226→227, 매핑 파일 누락 0). `node` 없어 브라우저 코어 린터(`TriggerLinter.analyze`) — **치명 오류 0**(트리거 1,090, JSON·중복 ID·깨진 참조·선택지 대기 누락·잘못된 switch·에셋 누락 0), 슬라이드 누락 경고 19→18키. Playwright `malfoy.html`에서 9개 키 전부 `DrawSlideshow.setSheet` 후 모달 표시·해당 그림 로드 확인(`/workspace/work/slide_swap_20261225/verify_slides.py`, 스크린샷 `shots/`·`verify_montage.jpg`), `console.error`·`pageerror`·HTTP≥400 모두 0. `malfoy.html` BUILD_TAG `20261225-1814`.

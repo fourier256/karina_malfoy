@@ -78,7 +78,7 @@
    "file": "ev_visit_mcgonagall_passcode.png"
   },
   "ev_visit_locked_door": {
-   "file": "ev_visit_locked_door.png"
+   "file": "ev_visit_ministry_official.png"
   },
   "ev_visit_prefect_1": {
    "file": "ev_visit_prefect_1.png"
@@ -117,16 +117,16 @@
    "file": "ev_visit_snape_acknowledge.png"
   },
   "ev_visit_official_consulting": {
-   "file": "ev_visit_official_consulting.png"
+   "file": "ev_visit_mcgonagall_tea.png"
   },
   "ev_visit_official_minister_pass": {
-   "file": "ev_visit_official_minister_pass.png"
+   "file": "ev_visit_minister_envoy.png"
   },
   "ev_visit_dumbledore_sherbet": {
-   "file": "ev_visit_dumbledore_sherbet.png"
+   "file": "ev_visit_dumbledore_destiny.png"
   },
   "ev_visit_dumbledore_fawkes": {
-   "file": "ev_visit_dumbledore_fawkes.png"
+   "file": "ev_visit_peeves_salute.png"
   },
   "ev_visit_dumbledore_destiny": {
    "file": "ev_visit_dumbledore_destiny.png"
@@ -138,7 +138,7 @@
    "file": "ev_visit_minister_banquet.png"
   },
   "ev_visit_minister_envoy": {
-   "file": "ev_visit_minister_envoy.png"
+   "file": "ev_visit_lucius_meeting.png"
   },
   "ev_visit_peeves_inkbomb": {
    "file": "ev_visit_peeves_inkbomb.png"
@@ -147,10 +147,10 @@
    "file": "ev_visit_peeves_brooch.png"
   },
   "ev_visit_peeves_salute": {
-   "file": "ev_visit_peeves_salute.png"
+   "file": "ev_visit_dumbledore_sherbet.png"
   },
   "ev_visit_lucius_meeting": {
-   "file": "ev_visit_lucius_meeting.png"
+   "file": "ev_visit_dumbledore_fawkes.png"
   },
   "ev_visit_lucius_corridor_hand": {
    "file": "ev_visit_lucius_corridor_hand.png"
@@ -423,6 +423,9 @@
   },
   "ev_season_frozen_gag": {
    "file": "ev_adv_erised_blush.png"
+  },
+  "ev_season_heatwave": {
+   "file": "ev_adv_holy_font.png"
   },
   "ev_visit_trelawney": {
    "file": "ev_visit_trelawney.png"

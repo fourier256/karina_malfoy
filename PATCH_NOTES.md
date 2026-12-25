@@ -835,3 +835,12 @@ Boss: 청동 자동인형 300 / 수집가 282 / 챔피언 420 / 깨어난 자 30
   - `assets/image/slide/end_partner_05_rivals_bond.png`: 업로드 JPG(768×768)를 리사이즈 없이 RGB PNG로 변환해 기존 파일을 그대로 교체(1,398,404 → 669,207 bytes). 이 파일명을 참조하는 키는 `end_partner_05_rivals_bond` 하나뿐(다른 키·`_v2` 참조 없음)이라 별도 파일명 없이 덮어씀. 구 파일은 git 이력(직전 커밋)에 남아 있음.
   - `malfoy.html`: BUILD_TAG `20261225-2338` → `20261225-2344`
 - **검증**: JSON 26개 파일 파싱 OK. 브라우저 코어 린터(`TriggerLinter.analyze`) — 치명 오류 0(트리거 1,090개, JSON·중복 ID·깨진 참조·선택지 대기 누락·잘못된 switch·에셋 누락 0, 경고 196·슬라이드 누락키 6 그대로). Playwright `malfoy.html`에서 `end_partner_05_rivals_bond` → `end_partner_05_rivals_bond.png` 로드·표시 캡처(`/workspace/work/rivals_bond_toast_20261225/rivals_bond.png`), `console.error` 0 · `pageerror` 0 · HTTP≥400 0.
+
+## 2026-12-25 23:48 드래곤 유스 청혼 슬라이드 교체 (`ev_proposal_dragon_youth.png`)
+
+- **배경**: 사용자가 새 드래곤 유스 청혼 이미지를 업로드(`39408-de6cde1de48146cfa8f76ec34a399105.jpg`, 661×649, 121,819 bytes)하며 "드래곤 유스 청혼 이걸로".
+- **기존 에셋 대조**: `assets/image/slide/*.png` 235장 전체와 32×32 RGB MAE — 일치 후보 없음(최소 MAE 24.31 = `ev_adv_water_spirit.png`, 직전 원본 `ev_proposal_dragon_youth.png`와는 MAE 45.85). 육안으로도 다른 그림(동굴 안의 금빛 드래곤과 검은 망토를 걸친 금발 여성).
+- **변경 내용**:
+  - `assets/image/slide/ev_proposal_dragon_youth.png`: 업로드 JPG(661×649)를 리사이즈 없이 RGB PNG로 변환해 기존 파일을 그대로 교체(1,231,170 → 676,145 bytes, 디코딩 픽셀 동일). 이 파일명을 참조하는 키는 `ev_proposal_dragon_youth` 하나뿐(다른 키·스크립트 참조 0)이라 별도 파일명 없이 덮어씀. 구 파일은 git 이력(직전 커밋)에 남아 있음. `slideshows.json` 매핑은 변경 없음.
+  - `malfoy.html`: BUILD_TAG `20261225-2344` → `20261225-2348`
+- **검증**: `assets/json/*.json` 23개 파일 파싱 OK, 슬라이드 맵 키 240·매핑 파일 누락 0. 브라우저 코어 린터(`TriggerLinter.analyze`) — 치명 오류 0(트리거 1,090개, JSON·중복 ID·깨진 참조·선택지 대기 누락·잘못된 switch·에셋 누락 0, 경고 196·슬라이드 누락키 6 그대로). Playwright `malfoy.html`에서 `ev_proposal_dragon_youth` → `ev_proposal_dragon_youth.png` 로드·표시 캡처(`/workspace/work/dragon_youth_20261225/dragon_youth.png`), `console.error` 0 · `pageerror` 0 · HTTP≥400 0.

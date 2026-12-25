@@ -1990,7 +1990,7 @@
           {"cmd": "set_var", "var": "adv_lose_hp_15", "val": 1},
           {"cmd": "set_dialog", "name": "피브스", "mug": "peeves_01", "text": "우하하하! 아가씨 꽤 화끈하잖아? 장난에 어울려 준 보답으로 내 보물을 주지!"},
           {"cmd": "wait_for_dialog_touch"},
-          {"cmd": "run_if", "condition": "peeves_heir_unlocked != 1", "trigger_id_true": "adv_north_peeves_relic", "trigger_id_false": "adv_north_peeves_repeat"},
+          {"cmd": "run_if", "condition": "peeves_heir_unlocked != 1 && (fired_visit_peeves_2 != 1 || fired_visit_peeves_3 == 1)", "trigger_id_true": "adv_north_peeves_relic", "trigger_id_false": "adv_north_peeves_repeat"},
           {"cmd": "hide_dialog"}
         ],
         "1": [

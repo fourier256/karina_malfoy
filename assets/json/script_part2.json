@@ -1460,12 +1460,18 @@
       {"cmd": "wait_for_dialog_button"},
       {"cmd": "switch", "var": "idx_selected", "cases": {
         "0": [
-          {"cmd": "add_item", "item": "prankster_hat_brooch", "tab": "valuable"},
+          {"cmd": "if", "cond": "peeves_heir_unlocked != 1", "then": [
+            {"cmd": "add_item", "item": "prankster_hat_brooch", "tab": "valuable"}
+          ]},
           {"cmd": "set_system_var", "var": "_chm", "val": "_chm + 20"}
         ]
       }},
       {"cmd": "show_dialog"},
-      {"cmd": "set_dialog", "name": "도비", "mug": "dobby_01", "text": "【방문 보상】 「장난꾸러기 브로치」 획득 · 매력 +20"},
+      {"cmd": "if", "cond": "peeves_heir_unlocked != 1", "then": [
+        {"cmd": "set_dialog", "name": "도비", "mug": "dobby_01", "text": "【방문 보상】 「장난꾸러기 브로치」 획득 · 매력 +20"}
+      ], "else": [
+        {"cmd": "set_dialog", "name": "도비", "mug": "dobby_01", "text": "【방문 보상】 매력 +20 (브로치는 이미 갖고 있어요!)"}
+      ]},
       {"cmd": "wait_for_dialog_touch"},
       {"cmd": "close_modal_slide"},
       {"cmd": "hide_dialog"},

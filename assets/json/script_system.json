@@ -1234,8 +1234,31 @@
   {
     "id": "sys_visit_peeves",
     "action": [
+      {"cmd": "run_if", "condition": "fired_visit_peeves_3 == 1", "trigger_id_true": "sys_visit_peeves_done", "trigger_id_false": "sys_visit_peeves_chk3"}
+    ]
+  },
+  {
+    "id": "sys_visit_peeves_chk3",
+    "action": [
       {"cmd": "set_var", "var": "peeves_meet_count", "val": "peeves_meet_count + 1"},
       {"cmd": "run_if", "condition": "fired_visit_peeves_2 == 1", "trigger_id_true": "visit_peeves_3", "trigger_id_false": "sys_visit_peeves_chk2"}
+    ]
+  },
+  {
+    "id": "sys_visit_peeves_done",
+    "action": [
+      {"cmd": "hide_control"},
+      {"cmd": "hide_stand"},
+      {"cmd": "set_background", "background": "corridor"},
+      {"cmd": "set_system_var", "var": "_mood", "val": "'smile'"},
+      {"cmd": "show_hub"},
+      {"cmd": "show_dialog"},
+      {"cmd": "set_dialog", "name": "피브스", "mug": "peeves_01", "text": "낄낄낄! 말포이 아가씨랑 서기 도련님, 우리 놀이는 이미 끝났잖아! 이제 장난은 호그와트 금역에서나 칠 테니 기대하라고!"},
+      {"cmd": "wait_for_dialog_touch"},
+      {"cmd": "set_dialog", "name": "카리나 말포이", "mug": "karina_smile", "text": "흥, 복도가 한결 조용해져서 좋네. 포터, 금역에서 저 녀석을 또 만나면 그때 놀아 주자."},
+      {"cmd": "wait_for_dialog_touch"},
+      {"cmd": "hide_dialog"},
+      {"cmd": "run", "trigger_id": "set_idle"}
     ]
   },
   {
@@ -2683,7 +2706,6 @@
       {"cmd": "run", "trigger_id": "sys_check_special_milestones"},
       {"cmd": "run_if", "condition": "_month == 12 || _month == 1 || _month == 4", "trigger_id_true": "sys_quidditch_sub_event_dispatch"},
       {"cmd": "run_if", "condition": "_month == 7 && fired_vacation_order_year != _year", "trigger_id_true": "vacation_order"},
-      {"cmd": "run_if", "condition": "cal_ev_fired == 0 && _month != 9 && peeves_heir_unlocked != 1", "trigger_id_true": "sys_peeves_corridor_event"},
       {"cmd": "run", "trigger_id": "set_idle"}
     ]
   },
@@ -2704,13 +2726,6 @@
     "action": [
       {"cmd": "set_var", "var": "delinquent_debuff_months", "val": 0},
       {"cmd": "toast", "text": "반항기가 가라앉아 수업 성공률 페널티가 사라졌어요.", "duration": 2}
-    ]
-  },
-  {
-    "id": "sys_peeves_corridor_event",
-    "action": [
-      {"cmd": "eval_chance", "var": "peeves_corridor_roll", "chance": 35, "multiple": 1},
-      {"cmd": "run_if", "condition": "peeves_corridor_roll == 1 && peeves_heir_unlocked != 1", "trigger_id_true": "sys_visit_peeves"}
     ]
   },
   {

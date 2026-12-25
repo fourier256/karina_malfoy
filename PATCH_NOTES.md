@@ -865,3 +865,14 @@ Boss: 청동 자동인형 300 / 수집가 282 / 챔피언 420 / 깨어난 자 30
   - `assets/json/slideshows.json`: `map`의 `ev_visit_mcgonagall_tea`, `ev_visit_mcgonagall_question`, `ev_visit_mcgonagall_passcode` 3키만 `ev_visit_mcgonagall_office.png`로 변경(3줄 diff). `ev_visit_official_consulting` 등 다른 키·참조는 변경 없음.
   - `malfoy.html`: BUILD_TAG `20261226-0000` → `20261226-0007`
 - **검증**: `assets/json/slideshows.json` 파싱 OK, 슬라이드 맵 키 240·매핑 파일 누락 0. 브라우저 코어 린터(`TriggerLinter.analyze`) — 치명 오류 0(트리거 1,090개, JSON·중복 ID·깨진 참조·선택지 대기 누락·잘못된 switch·에셋 누락 0, 경고 196·슬라이드 누락키 6 그대로). Playwright `malfoy.html`에서 3키 모두 `ev_visit_mcgonagall_office.png`(transferSize 658,263) 로드·표시 PASS, `ev_visit_official_consulting`은 기존 `ev_visit_mcgonagall_tea.png`(1,293,665) 유지 PASS, 캡처 `/workspace/work/mcgonagall_20261226/mcgonagall.png`(2×2 몽타주, 개별 `shots/*.png`), 전 세션 `console.error` 0 · `pageerror` 0 · HTTP≥400 0.
+
+
+## 2026-12-26 00:11 마법부 고위 관료 슬라이드 교체 (`ev_visit_ministry_official` → 새 `ev_visit_ministry_official_tea.png`)
+
+- **배경**: 사용자가 마법부 고위 관료 이미지를 업로드(`attachments/2026-12-26/39411-5797f8d26f064519bbed1815bc61bf11.jpg`, 768×768 RGB JPEG, 112,624 bytes)하며 "마법 고위관료는 이걸로".
+- **기존 에셋 대조**: `assets/image/slide/*.png` 236장 전체와 32×32 RGB MAE — 일치 후보 없음(최소 MAE 26.95 = `ev_visit_dumbledore_fawkes.png`, 다음 27.15 = `ev_visit_prefect_recommend.png`; 기존 `ev_visit_ministry_official.png` 31.47). 육안으로도 새 그림(찻잔을 든 마법부 고위 관료와 벽난로 앞에서 차를 마시는 금발 슬리데린 학생).
+- **변경 내용**:
+  - `assets/image/slide/ev_visit_ministry_official_tea.png` 신규 추가: 업로드 JPG(768×768)를 리사이즈 없이 RGB PNG로 변환(660,414 bytes). 기존 `ev_visit_ministry_official.png`(1024×1024, 1,161,350 bytes)는 덮어쓰지 않고 그대로 보존(`ev_visit_locked_door`, `ev_visit_fail_madness` 2키가 공유 중).
+  - `assets/json/slideshows.json`: `map`의 `ev_visit_ministry_official` 1키만 `ev_visit_ministry_official_tea.png`로 변경(1줄 diff). `ev_visit_locked_door`·`ev_visit_fail_madness`는 `ev_visit_ministry_official.png` 유지.
+  - `malfoy.html`: BUILD_TAG `20261226-0007` → `20261226-0012`
+- **검증**: `assets/json/*.json` 파싱 OK, 슬라이드 맵 키 240·매핑 파일 누락 0. 브라우저 코어 린터(`TriggerLinter.analyze`) — 치명 오류 0(트리거 1,090개, JSON·중복 ID·깨진 참조·선택지 대기 누락·잘못된 switch·에셋 누락 0, 경고 196·슬라이드 누락키 6 그대로). Playwright `malfoy.html`에서 `ev_visit_ministry_official` → `ev_visit_ministry_official_tea.png`(transferSize 660,714) 로드·표시 PASS, `ev_visit_locked_door`·`ev_visit_fail_madness` → `ev_visit_ministry_official.png`(1,161,650) 유지 PASS, 캡처 `/workspace/work/ministry_official_20261226/ministry_official.png`(1×3 몽타주, 개별 `shots/*.png`), 전 세션 `console.error` 0 · `pageerror` 0 · HTTP≥400 0.

@@ -2,12 +2,12 @@
 (function () {
   const M = window.MAPGEN = {};
   const TYPES = {
-    MONSTER:  { n: '전투',   col: 0x8a3b32, img: '../assets/image/combat/enemies/normal/MonsterMapIcon.png' },
-    EVENT:    { n: '이벤트', col: 0x3d5a80, img: '../assets/image/combat/enemies/normal/EventMapIcon.png' },
-    ELITE:    { n: '엘리트', col: 0x6b3a78, img: '../assets/image/combat/enemies/normal/EliteMapIcon.png' },
-    REST:     { n: '휴식처', col: 0x2f6b47, img: '../assets/image/combat/enemies/normal/RestMapIcon.png' },
-    TREASURE: { n: '보물',   col: 0x6d5a20, img: '../assets/image/combat/enemies/normal/EventMapIcon.png' },   /* ? 아이콘으로 통일 */
-    BOSS:     { n: '보스',   col: 0x8e2b23, img: '../assets/image/combat/enemies/normal/BossMapIcon.png' }
+    MONSTER:  { n: '전투',   col: 0x8a3b32, img: '../assets/image/combat/enemies/normal/MonsterMapIcon.webp' },
+    EVENT:    { n: '이벤트', col: 0x3d5a80, img: '../assets/image/combat/enemies/normal/EventMapIcon.webp' },
+    ELITE:    { n: '엘리트', col: 0x6b3a78, img: '../assets/image/combat/enemies/normal/EliteMapIcon.webp' },
+    REST:     { n: '휴식처', col: 0x2f6b47, img: '../assets/image/combat/enemies/normal/RestMapIcon.webp' },
+    TREASURE: { n: '보물',   col: 0x6d5a20, img: '../assets/image/combat/enemies/normal/EventMapIcon.webp' },   /* ? 아이콘으로 통일 */
+    BOSS:     { n: '보스',   col: 0x8e2b23, img: '../assets/image/combat/enemies/normal/BossMapIcon.webp' }
   };
   M.TYPES = TYPES;
 

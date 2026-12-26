@@ -82,7 +82,7 @@
     cfg = config; hooks = h || {};
     ROLE_NAME = cfg.roles; SLOT_ROLES = cfg.slotRoles; SLOT_POS = cfg.slotPos;
     POOL = cfg.pool; HOUSES = cfg.houses; OPP_NAMES = cfg.oppNames; START = cfg.startPos;
-    /* 기숙사 키(S/G/R/H) — 마운트가 기숙사별 금장 카드(card_house_<key>.png)를 고르는 데 쓴다 */
+    /* 기숙사 키(S/G/R/H) — 마운트가 기숙사별 금장 카드(card_house_<key>.webp)를 고르는 데 쓴다 */
     Object.keys(HOUSES).forEach(hk => { if (HOUSES[hk]) HOUSES[hk].key = hk; });
     /* 상대 선수 이름 → 얼굴 이미지 id (assets/json/quidditch.json 의 oppIds, oppNames 와 같은 순서) */
     OPP_IDS = {};
@@ -852,7 +852,7 @@
     ctx.fillStyle = '#06100b';
     ctx.fillRect(0, 0, ctx.canvas.width, ctx.canvas.height);
     ctx.setTransform(SC, 0, 0, SC, OX + rnd(shake) * SC, OY + rnd(shake) * SC);
-    /* 일러스트 경기장 배경(assets/image/ui/quidditch/quidditch_pitch.png)이 준비돼 있으면 통짜 이미지를 깐다.
+    /* 일러스트 경기장 배경(assets/image/ui/quidditch/quidditch_pitch.webp)이 준비돼 있으면 통짜 이미지를 깐다.
      * 이미지 속 잔디·라인·골대는 이 엔진의 field 좌표계(W×H, 골대 HOOP_X/HOOP_Y)에 맞춰 크롭·보정해 두었다.
      * 이미지가 없거나 로딩 전이면 기존 도형 경기장(줄무늬·라인·골대)으로 fallback. */
     const pitch = (PITCH && PITCH.complete && PITCH.naturalWidth) ? PITCH : null;

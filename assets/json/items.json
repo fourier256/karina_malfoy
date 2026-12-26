@@ -6,7 +6,7 @@
       "tab": "cloth",
       "slot": "cloth",
       "sheetIndex": 0,
-      "icon": "items/cloth_uniform.png",
+      "icon": "items/cloth_uniform.webp",
       "price": 200,
       "modifiers": {
         "_cha": 2
@@ -19,7 +19,7 @@
       "tab": "cloth",
       "slot": "cloth",
       "sheetIndex": 1,
-      "icon": "items/cloth_dress.png",
+      "icon": "items/cloth_dress.webp",
       "price": 1200,
       "modifiers": {
         "_chm": 5
@@ -38,7 +38,7 @@
       },
       "tier": 1,
       "desc": "핵심 주문이 빽빽이 정리된 마법서. 옆에 끼고 다니면 주문을 펼치는 솜씨가 확 늘어난다.",
-      "icon": "ui/spell_hex/spell_magicbook.png",
+      "icon": "ui/spell_hex/spell_magicbook.webp",
       "karinaCommentInv": "핵심 주문이 빼곡히 정리된 마법서야. 옆에 끼고 다니면 주문을 펼치는 솜씨가 확 늘지.",
       "karinaModeInv": "equip"
     },
@@ -48,7 +48,7 @@
       "tab": "relic",
       "slot": "relic",
       "sheetIndex": 3,
-      "icon": "items/relic_old_artifact.png",
+      "icon": "items/relic_old_artifact.webp",
       "price": 500,
       "modifiers": {
         "_int": 3
@@ -61,7 +61,7 @@
       "name": "보석",
       "tab": "valuable",
       "sheetIndex": 4,
-      "icon": "items/valuable_gem.png",
+      "icon": "items/valuable_gem.webp",
       "price": 3000,
       "karinaCommentInv": "투명하게 세공된 최고급 보석이야. 몸에 달고 다닐 물건은 아니지만 상점에 처분하면 꽤 큰돈이 되겠어.",
       "karinaCommentSell": "보석이네. 투명하게 세공된 걸 보면 상점 주인도 눈독 들이겠어. 값이 괜찮다면 처분해도 좋지.",
@@ -72,7 +72,7 @@
       "name": "금화 주머니",
       "tab": "valuable",
       "sheetIndex": 5,
-      "icon": "items/valuable_coin_pouch.png",
+      "icon": "items/valuable_coin_pouch.webp",
       "price": 1000,
       "karinaCommentInv": "묵직한 옛 주화가 가득 든 주머니네. 환전하거나 상점에 팔면 예산 보태기에 딱이겠어.",
       "karinaCommentSell": "묵직한 옛 주화 주머니라… 환전하면 꽤 쏠쏠하겠는데? 말포이가 직접 흥정해 줄까?",
@@ -84,7 +84,7 @@
       "tab": "cloth",
       "slot": "cloth",
       "sheetIndex": 6,
-      "icon": "item/silk_dress.png",
+      "icon": "item/silk_dress.webp",
       "price": 900,
       "sellPrice": 450,
       "modifiers": {
@@ -105,7 +105,7 @@
       "tab": "cloth",
       "slot": "cloth",
       "sheetIndex": 7,
-      "icon": "item/velvet_dress.png",
+      "icon": "item/velvet_dress.webp",
       "price": 1600,
       "sellPrice": 800,
       "modifiers": {
@@ -125,7 +125,7 @@
       "tab": "cloth",
       "slot": "cloth",
       "sheetIndex": 8,
-      "icon": "item/sports_swimsuit.png",
+      "icon": "item/sports_swimsuit.webp",
       "price": 600,
       "sellPrice": 300,
       "modifiers": {
@@ -146,7 +146,7 @@
       "tab": "cloth",
       "slot": "cloth",
       "sheetIndex": 9,
-      "icon": "item/bikini.png",
+      "icon": "item/bikini.webp",
       "price": 500,
       "sellPrice": 250,
       "modifiers": {
@@ -166,7 +166,7 @@
       "tab": "cloth",
       "slot": "cloth",
       "sheetIndex": 10,
-      "icon": "item/silk_pajama.png",
+      "icon": "item/silk_pajama.webp",
       "price": 700,
       "sellPrice": 350,
       "modifiers": {
@@ -188,7 +188,7 @@
       "tab": "cloth",
       "slot": "cloth",
       "sheetIndex": 11,
-      "icon": "item/black_slip.png",
+      "icon": "item/black_slip.webp",
       "price": 1200,
       "sellPrice": 600,
       "modifiers": {
@@ -217,7 +217,7 @@
       "school": "charm",
       "desc": "현재 방어도를 2배로.",
       "sellPrice": 0,
-      "icon": "ui/spell_hex/spell_fianto.png",
+      "icon": "ui/spell_hex/spell_fianto.webp",
       "karinaCommentInv": "결계 경화 마법, 피안토 두리. 이미 펼쳐 둔 방패막 위에 마력을 덧입혀 강철처럼 단단하게 굳히는 상급 수호 마법이야. 미리 쌓아 둔 방어가 두터울수록 진가를 발휘해.",
       "karinaCommentBuy": "피안토 두리라… 방어도를 통째로 두 배로 불려 주는 주문이네. 흥, 버티기만 하던 시절은 끝났어. 포터, 방패 뒤에 숨지 말고 잘 봐 둬.",
       "karinaMugBuy": "karina_smile"
@@ -237,7 +237,7 @@
       "school": "charm",
       "desc": "방어도 12 · 이번 턴 공격받을 때마다 4 반격.",
       "sellPrice": 0,
-      "icon": "ui/spell_hex/spell_kabe.png",
+      "icon": "ui/spell_hex/spell_kabe.webp",
       "karinaCommentInv": "경계 봉쇄 주문, 카베 이니미쿰. 적의 시선과 접근을 차단하고, 감히 결계를 건드리는 자에게 날카로운 반격을 되돌려 주는 까칠한 방벽이지. 내 성미랑 꽤 잘 맞아.",
       "karinaCommentBuy": "카베 이니미쿰? 두들겨 맞은 값을 고스란히 돌려주는 주문이잖아. 나한테 손대는 녀석은 전부 후회하게 만들 거야.",
       "karinaMugBuy": "karina_neutral"
@@ -257,7 +257,7 @@
       "school": "trans",
       "desc": "현재 방어도만큼 피해.",
       "sellPrice": 0,
-      "icon": "ui/spell_hex/spell_impetus.png",
+      "icon": "ui/spell_hex/spell_impetus.webp",
       "karinaCommentInv": "질량 역전 변환술, 임페투스. 나를 감싸고 있던 방어 마력의 무게를 고스란히 밀쳐 내는 힘으로 바꿔 적에게 들이박는 기술이야. 수비를 곧장 공격으로 바꾸는 우아한 주문이지.",
       "karinaCommentBuy": "임페투스라… 쌓아 올린 방어도만큼 그대로 되돌려주는군. 수비만 하던 카리나 말포이는 오늘로 끝이야.",
       "karinaMugBuy": "karina_smile"
@@ -277,7 +277,7 @@
       "school": "charm",
       "desc": "방어도 14 · 적 전체 취약 1.",
       "sellPrice": 0,
-      "icon": "ui/spell_hex/spell_repello.png",
+      "icon": "ui/spell_hex/spell_repello.webp",
       "karinaCommentInv": "광역 퇴거 결계, 레펠로 이니미쿰. 성벽을 세우듯 묵직한 보호막을 두르면서 주변 적들의 발목까지 흔들어 놓는 공방 일체의 방어 마법이야.",
       "karinaCommentBuy": "레펠로 이니미쿰! 적 전체를 튕겨내며 약점까지 드러내 보이다니, 학년 초에 이걸 손에 넣다니 꽤 출발이 좋은걸?",
       "karinaMugBuy": "karina_smile"
@@ -297,7 +297,7 @@
       "school": "charm",
       "desc": "적의 힘 −3 · 방어도 5.",
       "sellPrice": 0,
-      "icon": "ui/spell_hex/spell_desarmo.png",
+      "icon": "ui/spell_hex/spell_desarmo.webp",
       "karinaCommentInv": "위력 감쇄 주문, 데스아르모. 거칠게 날뛰는 적의 손목을 비틀어 지팡이 끝의 기세를 꺾어 버리지. 힘만 앞세우는 야만적인 상대에게 특히 잘 먹혀.",
       "karinaCommentBuy": "데스아르모는 상대의 힘을 빼앗는 주문이지. 무장해제 계열의 기본기라지만… 포터, 네 지팡이보다 내 스냅이 훨씬 정교할 자신 있어.",
       "karinaMugBuy": "karina_smile"
@@ -317,7 +317,7 @@
       "school": "mind",
       "desc": "공격 의도 적이 있으면 힘 +3 · 방어도 6.",
       "sellPrice": 0,
-      "icon": "ui/spell_hex/spell_regimen.png",
+      "icon": "ui/spell_hex/spell_regimen.webp",
       "karinaCommentInv": "전투 독심술, 레지멘툼. 상대가 공격하려는 살기를 미리 읽어내고, 그 긴장감을 역이용해 내 마력을 끌어올리는 냉철한 심리전 주문이야.",
       "karinaCommentBuy": "레지멘툼? 적이 덤빌 기색을 보이면 오히려 기세가 오르는 주문이네. 싸움을 예감하는 감각, 나쁘지 않아.",
       "karinaMugBuy": "karina_neutral"
@@ -337,7 +337,7 @@
       "school": "fire",
       "desc": "방어도 6 · 카드 2장 뽑기.",
       "sellPrice": 0,
-      "icon": "ui/spell_hex/spell_ignis.png",
+      "icon": "ui/spell_hex/spell_ignis.webp",
       "karinaCommentInv": "불씨 장막, 이그니스. 따뜻한 화염의 외투로 몸을 감싸 추위와 충격을 막아 내고, 손끝의 감각을 빠르게 깨워 다음 주문을 매끄럽게 이어 주지.",
       "karinaCommentBuy": "이그니스라… 막으면서 카드를 불러오다니 욕심 많은 주문이야. 지루한 결투는 질색이니 내 취향에 딱 맞네.",
       "karinaMugBuy": "karina_smile"
@@ -357,7 +357,7 @@
       "school": "fire",
       "desc": "파워: 힘 +2.",
       "sellPrice": 0,
-      "icon": "ui/spell_hex/spell_incendio.png",
+      "icon": "ui/spell_hex/spell_incendio.webp",
       "karinaCommentInv": "점화 주문, 인센디오. 지팡이 끝에 타오르는 불꽃을 머금어 전투 내내 내 모든 마법에 뜨거운 파괴력을 실어 주는 기본 중의 기본 화염술이야.",
       "karinaCommentBuy": "인센디오의 파워 효과로 힘을 불려 둔다고? 불꽃의 기본이지만 꾸준히 쌓이면 무섭겠는데, 포터.",
       "karinaMugBuy": "karina_neutral"
@@ -377,7 +377,7 @@
       "school": "mind",
       "desc": "방어도 8 · 손패를 섞고 카드 1장 뽑기.",
       "sellPrice": 0,
-      "icon": "ui/spell_hex/spell_occulum.png",
+      "icon": "ui/spell_hex/spell_occulum.webp",
       "karinaCommentInv": "시야 차폐술, 카베 오쿨룸. 오클러먼시의 기초 원리를 응용해 내 패를 숨기고 생각을 고르게 가다듬는 주문이야. 말포이 가문의 후계자라면 속내를 읽혀선 안 되니까.",
       "karinaCommentBuy": "카베 오쿨룸… 손패를 섞어 새로 뽑는다니, 카드가 꼬였을 때 이만한 게 없겠어. 전략의 기본은 흐름을 끊지 않는 거니까.",
       "karinaMugBuy": "karina_neutral"
@@ -397,7 +397,7 @@
       "school": "fire",
       "desc": "적 전체 피해 8.",
       "sellPrice": 0,
-      "icon": "ui/spell_hex/spell_reductor.png",
+      "icon": "ui/spell_hex/spell_reductor.webp",
       "karinaCommentInv": "분쇄 저주, 레덕토. 앞길을 가로막는 장애물이든 몰려드는 적들이든 가루로 부숴 버리는 호쾌한 폭파 주문이야. 가끔 스트레스가 쌓일 때 쓰면 속이 다 시원해진다니까.",
       "karinaCommentBuy": "레덕토는 적 전체를 한 번에 긁어 주는군. 여러 놈이 달려들 때는 이 한 장으로 정리하지.",
       "karinaMugBuy": "karina_smile"
@@ -417,7 +417,7 @@
       "school": "trans",
       "desc": "피해 12 · 힘 1당 추가 피해 2.",
       "sellPrice": 0,
-      "icon": "ui/spell_hex/spell_gladius.png",
+      "icon": "ui/spell_hex/spell_gladius.webp",
       "karinaCommentInv": "마력검 소환 주문, 글라디우스. 허공의 마력을 벼려 예리한 은빛 검신으로 쏘아 보내는 변환 마법이야. 시전자의 마력이 강할수록 칼날이 배로 날카로워져.",
       "karinaCommentBuy": "글라디우스? 힘이 오를수록 칼날이 커지는 주문이네. 힘을 쌓는 덱이라면 주력으로 삼을 만해.",
       "karinaMugBuy": "karina_neutral"
@@ -437,7 +437,7 @@
       "school": "charm",
       "desc": "피해 11 · 약화 1 · 취약 1.",
       "sellPrice": 0,
-      "icon": "ui/spell_hex/spell_everte.png",
+      "icon": "ui/spell_hex/spell_everte.webp",
       "karinaCommentInv": "급회전 타격 주문, 에베르테 스타툼. 결투 클럽에서 상대의 체면을 구겨 놓기에 이만한 게 없지. 공중에서 빙글 돌며 나동그라진 적은 한동안 제대로 서지도 못할 거야.",
       "karinaCommentBuy": "에베르테 스타툼은 때리면서 약화와 취약까지 얹어 주는군. 이런 알짜 이점은 다 챙겨야지.",
       "karinaMugBuy": "karina_smile"
@@ -457,7 +457,7 @@
       "school": "dark",
       "desc": "피해 4를 3번.",
       "sellPrice": 0,
-      "icon": "ui/spell_hex/spell_sectum.png",
+      "icon": "ui/spell_hex/spell_sectum.webp",
       "karinaCommentInv": "보이지 않는 칼날, 섹툼셈프라. 지팡이를 채찍처럼 그으면 허공에 서늘한 궤적이 세 번 그어지며 적을 베어 넘기는 어둠의 베기 주문이야. 피 냄새가 짙게 배어 있으니 남용하진 마."
     },
     {
@@ -475,7 +475,7 @@
       "school": "charm",
       "desc": "피해 10 · 카드 1장 뽑기.",
       "sellPrice": 0,
-      "icon": "ui/spell_hex/spell_descendo.png",
+      "icon": "ui/spell_hex/spell_descendo.webp",
       "karinaCommentInv": "중압 낙하 주문, 디센도. 보이지 않는 마력의 손으로 상대를 바닥에 짓눌러 버리고, 그 반동으로 내 주문의 흐름을 한 박자 당겨 오는 영리한 연타기야.",
       "karinaCommentBuy": "디센도라… 때리고 한 장 더 뽑아 온다니 계산이 딱 맞아떨어져. 효율은 말포이의 기본이지.",
       "karinaMugBuy": "karina_smile"
@@ -495,7 +495,7 @@
       "school": "charm",
       "desc": "적 전체 피해 6 · 취약 1.",
       "sellPrice": 0,
-      "icon": "ui/spell_hex/spell_frulgur.png",
+      "icon": "ui/spell_hex/spell_frulgur.webp",
       "karinaCommentInv": "연쇄 섬광 주문, 프룰구르. 눈부신 청백색 번개를 흩뿌려 적들의 신경을 마비시키고 방어에 틈을 벌려 놓는 견제용 마법이지.",
       "karinaCommentBuy": "프룰구르는 광역으로 약점을 벌려 두는 주문이네. 다음 공격이 훨씬 시원하게 들어가겠어.",
       "karinaMugBuy": "karina_neutral"
@@ -515,7 +515,7 @@
       "school": "dark",
       "desc": "체력 2를 잃고 피해 16.",
       "sellPrice": 0,
-      "icon": "ui/spell_hex/spell_sang_gladius.png",
+      "icon": "ui/spell_hex/spell_sang_gladius.webp",
       "karinaCommentInv": "선혈의 검, 상귀니오 글라디우스. 내 손끝의 피를 조금 매개로 삼아 흉폭한 진홍빛 참격을 날리는 금기시된 혈마법이야. 아프긴 해도 위력 하나는 확실해."
     },
     {
@@ -533,7 +533,7 @@
       "school": "trans",
       "desc": "피해 3을 4번.",
       "sellPrice": 0,
-      "icon": "ui/spell_hex/spell_quadru.png",
+      "icon": "ui/spell_hex/spell_quadru.webp",
       "karinaCommentInv": "사중 분열 변환술, 쿠아드루플렉스. 하나의 마력 화살을 네 갈래로 날카롭게 쪼개어 숨 쉴 틈 없이 몰아치는 기술이야. 손목 스냅이 조금이라도 흐트러지면 안 돼.",
       "karinaCommentBuy": "쿠아드루플렉스라… 네 번에 나눠 때리는 주문이네. 한 방에 몰아치는 것보다 네 번씩 찌르는 게 더 기분 좋을 때도 있지.",
       "karinaMugBuy": "karina_smile"
@@ -553,7 +553,7 @@
       "school": "charm",
       "desc": "피해 7 · 취약 대상이면 카드 2장 뽑기.",
       "sellPrice": 0,
-      "icon": "ui/spell_hex/spell_ascendio.png",
+      "icon": "ui/spell_hex/spell_ascendio.webp",
       "karinaCommentInv": "비상 반동 주문, 아스센디오. 원래는 시전자를 물 위로 솟구치게 하는 마법이지만, 이미 중심이 무너진 적에게 꽂아 넣으면 흐트러진 마력을 단숨에 끌어올릴 수 있어.",
       "karinaCommentBuy": "아스센디오! 약점을 노리면 카드를 두 장을 돌려받는다니, 꼬여 있던 판을 풀어 주는 열쇠야.",
       "karinaMugBuy": "karina_smile"
@@ -573,8 +573,8 @@
       "school": "charm",
       "desc": "방어도 26.",
       "sellPrice": 0,
-      "icon": "ui/spell_hex/spell_aeternum.png",
-      "infIcon": "ui/spell_hex/spell_aeternum_infinitum.png",
+      "icon": "ui/spell_hex/spell_aeternum.webp",
+      "infIcon": "ui/spell_hex/spell_aeternum_infinitum.webp",
       "karinaCommentInv": "영원 방패, 프로테고 아에테르눔. 은청색 마력을 겹겹이 엮어 웬만한 대형 마법 생물의 일격조차 정면에서 받아내는 고위 수호 결계야.",
       "karinaCommentInvInf": "무한 영원 방패, 프로테고 아에테르눔 인피니툼. 두 겹의 영원 결계를 하나로 겹쳐 완성한 무결점의 수호 방벽이야. 이 방패 앞에선 어떤 맹공도 잔물결에 불과해.",
       "karinaCommentBuy": "프로테고 아에테르눔… 방어도 26이라니, 이 정도면 흉내 좀 낸 성벽이야. 말포이 가문의 수비는 여기서부터 달라.",
@@ -595,8 +595,8 @@
       "school": "charm",
       "desc": "적 전체 약화 3 · 취약 3.",
       "sellPrice": 0,
-      "icon": "ui/spell_hex/spell_sonorus.png",
-      "infIcon": "ui/spell_hex/spell_sonorus_infinitum.png",
+      "icon": "ui/spell_hex/spell_sonorus.webp",
+      "infIcon": "ui/spell_hex/spell_sonorus_infinitum.webp",
       "karinaCommentInv": "굉음 증폭 주문, 소노루스 막시마. 목소리를 키우는 기초 마법을 극한까지 뒤틀어 고막과 영혼의 결을 동시에 뒤흔드는 충격파로 바꾼 응용기지.",
       "karinaCommentInvInf": "무한 울림, 소노루스 막시마 인피니툼. 허공이 찢어질 듯한 굉음으로 모든 적의 무장과 전의를 뿌리째 무너뜨리는 인피니툼 굉음 마법이야.",
       "karinaCommentBuy": "소노루스 막시마? 적 전체의 기세를 꺾고 약점까지 찍어 둔다니… 소리 한 번으로 판을 뒤집는 주문이네.",
@@ -617,8 +617,8 @@
       "school": "fire",
       "desc": "방어도 14 · 반격 8 · 체력 3 회복.",
       "sellPrice": 0,
-      "icon": "ui/spell_hex/spell_inc_protego.png",
-      "infIcon": "ui/spell_hex/spell_inc_protego_infinitum.png",
+      "icon": "ui/spell_hex/spell_inc_protego.webp",
+      "infIcon": "ui/spell_hex/spell_inc_protego_infinitum.webp",
       "karinaCommentInv": "화염 방벽, 인센디오 프로테고. 일렁이는 불꽃의 장막이 적의 칼날을 태워 되받아치고, 안쪽에 선 내 몸에는 따뜻한 온기를 불어넣어 상처까지 아물게 해 줘.",
       "karinaCommentInvInf": "무한 홍련 방벽, 인센디오 프로테고 인피니툼. 불사조의 날개처럼 타오르는 성화가 나를 치유하고, 덤벼드는 적에게는 배로 매서운 업화를 되돌려 주는 극의의 방벽이야.",
       "karinaCommentBuy": "인센디오 프로테고는 막으면서 반격하고 체력까지 돌려받아. 포터, 이런 알짜 주문은 일찍 챙겨야 한다고 배웠지?",
@@ -639,8 +639,8 @@
       "school": "trans",
       "desc": "파워: 턴 종료 시 방어도 6, 턴 시작 시 체력 2 회복.",
       "sellPrice": 0,
-      "icon": "ui/spell_hex/spell_feramentum.png",
-      "infIcon": "ui/spell_hex/spell_feramentum_infinitum.png",
+      "icon": "ui/spell_hex/spell_feramentum.webp",
+      "infIcon": "ui/spell_hex/spell_feramentum_infinitum.webp",
       "karinaCommentInv": "강철 변환장, 페라멘툼. 주변의 미세한 금속과 마력이 저절로 어우러져, 가만히 서 있어도 매 순간 갑옷이 스스로 덧대어지고 생기가 돌아오는 지속 변환술이야.",
       "karinaCommentInvInf": "무한 강철 변환, 페라멘툼 인피니툼. 살아 숨 쉬는 신비의 금속이 매 턴 스스로 두꺼운 갑주를 빚어내고 상처를 아물게 하는 영원히 멈추지 않는 변환 비전이야.",
       "karinaCommentBuy": "페라멘툼? 턴마다 방어도가 쌓이고 체력도 차오르다니… 질기게 버티는 전법도 나쁘진 않지.",
@@ -661,8 +661,8 @@
       "school": "charm",
       "desc": "방어도 20 · 파워: 방어도가 사라지지 않는다.",
       "sellPrice": 0,
-      "icon": "ui/spell_hex/spell_castellum.png",
-      "infIcon": "ui/spell_hex/spell_castellum_infinitum.png",
+      "icon": "ui/spell_hex/spell_castellum.webp",
+      "infIcon": "ui/spell_hex/spell_castellum_infinitum.webp",
       "karinaCommentInv": "불락의 요새, 카스텔룸. 한 번 쌓아 올린 방어 마력이 턴이 지나도 흩어지지 않게 굳게 붙잡아 두는 절대 수비의 핵심 진언이야. 장기전에서는 이보다 든든한 성채가 없지.",
       "karinaCommentInvInf": "무한 성채, 카스텔룸 인피니툼. 시작과 동시에 거대한 성벽을 세우고 영원히 허물어지지 않게 봉인하는, 수호 마법이 닿을 수 있는 정점의 결계야.",
       "karinaCommentBuy": "카스텔룸! 방어도가 사라지지 않는 파워라니, 실전에서 얼마나 든든할지 상상만 해도 기분 좋아.",
@@ -683,8 +683,8 @@
       "school": "trans",
       "desc": "방어도 14 · 카드 2장 뽑기 · 체력 4 회복.",
       "sellPrice": 0,
-      "icon": "ui/spell_hex/spell_veritas.png",
-      "infIcon": "ui/spell_hex/spell_veritas_infinitum.png",
+      "icon": "ui/spell_hex/spell_veritas.webp",
+      "infIcon": "ui/spell_hex/spell_veritas_infinitum.webp",
       "karinaCommentInv": "진실의 거울, 베리타스. 흐려진 전황을 맑게 비추어 호흡을 고르고, 몸을 지키면서 다음 주문을 매끄럽게 끌어오는 정통 학파의 비전이야.",
       "karinaCommentInvInf": "무한의 진리, 베리타스 인피니툼. 만물의 마법 이치를 한눈에 꿰뚫어 보며 방어와 치유, 대량의 마법 전개를 한 호흡에 끝마치는 완전무결한 비전이야.",
       "karinaCommentBuy": "베리타스는 막고 뽑고 회복까지 한 번에 해내는군. 욕심이 많다는 건 칭찬이야.",
@@ -705,8 +705,8 @@
       "school": "dark",
       "desc": "파워: 체력을 잃을 때마다 힘 +2.",
       "sellPrice": 0,
-      "icon": "ui/spell_hex/spell_sang_ruptus.png",
-      "infIcon": "ui/spell_hex/spell_sang_ruptus_infinitum.png",
+      "icon": "ui/spell_hex/spell_sang_ruptus.webp",
+      "infIcon": "ui/spell_hex/spell_sang_ruptus_infinitum.webp",
       "karinaCommentInv": "파열하는 혈맥, 상귀니오 루프투스. 상처를 입을 때마다 흘러나온 고통을 순수한 마력으로 바꿔 힘을 키우는 위험한 어둠의 각인이야. 말포이 가문의 고서고 구석에서나 볼 법한 금지된 주문이지.",
       "karinaCommentInvInf": "무한 혈맥 파열, 상귀니오 루프투스 인피니툼. 한 방울의 피를 흘릴 때마다 폭풍 같은 마력이 솟구치도록 벼려진 극한의 광전사 각인이야."
     },
@@ -725,8 +725,8 @@
       "school": "charm",
       "desc": "방어도 18 · 체력 5 회복.",
       "sellPrice": 0,
-      "icon": "ui/spell_hex/spell_salvio_magnum.png",
-      "infIcon": "ui/spell_hex/spell_salvio_magnum_infinitum.png",
+      "icon": "ui/spell_hex/spell_salvio_magnum.webp",
+      "infIcon": "ui/spell_hex/spell_salvio_magnum_infinitum.webp",
       "karinaCommentInv": "대수호 진언, 살비오 마그눔. 성소 전체를 감쌀 만큼 부드럽고도 견고한 빛의 장막을 내려, 치명적인 위협을 막음과 동시에 지친 기력을 회복시켜 주는 고결한 방호술이야.",
       "karinaCommentInvInf": "무한 대수호, 살비오 마그눔 인피니툼. 겹겹이 내려앉는 은빛 축복이 치명상을 씻어 내고 난공불락의 수호막을 두르는 성스러운 인피니툼 진언이야.",
       "karinaCommentBuy": "살비오 마그눔… 체력을 5나 되돌려 주다니, 오래 끄는 결투에선 이게 금보다 귀하지.",
@@ -747,8 +747,8 @@
       "school": "charm",
       "desc": "현재 방어도를 3배로 · 체력 3 회복.",
       "sellPrice": 0,
-      "icon": "ui/spell_hex/spell_fianto_ruptus.png",
-      "infIcon": "ui/spell_hex/spell_fianto_ruptus_infinitum.png",
+      "icon": "ui/spell_hex/spell_fianto_ruptus.webp",
+      "infIcon": "ui/spell_hex/spell_fianto_ruptus_infinitum.webp",
       "karinaCommentInv": "삼중 경화 주문, 피안토 루프투스. 결계를 단숨에 세 겹으로 두텁게 해 어떤 공격도 뚫지 못할 다이아몬드 성벽을 빚어내는 궁극의 수호 마법이야.",
       "karinaCommentInvInf": "무한 육중 경화, 피안토 루프투스 인피니툼. 방어 마력을 무려 여섯 배로 불려 신화 속 거인의 일격조차 튕겨 내는 초월 수호 마법이야.",
       "karinaCommentBuy": "피안토 루프투스! 방어도를 세 배로 불리는 순간, 상대의 계산은 완전히 어긋나겠네.",
@@ -769,8 +769,8 @@
       "school": "fire",
       "desc": "방어도 10 · 카드 3장 뽑기 · 이번 턴 다음 공격 2회 발동.",
       "sellPrice": 0,
-      "icon": "ui/spell_hex/spell_ignis_magnum.png",
-      "infIcon": "ui/spell_hex/spell_ignis_magnum_infinitum.png",
+      "icon": "ui/spell_hex/spell_ignis_magnum.webp",
+      "infIcon": "ui/spell_hex/spell_ignis_magnum_infinitum.webp",
       "karinaCommentInv": "연쇄 홍련, 이그니스 마그눔. 심장 박동처럼 빠르게 타오르는 불꽃이 마력의 흐름을 북돋워, 다음에 쏘아 올리는 공격 마법을 두 번 연속으로 작렬시키는 비기야.",
       "karinaCommentInvInf": "무한 연쇄 홍련, 이그니스 마그눔 인피니툼. 마력을 극한까지 끓어오르게 해 손패를 가득 채우고 다음 두 번의 공격 주문을 연달아 되풀이해 터뜨리는 섬광 같은 비전이야.",
       "karinaCommentBuy": "이그니스 마그눔이라… 카드를 쏟아붓고 공격까지 두 번 발동이라니, 이건 무대의 주인공용 주문이야.",
@@ -790,8 +790,8 @@
       "symbol": "TTT",
       "school": "dark",
       "desc": "피해 34.",
-      "icon": "ui/spell_hex/spell_avada.png",
-      "infIcon": "ui/spell_hex/spell_avada_infinitum.png",
+      "icon": "ui/spell_hex/spell_avada.webp",
+      "infIcon": "ui/spell_hex/spell_avada_infinitum.webp",
       "sellPrice": 0,
       "karinaCommentInv": "즉사의 저주, 아베다 카다브라. 죽음을 먹는 자들이 즐겨 사용하는 용서받지 못할 주문이야. 서늘한 초록빛 섬광은 아주 강력하지만, 이 주문을 사용할 때마다 내 영혼도 조금씩 깎여 나갈지 몰라.",
       "karinaCommentInvInf": "진·즉사의 저주, 아베다 카다브라 인피니툼. 두 줄기의 사령 섬광을 하나로 꼬아 낸 심연의 극점… 지팡이 끝에서 이 초록빛이 뿜어져 나올 땐, 나조차 등줄기가 서늘해져."
@@ -811,8 +811,8 @@
       "school": "fire",
       "desc": "적 전체 피해 22.",
       "sellPrice": 0,
-      "icon": "ui/spell_hex/spell_friendfire.png",
-      "infIcon": "ui/spell_hex/spell_friendfire_infinitum.png",
+      "icon": "ui/spell_hex/spell_friendfire.webp",
+      "infIcon": "ui/spell_hex/spell_friendfire_infinitum.webp",
       "karinaCommentInv": "악마의 화염, 프리엔드파이어. 살아 움직이는 화염의 괴수들이 전장을 집어삼키며 눈에 보이는 모든 것을 재로 태워 버리는 저주받은 불꽃이야. 고삐를 놓치지 않도록 정신 똑바로 차려야 해.",
       "karinaCommentInvInf": "진·악마의 화염, 프리엔드파이어 인피니툼. 고삐 풀린 지옥의 불짐승들이 화면 가득 날뛰며 적들을 흔적도 없이 집어삼키는 인피니툼 화염 저주야.",
       "karinaCommentBuy": "프리엔드파이어로 적 전체를 한 번에 쓸어버린다고? 화력은 인정하지. 물론 나보다 예쁘진 않겠지만.",
@@ -833,8 +833,8 @@
       "school": "dark",
       "desc": "적 전체 피해 8 · 준 피해만큼 체력 회복.",
       "sellPrice": 0,
-      "icon": "ui/spell_hex/spell_morsmod.png",
-      "infIcon": "ui/spell_hex/spell_morsmod_infinitum.png",
+      "icon": "ui/spell_hex/spell_morsmod.webp",
+      "infIcon": "ui/spell_hex/spell_morsmod_infinitum.webp",
       "karinaCommentInv": "어둠의 표식, 모르스모르드. 하늘에 창백한 해골과 뱀의 형상을 쏘아 올려 적들의 생명력을 갉아먹고 그 기운을 내 것으로 빨아들이는 섬뜩한 흑마법이야.",
       "karinaCommentInvInf": "진·어둠의 표식, 모르스모르드 인피니툼. 창공을 뒤덮은 거대한 칠흑의 문양이 적 전체의 생기를 송두리째 갈취해 내 생명력으로 되돌리는 마도의 극치야."
     },
@@ -853,8 +853,8 @@
       "school": "dark",
       "desc": "피해 28 · 처치 시 최대 체력 +3.",
       "sellPrice": 0,
-      "icon": "ui/spell_hex/spell_debore.png",
-      "infIcon": "ui/spell_hex/spell_debore_infinitum.png",
+      "icon": "ui/spell_hex/spell_debore.webp",
+      "infIcon": "ui/spell_hex/spell_debore_infinitum.webp",
       "karinaCommentInv": "포식의 저주, 데보레. 쓰러뜨린 적의 남은 마력과 생명력을 통째로 삼켜 내 영혼의 그릇을 키우는 탐욕스러운 어둠의 저주야. 기분 좋은 감각은 아니지만… 살아남기엔 확실하지.",
       "karinaCommentInvInf": "진·포식의 저주, 데보레 인피니툼. 쓰러진 적의 영혼과 생명의 불꽃까지 남김없이 집어삼켜 내 한계를 폭발적으로 넓히는 금단의 인피니툼 주문이야."
     },
@@ -873,8 +873,8 @@
       "school": "trans",
       "desc": "피해 26 · 힘 1당 추가 피해 3.",
       "sellPrice": 0,
-      "icon": "ui/spell_hex/spell_gladius_magnus.png",
-      "infIcon": "ui/spell_hex/spell_gladius_magnus_infinitum.png",
+      "icon": "ui/spell_hex/spell_gladius_magnus.webp",
+      "infIcon": "ui/spell_hex/spell_gladius_magnus_infinitum.webp",
       "karinaCommentInv": "대검 변환, 글라디우스 마그누스. 모아 둔 마력을 거대한 대검의 형상으로 벼려 내리꽂는 고위 변환 마법이야. 힘을 쌓아 둔 상태라면 단 일격에 결판을 낼 수 있어.",
       "karinaCommentInvInf": "무한 신검 변환, 글라디우스 마그누스 인피니툼. 모아 둔 힘 하나하나가 여섯 배의 칼날이 되어 떨어지는, 변환 마법의 궁극 형태야.",
       "karinaCommentBuy": "글라디우스 마그누스… 힘을 쌓을수록 칼이 커지는 일격, 결투 클럽 녀석들이 얼마나 놀랄지 벌써 궁금하네.",
@@ -895,8 +895,8 @@
       "school": "charm",
       "desc": "보드를 모두 비우고, 비운 칸마다 적 전체에 9 피해.",
       "sellPrice": 0,
-      "icon": "ui/spell_hex/spell_ventus.png",
-      "infIcon": "ui/spell_hex/spell_ventus_infinitum.png",
+      "icon": "ui/spell_hex/spell_ventus.webp",
+      "infIcon": "ui/spell_hex/spell_ventus_infinitum.webp",
       "karinaCommentInv": "폭풍 해방, 벤투스. 보드 위에 깃든 모든 룬의 마력을 사나운 소용돌이로 단숨에 터뜨려 적 전체를 휩쓸어 버리는 대기 마법이야. 판을 깨끗이 뒤집고 싶을 때 최고지.",
       "karinaCommentInvInf": "무한 폭풍 해방, 벤투스 인피니툼. 보드 위의 모든 룬을 거센 칼바람으로 바꿔 적들의 숨통을 단번에 끊어 놓는 천공의 심판이야.",
       "karinaCommentBuy": "벤투스! 보드를 싹 비우고 빈 칸마다 피해라니, 판을 갈아엎는 쾌감이 제법인데?",
@@ -917,8 +917,8 @@
       "school": "fire",
       "desc": "파워: 턴 시작 시 적 전체 피해 8.",
       "sellPrice": 0,
-      "icon": "ui/spell_hex/spell_draconis.png",
-      "infIcon": "ui/spell_hex/spell_draconis_infinitum.png",
+      "icon": "ui/spell_hex/spell_draconis.webp",
+      "infIcon": "ui/spell_hex/spell_draconis_infinitum.webp",
       "karinaCommentInv": "용의 숨결, 드라코니스. 말포이의 문장에도 새겨진 용의 포효를 본뜬 화염 진언이야. 한 번 깨워 두면 매 턴이 시작될 때마다 전장을 뜨거운 숨결로 지져 놓지.",
       "karinaCommentInvInf": "고룡의 숨결, 드라코니스 인피니툼. 깨어난 고대 화룡의 브레스가 매 턴 전장을 휩쓸며 적들을 서서히 녹여 버리는 장엄한 인피니툼 파워야.",
       "karinaCommentBuy": "드라코니스라… 매 턴 불을 뿜는다니 이름값을 하는군. 꾸준함은 무서운 무기지.",
@@ -939,8 +939,8 @@
       "school": "fire",
       "desc": "파워: 턴 종료 시 체력 1을 잃고 적 전체 피해 10.",
       "sellPrice": 0,
-      "icon": "ui/spell_hex/spell_inc_ardens.png",
-      "infIcon": "ui/spell_hex/spell_inc_ardens_infinitum.png",
+      "icon": "ui/spell_hex/spell_inc_ardens.webp",
+      "infIcon": "ui/spell_hex/spell_inc_ardens_infinitum.webp",
       "karinaCommentInv": "작열하는 심장, 인센디오 아르덴스. 내 생명력을 불씨 삼아 주변 전체에 끊임없이 불길을 뿜어내는 양날의 화염 주문이야. 오래 끌기 전에 적들을 먼저 태워 버려야 해.",
       "karinaCommentInvInf": "무한 작열 심장, 인센디오 아르덴스 인피니툼. 작은 출혈 하나로 전장 전체에 태양 같은 불길을 매 턴 내리꽂는 극단적인 섬멸 주문이야.",
       "karinaCommentBuy": "인센디오 아르덴스? 내 체력을 조금 깎아서 화염을 키우는 주문이네. 대가 정도는 각오해야지— 내 몸은 소중하니까.",
@@ -961,8 +961,8 @@
       "school": "trans",
       "desc": "파워: 방어도를 얻을 때마다 무작위 적에게 피해 8.",
       "sellPrice": 0,
-      "icon": "ui/spell_hex/spell_imp_magnus.png",
-      "infIcon": "ui/spell_hex/spell_imp_magnus_infinitum.png",
+      "icon": "ui/spell_hex/spell_imp_magnus.webp",
+      "infIcon": "ui/spell_hex/spell_imp_magnus_infinitum.webp",
       "karinaCommentInv": "파성추의 진언, 임페투스 마그누스. 방어막을 두를 때마다 그 여파가 강철 망치처럼 튀어 나가 적을 스스로 후려치는 고위 변환 파워야. 수비가 곧 공세가 되는 셈이지.",
       "karinaCommentInvInf": "무한 파성추, 임페투스 마그누스 인피니툼. 작은 방어막 하나만 걸어도 벼락 같은 마력의 일격이 적에게 날아박히는 공방 일체의 완성형이야.",
       "karinaCommentBuy": "임페투스 마그누스는 방어도를 얻을 때마다 적에게 피해를 얹어 주네. 버티면서 때리는, 정말 나다운 전술이야.",
@@ -983,8 +983,8 @@
       "school": "mind",
       "desc": "빈 칸을 모두 봉인석(O)으로 채운다. 봉인석은 턴 종료 시 적 전체에 6 피해를 주고 사라진다.",
       "sellPrice": 0,
-      "icon": "ui/spell_hex/spell_lumen.png",
-      "infIcon": "ui/spell_hex/spell_lumen_infinitum.png",
+      "icon": "ui/spell_hex/spell_lumen.webp",
+      "infIcon": "ui/spell_hex/spell_lumen_infinitum.webp",
       "karinaCommentInv": "봉인의 눈동자, 루미너스 오쿨라. 비어 있는 마법진의 틈새를 빛나는 봉인석으로 가득 메워, 턴이 끝나는 순간 일제히 연쇄 폭발을 일으키는 정교한 정신 마법이야.",
       "karinaCommentInvInf": "무한 봉인의 눈, 루미너스 오쿨라 인피니툼. 빈 공간을 빈틈없이 메운 황금빛 봉인석들이 턴 끝에 일제히 공명하며 적 전체를 산산조각 내지.",
       "karinaCommentBuy": "루미너스 오쿨라… 빈 칸을 전부 봉인석으로 채우다니, 판을 손바닥 안에 펼쳐 놓는 기분이겠는걸.",
@@ -1005,8 +1005,8 @@
       "school": "charm",
       "desc": "방어도 45 · 파워: 방어도 유지, 턴 종료 시 방어도 10.",
       "sellPrice": 0,
-      "icon": "ui/spell_hex/spell_castellum_magnum.png",
-      "infIcon": "ui/spell_hex/spell_castellum_magnum_infinitum.png",
+      "icon": "ui/spell_hex/spell_castellum_magnum.webp",
+      "infIcon": "ui/spell_hex/spell_castellum_magnum_infinitum.webp",
       "karinaCommentInv": "절대 성채, 카스텔룸 마그눔. 호그와트 성벽에 걸린 고대 수호 마법에 비견될 만큼 완벽한 요새화 주문이야. 무너지지 않는 철벽 위에 매 순간 새로운 장갑이 덧입혀지지.",
       "karinaCommentInvInf": "신화 성채, 카스텔룸 마그눔 인피니툼. 아예 하나의 작은 요새를 내 몸 둘레에 소환하는 수준이야. 그 어떤 대마법사라도 이 성벽을 뚫긴 불가능할걸.",
       "karinaCommentBuy": "카스텔룸 마그눔? 4티어 방어 주문은 아예 다른 차원이야. 포터, 내 방패가 부러우면 말해 둬.",
@@ -1027,8 +1027,8 @@
       "school": "mind",
       "desc": "방어도 20 · 빈 칸을 모두 봉인석(O)으로 채운다 (턴 종료 시 칸당 12 피해).",
       "sellPrice": 0,
-      "icon": "ui/spell_hex/spell_lumen_magnum.png",
-      "infIcon": "ui/spell_hex/spell_lumen_magnum_infinitum.png",
+      "icon": "ui/spell_hex/spell_lumen_magnum.webp",
+      "infIcon": "ui/spell_hex/spell_lumen_magnum_infinitum.webp",
       "karinaCommentInv": "천개의 봉인안, 루미너스 오쿨라 마그눔. 두터운 정신 방벽을 세움과 동시에 전장의 모든 빈틈을 찬란한 봉인석으로 수놓아 피할 곳 없는 빛의 심판을 내리는 4티어 비전이야.",
       "karinaCommentInvInf": "만물의 봉인안, 루미너스 오쿨라 마그눔 인피니툼. 철벽의 수호 아래 전장의 모든 곳을 파멸의 빛으로 물들이는 초월 정신 마법이야.",
       "karinaCommentBuy": "루미너스 오쿨라 마그눔? 봉인석이 터질 때마다 적 전체가 12씩 날아가다니, 그야말로 절대 마법이네.",
@@ -1049,8 +1049,8 @@
       "school": "charm",
       "desc": "방어도 40 · 체력 8 회복.",
       "sellPrice": 0,
-      "icon": "ui/spell_hex/spell_protego_immortalis.png",
-      "infIcon": "ui/spell_hex/spell_protego_immortalis_infinitum.png",
+      "icon": "ui/spell_hex/spell_protego_immortalis.webp",
+      "infIcon": "ui/spell_hex/spell_protego_immortalis_infinitum.webp",
       "karinaCommentInv": "불멸의 방패, 프로테고 이모르탈리스. 죽음의 문턱에서도 시전자를 지켜낸다는 전설적인 성역 마법이야. 압도적인 방벽과 치유의 빛이 동시에 내려앉아.",
       "karinaCommentInvInf": "영생의 성역, 프로테고 이모르탈리스 인피니툼. 죽음조차 발을 들이지 못하는 거대한 은빛 성역을 펼쳐, 상처를 단숨에 되돌리고 완벽한 수호를 완성해.",
       "karinaCommentBuy": "프로테고 이모르탈리스… 이 이름은 교과서에서만 봤는데. 말포이 가문 앞에서는 불사신도 부럽지 않아.",
@@ -1071,8 +1071,8 @@
       "school": "charm",
       "desc": "파워: 턴 시작 시 취약 1을 받고 카드 2장 추가 드로우.",
       "sellPrice": 0,
-      "icon": "ui/spell_hex/spell_animo_fulgur.png",
-      "infIcon": "ui/spell_hex/spell_animo_fulgur_infinitum.png",
+      "icon": "ui/spell_hex/spell_animo_fulgur.webp",
+      "infIcon": "ui/spell_hex/spell_animo_fulgur_infinitum.webp",
       "karinaCommentInv": "뇌신 각성, 아니모 풀구르. 방어의 틈을 감수하는 대신 감각을 번개처럼 벼려 매 턴 주문을 폭포수처럼 끌어오는 초고속 영창 태세야.",
       "karinaCommentInvInf": "무한 뇌신 각성, 아니모 풀구르 인피니툼. 시간의 흐름이 느려 보일 만큼 생각을 번개처럼 달리게 해 매 턴마다 마법 패를 폭풍처럼 쓸어 담는 초인적인 경지야.",
       "karinaCommentBuy": "아니모 풀구르? 취약을 감수하고 카드를 두 장 더 뽑는다니, 도박 같은 주문도 내가 하면 계산이 되지.",
@@ -1093,8 +1093,8 @@
       "school": "trans",
       "desc": "현재 힘을 2배로 · 방어도 20.",
       "sellPrice": 0,
-      "icon": "ui/spell_hex/spell_limitus.png",
-      "infIcon": "ui/spell_hex/spell_limitus_infinitum.png",
+      "icon": "ui/spell_hex/spell_limitus.webp",
+      "infIcon": "ui/spell_hex/spell_limitus_infinitum.webp",
       "karinaCommentInv": "한계 파쇄, 리미투스 프랑고. 육체와 지팡이가 견딜 수 있는 마력의 족쇄를 부숴 힘을 단숨에 두 배로 끌어올리는 초월 변환술이야.",
       "karinaCommentInvInf": "차원 한계 파쇄, 리미투스 프랑고 인피니툼. 두터운 변환 장갑을 두름과 동시에 내 마력을 두 배로 끌어올리는 절대자의 비전이야.",
       "karinaCommentBuy": "리미투스 프랑고! 힘을 두 배로 불리고 방어까지 갖추다니, 한 방에 끝내고 싶은 날에 딱이겠는데.",
@@ -1115,8 +1115,8 @@
       "school": "dark",
       "desc": "피해 60 · 처치 시 최대 체력 +4 · 체력 8 회복.",
       "sellPrice": 0,
-      "icon": "ui/spell_hex/spell_debore_magnum.png",
-      "infIcon": "ui/spell_hex/spell_debore_magnum_infinitum.png",
+      "icon": "ui/spell_hex/spell_debore_magnum.webp",
+      "infIcon": "ui/spell_hex/spell_debore_magnum_infinitum.webp",
       "karinaCommentInv": "대포식, 데보레 마그눔. 심연의 아가리를 열어 상대를 집어삼키고 그 생명력의 정수를 온전히 내 피와 살로 바꿔 버리는 금지된 4티어 흑마법이야.",
       "karinaCommentInvInf": "종언의 대포식, 데보레 마그눔 인피니툼. 심연 그 자체가 되어 대상을 흔적도 없이 삼키고 막대한 생명력을 탈취하는 칠흑의 종결기야."
     },
@@ -1135,8 +1135,8 @@
       "school": "dark",
       "desc": "피해 45 · 취약 3.",
       "sellPrice": 0,
-      "icon": "ui/spell_hex/spell_avada_adnic.png",
-      "infIcon": "ui/spell_hex/spell_avada_adnic_infinitum.png",
+      "icon": "ui/spell_hex/spell_avada_adnic.webp",
+      "infIcon": "ui/spell_hex/spell_avada_adnic_infinitum.webp",
       "karinaCommentInv": "소멸의 저주, 아베다 아드니킬룸. 살인 저주를 넘어 존재의 뿌리까지 무너뜨리는 극한의 파멸 주문이야. 스치기만 해도 상대는 산산이 무너져 내려.",
       "karinaCommentInvInf": "무(無)의 저주, 아베다 아드니킬룸 인피니툼. 초록빛 섬광이 지나간 자리에 먼지조차 남기지 않는, 흑마법 역사상 가장 아찔하고 치명적인 소멸 주문이야."
     },
@@ -1155,8 +1155,8 @@
       "school": "charm",
       "desc": "보드를 모두 비우고, 비운 칸마다 적 전체에 18 피해.",
       "sellPrice": 0,
-      "icon": "ui/spell_hex/spell_ventus_magnus.png",
-      "infIcon": "ui/spell_hex/spell_ventus_magnus_infinitum.png",
+      "icon": "ui/spell_hex/spell_ventus_magnus.webp",
+      "infIcon": "ui/spell_hex/spell_ventus_magnus_infinitum.webp",
       "karinaCommentInv": "대폭풍, 벤투스 마그눔. 마법진에 깃든 모든 원소를 거대한 태풍으로 해방해 하늘과 땅을 통째로 갈아엎는 대재앙급 바람 마법이야.",
       "karinaCommentInvInf": "창공 붕괴, 벤투스 마그눔 인피니툼. 마법진에 깃든 모든 바람을 천지를 가르는 태풍으로 불러내 전장을 통째로 지워 버리는 신화급 바람 마법이야.",
       "karinaCommentBuy": "벤투스 마그눔은 보드를 비우는 것만으로 적 전체가 18씩 날아가. 충격적인 소문이 돌겠는걸?",
@@ -1177,8 +1177,8 @@
       "school": "dark",
       "desc": "파워: 턴 시작 시 힘 +3, 체력 3 회복.",
       "sellPrice": 0,
-      "icon": "ui/spell_hex/spell_anima_demonium.png",
-      "infIcon": "ui/spell_hex/spell_anima_demonium_infinitum.png",
+      "icon": "ui/spell_hex/spell_anima_demonium.webp",
+      "infIcon": "ui/spell_hex/spell_anima_demonium_infinitum.webp",
       "karinaCommentInv": "마신 강림, 아니마 데모니움. 심연의 고대 마력을 혈관에 직접 새겨 넣어, 숨을 쉴 때마다 힘과 생명력이 끝없이 차오르는 어둠의 화신으로 거듭나는 금기 주문이야.",
       "karinaCommentInvInf": "진·마신 강림, 아니마 데모니움 인피니툼. 매 턴마다 감당할 수 없을 만큼의 파괴력과 재생력이 솟아오르는 심연의 군주 형태야. 이 힘 앞에서는 누구도 버티지 못해."
     },
@@ -1197,8 +1197,8 @@
       "school": "fire",
       "desc": "적 전체 피해 40 · 약화 2.",
       "sellPrice": 0,
-      "icon": "ui/spell_hex/spell_friendfire_magnus.png",
-      "infIcon": "ui/spell_hex/spell_friendfire_magnus_infinitum.png",
+      "icon": "ui/spell_hex/spell_friendfire_magnus.webp",
+      "infIcon": "ui/spell_hex/spell_friendfire_magnus_infinitum.webp",
       "karinaCommentInv": "업화의 군주, 프리엔드파이어 마그눔. 지옥불의 화룡들을 군단째로 불러내어 전장을 불바다로 만들고 적들의 전의마저 잿더미로 태워 버리는 궁극의 화염 저주야.",
       "karinaCommentInvInf": "종말의 업화, 프리엔드파이어 마그눔 인피니툼. 세계를 태울 듯한 악마의 불길로 모든 적을 잿더미로 만들고 살아남은 자의 기력마저 꺾어 놓는 최후의 화염이야.",
       "karinaCommentBuy": "프리엔드파이어 마그눔! 적 전체에 40 피해라니, 이건 거의 재해 수준이네. 흥, 나쁘지 않아.",
@@ -1218,7 +1218,7 @@
       "school": "dark",
       "desc": "암상인에게서 건져낸 금지된 주문. 무언가를 팔아먹은 대가로 힘을 준다.",
       "symbol": "TTC",
-      "icon": "ui/spell_hex/spell_corruption_curse_card.png",
+      "icon": "ui/spell_hex/spell_corruption_curse_card.webp",
       "karinaCommentInv": "암상인에게서 건져낸 금지된 비전, 타락의 저주. 달콤한 힘의 이면에 영혼의 얼룩이 묻어나는 기분 나쁜 주문이야. 쓸 때마다 내가 조금씩 차가워지는 기분이 들어."
     },
     {
@@ -1227,7 +1227,7 @@
       "tab": "relic",
       "slot": "relic",
       "sheetIndex": 3,
-      "icon": "items/rivals_flying_gloves.png",
+      "icon": "items/rivals_flying_gloves.webp",
       "price": 300,
       "modifiers": {},
       "desc": "그리핀도르 라이벌의 비행 장갑. 하늘을 가르는 감각이 손끝에 남아 있습니다."
@@ -1246,7 +1246,7 @@
       "school": "trans",
       "desc": "세드릭이 연구하던 비전 주문. 호그와트 최강의 결투사가 인정한 일격이다.",
       "symbol": "TTTC",
-      "icon": "ui/spell_hex/spell_champions_strike_card.png",
+      "icon": "ui/spell_hex/spell_champions_strike_card.webp",
       "karinaCommentInv": "호그와트 최강의 결투사가 다듬어 낸 비전 주문, 챔피언의 일격. 군더더기 없는 정정당당한 마력 궤적이 정말 눈부셔. 이제는 내 지팡이 끝에서 빛날 기술이지."
     },
     {
@@ -1255,7 +1255,7 @@
       "tab": "relic",
       "slot": "relic",
       "sheetIndex": 3,
-      "icon": "items/yule_queen_crown.png",
+      "icon": "items/yule_queen_crown.webp",
       "price": 300,
       "modifiers": {},
       "desc": "율 볼 무도회의 여왕에게 주어지는 은빛 티아라."
@@ -1266,7 +1266,7 @@
       "tab": "relic",
       "slot": "relic",
       "sheetIndex": 3,
-      "icon": "items/felix_felicis_drop.png",
+      "icon": "items/felix_felicis_drop.webp",
       "price": 300,
       "modifiers": {},
       "desc": "행운이 스며든 황금빛 액체 한 방울."
@@ -1284,7 +1284,7 @@
       "tier": 3,
       "school": "dark",
       "desc": "스네이프 교수가 전수한 비전 주문. 날카로운 보이지 않는 칼날로 적을 베어 출혈을 입힌다.",
-      "icon": "ui/spell_hex/spell_sectumsempra_card.png",
+      "icon": "ui/spell_hex/spell_sectumsempra_card.webp",
       "symbol": "TTT",
       "karinaCommentInv": "스네이프 교수님이 비밀리에 전수해 주신 비전 노트, 섹툼셈프라. 적을 위한 주문이라 적혀 있던 서늘한 필체 그대로, 보이지 않는 예리한 칼날이 상대를 베어 가른다지."
     },
@@ -1294,7 +1294,7 @@
       "tab": "relic",
       "slot": "relic",
       "sheetIndex": 3,
-      "icon": "items/fawkes_golden_feather.png",
+      "icon": "items/fawkes_golden_feather.webp",
       "price": 300,
       "modifiers": {},
       "desc": "불사조 폭스의 깃털. 만지면 마음이 맑아집니다."
@@ -1305,7 +1305,7 @@
       "tab": "valuable",
       "slot": null,
       "sheetIndex": 3,
-      "icon": "items/prankster_hat_brooch.png",
+      "icon": "items/prankster_hat_brooch.webp",
       "price": 2000,
       "modifiers": {},
       "desc": "피브스가 남긴 기묘한 브로치. 상점에 비싸게 팔 수 있을 것 같다.",
@@ -1317,7 +1317,7 @@
       "tab": "relic",
       "slot": "relic",
       "sheetIndex": 3,
-      "icon": "items/gryffindor_training_dagger.png",
+      "icon": "items/gryffindor_training_dagger.webp",
       "price": 300,
       "modifiers": {},
       "desc": "그리핀도르의 수련용 단검. 용기를 북돋아 줍니다."
@@ -1336,7 +1336,7 @@
       "school": "mind",
       "desc": "빛의 존재가 내린 작은 통찰. 막힌 사고를 뚫고 주문을 한 장 더 불러들인다.",
       "symbol": "RRC",
-      "icon": "ui/spell_hex/spell_insight_of_wisdom_card.png",
+      "icon": "ui/spell_hex/spell_insight_of_wisdom_card.webp",
       "karinaCommentInv": "래번클로의 예지가 깃든 비전, 지혜의 통찰. 머릿속 안개가 걷히듯 전장의 마력 흐름이 투명하게 읽히면서, 꼭 필요한 한 수를 더 끌어올 수 있게 해 줘."
     },
     {
@@ -1345,7 +1345,7 @@
       "tab": "relic",
       "slot": "relic",
       "sheetIndex": 3,
-      "icon": "items/ravenclaw_wisdom_circlet.png",
+      "icon": "items/ravenclaw_wisdom_circlet.webp",
       "price": 300,
       "modifiers": {},
       "desc": "레번클로의 지혜가 깃든 머리띠."
@@ -1364,7 +1364,7 @@
       "school": "mind",
       "desc": "싸우기 전부터 적의 전의를 꺾어 공격력을 반토막 낸다.",
       "symbol": "RRC",
-      "icon": "ui/spell_hex/spell_serpent_whisper_card.png",
+      "icon": "ui/spell_hex/spell_serpent_whisper_card.webp",
       "karinaCommentInv": "살라자르의 계보에 전해지는 은밀한 정신 주문, 뱀의 속삭임. 싸움이 시작되기도 전에 낮게 깔리는 파셀텅의 잔향만으로 상대의 오금을 저리게 만들지."
     },
     {
@@ -1373,7 +1373,7 @@
       "tab": "relic",
       "slot": "relic",
       "sheetIndex": 3,
-      "icon": "items/salazar_alluring_perfume.png",
+      "icon": "items/salazar_alluring_perfume.webp",
       "price": 300,
       "modifiers": {},
       "desc": "살라자르 슬리데린의 매혹 향수."
@@ -1384,7 +1384,7 @@
       "tab": "relic",
       "slot": "relic",
       "sheetIndex": 3,
-      "icon": "items/helga_golden_teapot.png",
+      "icon": "items/helga_golden_teapot.webp",
       "price": 300,
       "modifiers": {},
       "desc": "헬가 후플푸프의 황금 주전자."
@@ -1403,7 +1403,7 @@
       "school": "charm",
       "desc": "상대의 지팡이를 날려 버리는 무장해제 주문. 적의 힘을 빼앗는다.",
       "symbol": "RC",
-      "icon": "ui/spell_hex/spell_expelliarmus_card.png",
+      "icon": "ui/spell_hex/spell_expelliarmus_card.webp",
       "karinaCommentInv": "무장해제 주문, 엑스펠리아르무스. 네 특기잖아, 포터? 진홍빛 섬광 한 줄기로 상대 손에서 지팡이를 튕겨 내어 단숨에 무력화하는 세련된 결투 기술이야."
     },
     {
@@ -1420,7 +1420,7 @@
       "school": "charm",
       "desc": "가장 행복했던 기억으로 은빛 수호령을 불러내 어둠과 광기를 쫓는다.",
       "symbol": "RRRC",
-      "icon": "ui/spell_hex/spell_expecto_patronum_card.png",
+      "icon": "ui/spell_hex/spell_expecto_patronum_card.webp",
       "karinaCommentInv": "수호령 마법, 익스펙토 패트로눔. 가장 눈부시고 따뜻했던 기억만을 응축해 은빛 수호신을 불러내는 고결한 고대 마법이야… 내 가장 행복한 기억에 네가 왜 자꾸 끼어드는진 모르겠지만."
     },
     {
@@ -1437,7 +1437,7 @@
       "school": "trans",
       "desc": "중급 타격 주문. 정교한 손목 스냅으로 적을 기절시킨다.",
       "symbol": "T",
-      "icon": "ui/spell_hex/spell_stupefy_card.png",
+      "icon": "ui/spell_hex/spell_stupefy_card.webp",
       "karinaCommentInv": "능숙한 기절 주문, 스투페파이 숙련본. 교과서적인 기초 타격을 실전 결투용으로 가다듬어, 간결한 손목 스냅만으로도 상대를 잠재울 수 있도록 기록된 카드야."
     },
     {
@@ -1454,7 +1454,7 @@
       "school": "trans",
       "desc": "소환 마법의 극의. 원하는 주문을 손안으로 확정적으로 불러들인다.",
       "symbol": "TTTC",
-      "icon": "ui/spell_hex/spell_accio_arcane_card.png",
+      "icon": "ui/spell_hex/spell_accio_arcane_card.webp",
       "karinaCommentInv": "소환 마법의 극의, 아씨오 아르카넘. 단순한 물건이 아니라 흩어진 주문의 결 자체를 내 손안으로 정확히 끌어당기는 고차원 변환 비전이야."
     },
     {
@@ -1471,7 +1471,7 @@
       "school": "trans",
       "desc": "공방을 자유자재로 뒤바꾸는 중급 변환술. 방어와 공격을 맞바꾼다.",
       "symbol": "TT",
-      "icon": "ui/spell_hex/spell_object_transfig_card.png",
+      "icon": "ui/spell_hex/spell_object_transfig_card.webp",
       "karinaCommentInv": "맥고나걸 교수님도 감탄하실 중급 응용기, 물체 변환. 날아오는 공격을 방패로 바꾸고 방패를 다시 창으로 뒤바꾸는 유연한 전술 카드지."
     },
     {
@@ -1488,7 +1488,7 @@
       "school": "trans",
       "desc": "야수처럼 가벼워진 몸놀림으로 적의 공격을 우아하게 흘려넘긴다.",
       "symbol": "TTTC",
-      "icon": "ui/spell_hex/spell_animagus_sense_card.png",
+      "icon": "ui/spell_hex/spell_animagus_sense_card.webp",
       "karinaCommentInv": "야생의 직관을 일깨우는 비전, 애니마구스 감각. 바람의 결만 읽어도 적의 살기가 어디로 날아올지 몸이 먼저 반응해 우아하게 흘려넘기게 해 줘."
     },
     {
@@ -1505,7 +1505,7 @@
       "school": "nature",
       "desc": "덩굴을 불러 적의 발을 꽁꽁 묶어 움직임을 봉쇄한다.",
       "symbol": "RRRC",
-      "icon": "ui/spell_hex/spell_devils_snare_card.png",
+      "icon": "ui/spell_hex/spell_devils_snare_card.webp",
       "karinaCommentInv": "어둠과 습기를 좋아하는 마법 덩굴 소환술, 악마의 덫. 발버둥 칠수록 더 집요하게 휘감겨 상대의 손발을 옴짝달싹 못 하게 조여 매는 까다로운 자연 마법이야."
     },
     {
@@ -1522,7 +1522,7 @@
       "school": "nature",
       "desc": "위급할 때 하늘에서 날아온 히포그리프가 내리꽂는다.",
       "symbol": "TTTC",
-      "icon": "ui/spell_hex/spell_hippogriff_strike_card.png",
+      "icon": "ui/spell_hex/spell_hippogriff_strike_card.webp",
       "karinaCommentInv": "긍지 높은 날개 짐승과의 교감으로 얻은 비전, 히포그리프 강습. 예의를 갖춘 자에게만 허락되는 창공의 일격이 위기의 순간 적의 머리 위로 내리꽂히지."
     },
     {
@@ -1539,7 +1539,7 @@
       "school": "charm",
       "desc": "고대 수호 결계의 진언. 쌓아 둔 방어도가 다음 턴에도 사라지지 않는다.",
       "symbol": "RRRC",
-      "icon": "ui/spell_hex/spell_ancient_rune_ward_card.png",
+      "icon": "ui/spell_hex/spell_ancient_rune_ward_card.webp",
       "karinaCommentInv": "고대 룬 문자로 직조한 영구 방벽, 고대 룬 수호. 고대 마법사들이 성소를 봉인할 때 쓰던 철자법이라 한 번 펼쳐 둔 방어력이 쉽게 흩어지지 않아."
     },
     {
@@ -1548,7 +1548,7 @@
       "tab": "relic",
       "slot": "relic",
       "sheetIndex": 3,
-      "icon": "items/transfig_golden_goblet.png",
+      "icon": "items/transfig_golden_goblet.webp",
       "price": 300,
       "modifiers": {},
       "desc": "변환술 수업에서 완성한 황금 술잔."
@@ -1559,7 +1559,7 @@
       "tab": "relic",
       "slot": "relic",
       "sheetIndex": 3,
-      "icon": "items/unicorn_silver_hair.png",
+      "icon": "items/unicorn_silver_hair.webp",
       "price": 300,
       "modifiers": {},
       "desc": "전투 시작 시 체력을 4 회복합니다."
@@ -1578,7 +1578,7 @@
       "school": "trans",
       "desc": "켄타우로스가 전한 별자리 궤도. 기초 타격 주문이 영롱한 별빛 주문으로 다시 태어난다.",
       "symbol": "T",
-      "icon": "ui/spell_hex/spell_starlight_arrow_card.png",
+      "icon": "ui/spell_hex/spell_starlight_arrow_card.webp",
       "karinaCommentInv": "금지된 숲의 켄타우로스들이 별자리를 읽으며 쏘아 올리던 비전, 별빛 화살. 투박한 타격 마법이 밤하늘을 가르는 은하수 빛살처럼 영롱하게 다시 태어나."
     },
     {
@@ -1595,7 +1595,7 @@
       "school": "dark",
       "desc": "죽음을 본 자만이 닿을 수 있는 세스트랄의 숨결이 깃든 주문.",
       "symbol": "TTTC",
-      "icon": "ui/spell_hex/spell_reapers_gaze_card.png",
+      "icon": "ui/spell_hex/spell_reapers_gaze_card.webp",
       "karinaCommentInv": "죽음을 목격한 자만이 마주할 수 있는 세스트랄의 숨결, 사신의 시선. 고요하고도 서늘한 눈빛과 마주친 적은 싸워 보기도 전에 영혼이 얼어붙고 말 거야."
     },
     {
@@ -1604,7 +1604,7 @@
       "tab": "relic",
       "slot": "relic",
       "sheetIndex": 3,
-      "icon": "items/bowtruckle_twig.png",
+      "icon": "items/bowtruckle_twig.webp",
       "price": 300,
       "modifiers": {},
       "desc": "전투 시작 시 방어도를 6 얻습니다."
@@ -1615,7 +1615,7 @@
       "tab": "relic",
       "slot": "relic",
       "sheetIndex": 3,
-      "icon": "items/acromantula_venom_gland.png",
+      "icon": "items/acromantula_venom_gland.webp",
       "price": 300,
       "modifiers": {},
       "desc": "전투 시작 시 힘을 1 얻습니다."
@@ -1626,7 +1626,7 @@
       "tab": "relic",
       "slot": "relic",
       "sheetIndex": 3,
-      "icon": "items/redcap_iron_stud.png",
+      "icon": "items/redcap_iron_stud.webp",
       "price": 300,
       "modifiers": {},
       "desc": "전투 시작 시 힘을 1 얻습니다."
@@ -1637,7 +1637,7 @@
       "tab": "relic",
       "slot": "relic",
       "sheetIndex": 3,
-      "icon": "items/troll_lord_totem.png",
+      "icon": "items/troll_lord_totem.webp",
       "price": 300,
       "modifiers": {},
       "desc": "획득 시 최대 체력이 10 증가합니다."
@@ -1656,7 +1656,7 @@
       "school": "dark",
       "desc": "제단에 바친 대가로 얻은 저주. 가진 것을 대가로 더 큰 힘을 부른다.",
       "symbol": "TTC",
-      "icon": "ui/spell_hex/spell_greed_curse_card.png",
+      "icon": "ui/spell_hex/spell_greed_curse_card.webp",
       "karinaCommentInv": "수상한 제단에 대가를 바치고 손에 넣은 금기, 탐욕의 저주. 더 많은 것을 움켜쥐려 할수록 강해지지만, 과욕은 언제나 주인을 먼저 갉아먹는 법이니 조심해야 해."
     },
     {
@@ -1665,7 +1665,7 @@
       "tab": "cloth",
       "slot": "cloth",
       "sheetIndex": 0,
-      "icon": "items/dragon_scale_dress.png",
+      "icon": "items/dragon_scale_dress.webp",
       "price": 300,
       "modifiers": {}
     },
@@ -1683,7 +1683,7 @@
       "school": "dark",
       "desc": "살라자르 슬리데린의 보물고에 잠들어 있던 비전 카드. 뱀의 언어로 깨어난다.",
       "symbol": "TTTC",
-      "icon": "ui/spell_hex/spell_basilisk_gaze_card.png",
+      "icon": "ui/spell_hex/spell_basilisk_gaze_card.webp",
       "karinaCommentInv": "살라자르 슬리데린의 비밀 보물고에 잠들어 있던 유산, 바실리스크의 시선. 뱀의 왕이 노란 눈동자를 뜨는 순간, 감히 마주 본 모든 것은 돌처럼 굳어 무너져 내리지."
     },
     {
@@ -1692,7 +1692,7 @@
       "tab": "relic",
       "slot": "relic",
       "sheetIndex": 3,
-      "icon": "items/enchanted_plate_shard.png",
+      "icon": "items/enchanted_plate_shard.webp",
       "price": 300,
       "modifiers": {},
       "desc": "전투 시작 시 방어도를 8 얻습니다."
@@ -1703,7 +1703,7 @@
       "tab": "relic",
       "slot": "relic",
       "sheetIndex": 3,
-      "icon": "items/basilisk_fang.png",
+      "icon": "items/basilisk_fang.webp",
       "price": 300,
       "modifiers": {},
       "desc": "전투 시작 시 가시를 4 얻습니다."
@@ -1714,7 +1714,7 @@
       "tab": "relic",
       "slot": "relic",
       "sheetIndex": 3,
-      "icon": "items/silver_patronus_crystal.png",
+      "icon": "items/silver_patronus_crystal.webp",
       "price": 300,
       "modifiers": {},
       "desc": "전투 시작 시 민첩을 1 얻습니다."
@@ -1733,7 +1733,7 @@
       "school": "dark",
       "desc": "금서에서 흘러나온 강렬한 마력. 위력은 크지만 손패에 불길한 잔상이 남는다.",
       "symbol": "TTT",
-      "icon": "ui/spell_hex/spell_chant_of_abyss_card.png",
+      "icon": "ui/spell_hex/spell_chant_of_abyss_card.webp",
       "karinaCommentInv": "도서관 금지 구역의 고서에서 흘러나온 불길한 선율, 심연의 성가. 귀를 기울이면 압도적인 마력이 솟구치지만, 귓가에 어른거리는 잔상까지 감당해야 하는 위험한 비전이야."
     },
     {
@@ -1750,7 +1750,7 @@
       "school": "mind",
       "desc": "금서의 저주. 적의 눈앞에 현실이 아닌 것을 보여 준다.",
       "symbol": "RRC",
-      "icon": "ui/spell_hex/spell_hallucination_curse_card.png",
+      "icon": "ui/spell_hex/spell_hallucination_curse_card.webp",
       "karinaCommentInv": "금서의 행간에 숨어 있던 정신 착란 마법, 환각의 저주. 적의 눈앞에 헛것을 피워 올려 스스로 그림자와 싸우다 무너지게 만드는 교묘한 환영 마법이야."
     },
     {
@@ -1759,7 +1759,7 @@
       "tab": "valuable",
       "slot": "valuable",
       "sheetIndex": 3,
-      "icon": "items/venom_flask.png",
+      "icon": "items/venom_flask.webp",
       "price": 300,
       "modifiers": {},
       "karinaCommentSell": "독 플라스크라니, 아크로만툴라 독샘에서 뽑은 거야? 위험하니까 얼른 팔아치우는 게 좋겠어.",
@@ -1771,7 +1771,7 @@
       "tab": "valuable",
       "slot": "valuable",
       "sheetIndex": 3,
-      "icon": "items/weasley_swamp_firework.png",
+      "icon": "items/weasley_swamp_firework.webp",
       "price": 300,
       "modifiers": {},
       "karinaCommentSell": "웨슬리 쌍둥이의 늪 폭죽이라니! 그 집 물건을 돈으로 바꾸다니 꽤 통쾌한데?",
@@ -1783,7 +1783,7 @@
       "tab": "relic",
       "slot": "relic",
       "sheetIndex": 3,
-      "icon": "items/wraith_knight_lantern.png",
+      "icon": "items/wraith_knight_lantern.webp",
       "price": 300,
       "modifiers": {},
       "desc": "망령 기사가 들고 다니던 푸른 등불."
@@ -1794,7 +1794,7 @@
       "tab": "relic",
       "slot": "relic",
       "sheetIndex": 3,
-      "icon": "items/clerk_fountain_pen.png",
+      "icon": "items/clerk_fountain_pen.webp",
       "price": 300,
       "modifiers": {},
       "desc": "서기관의 만년필. 오직 주인만을 위한 필기 도구.",
@@ -1806,7 +1806,7 @@
       "tab": "relic",
       "slot": "relic",
       "sheetIndex": 3,
-      "icon": "items/quidditch_cup_trophy.png",
+      "icon": "items/quidditch_cup_trophy.webp",
       "price": 300,
       "modifiers": {},
       "desc": "퀴디치 컵 우승을 상징하는 트로피."
@@ -1817,7 +1817,7 @@
       "tab": "relic",
       "slot": "relic",
       "sheetIndex": 3,
-      "icon": "items/golden_snitch_badge.png",
+      "icon": "items/golden_snitch_badge.webp",
       "price": 300,
       "modifiers": {},
       "desc": "골든 스너치를 본뜬 금빛 배지."
@@ -1828,7 +1828,7 @@
       "tab": "cloth",
       "slot": "cloth",
       "sheetIndex": 0,
-      "icon": "item/slytherin_uniform.png",
+      "icon": "item/slytherin_uniform.webp",
       "price": 0,
       "sellPrice": 0,
       "modifiers": {
@@ -1843,7 +1843,7 @@
       "tab": "cloth",
       "slot": "cloth",
       "sheetIndex": 0,
-      "icon": "item/stage_costume.png",
+      "icon": "item/stage_costume.webp",
       "price": 1800,
       "sellPrice": 900,
       "modifiers": {
@@ -1864,7 +1864,7 @@
       "tab": "relic",
       "slot": "relic",
       "sheetIndex": 3,
-      "icon": "items/hawthorn_wand.png",
+      "icon": "items/hawthorn_wand.webp",
       "price": 0,
       "sellPrice": 0,
       "modifiers": {
@@ -1886,7 +1886,7 @@
         "mood": "adult"
       },
       "modifiers": {},
-      "icon": "items/potion_aging.png",
+      "icon": "items/potion_aging.webp",
       "karinaCommentInv": "어른이 되는 약. 마시면 이번 달 내내 내 모습이 성숙하게 바뀐다지. 다음 달이 되면 원래대로 돌아와.",
       "karinaCommentBuy": "어른이 되는 약이라… 한 모금이면 몸이 성인처럼 보인다니, 변장 삼아 쓸 만하겠는데. 포터, 이걸 살까?",
       "karinaMugBuy": "karina_neutral",
@@ -1907,7 +1907,7 @@
         "mood": "child"
       },
       "modifiers": {},
-      "icon": "items/potion_shrinking.png",
+      "icon": "items/potion_shrinking.webp",
       "karinaCommentInv": "아이가 되는 약. 마시면 이번 달 내내 어린아이 모습으로 줄어든대. 다음 달이 되면 원래대로 돌아와.",
       "karinaCommentBuy": "아이가 되는 약이네. 마시면 몸이 어린아이로 줄어든다니… 복도 순찰을 피하기엔 더없이 좋겠어.",
       "karinaMugBuy": "karina_neutral",
@@ -1928,7 +1928,7 @@
         "mood": "laugh"
       },
       "modifiers": {},
-      "icon": "items/potion_laughing.png",
+      "icon": "items/potion_laughing.webp",
       "karinaCommentInv": "웃음의 약. 한 모금 마시면 이번 달 내내 웃음이 떠나질 않는다네. 다음 달이 되면 원래대로 돌아와.",
       "karinaCommentBuy": "웃음의 약이라니. 이유 없이 웃음이 터져 표정이 부드러워진다니… 첫인상 싸움에 쓸 만하겠네.",
       "karinaMugBuy": "karina_smile",
@@ -1949,7 +1949,7 @@
         "mood": "sick"
       },
       "modifiers": {},
-      "icon": "items/potion_sickly.png",
+      "icon": "items/potion_sickly.webp",
       "karinaCommentInv": "병약의 약. 마시면 이번 달 내내 창백하고 가녀린 기색이 감돈대. 다음 달이 되면 원래대로 돌아와.",
       "karinaCommentBuy": "병약의 약이야. 얼굴이 창백해지고 기운이 없어 보인다니, 운동 수업을 빠지기 딱 좋겠는데? 흥, 사 둘까?",
       "karinaMugBuy": "karina_neutral",
@@ -1970,7 +1970,7 @@
         "mood": "angry"
       },
       "modifiers": {},
-      "icon": "items/potion_rage.png",
+      "icon": "items/potion_rage.webp",
       "karinaCommentInv": "분노의 약. 마시면 이번 달 내내 눈빛이 매섭게 날이 선다지. 다음 달이 되면 원래대로 돌아와.",
       "karinaCommentBuy": "분노의 약? 핏대가 서고 눈빛이 사나워진다니, 협상보다 위협이 통하는 자리에 쓸 만하겠어.",
       "karinaMugBuy": "karina_neutral",
@@ -1991,7 +1991,7 @@
         "mood": "neutral"
       },
       "modifiers": {},
-      "icon": "items/potion_calm.png",
+      "icon": "items/potion_calm.webp",
       "karinaCommentInv": "냉정의 약. 마시면 이번 달 내내 감정이 가라앉아 무표정이 유지된대. 다음 달이 되면 원래대로 돌아와.",
       "karinaCommentBuy": "냉정의 약이네. 감정이 평정을 되찾고 표정이 사라진다니, 속을 감추는 데는 제격이겠어.",
       "karinaMugBuy": "karina_neutral",
@@ -2014,7 +2014,7 @@
       "modifiers": {
         "magic": 1
       },
-      "icon": "ui/spell_hex/spell_defend.png",
+      "icon": "ui/spell_hex/spell_defend.webp",
       "karinaCommentInv": "기초 방패 마법, 프로테고. 지팡이 끝에서 얇은 투명 막을 펼쳐 내는 가장 기본적인 수호 주문이야. 아직 기초 형태라 충격이 상대에게도 흘러가지만, 모든 상급 결계의 주춧돌이 되어 주지."
     },
     {
@@ -2033,7 +2033,7 @@
       "modifiers": {
         "magic": 1
       },
-      "icon": "ui/spell_hex/spell_strike.png",
+      "icon": "ui/spell_hex/spell_strike.webp",
       "karinaCommentInv": "기초 타격 주문, 스투페파이. 붉은 섬광을 쏘아 상대를 흔들어 놓는 입문용 결투 마법이야. 급하게 휘두르면 내 방어 자세까지 흐트러지니, 가급적 상위 룬으로 엮어 쓰는 편이 우아해."
     },
     {
@@ -2052,7 +2052,7 @@
       "modifiers": {
         "magic": 1
       },
-      "icon": "ui/spell_hex/spell_confusion.png",
+      "icon": "ui/spell_hex/spell_confusion.webp",
       "karinaCommentInv": "혼란 마법, 콘푼도. 원래는 상대의 인식을 흐트러뜨리는 주문이지만, 실전에서는 막힌 흐름을 뒤섞어 새로운 주문의 실마리를 끌어낼 때 유용하게 쓰여."
     },
     {
@@ -2071,7 +2071,7 @@
       "modifiers": {
         "magic": 1
       },
-      "icon": "ui/spell_hex/spell_salvio.png",
+      "icon": "ui/spell_hex/spell_salvio.webp",
       "karinaCommentInv": "수호 진언, 살비오 헥시아. 야영지나 기숙사 침대 주변에 둘러 잡스러운 저주를 튕겨 내는 실용적인 방호 주문이야. 호흡을 가다듬으며 다음 수를 준비하기에 딱이지."
     },
     {
@@ -2090,7 +2090,7 @@
       "modifiers": {
         "magic": 1
       },
-      "icon": "ui/spell_hex/spell_depulso.png",
+      "icon": "ui/spell_hex/spell_depulso.webp",
       "karinaCommentInv": "충격 반발 주문, 디펄소. 아씨오의 정반대 원리로 상대를 거세게 밀쳐 내어 균형을 무너뜨리지. 빈틈을 만든 뒤 후속타를 꽂아 넣는 결투의 정석이야."
     },
     {
@@ -2099,7 +2099,7 @@
       "tab": "relic",
       "slot": "relic",
       "sheetIndex": 2,
-      "icon": "items/ancient_runes_tome.png",
+      "icon": "items/ancient_runes_tome.webp",
       "price": 780,
       "sellPrice": 390,
       "modifiers": {
@@ -2116,7 +2116,7 @@
       "tab": "relic",
       "slot": "relic",
       "sheetIndex": 2,
-      "icon": "items/noble_etiquette_book.png",
+      "icon": "items/noble_etiquette_book.webp",
       "price": 700,
       "sellPrice": 350,
       "modifiers": {
@@ -2133,7 +2133,7 @@
       "tab": "relic",
       "slot": "relic",
       "sheetIndex": 3,
-      "icon": "items/silver_focus_ring.png",
+      "icon": "items/silver_focus_ring.webp",
       "price": 950,
       "sellPrice": 475,
       "modifiers": {
@@ -2150,7 +2150,7 @@
       "tab": "relic",
       "slot": "relic",
       "sheetIndex": 3,
-      "icon": "items/wand_polish_kit.png",
+      "icon": "items/wand_polish_kit.webp",
       "price": 600,
       "sellPrice": 300,
       "modifiers": {
@@ -2171,7 +2171,7 @@
       "sellPrice": 110,
       "desc": "마시면 스트레스 -25 (소모품)",
       "modifiers": {},
-      "icon": "items/calming_draught.png",
+      "icon": "items/calming_draught.webp",
       "karinaCommentInv": "신경을 차분하게 가라앉혀 주는 진정제 물약이야. 마시면 쌓인 스트레스가 싹 내려갈 거야.",
       "karinaModeInv": "use_calming",
       "karinaCommentBuy": "진정제 물약이네. 시험 기간만 되면 눈빛이 흔들리는 포터에게 챙겨 줘야 할 모양이지? 흥, 내가 마실 날은 아직 멀었어.",
@@ -2189,7 +2189,7 @@
       "sellPrice": 110,
       "desc": "마시면 피로도 -25 (소모품)",
       "modifiers": {},
-      "icon": "items/pepperup_potion.png",
+      "icon": "items/pepperup_potion.webp",
       "karinaCommentInv": "귀에서 살짝 김이 나긴 해도 피로 회복엔 직빵인 활력 마법약이네!",
       "karinaModeInv": "use_pepperup",
       "karinaCommentBuy": "활력 마법약이라… 귀에서 김이 솟는 꼴은 우습겠지만, 밤새 내 원고를 받아 적을 포터에겐 딱이겠어.",
@@ -2207,7 +2207,7 @@
       "sellPrice": 110,
       "desc": "마시면 광기 -25 (소모품)",
       "modifiers": {},
-      "icon": "items/sanity_potion.png",
+      "icon": "items/sanity_potion.webp",
       "karinaCommentInv": "이성의 물약. 마시면 어지럽던 광기가 스르르 가라앉아 이성이 또렷해진대.",
       "karinaModeInv": "use_sanity",
       "karinaCommentBuy": "이성의 물약이네. 광기를 가라앉히는 건… 지금의 나보다 이성적인 내가 필요하다는 뜻인가. 흥, 쓸 데가 있겠어.",
@@ -2225,7 +2225,7 @@
       "sellPrice": 150,
       "desc": "마시면 호감도 +15 (소모품)",
       "modifiers": {},
-      "icon": "items/love_potion.png",
+      "icon": "items/love_potion.webp",
       "karinaCommentInv": "사랑의 묘약. 한 모금 마시면 가슴이 몽글몽글해지며 호감도가 올라간다지. 흥, 이런 걸로 내 마음을 흔들려고?",
       "karinaModeInv": "use_love",
       "karinaCommentBuy": "사랑의 묘약? 흥, 이런 걸 사서 누구에게 쓸 작정이야? …나쁘지 않은 선택일지도 모르겠네.",
@@ -2239,7 +2239,7 @@
       "tab": "relic",
       "slot": "relic",
       "sheetIndex": 3,
-      "icon": "items/relic_echo_hourglass.png",
+      "icon": "items/relic_echo_hourglass.webp",
       "price": 0,
       "sellPrice": 0,
       "modifiers": {},
@@ -2252,7 +2252,7 @@
       "tab": "relic",
       "slot": "relic",
       "sheetIndex": 3,
-      "icon": "items/relic_veil_compass.png",
+      "icon": "items/relic_veil_compass.webp",
       "price": 0,
       "sellPrice": 0,
       "modifiers": {},
@@ -2265,7 +2265,7 @@
       "tab": "relic",
       "slot": "relic",
       "sheetIndex": 3,
-      "icon": "items/relic_rift_mirror.png",
+      "icon": "items/relic_rift_mirror.webp",
       "price": 0,
       "sellPrice": 0,
       "modifiers": {},
@@ -2278,7 +2278,7 @@
       "tab": "relic",
       "slot": "relic",
       "sheetIndex": 3,
-      "icon": "items/relic_returning_vow.png",
+      "icon": "items/relic_returning_vow.webp",
       "price": 0,
       "sellPrice": 0,
       "modifiers": {},
@@ -2294,7 +2294,7 @@
       "price": 300,
       "modifiers": {},
       "desc": "전투 종료 시 체력을 6 회복합니다.",
-      "icon": "items/BURNING_BLOOD.png"
+      "icon": "items/BURNING_BLOOD.webp"
     },
     {
       "id": "BLACK_BLOOD",
@@ -2305,7 +2305,7 @@
       "price": 300,
       "modifiers": {},
       "desc": "불사조의 눈물을 대체합니다. 전투 종료 시 체력을 12 회복합니다.",
-      "icon": "items/BLACK_BLOOD.png"
+      "icon": "items/BLACK_BLOOD.webp"
     },
     {
       "id": "MEAT_ON_THE_BONE",
@@ -2316,7 +2316,7 @@
       "price": 300,
       "modifiers": {},
       "desc": "전투 종료 시 체력이 50% 이하라면 체력을 12 회복합니다.",
-      "icon": "items/MEAT_ON_THE_BONE.png"
+      "icon": "items/MEAT_ON_THE_BONE.webp"
     },
     {
       "id": "VAJRA",
@@ -2327,7 +2327,7 @@
       "price": 300,
       "modifiers": {},
       "desc": "전투 시작 시 힘을 1 얻습니다.",
-      "icon": "items/VAJRA.png"
+      "icon": "items/VAJRA.webp"
     },
     {
       "id": "ANCHOR",
@@ -2338,7 +2338,7 @@
       "price": 300,
       "modifiers": {},
       "desc": "전투 시작 시 방어도를 10 얻습니다.",
-      "icon": "items/ANCHOR.png"
+      "icon": "items/ANCHOR.webp"
     },
     {
       "id": "BRONZE_SCALES",
@@ -2349,7 +2349,7 @@
       "price": 300,
       "modifiers": {},
       "desc": "전투 시작 시 가시를 3 얻습니다.",
-      "icon": "items/BRONZE_SCALES.png"
+      "icon": "items/BRONZE_SCALES.webp"
     },
     {
       "id": "BAG_OF_MARBLES",
@@ -2360,7 +2360,7 @@
       "price": 300,
       "modifiers": {},
       "desc": "전투 시작 시 적 전체에게 취약을 1 부여합니다.",
-      "icon": "items/BAG_OF_MARBLES.png"
+      "icon": "items/BAG_OF_MARBLES.webp"
     },
     {
       "id": "BAG_OF_PREPARATION",
@@ -2371,7 +2371,7 @@
       "price": 300,
       "modifiers": {},
       "desc": "첫 턴에 카드를 2장 추가로 뽑습니다.",
-      "icon": "items/BAG_OF_PREPARATION.png"
+      "icon": "items/BAG_OF_PREPARATION.webp"
     },
     {
       "id": "LANTERN",
@@ -2382,7 +2382,7 @@
       "price": 300,
       "modifiers": {},
       "desc": "첫 턴에 카드를 1장 추가로 뽑습니다.",
-      "icon": "items/LANTERN.png"
+      "icon": "items/LANTERN.webp"
     },
     {
       "id": "BLOOD_VIAL",
@@ -2393,7 +2393,7 @@
       "price": 300,
       "modifiers": {},
       "desc": "전투 시작 시 체력을 2 회복합니다.",
-      "icon": "items/BLOOD_VIAL.png"
+      "icon": "items/BLOOD_VIAL.webp"
     },
     {
       "id": "ODDLY_SMOOTH_STONE",
@@ -2404,7 +2404,7 @@
       "price": 300,
       "modifiers": {},
       "desc": "전투 시작 시 민첩을 1 얻습니다.",
-      "icon": "items/ODDLY_SMOOTH_STONE.png"
+      "icon": "items/ODDLY_SMOOTH_STONE.webp"
     },
     {
       "id": "STRAWBERRY",
@@ -2415,7 +2415,7 @@
       "price": 300,
       "modifiers": {},
       "desc": "획득 시 최대 체력이 7 증가합니다.",
-      "icon": "items/STRAWBERRY.png"
+      "icon": "items/STRAWBERRY.webp"
     },
     {
       "id": "MANGO",
@@ -2426,7 +2426,7 @@
       "price": 300,
       "modifiers": {},
       "desc": "획득 시 최대 체력이 14 증가합니다.",
-      "icon": "items/MANGO.png"
+      "icon": "items/MANGO.webp"
     },
     {
       "id": "OLD_COIN",
@@ -2437,7 +2437,7 @@
       "price": 300,
       "modifiers": {},
       "desc": "획득 시 골드를 300 얻습니다.",
-      "icon": "items/OLD_COIN.png"
+      "icon": "items/OLD_COIN.webp"
     },
     {
       "id": "AKABEKO",
@@ -2448,7 +2448,7 @@
       "price": 300,
       "modifiers": {},
       "desc": "전투 시작 시 카드를 1장 추가로 뽑습니다.",
-      "icon": "items/AKABEKO.png"
+      "icon": "items/AKABEKO.webp"
     },
     {
       "id": "ORICHALCUM",
@@ -2459,7 +2459,7 @@
       "price": 300,
       "modifiers": {},
       "desc": "턴 종료 시 방어도가 없다면 방어도를 6 얻습니다.",
-      "icon": "items/ORICHALCUM.png"
+      "icon": "items/ORICHALCUM.webp"
     },
     {
       "id": "PEN_NIB",
@@ -2470,7 +2470,7 @@
       "price": 300,
       "modifiers": {},
       "desc": "전투 시작 시 힘을 1 얻습니다.",
-      "icon": "items/PEN_NIB.png"
+      "icon": "items/PEN_NIB.webp"
     },
     {
       "id": "JUZU_BRACELET",
@@ -2481,7 +2481,7 @@
       "price": 300,
       "modifiers": {},
       "desc": "전투 시작 시 카드를 1장 추가로 뽑습니다.",
-      "icon": "items/JUZU_BRACELET.png"
+      "icon": "items/JUZU_BRACELET.webp"
     },
     {
       "id": "SUNDIAL",
@@ -2492,7 +2492,7 @@
       "price": 300,
       "modifiers": {},
       "desc": "전투 시작 시 카드를 1장 추가로 뽑습니다.",
-      "icon": "items/SUNDIAL.png"
+      "icon": "items/SUNDIAL.webp"
     },
     {
       "id": "ART_OF_WAR",
@@ -2503,7 +2503,7 @@
       "price": 300,
       "modifiers": {},
       "desc": "전투 시작 시 방어도를 8 얻습니다.",
-      "icon": "items/ART_OF_WAR.png"
+      "icon": "items/ART_OF_WAR.webp"
     },
     {
       "id": "HAPPY_FLOWER",
@@ -2514,7 +2514,7 @@
       "price": 300,
       "modifiers": {},
       "desc": "전투 시작 시 방어도를 6 얻습니다.",
-      "icon": "items/HAPPY_FLOWER.png"
+      "icon": "items/HAPPY_FLOWER.webp"
     },
     {
       "id": "SLAVERSCOLLAR",
@@ -2525,7 +2525,7 @@
       "price": 300,
       "modifiers": {},
       "desc": "전투 시작 시 방어도를 6 얻습니다.",
-      "icon": "items/SLAVERSCOLLAR.png"
+      "icon": "items/SLAVERSCOLLAR.webp"
     },
     {
       "id": "ollivander_ward_charm",
@@ -2533,7 +2533,7 @@
       "tab": "relic",
       "slot": "relic",
       "sheetIndex": 3,
-      "icon": "items/ollivander_ward_charm.png",
+      "icon": "items/ollivander_ward_charm.webp",
       "price": 600,
       "sellPrice": 300,
       "modifiers": {},
@@ -2547,7 +2547,7 @@
       "tab": "relic",
       "slot": "relic",
       "sheetIndex": 3,
-      "icon": "items/apprentice_wrist_guard.png",
+      "icon": "items/apprentice_wrist_guard.webp",
       "price": 750,
       "sellPrice": 375,
       "modifiers": {},
@@ -2561,7 +2561,7 @@
       "tab": "relic",
       "slot": "relic",
       "sheetIndex": 3,
-      "icon": "items/wand_core_tuner.png",
+      "icon": "items/wand_core_tuner.webp",
       "price": 850,
       "sellPrice": 425,
       "modifiers": {},
@@ -2575,7 +2575,7 @@
       "tab": "relic",
       "slot": "relic",
       "sheetIndex": 3,
-      "icon": "items/healing_salve_tin.png",
+      "icon": "items/healing_salve_tin.webp",
       "price": 450,
       "sellPrice": 225,
       "modifiers": {},
@@ -2589,7 +2589,7 @@
       "tab": "relic",
       "slot": "relic",
       "sheetIndex": 3,
-      "icon": "items/spell_practice_scroll.png",
+      "icon": "items/spell_practice_scroll.webp",
       "price": 550,
       "sellPrice": 275,
       "modifiers": {},
@@ -2603,7 +2603,7 @@
       "tab": "relic",
       "slot": "relic",
       "sheetIndex": 3,
-      "icon": "items/greenhouse_ivy_charm.png",
+      "icon": "items/greenhouse_ivy_charm.webp",
       "price": 550,
       "sellPrice": 275,
       "modifiers": {},
@@ -2617,7 +2617,7 @@
       "tab": "relic",
       "slot": "relic",
       "sheetIndex": 3,
-      "icon": "items/sturdy_oak_core.png",
+      "icon": "items/sturdy_oak_core.webp",
       "price": 400,
       "sellPrice": 200,
       "modifiers": {},

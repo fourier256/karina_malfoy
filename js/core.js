@@ -23,50 +23,50 @@
   };
 
   // 이미지 에셋 매니페스트. (실제 파일명은 tree.log 기준)
-  //  - 원형 버튼: button_circle*.png / button_circle_pushed.png
-  //  - 그 외 버튼: btn_*.png / btn_*_push.png
+  //  - 원형 버튼: button_circle*.webp / button_circle_pushed.webp
+  //  - 그 외 버튼: btn_*.webp / btn_*_push.webp
   const IMG_ROOT = 'assets/image/';
   const ASSETS = {
     // UI 칩
-    btn_circle:        'ui/btn_circle.png',
-    btn_circle_push:   'ui/btn_circle_pushed.png',
-    btn_text:          'ui/btn_text.png',
-    btn_text_push:     'ui/btn_text_push.png',
-    button_bottom:      'ui/button_bottom.png',
-    button_bottom_push: 'ui/button_bottom_push.png',
-    btn_long:          'ui/btn_long.png',
-    btn_long_push:     'ui/btn_long_push.png',
-    btn_dialog:        'ui/btn_dialog.png',
-    btn_dialog_push:   'ui/btn_dialog_push.png',
-    modal_frame:       'ui/modal_frame.png',
-    modal_close:       'ui/modal_close.png',
-    dialog_box:        'ui/dialog_box.png',
-    tab:               'ui/tab.png',
-    tab_active:        'ui/tab_active.png',
+    btn_circle:        'ui/btn_circle.webp',
+    btn_circle_push:   'ui/btn_circle_pushed.webp',
+    btn_text:          'ui/btn_text.webp',
+    btn_text_push:     'ui/btn_text_push.webp',
+    button_bottom:      'ui/button_bottom.webp',
+    button_bottom_push: 'ui/button_bottom_push.webp',
+    btn_long:          'ui/btn_long.webp',
+    btn_long_push:     'ui/btn_long_push.webp',
+    btn_dialog:        'ui/btn_dialog.webp',
+    btn_dialog_push:   'ui/btn_dialog_push.webp',
+    modal_frame:       'ui/modal_frame.webp',
+    modal_close:       'ui/modal_close.webp',
+    dialog_box:        'ui/dialog_box.webp',
+    tab:               'ui/tab.webp',
+    tab_active:        'ui/tab_active.webp',
     // consol 아이콘 (원형 버튼 안에 올림)
-    icon_dialog:       'ui/icon_dialog.png',
-    icon_inventory:    'ui/icon_inventory.png',
-    icon_outing:       'ui/icon_outing.png',
-    icon_social:       'ui/icon_social.png',
-    icon_schedule:     'ui/icon_schedule.png',
-    icon_menu:         'ui/icon_menu.png',
+    icon_dialog:       'ui/icon_dialog.webp',
+    icon_inventory:    'ui/icon_inventory.webp',
+    icon_outing:       'ui/icon_outing.webp',
+    icon_social:       'ui/icon_social.webp',
+    icon_schedule:     'ui/icon_schedule.webp',
+    icon_menu:         'ui/icon_menu.webp',
     // 아이템 시트 (4열 그리드)
-    item_sheet:        'item/items_00.png',
+    item_sheet:        'item/items_00.webp',
     // [추가] hub 패널 (year 카드 / status 카드 / 머그샷 시트 / 스탯 아이콘 시트)
     //  파일명은 추측값. tree.log 기준 실제 파일명으로 교체할 것.
-    year:              'ui/year.png',
-    card:              'ui/card.png',
-    card_small:        'ui/card_small.png',
-    schedule_box:          'ui/schedule_box.png',            // [추가] 일반 상태
-    schedule_box_selected: 'ui/schedule_box_selected.png',   // [추가] 선택(글로우) 상태
-    mug:               'ui/karina_neutral.png',
-    icon:              'ui/icon_status.png',
+    year:              'ui/year.webp',
+    card:              'ui/card.webp',
+    card_small:        'ui/card_small.webp',
+    schedule_box:          'ui/schedule_box.webp',            // [추가] 일반 상태
+    schedule_box_selected: 'ui/schedule_box_selected.webp',   // [추가] 선택(글로우) 상태
+    mug:               'ui/karina_neutral.webp',
+    icon:              'ui/icon_status.webp',
         // 인벤토리 셀 / 스크롤바
-    inven_cell:            'ui/inven_cell.png',
-    inven_cell_selected:   'ui/inven_cell_selected.png',
-    inven_cell_equiped:    'ui/inven_cell_equiped.png',   // 파일명 철자(equiped)는 말씀하신 그대로
-    scroll_bar:            'ui/scroll_bar.png',
-    scroll_cursor:         'ui/scroll_cursor.png',
+    inven_cell:            'ui/inven_cell.webp',
+    inven_cell_selected:   'ui/inven_cell_selected.webp',
+    inven_cell_equiped:    'ui/inven_cell_equiped.webp',   // 파일명 철자(equiped)는 말씀하신 그대로
+    scroll_bar:            'ui/scroll_bar.webp',
+    scroll_cursor:         'ui/scroll_cursor.webp',
   };
 
   const IMG = {};

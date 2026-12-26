@@ -4,7 +4,7 @@
  *  - 두 패널 모두 전용 버퍼에 (0,0) 기준으로 그린다. 등장/퇴장 애니와 위치 blit은 layers.js 담당.
  *  - 소지금/능력치 "표시값 수렴"은 유지. 수렴 중엔 매 프레임 재렌더, 멈추면 dirty 캐시로 생략.
  *  - status 카드 compact(small) 모드: 모달이 가릴 때 full 상태 ↔ small 상태를 크로스페이드한다.
- *    (이동 애니 없음. small 상태는 card_small.png 위치 기준으로 그려진 완성본)
+ *    (이동 애니 없음. small 상태는 card_small.webp 위치 기준으로 그려진 완성본)
  *    진행도(0~1)는 layers.js 가 setCompact()로 넣어 준다.
  */
 (function (global) {
@@ -93,7 +93,7 @@
     { cx: 245.12, cy: 286.25, r: 12.68 }, { cx: 259.50, cy: 338.87, r: 15.06 }, { cx: 82.87,  cy: 338.87, r: 14.98 },
     { cx: 302.38, cy: 339.00, r: 14.93 }, { cx: 216.88, cy: 339.00, r: 14.92 },
   ];
-  // 아이콘 시트(icon_status.png, 3열) 셀: 0 머리(지능) · 1 꽃(도덕) · 2 팔근육(체력) · 3 별(마법) · 4 하트(매력) · 5 왕관(카리스마)
+  // 아이콘 시트(icon_status.webp, 3열) 셀: 0 머리(지능) · 1 꽃(도덕) · 2 팔근육(체력) · 3 별(마법) · 4 하트(매력) · 5 왕관(카리스마)
   //  카드 구멍 배치: hole 1 = 12시, hole 3 = 2시, hole 4 = 4시, hole 6 = 6시, hole 5 = 8시, hole 2 = 10시
   const SPRITE_MAP = [
     { hole: 0, sheet: 'mug',  idx: 0 },  { hole: 1, sheet: 'icon', idx: 0 },  { hole: 2,  sheet: 'icon', idx: 5 },
@@ -324,7 +324,7 @@
     pts.forEach(p => { ctx.beginPath(); ctx.arc(p.x, p.y, 3, 0, Math.PI * 2); ctx.fill(); });
   }
 
-  // ── full 상태: card.png + 머그샷 + 육각 아이콘/레이더 + 하단 행(원래 위치) ──
+  // ── full 상태: card.webp + 머그샷 + 육각 아이콘/레이더 + 하단 행(원래 위치) ──
   function paintFullState(ctx, statAll) {
     drawSprites(ctx, [0], 0);
     drawSprites(ctx, HEX_IDX, 0);
@@ -334,7 +334,7 @@
     drawLabels(ctx, 0);
   }
 
-  // ── small 상태: card_small.png + 머그샷 + 하단 행(shift 만큼 위) ──
+  // ── small 상태: card_small.webp + 머그샷 + 하단 행(shift 만큼 위) ──
   function paintSmallState(ctx, shift) {
     drawSprites(ctx, [0], 0);
     drawSprites(ctx, BOTTOM_HOLES, -shift);

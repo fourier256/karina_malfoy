@@ -57,12 +57,12 @@ class TitleScene extends Phaser.Scene {
     if (_q && _q.mode === 'region') {
       var _mi = ['MonsterMapIcon', 'EventMapIcon', 'EliteMapIcon', 'RestMapIcon', 'ChestMapIcon', 'BossMapIcon'];
       for (var _mj = 0; _mj < _mi.length; _mj++) {
-        _one('../assets/image/combat/enemies/normal/' + _mi[_mj] + '.png');
+        _one('../assets/image/combat/enemies/normal/' + _mi[_mj] + '.webp');
       }
       /* 지역 런 양피지 지도 배경 — 4지역 배경(본편 sys_exec_adv_* 와 동일 */
       var _mbg = ['forest_south', 'forest_east', 'ruins_north', 'dungeon_west'];
       for (var _mk = 0; _mk < _mbg.length; _mk++) {
-        _one('../assets/image/background/' + _mbg[_mk] + '.png');
+        _one('../assets/image/background/' + _mbg[_mk] + '.webp');
       }
     }
     var _list = (window.ASSETS || []);
@@ -73,19 +73,19 @@ class TitleScene extends Phaser.Scene {
     for (var _i = 0; _i < _cap; _i++) { _one(_list[_i]); }
     /* ── 모험모드 비주얼 업그레이드 에셋: 본게임 UI 버튼 · 4지역 아레나 · 보드+손패 통짜 프레임 · 타일 ── */
     var _uiNew = [
-      '../assets/image/combat/ui/board_hand_frame.png',
-      '../assets/image/combat/ui/card_frame.png', '../assets/image/combat/ui/deck_popup.png',
-      '../assets/image/combat/ui/tile_R.png', '../assets/image/combat/ui/tile_T.png', '../assets/image/combat/ui/tile_C.png',
-      '../assets/image/combat/ui/tile_X.png', '../assets/image/combat/ui/tile_O.png', '../assets/image/combat/ui/tile_frame_gold.png',
-      '../assets/image/combat/ui/btn_long.png', '../assets/image/combat/ui/btn_long_push.png',
-      '../assets/image/combat/ui/btn_text.png', '../assets/image/combat/ui/btn_text_push.png',
-      '../assets/image/combat/ui/btn_dialog.png', '../assets/image/combat/ui/btn_dialog_push.png',
-      '../assets/image/combat/ui/btn_circle.png', '../assets/image/combat/ui/btn_circle_pushed.png',
-      '../assets/image/combat/arena/arena_south.png', '../assets/image/combat/arena/arena_east.png',
-      '../assets/image/combat/arena/arena_north.png', '../assets/image/combat/arena/arena_west.png'
+      '../assets/image/combat/ui/board_hand_frame.webp',
+      '../assets/image/combat/ui/card_frame.webp', '../assets/image/combat/ui/deck_popup.webp',
+      '../assets/image/combat/ui/tile_R.webp', '../assets/image/combat/ui/tile_T.webp', '../assets/image/combat/ui/tile_C.webp',
+      '../assets/image/combat/ui/tile_X.webp', '../assets/image/combat/ui/tile_O.webp', '../assets/image/combat/ui/tile_frame_gold.webp',
+      '../assets/image/combat/ui/btn_long.webp', '../assets/image/combat/ui/btn_long_push.webp',
+      '../assets/image/combat/ui/btn_text.webp', '../assets/image/combat/ui/btn_text_push.webp',
+      '../assets/image/combat/ui/btn_dialog.webp', '../assets/image/combat/ui/btn_dialog_push.webp',
+      '../assets/image/combat/ui/btn_circle.webp', '../assets/image/combat/ui/btn_circle_pushed.webp',
+      '../assets/image/combat/arena/arena_south.webp', '../assets/image/combat/arena/arena_east.webp',
+      '../assets/image/combat/arena/arena_north.webp', '../assets/image/combat/arena/arena_west.webp'
     ];
     for (var _ui = 0; _ui < _uiNew.length; _ui++) { _one(_uiNew[_ui]); }
-    /* ── 유물 아이콘: 본편 items.json 의 유물 원본 PNG(../assets/image/items/*.png)를
+    /* ── 유물 아이콘: 본편 items.json 의 유물 원본 PNG(../assets/image/items/*.webp)를
        직접 로드한다(복사 없음). 모험 '지역 선택' 화면(adventure)만 유물 바가 없어 건너뛴다. */
     if (_needArt && window.RELICICON) {
       var _relicIds = RELICICON.ids();
@@ -103,10 +103,10 @@ class TitleScene extends Phaser.Scene {
     }
     /* 버튼 3-슬라이스용 원본 텍스처 키(ui_btn_*)는 UI._ensureSlice 가 파일에서 직접 읽는다 */
     var _uiKeys = {
-      ui_btn_long: '../assets/image/combat/ui/btn_long.png', ui_btn_long_push: '../assets/image/combat/ui/btn_long_push.png',
-      ui_btn_text: '../assets/image/combat/ui/btn_text.png', ui_btn_text_push: '../assets/image/combat/ui/btn_text_push.png',
-      ui_btn_dialog: '../assets/image/combat/ui/btn_dialog.png', ui_btn_dialog_push: '../assets/image/combat/ui/btn_dialog_push.png',
-      ui_btn_circle: '../assets/image/combat/ui/btn_circle.png', ui_btn_circle_push: '../assets/image/combat/ui/btn_circle_pushed.png'
+      ui_btn_long: '../assets/image/combat/ui/btn_long.webp', ui_btn_long_push: '../assets/image/combat/ui/btn_long_push.webp',
+      ui_btn_text: '../assets/image/combat/ui/btn_text.webp', ui_btn_text_push: '../assets/image/combat/ui/btn_text_push.webp',
+      ui_btn_dialog: '../assets/image/combat/ui/btn_dialog.webp', ui_btn_dialog_push: '../assets/image/combat/ui/btn_dialog_push.webp',
+      ui_btn_circle: '../assets/image/combat/ui/btn_circle.webp', ui_btn_circle_push: '../assets/image/combat/ui/btn_circle_pushed.webp'
     };
     for (var _bk in _uiKeys) {
       if (!this.textures.exists(_bk)) this.load.image(_bk, _uiKeys[_bk]);
@@ -160,7 +160,7 @@ class TitleScene extends Phaser.Scene {
     g.fillGradientStyle(0x1a0e0c, 0x1a0e0c, 0x06070b, 0x06070b, 1);
     g.fillRect(0, 0, GW, GH);
 
-    const k = '../assets/image/combat/characters/illustration/karina_malfoy.png';
+    const k = '../assets/image/combat/characters/illustration/karina_malfoy.webp';
     if (this.textures.exists(k)) {
       const im = this.add.image(GW / 2, 900, k);
       im.setScale(Math.min(560 / im.width, 600 / im.height));

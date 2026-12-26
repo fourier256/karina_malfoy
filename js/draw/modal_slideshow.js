@@ -10,7 +10,7 @@
   const { strokeBox } = C;
 
   const Frame = () => global.ChipModalFrame;
-  /* modal_frame.png 원본(1044×1044)의 테두리 두께 46px 을 그리는 크기(W×H=1048)에 비례 매핑.
+  /* modal_frame.webp 원본(1044×1044)의 테두리 두께 46px 을 그리는 크기(W×H=1048)에 비례 매핑.
    *  슬라이드 버퍼(960×960)를 테두리 안쪽에 정확히 맞춰 그린다. */
   const FRAME_SRC = 1044, FRAME_BORDER_SRC = 46;
 

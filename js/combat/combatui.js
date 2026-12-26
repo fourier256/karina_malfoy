@@ -11,77 +11,77 @@
 const WORLD_ART = '../assets/image/combat/enemies/world/';
 const ENEMY_ART = {
   /* 1막 — 엑소디움 */
-  CULTIST:             { img: WORLD_ART + 'death_eater_acolyte.png', s: 0.95 },
-  JAWWORM:             { img: WORLD_ART + 'grindylow.png',           s: 0.72 },
-  ACIDSLIME_S:         { img: WORLD_ART + 'bundimun.png',           s: 0.40 },
-  ACIDSLIME_M:         { img: WORLD_ART + 'bundimun.png',           s: 0.56 },
-  ACIDSLIME_L:         { img: WORLD_ART + 'bundimun.png',           s: 0.74 },
-  SPIKESLIME_S:        { img: WORLD_ART + 'fire_crab.png',          s: 0.45 },
-  SPIKESLIME_M:        { img: WORLD_ART + 'fire_crab.png',          s: 0.60 },
-  SPIKESLIME_L:        { img: WORLD_ART + 'fire_crab.png',          s: 0.78 },
-  FUZZYLOUSENORMAL:    { img: WORLD_ART + 'cornish_pixie.png',      s: 0.58 },
-  FUZZYLOUSEDEFENSIVE: { img: WORLD_ART + 'bowtruckle.png',         s: 0.58 },
-  GREMLINFAT:          { img: WORLD_ART + 'gnome.png',              s: 0.70 },
-  GREMLINTHIEF:        { img: WORLD_ART + 'doxy.png',               s: 0.52 },
-  GREMLINWIZARD:       { img: WORLD_ART + 'goblin_shaman.png',      s: 0.68 },
-  GREMLINTSUNDERE:     { img: WORLD_ART + 'goblin_guard.png',       s: 0.68 },
-  GREMLINWARRIOR:      { img: WORLD_ART + 'red_cap.png',            s: 0.72 },
-  GREMLINNOB:          { img: WORLD_ART + 'werewolf.png',           s: 0.97 },
-  GREMLIN_LEADER:      { img: WORLD_ART + 'goblin_warlord.png',     s: 1.00 },
-  LAGAVULIN:           { img: WORLD_ART + 'mountain_troll_sleep.png', awake: WORLD_ART + 'mountain_troll_awake.png', s: 0.80 },
-  SENTRY:              { img: WORLD_ART + 'enchanted_armor.png',    s: 0.95 },
-  SLAVERBLUE:          { img: WORLD_ART + 'snatcher_blue.png',      s: 0.86 },
-  SLAVERRED:           { img: WORLD_ART + 'snatcher_red.png',       s: 0.86 },
-  LOOTER:              { img: WORLD_ART + 'niffler.png',            s: 0.55 },
-  FUNGIBEAST:          { img: WORLD_ART + 'mandrake.png',           s: 0.62 },
-  THEGUARDIAN:         { img: WORLD_ART + 'gargoyle_atk.png', def: WORLD_ART + 'gargoyle_def.png', s: 0.82 },
-  HEXAGHOST:           { img: WORLD_ART + 'ghost_knight.png',       s: 1.00 },
-  SLIMEBOSS:           { img: WORLD_ART + 'giant_bundimun.png',     s: 0.74 },
+  CULTIST:             { img: WORLD_ART + 'death_eater_acolyte.webp', s: 0.95 },
+  JAWWORM:             { img: WORLD_ART + 'grindylow.webp',           s: 0.72 },
+  ACIDSLIME_S:         { img: WORLD_ART + 'bundimun.webp',           s: 0.40 },
+  ACIDSLIME_M:         { img: WORLD_ART + 'bundimun.webp',           s: 0.56 },
+  ACIDSLIME_L:         { img: WORLD_ART + 'bundimun.webp',           s: 0.74 },
+  SPIKESLIME_S:        { img: WORLD_ART + 'fire_crab.webp',          s: 0.45 },
+  SPIKESLIME_M:        { img: WORLD_ART + 'fire_crab.webp',          s: 0.60 },
+  SPIKESLIME_L:        { img: WORLD_ART + 'fire_crab.webp',          s: 0.78 },
+  FUZZYLOUSENORMAL:    { img: WORLD_ART + 'cornish_pixie.webp',      s: 0.58 },
+  FUZZYLOUSEDEFENSIVE: { img: WORLD_ART + 'bowtruckle.webp',         s: 0.58 },
+  GREMLINFAT:          { img: WORLD_ART + 'gnome.webp',              s: 0.70 },
+  GREMLINTHIEF:        { img: WORLD_ART + 'doxy.webp',               s: 0.52 },
+  GREMLINWIZARD:       { img: WORLD_ART + 'goblin_shaman.webp',      s: 0.68 },
+  GREMLINTSUNDERE:     { img: WORLD_ART + 'goblin_guard.webp',       s: 0.68 },
+  GREMLINWARRIOR:      { img: WORLD_ART + 'red_cap.webp',            s: 0.72 },
+  GREMLINNOB:          { img: WORLD_ART + 'werewolf.webp',           s: 0.97 },
+  GREMLIN_LEADER:      { img: WORLD_ART + 'goblin_warlord.webp',     s: 1.00 },
+  LAGAVULIN:           { img: WORLD_ART + 'mountain_troll_sleep.webp', awake: WORLD_ART + 'mountain_troll_awake.webp', s: 0.80 },
+  SENTRY:              { img: WORLD_ART + 'enchanted_armor.webp',    s: 0.95 },
+  SLAVERBLUE:          { img: WORLD_ART + 'snatcher_blue.webp',      s: 0.86 },
+  SLAVERRED:           { img: WORLD_ART + 'snatcher_red.webp',       s: 0.86 },
+  LOOTER:              { img: WORLD_ART + 'niffler.webp',            s: 0.55 },
+  FUNGIBEAST:          { img: WORLD_ART + 'mandrake.webp',           s: 0.62 },
+  THEGUARDIAN:         { img: WORLD_ART + 'gargoyle_atk.webp', def: WORLD_ART + 'gargoyle_def.webp', s: 0.82 },
+  HEXAGHOST:           { img: WORLD_ART + 'ghost_knight.webp',       s: 1.00 },
+  SLIMEBOSS:           { img: WORLD_ART + 'giant_bundimun.webp',     s: 0.74 },
   /* 2막 — 더 시티 */
-  SPHERIC_GUARDIAN:    { img: WORLD_ART + 'orb_guardian.png',       s: 0.78 },
-  CHOSEN:              { img: WORLD_ART + 'death_eater_zealot.png', s: 0.96 },
-  SHELL_PARASITE:      { img: WORLD_ART + 'acromantula.png',        s: 0.64 },
-  BYRD:                { img: WORLD_ART + 'swooping_evil.png',      s: 0.60 },
-  MUGGER:              { img: WORLD_ART + 'snatcher_thug.png',      s: 0.86 },
-  SNAKE_PLANT:         { img: WORLD_ART + 'devils_snare.png',       s: 0.78 },
-  SNECKO:              { img: WORLD_ART + 'basilisk.png',           s: 0.86 },
-  CENTURION:           { img: WORLD_ART + 'centaur_warrior.png',    s: 0.95 },
-  MYSTIC:              { img: WORLD_ART + 'centaur_shaman.png',     s: 0.95 },
-  TASKMASTER:          { img: WORLD_ART + 'snatcher_captain.png',   s: 0.95 },
-  BOOK_OF_STABBING:    { img: WORLD_ART + 'monster_book.png',       s: 1.00 },
-  BRONZE_AUTOMATON:    { img: WORLD_ART + 'armored_colossus.png',   s: 1.00 },
-  THE_COLLECTOR:       { img: WORLD_ART + 'dark_collector.png',     s: 0.96 },
-  CHAMP:               { img: WORLD_ART + 'dueling_champion.png',   s: 0.98 },
+  SPHERIC_GUARDIAN:    { img: WORLD_ART + 'orb_guardian.webp',       s: 0.78 },
+  CHOSEN:              { img: WORLD_ART + 'death_eater_zealot.webp', s: 0.96 },
+  SHELL_PARASITE:      { img: WORLD_ART + 'acromantula.webp',        s: 0.64 },
+  BYRD:                { img: WORLD_ART + 'swooping_evil.webp',      s: 0.60 },
+  MUGGER:              { img: WORLD_ART + 'snatcher_thug.webp',      s: 0.86 },
+  SNAKE_PLANT:         { img: WORLD_ART + 'devils_snare.webp',       s: 0.78 },
+  SNECKO:              { img: WORLD_ART + 'basilisk.webp',           s: 0.86 },
+  CENTURION:           { img: WORLD_ART + 'centaur_warrior.webp',    s: 0.95 },
+  MYSTIC:              { img: WORLD_ART + 'centaur_shaman.webp',     s: 0.95 },
+  TASKMASTER:          { img: WORLD_ART + 'snatcher_captain.webp',   s: 0.95 },
+  BOOK_OF_STABBING:    { img: WORLD_ART + 'monster_book.webp',       s: 1.00 },
+  BRONZE_AUTOMATON:    { img: WORLD_ART + 'armored_colossus.webp',   s: 1.00 },
+  THE_COLLECTOR:       { img: WORLD_ART + 'dark_collector.webp',     s: 0.96 },
+  CHAMP:               { img: WORLD_ART + 'dueling_champion.webp',   s: 0.98 },
   /* 결투 클럽 토너먼트 4명 전용 듀얼리스트 */
-  DUEL_LUCIAN_WARREN:  { img: WORLD_ART + 'duel_lucian_warren.png',  s: 0.98 },
-  DUEL_DORIS_CARROW:   { img: WORLD_ART + 'duel_doris_carrow.png',   s: 0.98 },
-  DUEL_ALEX_ROWLE:     { img: WORLD_ART + 'duel_alex_rowle.png',     s: 0.98 },
-  DUEL_CEDRIC_DIGGORY: { img: WORLD_ART + 'duel_cedric_diggory.png', s: 0.98 },
+  DUEL_LUCIAN_WARREN:  { img: WORLD_ART + 'duel_lucian_warren.webp',  s: 0.98 },
+  DUEL_DORIS_CARROW:   { img: WORLD_ART + 'duel_doris_carrow.webp',   s: 0.98 },
+  DUEL_ALEX_ROWLE:     { img: WORLD_ART + 'duel_alex_rowle.webp',     s: 0.98 },
+  DUEL_CEDRIC_DIGGORY: { img: WORLD_ART + 'duel_cedric_diggory.webp', s: 0.98 },
   /* 3막 — 더 비욘드 */
-  DARKLING:            { img: WORLD_ART + 'inferius.png',           s: 0.76 },
-  ORB_WALKER:          { img: WORLD_ART + 'dementor.png',           s: 0.90 },
-  REPULSOR:            { img: WORLD_ART + 'hinkypunk.png',          s: 0.66 },
-  SPIKER:              { img: WORLD_ART + 'manticore.png',          s: 0.66 },
-  EXPLODER:            { img: WORLD_ART + 'blast_ended_skrewt.png', s: 0.66 },
-  SPIRE_GROWTH:        { img: WORLD_ART + 'whomping_willow.png',    s: 0.95 },
-  TRANSIENT:           { img: WORLD_ART + 'apparition.png',         s: 0.90 },
-  MAW:                 { img: WORLD_ART + 'giant_squid.png',        s: 0.90 },
-  WRITHING_MASS:       { img: WORLD_ART + 'giant_tentacula.png',    s: 0.95 },
-  GIANT_HEAD:          { img: WORLD_ART + 'giant_stone_head.png',   s: 1.00 },
-  NEMESIS:             { img: WORLD_ART + 'dementor_lord.png',      s: 1.00 },
-  REPTOMANCER:         { img: WORLD_ART + 'serpent_sorcerer.png',   s: 0.98 },
-  DAGGER:              { img: WORLD_ART + 'cursed_blade.png',       s: 0.52 },
-  AWAKENED_ONE:        { img: WORLD_ART + 'dark_lord.png',          s: 1.00 },
-  TIME_EATER:          { img: WORLD_ART + 'chronomancer_wraith.png', s: 1.00 },
-  DONU:                { img: WORLD_ART + 'death_eater_twin_a.png', s: 0.95 },
-  DECA:                { img: WORLD_ART + 'death_eater_twin_b.png', s: 0.95 },
+  DARKLING:            { img: WORLD_ART + 'inferius.webp',           s: 0.76 },
+  ORB_WALKER:          { img: WORLD_ART + 'dementor.webp',           s: 0.90 },
+  REPULSOR:            { img: WORLD_ART + 'hinkypunk.webp',          s: 0.66 },
+  SPIKER:              { img: WORLD_ART + 'manticore.webp',          s: 0.66 },
+  EXPLODER:            { img: WORLD_ART + 'blast_ended_skrewt.webp', s: 0.66 },
+  SPIRE_GROWTH:        { img: WORLD_ART + 'whomping_willow.webp',    s: 0.95 },
+  TRANSIENT:           { img: WORLD_ART + 'apparition.webp',         s: 0.90 },
+  MAW:                 { img: WORLD_ART + 'giant_squid.webp',        s: 0.90 },
+  WRITHING_MASS:       { img: WORLD_ART + 'giant_tentacula.webp',    s: 0.95 },
+  GIANT_HEAD:          { img: WORLD_ART + 'giant_stone_head.webp',   s: 1.00 },
+  NEMESIS:             { img: WORLD_ART + 'dementor_lord.webp',      s: 1.00 },
+  REPTOMANCER:         { img: WORLD_ART + 'serpent_sorcerer.webp',   s: 0.98 },
+  DAGGER:              { img: WORLD_ART + 'cursed_blade.webp',       s: 0.52 },
+  AWAKENED_ONE:        { img: WORLD_ART + 'dark_lord.webp',          s: 1.00 },
+  TIME_EATER:          { img: WORLD_ART + 'chronomancer_wraith.webp', s: 1.00 },
+  DONU:                { img: WORLD_ART + 'death_eater_twin_a.webp', s: 0.95 },
+  DECA:                { img: WORLD_ART + 'death_eater_twin_b.webp', s: 0.95 },
   /* 4막 — 디 엔딩 */
-  SPIRE_SHIELD:        { img: WORLD_ART + 'shield_knight.png',      s: 1.00 },
-  SPIRE_SPEAR:         { img: WORLD_ART + 'spear_knight.png',       s: 1.00 },
-  CORRUPT_HEART:       { img: WORLD_ART + 'corrupt_heart.png',      s: 1.00 }
+  SPIRE_SHIELD:        { img: WORLD_ART + 'shield_knight.webp',      s: 1.00 },
+  SPIRE_SPEAR:         { img: WORLD_ART + 'spear_knight.webp',       s: 1.00 },
+  CORRUPT_HEART:       { img: WORLD_ART + 'corrupt_heart.webp',      s: 1.00 }
 };
 
-const PLAYER_ART = '../assets/image/combat/characters/illustration/karina_malfoy.png';
+const PLAYER_ART = '../assets/image/combat/characters/illustration/karina_malfoy.webp';
 const PLAYER_SCALE = 0.86;
 /* 3행 대치 화면 공통 바닥선 — 스프라이트를 origin(0.5, 1) 로 두고 발(하단)을 이 선에 맞춘다.
  * 적 HP바(674)·플레이어 HP바(704) 바로 위의 자연스러운 지면 높이. */
@@ -141,7 +141,7 @@ class CombatScene extends Phaser.Scene {
     /* 4개 지역(남/동/북/서) 전용 가로형 아레나 배경 — 3행(대치 화면) 비율 1080×560 */
     const q = window.COMBAT_PARAMS || {};
     const reg = window.__ARENA_REGION || q.region || 'south';
-    const key = '../assets/image/combat/arena/arena_' + reg + '.png';
+    const key = '../assets/image/combat/arena/arena_' + reg + '.webp';
     this.regionKey = reg;
     if (this.textures.exists(key)) {
       const im = this.add.image(0, 240, key).setOrigin(0, 0).setDisplaySize(GW, 560);
@@ -213,10 +213,10 @@ class CombatScene extends Phaser.Scene {
 
   /* ── 타일 비주얼 — 본게임 UI 디자인 언어(금장 테두리 + 짙은 에메랄드 바탕 + 룬 심볼) ── */
   tileTextureFor(key) {
-    if (key === 'R' || key === 'T' || key === 'C') return '../assets/image/combat/ui/tile_' + key + '.png';
-    if (key === 'X') return '../assets/image/combat/ui/tile_X.png';
-    if (key === 'O') return '../assets/image/combat/ui/tile_O.png';
-    return '../assets/image/combat/ui/tile_frame_gold.png';
+    if (key === 'R' || key === 'T' || key === 'C') return '../assets/image/combat/ui/tile_' + key + '.webp';
+    if (key === 'X') return '../assets/image/combat/ui/tile_X.webp';
+    if (key === 'O') return '../assets/image/combat/ui/tile_O.webp';
+    return '../assets/image/combat/ui/tile_frame_gold.webp';
   }
 
   makeTile(key, size) {
@@ -497,8 +497,8 @@ class CombatScene extends Phaser.Scene {
     const P = this.pileGeom();
 
     /* 통짜 보드+손패 프레임 (1080×1128 = 논리 y 792..1920, 4×4 셀·6손패 슬롯 좌표 정확히 일치) */
-    if (this.textures.exists('../assets/image/combat/ui/board_hand_frame.png')) {
-      this.uiRoot.add(this.add.image(0, 792, '../assets/image/combat/ui/board_hand_frame.png').setOrigin(0, 0));
+    if (this.textures.exists('../assets/image/combat/ui/board_hand_frame.webp')) {
+      this.uiRoot.add(this.add.image(0, 792, '../assets/image/combat/ui/board_hand_frame.webp').setOrigin(0, 0));
     } else {
       const bg = this.add.graphics();
       bg.fillStyle(0x131024, 0.96); bg.fillRoundedRect(B.x, B.y, B.size, B.size, 22);
@@ -506,7 +506,7 @@ class CombatScene extends Phaser.Scene {
       this.uiRoot.add(bg);
     }
 
-    const frameKey = '../assets/image/combat/ui/card_frame.png';
+    const frameKey = '../assets/image/combat/ui/card_frame.webp';
     const pile = (cx, cy, cards, title, col, kind) => {
       const cnt = { R: 0, T: 0, C: 0, X: 0 };
       (cards || []).forEach(cd => { const s = cd && cd.s != null ? String(cd.s) : 'R'; cnt[s] = (cnt[s] || 0) + 1; });
@@ -586,7 +586,7 @@ class CombatScene extends Phaser.Scene {
 
     const px = GW / 2, py = 1130;
     const PW = 800, PH = 700;
-    const popKey = '../assets/image/combat/ui/deck_popup.png';
+    const popKey = '../assets/image/combat/ui/deck_popup.webp';
     if (this.textures.exists(popKey)) {
       root.add(this.add.image(px, py, popKey).setDisplaySize(PW + 60, PH + 60));
     } else {
@@ -664,7 +664,7 @@ class CombatScene extends Phaser.Scene {
     const ch = 182;
     const totalW = n * cw + (n - 1) * 10;
     const startX = (GW - totalW) / 2 + cw / 2;
-    const frameKey = '../assets/image/combat/ui/card_frame.png';
+    const frameKey = '../assets/image/combat/ui/card_frame.webp';
 
     hand.forEach((h, i) => {
       const x = startX + i * (cw + 10);

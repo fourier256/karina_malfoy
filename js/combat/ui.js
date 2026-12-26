@@ -257,7 +257,7 @@
 
     g.fillStyle(0x000000, 0.45); g.fillRoundedRect(L + 4, T + 6, w, h, 16);
     c.add(g);
-    const frameKey = '../assets/image/combat/ui/card_frame.png';
+    const frameKey = '../assets/image/combat/ui/card_frame.webp';
     if (scene.textures.exists(frameKey)) {
       c.add(scene.add.image(0, 0, frameKey).setDisplaySize(w, h));
     } else {
@@ -400,7 +400,7 @@
   };
 
   /* ── 유물 아이콘 (모든 화면 공용) ──────────────────────────────────
-   * 모험모드에서도 본편 인벤토리 유물 아이콘(relicimg.js → ../assets/image/items/*.png)이
+   * 모험모드에서도 본편 인벤토리 유물 아이콘(relicimg.js → ../assets/image/items/*.webp)이
    * 그대로 보이도록 아이콘 그리기를 이 헬퍼 하나로 모은다.
    *  · 텍스처가 이미 로드돼 있으면 size×size 안에 비율 유지로 맞춰 그린다.
    *  · 아직 없으면 텍스처 로드를 예약하고, 로드가 끝나면 이 슬롯만 다시 그린다(앞글자 폴백→아이콘 교체).

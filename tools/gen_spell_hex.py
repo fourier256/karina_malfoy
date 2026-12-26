@@ -113,6 +113,6 @@ for i, fn in enumerate(made):
     r, c = divmod(i, cols)
     x = pad + c*(cell+pad); y = pad + r*(cell+lab+pad)
     sheet.alpha_composite(Image.open(os.path.join(OUT, fn)).convert('RGBA'), (x, y))
-    sd.text((x + cell//2, y + cell + 8), fn.replace('spell_','').replace('.png',''), font=lf, fill=(180,200,190,255), anchor='ma')
-sheet.convert('RGB').save('/tmp/spell_sheet.png', 'PNG', optimize=True)
+    sd.text((x + cell//2, y + cell + 8), fn.replace('spell_','').replace('.webp',''), font=lf, fill=(180,200,190,255), anchor='ma')
+sheet.convert('RGB').save('/tmp/spell_sheet.webp', 'PNG', optimize=True)
 print('sheet', sheet.size)

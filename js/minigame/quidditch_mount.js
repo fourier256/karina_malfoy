@@ -18,7 +18,7 @@
 /* ---------- 선택 화면 ---------- */
 .sel-top{height:52%;padding:8px 8px 4px;position:relative}
 .pitch{position:relative;width:100%;height:100%;border-radius:16px;overflow:hidden;
-  background:#0a2016 url("assets/image/ui/quidditch/quidditch_pitch_lineup.png") center/cover no-repeat;
+  background:#0a2016 url("assets/image/ui/quidditch/quidditch_pitch_lineup.webp") center/cover no-repeat;
   border:1.5px solid #8a6b2c;box-shadow:inset 0 0 46px rgba(0,0,0,.5),0 2px 14px rgba(0,0,0,.55)}
 .pitch::after{content:'';position:absolute;inset:0;pointer-events:none;border-radius:15px;
   box-shadow:inset 0 0 58px rgba(0,0,0,.42);background:radial-gradient(ellipse at 50% 45%,transparent 55%,rgba(0,0,0,.32) 100%)}
@@ -50,24 +50,24 @@
 .gbtn:active:not(:disabled){transform:scale(.985)}
 .gbtn:disabled{cursor:default}
 /* 긴 버튼: btn_long 512×128 — 9-slice(border-image)로 폭이 달라져도 모서리 장식이 찌그러지지 않는다 */
-.btn-long{border-width:12px;border-image-source:url("assets/image/ui/btn_long.png");border-image-slice:26 fill;border-image-width:12px;border-image-repeat:stretch}
-.btn-long:active:not(:disabled){border-image-source:url("assets/image/ui/btn_long_push.png");transform:scale(.985)}
-.btn-long:disabled{border-image-source:url("assets/image/ui/btn_long.png");filter:grayscale(.55) brightness(.68);opacity:.82}
+.btn-long{border-width:12px;border-image-source:url("assets/image/ui/btn_long.webp");border-image-slice:26 fill;border-image-width:12px;border-image-repeat:stretch}
+.btn-long:active:not(:disabled){border-image-source:url("assets/image/ui/btn_long_push.webp");transform:scale(.985)}
+.btn-long:disabled{border-image-source:url("assets/image/ui/btn_long.webp");filter:grayscale(.55) brightness(.68);opacity:.82}
 .btn-long:disabled .lbl{background:none;-webkit-text-fill-color:#9fb2a6;color:#9fb2a6;filter:none}
 /* 텍스트 버튼: btn_text 262×128 */
-.btn-text{border-width:9px;border-image-source:url("assets/image/ui/btn_text.png");border-image-slice:26 fill;border-image-width:9px;border-image-repeat:stretch}
-.btn-text:active:not(:disabled){border-image-source:url("assets/image/ui/btn_text_push.png")}
+.btn-text{border-width:9px;border-image-source:url("assets/image/ui/btn_text.webp");border-image-slice:26 fill;border-image-width:9px;border-image-repeat:stretch}
+.btn-text:active:not(:disabled){border-image-source:url("assets/image/ui/btn_text_push.webp")}
 /* 대화형 버튼: btn_dialog 1048×96 (좌우가 흐려지는 검은 띠 + 금색 텍스트) */
-.btn-dialog{background:url("assets/image/ui/btn_dialog.png") center/100% 100% no-repeat;border-radius:10px}
-.btn-dialog:active:not(:disabled){background-image:url("assets/image/ui/btn_dialog_push.png");filter:brightness(1.06)}
+.btn-dialog{background:url("assets/image/ui/btn_dialog.webp") center/100% 100% no-repeat;border-radius:10px}
+.btn-dialog:active:not(:disabled){background-image:url("assets/image/ui/btn_dialog_push.webp");filter:brightness(1.06)}
 /* 닫기 버튼: modal_close 64×64 */
-.btn-close{width:30px;height:30px;flex:0 0 auto;border:none;border-radius:4px;background:url("assets/image/ui/modal_close.png") center/100% 100% no-repeat;padding:0;cursor:pointer;font-size:0;line-height:0;color:transparent;overflow:hidden;-webkit-tap-highlight-color:transparent;transition:transform .08s ease,filter .1s ease}
+.btn-close{width:30px;height:30px;flex:0 0 auto;border:none;border-radius:4px;background:url("assets/image/ui/modal_close.webp") center/100% 100% no-repeat;padding:0;cursor:pointer;font-size:0;line-height:0;color:transparent;overflow:hidden;-webkit-tap-highlight-color:transparent;transition:transform .08s ease,filter .1s ease}
 .btn-close:active{transform:scale(.9);filter:brightness(1.25)}
 .btn-s{flex:0 0 auto;width:92px;height:42px;font-size:12.5px;letter-spacing:0}
 #cards{flex:1;min-height:0;display:flex;align-items:center;gap:10px;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;padding:4px 16px 6px;-webkit-overflow-scrolling:touch;scrollbar-width:none}
 #cards::-webkit-scrollbar{display:none}
 .pcard{flex:0 0 44%;aspect-ratio:4/5;max-height:100%;scroll-snap-align:center;border-radius:12px;position:relative;cursor:pointer;
-  background:#0a1a12 url("assets/image/ui/quidditch/card_house_S.png") center/100% 100% no-repeat;
+  background:#0a1a12 url("assets/image/ui/quidditch/card_house_S.webp") center/100% 100% no-repeat;
   display:flex;flex-direction:column;align-items:center;justify-content:center;padding:14px 24px 16px;gap:4px;transition:transform .12s,filter .2s;box-shadow:0 3px 10px rgba(0,0,0,.5)}
 .pcard:active{transform:scale(.96)}
 .pcard.assigned{filter:brightness(.76) saturate(.82)}
@@ -272,11 +272,11 @@
   // 아이콘 생성
   const ICON = QD.makeIcons(() => mkc('canvas'));
 
-  // 선수 얼굴 이미지 — assets/image/ui/quidditch/player_<id>.png (256×256)
+  // 선수 얼굴 이미지 — assets/image/ui/quidditch/player_<id>.webp (256×256)
   const FACE_DIR = 'assets/image/ui/quidditch/';
-  const faceOf = id => (id ? FACE_DIR + 'player_' + id + '.png' : '');
-  // 4기숙사 금장 카드 배경 — assets/image/ui/quidditch/card_house_{S,G,R,H}.png
-  const cardOf = hk => FACE_DIR + 'card_house_' + (hk || 'S') + '.png';
+  const faceOf = id => (id ? FACE_DIR + 'player_' + id + '.webp' : '');
+  // 4기숙사 금장 카드 배경 — assets/image/ui/quidditch/card_house_{S,G,R,H}.webp
+  const cardOf = hk => FACE_DIR + 'card_house_' + (hk || 'S') + '.webp';
   const shortOf = d => d.short || d.name.split(' ').pop();
 
   // ── 선택 화면 ──
@@ -552,7 +552,7 @@
     const im = new Image();
     im.onload = () => QD.setPitchImage(im);
     im.onerror = () => QD.setPitchImage(null);
-    im.src = FACE_DIR + 'quidditch_pitch.png';
+    im.src = FACE_DIR + 'quidditch_pitch.webp';
   })();
 
   api = {

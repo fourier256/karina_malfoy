@@ -48,7 +48,6 @@
 
   function clamp01(v) { v = Number(v); return !(v > 0) ? 0 : (v > 1 ? 1 : v); }
   function nowMs() { return (global.performance && performance.now) ? performance.now() : Date.now(); }
-  function ver() { return (global.BUILD_TAG ? ('?v=' + encodeURIComponent(global.BUILD_TAG)) : ''); }
 
   // ── 설정 로드 ────────────────────────────────────────────────────────
   function ensureConfig() {
@@ -119,7 +118,7 @@
   // ── BGM 엔진 ────────────────────────────────────────────────────────
   function makeDeckEl(key) {
     const spec = cfg.bgm[key];
-    const el = new Audio(spec.file + ver());
+    const el = new Audio(spec.file);
     el.preload = 'auto';
     el.loop = true;
     el.volume = 0;
@@ -347,7 +346,7 @@
     for (let i = 0; i < pool.length; i++) { if (pool[i].el.paused || pool[i].el.ended) { slot = pool[i]; break; } }
     if (!slot) {
       if (pool.length < MAX_SFX_POOL) {
-        const el = new Audio(spec.file + ver());
+        const el = new Audio(spec.file);
         el.preload = 'auto';
         slot = { el: el };
         pool.push(slot);
@@ -454,8 +453,8 @@
       const results = [];
       return keys.reduce(function (chain, it) {
         return chain.then(function () {
-          const url = it[2] + ver();
-          return fetch(url, { cache: 'no-cache' }).then(function (r) {
+          const url = it[2];
+          return fetch(url).then(function (r) {
             if (!r.ok) throw new Error('HTTP ' + r.status);
             return r.arrayBuffer();
           }).then(function (buf) {

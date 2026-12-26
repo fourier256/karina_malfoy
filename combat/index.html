@@ -50,18 +50,51 @@ window.onerror = function (m, src, l) {
 })();
 </script>
 
-<script src="../js/combat/vendor/phaser.min.js"></script>
-<script src="../js/combat/engine.js?v=20261224c"></script>
-<script src="../js/combat/data.js?v=20261224c"></script>
-<script src="../js/combat/ui.js?v=20261224c"></script>
-<script src="../js/combat/effects.js?v=20261224c"></script>
-<script src="../js/combat/relicimg.js?v=20261224c"></script>
-<script src="../js/combat/mapdata.js?v=20261224c"></script>
-<script src="../js/combat/filelist.js?v=20261224c"></script>
-<script src="../js/combat/scenes_main.js?v=20261224c"></script>
-<script src="../js/combat/combat.js?v=20261224c"></script>
-<script src="../js/combat/combatui.js?v=20261224c"></script>
-<script src="../js/combat/region.js?v=20261224c"></script>
+<script>
+/* JS · JSON 만 매번 강제 리프레시 — 부모(malfoy.html)의 페이지 BUILD(__BUILD)를 그대로 쓴다.
+   이미지(.webp) · 영상(.webm) · 오디오(.mp3) 는 쿼리스트링 없이 캐시를 그대로 쓴다. */
+window.COMBAT_BUILD = (function () {
+  try { if (window.parent && window.parent !== window && window.parent.__BUILD) return String(window.parent.__BUILD); } catch (e) {}
+  return String(Date.now());
+})();
+(function () {
+  /* Phaser XHR 로더가 부르는 .json / .js 에만 ?v=COMBAT_BUILD 를 붙인다 */
+  var origOpen = XMLHttpRequest.prototype.open;
+  XMLHttpRequest.prototype.open = function (method, url) {
+    try {
+      if (typeof url === 'string' && !/^(data:|blob:)/i.test(url)) {
+        var u = new URL(url, location.href);
+        if (u.origin === location.origin && /\.(json|js)$/i.test(u.pathname) && !u.searchParams.has('v')) {
+          u.searchParams.set('v', window.COMBAT_BUILD);
+          url = u.toString();
+        }
+      }
+    } catch (e) {}
+    var args = Array.prototype.slice.call(arguments);
+    args[1] = url;
+    return origOpen.apply(this, args);
+  };
+  /* 전투 스크립트 로더: 순서 보장(document.write 동기 실행), 매번 ?v=COMBAT_BUILD */
+  var FILES = [
+    '../js/combat/vendor/phaser.min.js',
+    '../js/combat/engine.js',
+    '../js/combat/data.js',
+    '../js/combat/ui.js',
+    '../js/combat/effects.js',
+    '../js/combat/relicimg.js',
+    '../js/combat/mapdata.js',
+    '../js/combat/filelist.js',
+    '../js/combat/scenes_main.js',
+    '../js/combat/combat.js',
+    '../js/combat/combatui.js',
+    '../js/combat/region.js'
+  ];
+  var V = encodeURIComponent(window.COMBAT_BUILD);
+  for (var i = 0; i < FILES.length; i++) {
+    document.write('<scr' + 'ipt src="' + FILES[i] + '?v=' + V + '"><\/scr' + 'ipt>');
+  }
+})();
+</script>
 <script>
 /* 임시 진단 트레이서 (?trace=1) */
 (function(){
@@ -100,7 +133,7 @@ window.onerror = function (m, src, l) {
   setInterval(function(){ try { var g=window.GAME; if(g&&g.scene){ var a=g.scene.getScenes(true).map(function(s){return s.sys.settings.key;}); __log('active:'+a.join(',')); } } catch(e){} }, 1500);
 })();
 </script>
-<script src="../js/combat/bridge.js?v=20261224c"></script>
+<script>document.write('<scr' + 'ipt src="../js/combat/bridge.js?v=' + encodeURIComponent(window.COMBAT_BUILD) + '"><\/scr' + 'ipt>');</script>
 
 <script>
 if (/[?&]fast=1/.test(location.search)) window.ASSETS = [];   // 캡처/검증용: 아트 로드 생략

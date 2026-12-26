@@ -52,7 +52,7 @@
   };
 
   // 능력치 메타의 단일 진실 원천은 config.statsMeta 다. 없을 때만 아래 기본값을 쓴다.
-  //  hex 배열 순서 = 12시부터 시계방향(지능→도덕성→체력→마법→매력→카리스마). icon = icon_status.png 셀 인덱스
+  //  hex 배열 순서 = 12시부터 시계방향(지능→도덕성→체력→마법→매력→카리스마). icon = icon_status.webp 셀 인덱스
   const DEFAULT_META = {
     hex: [
       { key: '_int', label: '지능',     hole: 1, icon: 0 },   { key: '_mor', label: '도덕성',   hole: 3, icon: 1 },
@@ -172,7 +172,7 @@
     return idx;
   }
 
-  // ── 아이콘 배지: 소형 스테이터스 UI(card.png)의 둥근 구멍과 같은 모양 ──
+  // ── 아이콘 배지: 소형 스테이터스 UI(card.webp)의 둥근 구멍과 같은 모양 ──
   function drawBadge(ctx, idx, cx, cy, r) {
     ctx.save();
     // 구멍 바탕 (아이콘 시트 배경색과 같은 짙은 초록)

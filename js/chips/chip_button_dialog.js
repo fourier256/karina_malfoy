@@ -1,6 +1,6 @@
 'use strict';
 /* chip_button_dialog.js — 1048×96 선택지 버튼.
- *  검은 반투명 사각형, 좌우 끝으로 갈수록 흐려지는 블렌딩 이미지(btn_dialog.png).
+ *  검은 반투명 사각형, 좌우 끝으로 갈수록 흐려지는 블렌딩 이미지(btn_dialog.webp).
  *  눌린 상태 = 빛나는 피드백. dialog 렌더러가 선택지 개수만큼 세로 균등 배치.
  */
 (function (global) {
@@ -23,7 +23,7 @@
     W, H,
     draw(ctx, x, y, text, pushed, disabled){
       /* 시인성 보강: 까만 화면 위에서도 버튼으로 보이도록 반투명 둥근 배경 + 얇은 금테를 깐다.
-       * (btn_dialog.png 는 양끝이 투명하게 사라지는 검은 그라데이션 이미지라 테두리가 없음) */
+       * (btn_dialog.webp 는 양끝이 투명하게 사라지는 검은 그라데이션 이미지라 테두리가 없음) */
       ctx.save();
       rr(ctx, x + 6, y + 4, W - 12, H - 8, 16);
       ctx.fillStyle = disabled ? 'rgba(8,8,8,0.42)' : (pushed ? 'rgba(52,40,16,0.66)' : 'rgba(8,12,10,0.56)');

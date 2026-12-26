@@ -755,7 +755,7 @@
     const root = cfgPng.root || 'assets/image/stand/';
     const map = cfgPng.map || null;
     if (map) return map[key] ? (root + map[key]) : null;
-    return root + key + '.png';
+    return root + key + '.webp';
   }
 
   function loadPng(key) {

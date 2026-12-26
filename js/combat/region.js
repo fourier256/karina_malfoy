@@ -330,7 +330,7 @@ class RegionRunScene extends Phaser.Scene {
     base.fillStyle(0xd8ccb0, 1); base.fillRoundedRect(PX0, PY0, PW, PH, PR);
     this.root.add(base);
 
-    const bgKey = '../assets/image/background/' + (REGION_MAP_BG[rr.region] || 'forest_south') + '.png';
+    const bgKey = '../assets/image/background/' + (REGION_MAP_BG[rr.region] || 'forest_south') + '.webp';
     if (this.textures.exists(bgKey)) {
       const im = this.add.image((PX0 + PX1) / 2, PY0 + PH / 2, bgKey);
       im.setScale(Math.max(PW / im.width, PH / im.height));   // cover 크롭

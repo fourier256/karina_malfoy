@@ -140,7 +140,7 @@
       "tier": 3,
       "grade": "R",
       "effect": "방어도를 5 얻는다.",
-      "icon": "spell_protego.png",
+      "icon": "spell_protego.webp",
       "accent": "#7FB6E8",
       "fuses_into": "protego_infinitum"
     },
@@ -150,7 +150,7 @@
       "tier": 3,
       "grade": "R",
       "effect": "상대의 명중을 3 감소시킨다.",
-      "icon": "spell_obscuro.png",
+      "icon": "spell_obscuro.webp",
       "accent": "#6B4FA8",
       "fuses_into": "obscuro_infinitum"
     },
@@ -160,7 +160,7 @@
       "tier": 3,
       "grade": "R",
       "effect": "상대의 생명을 0으로 만든다.",
-      "icon": "spell_avada.png",
+      "icon": "spell_avada.webp",
       "accent": "#6BE08A",
       "fuses_into": "avada_infinitum"
     },
@@ -170,7 +170,7 @@
       "tier": 3,
       "grade": "R",
       "effect": "출혈을 4 부여한다.",
-      "icon": "spell_sectumsempra.png",
+      "icon": "spell_sectumsempra.webp",
       "accent": "#C8352F",
       "fuses_into": "sectumsempra_infinitum"
     },
@@ -180,7 +180,7 @@
       "tier": 3,
       "grade": "R",
       "effect": "고통을 3 부여한다.",
-      "icon": "spell_crucio.png",
+      "icon": "spell_crucio.webp",
       "accent": "#A855D8",
       "fuses_into": "crucio_infinitum"
     },
@@ -190,7 +190,7 @@
       "tier": 3,
       "grade": "R",
       "effect": "화상을 3 부여한다.",
-      "icon": "spell_fiendfyre.png",
+      "icon": "spell_fiendfyre.webp",
       "accent": "#E8763A",
       "fuses_into": "fiendfyre_infinitum"
     },
@@ -200,7 +200,7 @@
       "tier": 3,
       "grade": "R",
       "effect": "상대를 1턴 지배한다.",
-      "icon": "spell_imperio.png",
+      "icon": "spell_imperio.webp",
       "accent": "#D9C05F",
       "fuses_into": "imperio_infinitum"
     },
@@ -210,7 +210,7 @@
       "tier": 3,
       "grade": "R",
       "effect": "아군 1명을 은닉한다.",
-      "icon": "spell_fidelius.png",
+      "icon": "spell_fidelius.webp",
       "accent": "#9FC7C0",
       "fuses_into": "fidelius_infinitum"
     },
@@ -220,7 +220,7 @@
       "tier": 3,
       "grade": "R",
       "effect": "수호체를 소환해 방어도를 8 얻는다.",
-      "icon": "spell_patronum.png",
+      "icon": "spell_patronum.webp",
       "accent": "#BFE6FF",
       "fuses_into": "patronum_infinitum"
     },
@@ -230,7 +230,7 @@
       "tier": 3,
       "grade": "R",
       "effect": "지속 피해를 5 부여한다.",
-      "icon": "spell_hellfire.png",
+      "icon": "spell_hellfire.webp",
       "accent": "#FF6A2A",
       "fuses_into": "hellfire_infinitum"
     },
@@ -241,7 +241,7 @@
       "tier": 9,
       "grade": "R+",
       "effect": "방어도를 12 얻고 3턴간 유지한다.",
-      "icon": "spell_protego_infinitum.png",
+      "icon": "spell_protego_infinitum.webp",
       "accent": "#7FB6E8",
       "fuse": [
         "protego",
@@ -256,7 +256,7 @@
       "tier": 9,
       "grade": "R+",
       "effect": "상대의 명중을 6 감소시키고 2턴간 암흑을 유지한다.",
-      "icon": "spell_obscuro_infinitum.png",
+      "icon": "spell_obscuro_infinitum.webp",
       "accent": "#6B4FA8",
       "fuse": [
         "obscuro",
@@ -271,7 +271,7 @@
       "tier": 9,
       "grade": "R+",
       "effect": "상대의 생명을 0으로 만들고 남은 적 전체에 출혈을 4 부여한다.",
-      "icon": "spell_avada_infinitum.png",
+      "icon": "spell_avada_infinitum.webp",
       "accent": "#6BE08A",
       "fuse": [
         "avada",
@@ -286,7 +286,7 @@
       "tier": 9,
       "grade": "R+",
       "effect": "출혈을 8 부여하고 회복을 3턴 봉쇄한다.",
-      "icon": "spell_sectumsempra_infinitum.png",
+      "icon": "spell_sectumsempra_infinitum.webp",
       "accent": "#C8352F",
       "fuse": [
         "sectumsempra",
@@ -301,7 +301,7 @@
       "tier": 9,
       "grade": "R+",
       "effect": "고통을 6 부여하고 2턴간 행동 불가로 만든다.",
-      "icon": "spell_crucio_infinitum.png",
+      "icon": "spell_crucio_infinitum.webp",
       "accent": "#A855D8",
       "fuse": [
         "crucio",
@@ -316,7 +316,7 @@
       "tier": 9,
       "grade": "R+",
       "effect": "화상을 6 부여하고 지속 피해를 3 더한다.",
-      "icon": "spell_fiendfyre_infinitum.png",
+      "icon": "spell_fiendfyre_infinitum.webp",
       "accent": "#E8763A",
       "fuse": [
         "fiendfyre",
@@ -331,7 +331,7 @@
       "tier": 9,
       "grade": "R+",
       "effect": "상대를 2턴 지배하고 지배 중인 적의 공격을 되돌린다.",
-      "icon": "spell_imperio_infinitum.png",
+      "icon": "spell_imperio_infinitum.webp",
       "accent": "#D9C05F",
       "fuse": [
         "imperio",
@@ -346,7 +346,7 @@
       "tier": 9,
       "grade": "R+",
       "effect": "아군 전체를 2턴 은닉한다.",
-      "icon": "spell_fidelius_infinitum.png",
+      "icon": "spell_fidelius_infinitum.webp",
       "accent": "#9FC7C0",
       "fuse": [
         "fidelius",
@@ -361,7 +361,7 @@
       "tier": 9,
       "grade": "R+",
       "effect": "수호체를 소환해 방어도를 8 얻고 지속 피해를 8 부여한다.",
-      "icon": "spell_patronum_infinitum.png",
+      "icon": "spell_patronum_infinitum.webp",
       "accent": "#BFE6FF",
       "fuse": [
         "patronum",
@@ -376,7 +376,7 @@
       "tier": 9,
       "grade": "R+",
       "effect": "지속 피해를 10 부여하고 지속 피해를 매 턴 갱신한다.",
-      "icon": "spell_hellfire_infinitum.png",
+      "icon": "spell_hellfire_infinitum.webp",
       "accent": "#FF6A2A",
       "fuse": [
         "hellfire",

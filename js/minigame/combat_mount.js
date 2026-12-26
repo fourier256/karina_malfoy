@@ -189,7 +189,7 @@
     currentBase = base;
     frameReady = false;
     pendingParams = params || null;
-    frame.src = base + '?' + buildQuery(params) + '&t=' + Date.now();
+    frame.src = base + '?' + buildQuery(params);
   }
 
   global.CombatGame = {

@@ -998,3 +998,32 @@ Boss: 청동 자동인형 300 / 수집가 282 / 챔피언 420 / 깨어난 자 30
     - 음소거 토글: 캔버스 버튼 클릭 → `muted:true`, `localStorage['karina.malfoy.audio.v1']={"muted":true,...}` 저장 → 재클릭 `false` → `true` 로 저장 후 페이지 새로고침 → `muted:true` 복원·타이틀 BGM 대기 확인. 스크린샷 `work/audio_test/shots/A1_idle_hud_sound_button.png`(소리 켜짐) · `A2_muted_toggle.png`(소리 꺼짐) · `A3_shop.png` · `A4_adventure_region.png` · `A5_duel_combat.png` · `B1_duel_normal_battle.png` · `B2_after_victory.png` · `A6_reload_muted_restored.png`.
     - `visibilitychange`: hidden → BGM pause(playing=false), visible → resume(playing=true).
     - 전 세션 `console.error` **0** · `pageerror` **0** · HTTP ≥ 400 **0**.
+
+
+## 2026-12-27 00:01 PNG→WebP 일괄 변환 · 캐시 강제 리프레시는 JSON·JS만
+
+- 요청: 사용자 "png 전부다 webP로 바꿔줘. webM 강제리프레시도 없애주고. json이랑 js 만 매번 강제리프레시 하자".
+- **A) 저장소 전체 PNG 719개 → WebP 719개 일괄 변환** (`assets/image/` 아래 전부, 루트 favicon·OG 이미지 없음 — `index.html`·`malfoy.html` 모두 `<link rel="icon" href="data:,">`)
+  - **총 용량 429,520,047 B (409.6MB) → 43,216,958 B (41.2MB) = 10.06% (90.0% 절감, 386,303,089 B ≈ 368.4MB 감소)**
+  - 디렉터리별: slide 237장 272.1MB→21.5MB(7.9%) · background 41장 82.9MB→8.7MB(10.5%) · ui 94장 9.8MB→1.2MB(12.2%) · ui/spell_hex 122장 7.6MB→2.6MB(34.8%) · ui/quidditch 48장 8.3MB→0.7MB(8.5%) · items 78장 5.9MB→1.5MB(25.9%) · combat/enemies/world 62장 15.3MB→3.7MB(24.5%) · combat/ui 17장 2.5MB→0.3MB(14.0%) · combat/arena 4장 3.8MB→0.3MB(8.5%) · combat/enemies/normal 6장 0.5MB→0.3MB(56.9%) · item 9장 0.8MB→0.2MB(21.3%) · combat/characters/illustration 1장 0.1MB→0.02MB(20.7%).
+  - 인코딩 기준(Pillow WebP): 알파 미사용 403장은 `quality=88, method=6`(알파 채널 제거). 알파 사용 313장은 `quality=92, method=6, alpha_quality=100`(알파 완전 보존). 압축 손실이 큰 작은 UI 버튼·프레임 13장(`ui/btn_long_push`·`btn_text`·`btn_text_push`·`button_bottom`·`button_bottom_push`·`icon_status`·`inven_cell_selected`·`modal_close`·`scroll_bar`·`year`, `combat/ui/btn_long_push`·`btn_text`·`btn_text_push`)은 `lossless=True`로 전환(q92에서도 가시 PSNR<36dB → 무손실).
+  - 전 719장 자동 검산: WebP 디코드 OK, 해상도 일치, 알파 사용 313장 알파 채널 최대 오차 **0**(무손실 알파), 가시 합성(회색 128 배경) PSNR 최저 **36.27dB**(`combat/ui/btn_long.webp`).
+  - `*.png` 원본 719개 `git rm`.
+- **B) 참조 일괄 갱신 (22파일, `.png`→`.webp` 819곳)**: `assets/json/{backgrounds,config,items,magic,slideshows}.json`, `js/core.js`, `js/combat/{combatui,data,filelist,mapdata,region,relicimg,scenes_main,ui}.js`, `js/draw/{draw_hub,draw_stand,modal_slideshow,modal_status}.js`, `js/chips/chip_button_dialog.js`, `js/minigame/{quidditch_core,quidditch_mount}.js`, `tools/gen_spell_hex.py`. 동적 확장자(`+ '.webp'`, `'.webp'`) 포함 전부. `PATCH_NOTES.md` 이력 텍스트는 무변경. 잔존 `.png` 참조 0건. (`js/combat/data.js`의 `../assets/image/combat/cards/*.webp` 150건은 원래 PNG 때부터 없는 파일 — 종전과 동일.)
+- **C) 캐시 강제 리프레시 정리 — JSON·JS만 매번, 이미지·webm·mp3는 캐시**
+  - `malfoy.html`: `bust()`가 `.json`/`.js`만 `?v=BUILD(Date.now())`를 붙이도록 축소. `WEBM_VER`·webm `?v=1` 제거. `HTMLImageElement.src` 가로채기 제거(이미지 쿼리 없음). 스크립트 로더(`FILES[i] + '?v=' + BUILD`) 유지.
+  - `js/audio.js`: mp3에 붙던 `ver()`(`?v=BUILD_TAG`) 제거(3곳) — mp3는 쿼리 없음. `preloadAll`의 mp3 fetch `cache:'no-cache'` 제거.
+  - `combat/index.html`: 고정 `?v=20261224c` 스크립트 13개(phaser 포함) → `window.COMBAT_BUILD`(= 부모 `__BUILD`, 없으면 `Date.now()`)로 `?v=` 동적 로더(`document.write`, 순서 유지). Phaser XHR이 읽는 `.json`/`.js`에만 `?v=COMBAT_BUILD`를 붙이는 `XMLHttpRequest.open` 래퍼 추가.
+  - `js/minigame/combat_mount.js`: 전투 iframe URL의 `&t=Date.now()` 제거.
+  - JSON (`data.js` fetchJson, `draw_stand` stand_params, `quidditch.json`, `encounters.json`, `audio.json`)은 `?v=BUILD` + 기존 `cache:'no-store'/'no-cache'` 유지.
+- `malfoy.html`: BUILD_TAG `20261226-2255` → `20261227-0001`.
+- **검증**
+  - JSON 파싱: 전 `.json` OK. 참조 `.webp` 존재 검증: 정적 참조 전부 해소(위 `combat/cards` 제외).
+  - 브라우저 코어 `TriggerLinter.analyze`: 변환 전(`31ad92c`) 기준과 **완전 동일** — 치명 오류 **0**(중복 ID 0·깨진 참조 0·선택지 대기 누락 0·잘못된 switch 0·에셋 누락 0), 고아 **0**, 경고 **94**(슬라이드 키 없음 3, 변수 19+72 — 회귀 0), 트리거 747.
+  - Playwright 실화면 `malfoy.html?debug=0`(메인메뉴→기숙사→상점→슬라이드 `ev_visit_locked_door`→전투 iframe→모험):
+    - **이미지 `.webp` 215요청 — 쿼리스트링 0건, 전부 HTTP 200**.
+    - **영상 `.webm` 36요청 — 쿼리스트링 0건, 전부 HTTP 200**.
+    - **`.json` 26요청·`.js` 47요청 — 전부 `?v=1798297210442`(페이지 BUILD), HTTP 200** (전투 iframe 안 `phaser.min.js`·`combat/*.js`·`cards.json`·`tooltips.json` 포함).
+    - `.mp3` 8요청 — 쿼리 없음, 200/206.
+    - 전 세션 `console.error` **0** · `pageerror` **0** · HTTP ≥ 400 **0**. (전투 영상 스캔용 blob URL 중단은 정상 동작.)
+    - 스크린샷: `work/png2webp/verify/shots/{01_mainmenu,02_dorm,03_shop,04_slideshow,05_combat,06_adventure,07_adventure_map}.png` — 기숙사(스탠딩 webm·배경·HUD), 상점(아이콘·프레임), 슬라이드(액자), 전투(배경·캐릭터·적·카드/타일 아이콘) 모두 깨짐·알파 테두리 결함 없음.

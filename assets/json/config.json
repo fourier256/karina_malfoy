@@ -4,392 +4,392 @@
     "cell": 256,
     "map": {
       "abyss_shadow_01": {
-        "file": "abyss_shadow_01.png",
+        "file": "abyss_shadow_01.webp",
         "col": 0,
         "row": 0
       },
       "academia_statue_01": {
-        "file": "academia_statue_01.png",
+        "file": "academia_statue_01.webp",
         "col": 0,
         "row": 0
       },
       "auror_01": {
-        "file": "auror_01.png",
+        "file": "auror_01.webp",
         "col": 0,
         "row": 0
       },
       "banazard_01": {
-        "file": "banazard_01.png",
+        "file": "banazard_01.webp",
         "col": 0,
         "row": 0
       },
       "banista_01": {
-        "file": "banista_01.png",
+        "file": "banista_01.webp",
         "col": 0,
         "row": 0
       },
       "borgin_01": {
-        "file": "borgin_01.png",
+        "file": "borgin_01.webp",
         "col": 0,
         "row": 0
       },
       "captain_01": {
-        "file": "captain_01.png",
+        "file": "captain_01.webp",
         "col": 0,
         "row": 0
       },
       "castille_01": {
-        "file": "castille_01.png",
+        "file": "castille_01.webp",
         "col": 0,
         "row": 0
       },
       "catsith_01": {
-        "file": "catsith_01.png",
+        "file": "catsith_01.webp",
         "col": 0,
         "row": 0
       },
       "cedric_01": {
-        "file": "cedric_01.png",
+        "file": "cedric_01.webp",
         "col": 0,
         "row": 0
       },
       "dobby_01": {
-        "file": "dobby_01.png",
+        "file": "dobby_01.webp",
         "col": 0,
         "row": 0
       },
       "draco_01": {
-        "file": "draco_01.png",
+        "file": "draco_01.webp",
         "col": 0,
         "row": 0
       },
       "dragon_grandpa_01": {
-        "file": "dragon_grandpa_01.png",
+        "file": "dragon_grandpa_01.webp",
         "col": 0,
         "row": 0
       },
       "dragon_youth_01": {
-        "file": "dragon_youth_01.png",
+        "file": "dragon_youth_01.webp",
         "col": 0,
         "row": 0
       },
       "drunkard_01": {
-        "file": "drunkard_01.png",
+        "file": "drunkard_01.webp",
         "col": 0,
         "row": 0
       },
       "dumbledore_01": {
-        "file": "dumbledore_01.png",
+        "file": "dumbledore_01.webp",
         "col": 0,
         "row": 0
       },
       "fairy_01": {
-        "file": "fairy_01.png",
+        "file": "fairy_01.webp",
         "col": 0,
         "row": 0
       },
       "filch_01": {
-        "file": "filch_01.png",
+        "file": "filch_01.webp",
         "col": 0,
         "row": 0
       },
       "firenze_01": {
-        "file": "firenze_01.png",
+        "file": "firenze_01.webp",
         "col": 0,
         "row": 0
       },
       "flitwick_01": {
-        "file": "flitwick_01.png",
+        "file": "flitwick_01.webp",
         "col": 0,
         "row": 0
       },
       "ginny_01": {
-        "file": "ginny_01.png",
+        "file": "ginny_01.webp",
         "col": 0,
         "row": 0
       },
       "gryffindor_01": {
-        "file": "gryffindor_01.png",
+        "file": "gryffindor_01.webp",
         "col": 0,
         "row": 0
       },
       "hagrid_01": {
-        "file": "hagrid_01.png",
+        "file": "hagrid_01.webp",
         "col": 0,
         "row": 0
       },
       "harry_01": {
-        "file": "harry_01.png",
+        "file": "harry_01.webp",
         "col": 0,
         "row": 0
       },
       "hermione_01": {
-        "file": "hermione_01.png",
+        "file": "hermione_01.webp",
         "col": 0,
         "row": 0
       },
       "hooch_01": {
-        "file": "hooch_01.png",
+        "file": "hooch_01.webp",
         "col": 0,
         "row": 0
       },
       "hufflepuff_01": {
-        "file": "hufflepuff_01.png",
+        "file": "hufflepuff_01.webp",
         "col": 0,
         "row": 0
       },
       "karina_angry": {
-        "file": "karina_angry.png",
+        "file": "karina_angry.webp",
         "col": 0,
         "row": 0
       },
       "karina_blush": {
-        "file": "karina_blush.png",
+        "file": "karina_blush.webp",
         "col": 0,
         "row": 0
       },
       "karina_default": {
-        "file": "karina_default.png",
+        "file": "karina_default.webp",
         "col": 0,
         "row": 0
       },
       "karina_neutral": {
-        "file": "karina_neutral.png",
+        "file": "karina_neutral.webp",
         "col": 0,
         "row": 0
       },
       "karina_sad": {
-        "file": "karina_sad.png",
+        "file": "karina_sad.webp",
         "col": 0,
         "row": 0
       },
       "karina_smile": {
-        "file": "karina_smile.png",
+        "file": "karina_smile.webp",
         "col": 0,
         "row": 0
       },
       "keeper_book": {
-        "file": "keeper_book.png",
+        "file": "keeper_book.webp",
         "col": 0,
         "row": 0
       },
       "keeper_cloth": {
-        "file": "keeper_cloth.png",
+        "file": "keeper_cloth.webp",
         "col": 0,
         "row": 0
       },
       "keeper_potion": {
-        "file": "keeper_potion.png",
+        "file": "keeper_potion.webp",
         "col": 0,
         "row": 0
       },
       "keeper_wand": {
-        "file": "keeper_wand.png",
+        "file": "keeper_wand.webp",
         "col": 0,
         "row": 0
       },
       "lucius_01": {
-        "file": "lucius_01.png",
+        "file": "lucius_01.webp",
         "col": 0,
         "row": 0
       },
       "lupin_01": {
-        "file": "lupin_01.png",
+        "file": "lupin_01.webp",
         "col": 0,
         "row": 0
       },
       "mcgonagall_01": {
-        "file": "mcgonagall_01.png",
+        "file": "mcgonagall_01.webp",
         "col": 0,
         "row": 0
       },
       "minister_01": {
-        "file": "minister_01.png",
+        "file": "minister_01.webp",
         "col": 0,
         "row": 0
       },
       "official_01": {
-        "file": "official_01.png",
+        "file": "official_01.webp",
         "col": 0,
         "row": 0
       },
       "ollivander_01": {
-        "file": "ollivander_01.png",
+        "file": "ollivander_01.webp",
         "col": 0,
         "row": 0
       },
       "pansy_01": {
-        "file": "pansy_01.png",
+        "file": "pansy_01.webp",
         "col": 0,
         "row": 0
       },
       "peeves_01": {
-        "file": "peeves_01.png",
+        "file": "peeves_01.webp",
         "col": 0,
         "row": 0
       },
       "pince_01": {
-        "file": "pince_01.png",
+        "file": "pince_01.webp",
         "col": 0,
         "row": 0
       },
       "pomfrey_01": {
-        "file": "pomfrey_01.png",
+        "file": "pomfrey_01.webp",
         "col": 0,
         "row": 0
       },
       "prefect_01": {
-        "file": "prefect_01.png",
+        "file": "prefect_01.webp",
         "col": 0,
         "row": 0
       },
       "ravenclaw_01": {
-        "file": "ravenclaw_01.png",
+        "file": "ravenclaw_01.webp",
         "col": 0,
         "row": 0
       },
       "rosmerta_01": {
-        "file": "rosmerta_01.png",
+        "file": "rosmerta_01.webp",
         "col": 0,
         "row": 0
       },
       "scout_01": {
-        "file": "scout_01.png",
+        "file": "scout_01.webp",
         "col": 0,
         "row": 0
       },
       "slughorn_01": {
-        "file": "slughorn_01.png",
+        "file": "slughorn_01.webp",
         "col": 0,
         "row": 0
       },
       "slytherin_01": {
-        "file": "slytherin_01.png",
+        "file": "slytherin_01.webp",
         "col": 0,
         "row": 0
       },
       "smuggler_01": {
-        "file": "smuggler_01.png",
+        "file": "smuggler_01.webp",
         "col": 0,
         "row": 0
       },
       "snape_01": {
-        "file": "snape_01.png",
+        "file": "snape_01.webp",
         "col": 0,
         "row": 0
       },
       "sprout_01": {
-        "file": "sprout_01.png",
+        "file": "sprout_01.webp",
         "col": 0,
         "row": 0
       },
       "student_rival_01": {
-        "file": "student_rival_01.png",
+        "file": "student_rival_01.webp",
         "col": 0,
         "row": 0
       },
       "unicorn_01": {
-        "file": "unicorn_01.png",
+        "file": "unicorn_01.webp",
         "col": 0,
         "row": 0
       },
       "water_spirit_01": {
-        "file": "water_spirit_01.png",
+        "file": "water_spirit_01.webp",
         "col": 0,
         "row": 0
       },
       "wraith_knight_01": {
-        "file": "wraith_knight_01.png",
+        "file": "wraith_knight_01.webp",
         "col": 0,
         "row": 0
       },
       "prof_magic": {
-        "file": "flitwick_01.png",
+        "file": "flitwick_01.webp",
         "col": 0,
         "row": 0
       },
       "prof_flying": {
-        "file": "hooch_01.png",
+        "file": "hooch_01.webp",
         "col": 0,
         "row": 0
       },
       "prof_herb": {
-        "file": "sprout_01.png",
+        "file": "sprout_01.webp",
         "col": 0,
         "row": 0
       },
       "prof_manner": {
-        "file": "npc_prof_silhouette.png",
+        "file": "npc_prof_silhouette.webp",
         "col": 0,
         "row": 0
       },
       "dada_prof_01": {
-        "file": "lupin_01.png",
+        "file": "lupin_01.webp",
         "col": 0,
         "row": 0
       },
       "babbling_01": {
-        "file": "npc_prof_silhouette.png",
+        "file": "npc_prof_silhouette.webp",
         "col": 0,
         "row": 0
       },
       "sinistra_01": {
-        "file": "npc_prof_silhouette.png",
+        "file": "npc_prof_silhouette.webp",
         "col": 0,
         "row": 0
       },
       "tutor_01": {
-        "file": "npc_prof_silhouette.png",
+        "file": "npc_prof_silhouette.webp",
         "col": 0,
         "row": 0
       },
       "trelawney_01": {
-        "file": "npc_prof_silhouette.png",
+        "file": "npc_prof_silhouette.webp",
         "col": 0,
         "row": 0
       },
       "student_bully_01": {
-        "file": "student_rival_01.png",
+        "file": "student_rival_01.webp",
         "col": 0,
         "row": 0
       },
       "delinquent_01": {
-        "file": "student_rival_01.png",
+        "file": "student_rival_01.webp",
         "col": 0,
         "row": 0
       },
       "challenger_01": {
-        "file": "student_rival_01.png",
+        "file": "student_rival_01.webp",
         "col": 0,
         "row": 0
       },
       "dark_broker_01": {
-        "file": "smuggler_01.png",
+        "file": "smuggler_01.webp",
         "col": 0,
         "row": 0
       },
       "sponsor_01": {
-        "file": "borgin_01.png",
+        "file": "borgin_01.webp",
         "col": 0,
         "row": 0
       },
       "noble_suitor_01": {
-        "file": "npc_student_silhouette.png",
+        "file": "npc_student_silhouette.webp",
         "col": 0,
         "row": 0
       },
       "dragon_youth_human_01": {
-        "file": "dragon_youth_01.png",
+        "file": "dragon_youth_01.webp",
         "col": 0,
         "row": 0
       },
       "npc_clerk": {
-        "file": "official_01.png",
+        "file": "official_01.webp",
         "col": 0,
         "row": 0
       },
       "npc_librarian": {
-        "file": "pince_01.png",
+        "file": "pince_01.webp",
         "col": 0,
         "row": 0
       }

@@ -116,46 +116,32 @@
     </div>
   </div>
 
-<script>window.BUILD_TAG='20261226-2255';</script>
+<script>window.BUILD_TAG='20261227-0001';</script>
 <script>
 (function () {
   // 기본값은 디버그 UI 숨김. 주소 뒤에 ?debug=1 을 붙이면 툴바·로그를 표시한다. (예: malfoy.html?debug=1)
   if (!/[?&]debug=1\b/.test(location.search)) document.body.classList.add('nodebug');
 
-  // 캐시 무력화 키.
-  //  - 개발 중: 매번 새 값 (Date.now())
-  //  - 배포 시: '1.0.3' 같은 고정 문자열로 바꾸고, 파일을 고칠 때만 올린다.
+  // 캐시 무력화 키 — JSON · JS 만 매번 새 값(Date.now())을 붙여 강제 리프레시한다.
+  // 이미지(.webp) · 영상(.webm) · 오디오(.mp3)는 쿼리스트링 없이 브라우저 캐시를 그대로 쓴다.
   var BUILD = String(Date.now());
   window.__BUILD = BUILD;
 
-  // ── 에셋 캐시 무력화 (이미지 / JSON / webm) ──────────────────────────
-  // js/ 소스를 고치지 않고, 이후 로드되는 모든 스크립트의 Image.src 와 fetch 에
-  // 자동으로 ?v=... 를 붙인다. (스크립트 로더보다 먼저 실행되어야 하므로 여기에 둔다)
-  //
-  // webm 은 용량이 커서 매번 받으면 느리다. 영상을 교체했을 때만 이 값을 올린다.
-  // 개발 중에도 매번 받고 싶으면  var WEBM_VER = BUILD;  로 바꾼다.
-  var WEBM_VER = '1';
-
+  // ── JSON · JS 만 캐시 무력화 ─────────────────────────────────────────
+  // js/ 소스를 고치지 않고, 이후 로드되는 모든 fetch 중 .json / .js 에만
+  // 자동으로 ?v=BUILD 를 붙인다. (스크립트 로더보다 먼저 실행되어야 하므로 여기에 둔다)
   function bust(u) {
     if (typeof u !== 'string' || /^(data:|blob:)/i.test(u)) return u;
     try {
       var a = new URL(u, location.href);
       if (a.origin !== location.origin || a.searchParams.has('v')) return u;
-      a.searchParams.set('v', /\.webm$/i.test(a.pathname) ? WEBM_VER : BUILD);
+      if (!/\.(json|js)$/i.test(a.pathname)) return u;   // 이미지·webm·mp3 등은 그대로
+      a.searchParams.set('v', BUILD);
       return a.toString();
     } catch (e) { return u; }
   }
 
-  // new Image().src = ... 경로 (배경 / 슬라이드 / 머그샷 / 스탠딩 PNG 등)
-  var srcDesc = Object.getOwnPropertyDescriptor(HTMLImageElement.prototype, 'src');
-  Object.defineProperty(HTMLImageElement.prototype, 'src', {
-    configurable: true,
-    enumerable: srcDesc.enumerable,
-    get: srcDesc.get,
-    set: function (v) { srcDesc.set.call(this, bust(v)); }
-  });
-
-  // fetch('assets/json/...') / fetch(webm) 경로
+  // fetch('assets/json/...') / fetch('.../*.js') 경로만 캐시 무력화
   var origFetch = window.fetch;
   window.fetch = function (input, init) {
     if (typeof input === 'string') input = bust(input);

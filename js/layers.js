@@ -264,17 +264,26 @@
   }
   function isVisible(name){ return !!visible[normLayerName(name)]; }
 
+  function audioSfx(name, opts){ try { if(global.GameAudio) global.GameAudio.playSfx(name, opts); } catch(e){} }
+  let _prevModalKind = null;
   function showModal(kind){
     if(kind && kind === modalKind && visible.modal) return;
     if(visible.modal && modalKind) hideFx('modal');   // 닫기 or 다른 모달로 교체 → 이전 모달은 고스트로
     modalKind = kind || null;
     visible.modal = !!kind;
+    /* 모달 열림음 (일러스트 슬라이드쇼는 스크립트 연출이라 제외) */
+    if(kind && kind !== 'slideshow' && kind !== _prevModalKind) audioSfx('modal_open');
+    _prevModalKind = kind || null;
   }
   function closeModalKind(kind){
     if(!kind || modalKind === kind){
-      if(visible.modal && modalKind) hideFx('modal');
+      const had = !!(visible.modal && modalKind);
+      const closedKind = modalKind;
+      if(had) hideFx('modal');
       modalKind = null;
       visible.modal = false;
+      _prevModalKind = null;
+      if(had && closedKind !== 'slideshow') audioSfx('ui_cancel');
     }
   }
   function showFullModal(kind){ fullModalKind = kind; visible.full_modal = !!kind; }
@@ -591,6 +600,8 @@
 
     global.DrawToast.draw(ctx);
     global.DrawTooltip.draw(ctx);
+    /* 사운드 토글 버튼 (최상단 · 상단 두 카드 사이) */
+    if(global.GameAudio && global.GameAudio.drawToggle) global.GameAudio.drawToggle(ctx);
   }
 
   global.GAME_LAYERS = {

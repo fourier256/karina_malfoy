@@ -155,6 +155,8 @@
   function close() {
     cb = null; advCb = null; fightCb = null;
     open = false;
+    /* 전투 BGM 잠금 해제 — 전투 결과(승리/패배/중단)로 닫힐 때 부모 문맥 BGM 으로 돌아간다 */
+    try { if (global.GameAudio && global.GameAudio.locked) global.GameAudio.unlockBgm({ fade: 800 }); } catch (e) {}
     if (reuseTimer) { clearTimeout(reuseTimer); reuseTimer = null; }
     /* iframe 은 살려 둔 채 숨긴다 — 다음 open() 에서 같은 앱이면 재사용 */
     show(false);

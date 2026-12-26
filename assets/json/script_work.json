@@ -12,6 +12,7 @@
     "id": "work_clerk",
     "action": [
       {"cmd": "set_background", "background": "office"},
+      {"cmd": "play_bgm", "bgm": "work"},
       {"cmd": "set_slide", "slide": "work_clerk_progress"},
       {"cmd": "open_modal_slide"},
       {"cmd": "show_dialog"},
@@ -76,6 +77,7 @@
     "id": "work_library",
     "action": [
       {"cmd": "set_background", "background": "classroom"},
+      {"cmd": "play_bgm", "bgm": "work"},
       {"cmd": "set_slide", "slide": "work_library_progress"},
       {"cmd": "open_modal_slide"},
       {"cmd": "show_dialog"},
@@ -140,6 +142,7 @@
     "id": "work_herb",
     "action": [
       {"cmd": "set_background", "background": "school_front"},
+      {"cmd": "play_bgm", "bgm": "work"},
       {"cmd": "set_slide", "slide": "work_herb_progress"},
       {"cmd": "open_modal_slide"},
       {"cmd": "show_dialog"},
@@ -204,6 +207,7 @@
     "id": "work_potion",
     "action": [
       {"cmd": "set_background", "background": "shop_potion"},
+      {"cmd": "play_bgm", "bgm": "work"},
       {"cmd": "set_slide", "slide": "work_potion_progress"},
       {"cmd": "open_modal_slide"},
       {"cmd": "show_dialog"},
@@ -336,6 +340,7 @@
     "id": "work_bar",
     "action": [
       {"cmd": "set_background", "background": "knockturn_alley"},
+      {"cmd": "play_bgm", "bgm": "work"},
       {"cmd": "run", "trigger_id": "work_bar_pick_progress"},
       {"cmd": "open_modal_slide"},
       {"cmd": "show_dialog"},

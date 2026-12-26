@@ -117,6 +117,7 @@ class CombatScene extends Phaser.Scene {
 
     this.c = new Combat(this, this.enc);
     this.c.start();
+    if (window.CAFX) window.CAFX.enterBattle(this.enc);
 
     this.input.keyboard.on('keydown-E', () => this.onEndTurn());
     this.input.keyboard.on('keydown-LEFT', () => this.trySlide('left'));
@@ -788,6 +789,7 @@ class CombatScene extends Phaser.Scene {
     const baseCards = ENG.isBlockTile(card.s) ? [] : [{ s: card.s, uid: card.uid }];
     C.board[cell] = { k: card.s, uid: card.uid, cards: baseCards };
     C.log('《' + card.s + '》 손패에서 배치');
+    if (window.CAFX) window.CAFX.sfx('card_play');
     const sp = { uid: card.uid, cell: cell, key: card.s };
 
     this.busy = true;
@@ -887,6 +889,7 @@ class CombatScene extends Phaser.Scene {
 
   /* ── 조합 연출: 펀치 + 파티클(티어별) ── */
   mergeFlourish(mg) {
+    if (window.CAFX) window.CAFX.sfx('card_merge');
     const R = this.cellRect(mg.cell);
     const t = this.tiles[mg.uid];
     const tier = Math.max(2, mg.tier || ENG.tierOf(mg.key));
@@ -1070,6 +1073,7 @@ class CombatScene extends Phaser.Scene {
       duration: 260, ease: 'Cubic.easeIn', onComplete: () => ghost.destroy()
     });
     C.fire(idx, tgt);
+    if (window.CAFX) window.CAFX.sfx('spell_cast');
   }
 
   onEndTurn() {
@@ -1272,6 +1276,7 @@ class CombatScene extends Phaser.Scene {
   }
 
   onVictory() {
+    if (window.CAFX) window.CAFX.finishBattle(true);
     RUN.hp = Math.max(1, this.c.player.hp);
     /* 지역 런 전투: 일반 노드는 지역 맵으로 복귀, 보스는 여기서 런을 끝내고 본게임으로 복귀 */
     const q = window.COMBAT_PARAMS || {};
@@ -1326,6 +1331,7 @@ class CombatScene extends Phaser.Scene {
   }
 
   onDeath() {
+    if (window.CAFX) window.CAFX.finishBattle(false);
     const q = window.COMBAT_PARAMS || {};
     if (q.embed && q.mode === 'region' && window.__regionRunFight) {
       window.__regionRunFight = false;

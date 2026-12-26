@@ -15,6 +15,42 @@
 
   function frame(actions, scope, id){ return { actions: actions||[], pc:0, _hasScope: !!scope, id: id||null }; }
 
+  /* ── 사운드 훅 (js/audio.js · window.GameAudio) ─────────────────────────
+   *  · play_bgm / stop_bgm / play_sfx 명령을 지원한다.
+   *  · set_background 는 audio.json 의 배경→BGM 매핑으로 자동 전환한다(엔딩·오프닝 문맥은 스택의 트리거 id 로 판정).
+   *  · 트리거 진입 시점의 대표 SFX(구매·판매·장착·포션·오류 등)는 TRIGGER_SFX 표로 연결한다. */
+  function audioSfx(name, opts){ try { if(global.GameAudio) global.GameAudio.playSfx(name, opts); } catch(e){} }
+  function audioBgm(key, opts){ try { if(global.GameAudio) global.GameAudio.playBgm(key, opts); } catch(e){} }
+  function stackHasId(re){ for(let i = stack.length - 1; i >= 0; i--){ const id = stack[i] && stack[i].id; if(id && !isInlineId(id) && re.test(id)) return true; } return false; }
+  function stackEndingMode(){
+    /* career_05~11 = 다크 엔딩(vain_hero). 그 외 career_* / partner_* / hidden_ending_* / ending_* = 엔딩 */
+    for(let i = stack.length - 1; i >= 0; i--){
+      const id = stack[i] && stack[i].id; if(!id || isInlineId(id)) continue;
+      if(/^career_(0[5-9]|1[01])$/.test(id)) return 'dark';
+      if(/^career_/.test(id) || /^partner_/.test(id) || /^hidden_ending_/.test(id) || /^ending_/.test(id)) return 'happy';
+    }
+    return null;
+  }
+  function currentTriggerId(){
+    for(let i = stack.length - 1; i >= 0; i--){ const id = stack[i] && stack[i].id; if(id && !isInlineId(id)) return id; }
+    return null;
+  }
+  const TRIGGER_SFX = {
+    sys_shop_buy_exec: 'buy', sys_shop_buy_lack_coin: 'ui_error', sys_shop_buy_bag_full: 'ui_error', sys_shop_sold_out: 'ui_error',
+    sys_shop_buy_no: 'ui_cancel', sys_shop_sell_no: 'ui_cancel', sys_shop_exit_to_street: 'door', ui_outing: 'door',
+    inv_equip_success: 'equip', inv_do_equip_cloth_apply: 'equip', inv_equip_other_done: 'equip', inv_do_unequip_other: 'equip',
+    inv_cloth_already_equipped: 'ui_error', inv_locked_spell_click: 'ui_error', inv_age_deny_adult: 'ui_error', inv_age_deny_teen: 'ui_error',
+    sys_sched_on_start: 'success', sys_sched_on_reset: 'ui_cancel',
+    sys_inv_use_item: 'potion', sys_use_calming_draught: 'potion', sys_use_pepperup_potion: 'potion', sys_use_sanity_potion: 'potion', sys_use_love_potion: 'potion',
+    sys_use_potion_aging: 'potion', sys_use_potion_shrinking: 'potion', sys_use_potion_laughing: 'potion', sys_use_potion_sickly: 'potion', sys_use_potion_rage: 'potion', sys_use_potion_calm: 'potion'
+  };
+  function triggerStartSfx(id){
+    if(!id || isInlineId(id)) return;
+    const n = TRIGGER_SFX[id];
+    if(n){ audioSfx(n); return; }
+    if(id.indexOf('visit_') === 0) audioSfx('door', { cooldown: 400 });
+  }
+
   /* ── 인라인 액션(choice.then / if.then·else) 가상 트리거 ──
    * 별도 트리거 ID 를 새로 파지 않고 그 자리에서 then/else 배열을 실행하기 위한 내부 프레임이다. */
   const inlineTriggers = new Map();
@@ -403,6 +439,7 @@
     const actions = getTriggerActions(triggerId);
     if(!actions){ console.warn('트리거 없음:', triggerId); return false; }
     markOnceFire(triggerId);
+    triggerStartSfx(triggerId);
     D.clearScopes();
     inlineTriggers.clear();   // 새 루트 실행마다 이전 인라인(choice.then / if.then·else) 프레임 정리
     stack = [ frame(actions, false, isInlineId(triggerId) ? null : triggerId) ];
@@ -446,6 +483,7 @@
     const actions = getTriggerActions(triggerId);
     if(!actions){ console.warn('서브 트리거 없음:', triggerId); return false; }
     markOnceFire(triggerId);
+    triggerStartSfx(triggerId);
     if(scope) D.pushScope(scope);
     stack.push(frame(actions, !!scope, isInlineId(triggerId) ? null : triggerId));
     return true;
@@ -665,7 +703,35 @@
       if(isVis) waitCrawlAnim();
     },
     set_background(act){
-      global.DrawBackground.setKey(strResolve(act, ['background','key']));
+      const bg = strResolve(act, ['background','key']);
+      global.DrawBackground.setKey(bg);
+      if(global.GameAudio && global.GameAudio.onBackground){
+        global.GameAudio.onBackground(bg, { endingMode: stackEndingMode(), isOpening: stackHasId(/^opening$/) });
+      }
+    },
+    /* 사운드 명령: {"cmd":"play_bgm","bgm":"work"} / {"cmd":"stop_bgm"} / {"cmd":"play_sfx","sfx":"coin"} */
+    play_bgm(act){
+      const key = strResolve(act, ['bgm','key','name','id']);
+      if(!key) return;
+      const opts = { lock: !!act.lock };
+      if(act.fade != null && act.fade !== '') opts.fade = num(act, ['fade'], 650);
+      audioBgm(key, opts);
+    },
+    stop_bgm(act){
+      try {
+        if(global.GameAudio){
+          const o = {};
+          if(act && act.fade != null && act.fade !== '') o.fade = num(act, ['fade'], 600);
+          global.GameAudio.stopBgm(o);
+        }
+      } catch(e){}
+    },
+    play_sfx(act){
+      const name = strResolve(act, ['sfx','name','sound','id']);
+      if(!name) return;
+      const o = {};
+      if(act && act.vol != null && act.vol !== '') o.volume = num(act, ['vol'], 1);
+      audioSfx(name, o);
     },
     set_slide(act){
       const key = strResolve(act, ['slide','key']);
@@ -809,7 +875,17 @@
       const k = strKey(act, ['var','name','key','a']);
       const rawVal = pickRaw(act, ['val','value','b']);
       const v = (typeof rawVal === 'number' || typeof rawVal === 'boolean') ? rawVal : D.evalSysExpr(rawVal);
-      if(k) D.setSystemVar(k, v);
+      if(!k) return;
+      let prevCoin = null;
+      if(k === '_coin'){ try { prevCoin = Number(D.getSystemVar(k, true)); } catch(e){} }
+      D.setSystemVar(k, v);
+      if(k === '_coin' && prevCoin != null){
+        const nv = Number(D.getSystemVar(k, true));
+        if(isFinite(nv) && nv - prevCoin > 0.001){
+          /* 상점 판매(sys_shop_brief_sell 의 응 분기)는 판매음을, 그 외 골드 증가는 코인음을 낸다 */
+          audioSfx(currentTriggerId() === 'sys_shop_brief_sell' ? 'sell' : 'coin');
+        }
+      }
     },
     eval_chance(act){
       const target = strKey(act, ['var','name']);
@@ -855,6 +931,7 @@
     open_modal_mainmenu(){
       L.showModal('mainmenu');
       if(global.ModalMainMenu) global.ModalMainMenu.open();
+      audioBgm('title', { fade: 600 });   /* 메인 메뉴 = 타이틀 BGM */
     },
     close_modal_mainmenu(){ L.closeModalKind('mainmenu'); },
     reset_game(){ D.reset(); D.flushSave(); },
@@ -1062,6 +1139,14 @@
         const dur = act.duration != null ? num(act, ['duration'], 2) : 2;
         global.DrawToast.show(text, dur || 2);
       }
+      /* 보상 사운드: 능력치 상승 / 아이템 획득 / 골드 */
+      if(stats){
+        let up = false;
+        for(const k of Object.keys(stats)){ const d = Number(stats[k]); if(isFinite(d) && d > 0 && D.normSysKey(k) !== '_coin') up = true; }
+        if(up) audioSfx('stat_up');
+        else if(Number(stats._coin) > 0) audioSfx('coin');
+      }
+      if(Array.isArray(act.items) && act.items.length) audioSfx('item_get');
     },
     ['if'](act){
       const cond = act.cond !== undefined ? act.cond : (act.condition !== undefined ? act.condition : act.when);

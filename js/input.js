@@ -20,6 +20,8 @@
   }
 
   function blockedByFade(){ return L.filters.all.alpha > 0.5; }
+  /* 사운드 효과음 (js/audio.js · window.GameAudio) */
+  function sfx(n, opts){ try { if(global.GameAudio) global.GameAudio.playSfx(n, opts); } catch(e){} }
 
   function activeModalModule(){
     if(!L.visible.modal) return null;
@@ -34,6 +36,11 @@
   }
 
   function onDown(p){
+    // 0. 사운드 토글 버튼 (최상단 HUD · 페이드 중에도 동작)
+    if(global.GameAudio && global.GameAudio.hitToggle && global.GameAudio.hitToggle(p.x, p.y)){
+      if(global.GameAudio.setTogglePressed) global.GameAudio.setTogglePressed(true);
+      return { kind:'audio-toggle' };
+    }
     // 1. 최상위 Tooltip
     if(global.DrawTooltip.active){
       if(global.DrawTooltip.hitClose(p.x, p.y)) return { kind:'tooltip-close' };
@@ -150,8 +157,13 @@
     const h = downHit;
     clearPressed();
 
+    if(h.kind === 'audio-toggle'){
+      if(global.GameAudio && global.GameAudio.hitToggle && global.GameAudio.hitToggle(p.x, p.y)) global.GameAudio.toggleMute();
+      return;
+    }
+
     if(h.kind === 'tooltip-close'){
-      if(global.DrawTooltip.hitClose(p.x, p.y)) global.DrawTooltip.hide();
+      if(global.DrawTooltip.hitClose(p.x, p.y)){ sfx('ui_cancel'); global.DrawTooltip.hide(); }
       return;
     }
     if(blockedByFade()) return;
@@ -166,16 +178,18 @@
         const D = global.GAME_DATA;
         if(D && D.trigger('ui_status')) I.run('ui_status');
         else L.showModal('status');
+        sfx('ui_click');
         break;
       }
       case 'fullmodal': {
         const k = h.mod.hit(p.x, p.y);
-        if(k === h.key) h.mod.resolve(k);
+        if(k === h.key){ sfx('ui_click'); h.mod.resolve(k); }
         break;
       }
       case 'custom-btn': {
         const ci = global.DrawCustomButtons.hit(p.x, p.y);
         if(ci === h.idx){
+          sfx('ui_click');
           if(I.isWaitingTextButton && I.isWaitingTextButton()){
             I.clickTextButton(ci);
           } else {
@@ -189,9 +203,11 @@
         const bi = global.DrawDialog.hitButton(p.x, p.y);
         if(bi === h.idx){
           if(global.DrawDialog.isDisabled && global.DrawDialog.isDisabled(bi)){
+            sfx('ui_error');
             if(global.DrawToast) global.DrawToast.show('소지금이 부족합니다.', 1.6);
             break;
           }
+          sfx('ui_click');
           if(I.isWaitingDialogButton && I.isWaitingDialogButton()){
             I.clickDialogButton(bi);
           } else {
@@ -202,6 +218,7 @@
         break;
       }
       case 'advance': {
+        sfx('dialog_next');
         if(I.isWaitingTyping()) global.DrawDialog.finish();
         else if(I.isWaitingCrawlAnim()) global.DrawTextCrawl.finish();
         else I.touch();
@@ -221,31 +238,31 @@
       }
       case 'sched-btn': {
         const sk = h.mod.hitSchedBtn(p.x, p.y);
-        if(sk === h.key) h.mod.triggerSchedBtn(sk);
+        if(sk === h.key){ sfx('ui_click'); h.mod.triggerSchedBtn(sk); }
         break;
       }
       case 'sched-term': {
         const ti = h.mod.hitTerm(p.x, p.y);
-        if(ti === h.idx) h.mod.selectTerm(ti);
+        if(ti === h.idx){ sfx('ui_click'); h.mod.selectTerm(ti); }
         break;
       }
       case 'modal-action': {
-        if(h.mod.hitAction && h.mod.hitAction(p.x, p.y) && h.mod.doAction) h.mod.doAction();
+        if(h.mod.hitAction && h.mod.hitAction(p.x, p.y) && h.mod.doAction){ sfx('ui_click'); h.mod.doAction(); }
         break;
       }
       case 'modal-hex': {
-        if(h.mod.selectHexIndex) h.mod.selectHexIndex(h.index);
+        if(h.mod.selectHexIndex){ sfx('ui_click'); h.mod.selectHexIndex(h.index); }
         break;
       }
       case 'modal-tab': {
         const t = h.mod.hitTab(p.x, p.y);
-        if(t === h.idx) h.mod.selectTabIndex(t);
+        if(t === h.idx){ sfx('ui_tab'); h.mod.selectTabIndex(t); }
         break;
       }
       case 'modal-cell': {
         if(!dragged){
           const c = h.mod.hitCell(p.x, p.y);
-          if(c === h.idx && h.mod.selectCell) h.mod.selectCell(c);
+          if(c === h.idx && h.mod.selectCell){ sfx('ui_click'); h.mod.selectCell(c); }
         }
         break;
       }
@@ -257,7 +274,7 @@
         const i = global.DrawConsol.hit(p.x, p.y);
         if(i === h.idx){
           const trig = global.DrawConsol.triggerAt(i);
-          if(trig) I.run(trig);
+          if(trig){ sfx('ui_click'); I.run(trig); }
         }
         break;
       }
@@ -265,6 +282,7 @@
   }
 
   function clearPressed(){
+    if(global.GameAudio && global.GameAudio.setTogglePressed) global.GameAudio.setTogglePressed(false);
     global.DrawConsol.clearPressed();
     global.DrawDialog.clearPressedBtn();
     global.DrawCustomButtons.clearPressed();

@@ -137,7 +137,7 @@
     c.on('pointerover', () => { setState('hover'); c.setScale(1.015); });
     c.on('pointerout', () => { setState('normal'); c.setScale(1); });
     c.on('pointerdown', () => { setState('push'); });
-    c.on('pointerup', () => { setState('normal'); if (onClick) onClick(); });
+    c.on('pointerup', () => { setState('normal'); if (window.CAFX) window.CAFX.sfx('ui_click'); if (onClick) onClick(); });
     c.label = t;
     return c;
   };
@@ -162,7 +162,7 @@
     c.on('pointerover', () => { st(true); c.setScale(1.04); });
     c.on('pointerout', () => { st(false); c.setScale(1); });
     c.on('pointerdown', () => { st(true); });
-    c.on('pointerup', () => { st(false); if (onClick) onClick(); });
+    c.on('pointerup', () => { st(false); if (window.CAFX) window.CAFX.sfx('ui_click'); if (onClick) onClick(); });
     return c;
   };
 

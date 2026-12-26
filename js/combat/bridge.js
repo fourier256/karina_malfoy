@@ -26,6 +26,41 @@
   }
   applyArenaRegion();
 
+  /* ── 전투 앱 사운드 브리지 ────────────────────────────────────────────
+   *  전투는 iframe(같은 출처)이라 부모 창의 window.GameAudio 를 그대로 쓴다.
+   *  · enterBattle: 전투 시작 BGM(battle / boss) 을 잠금(lock)으로 전환
+   *  · finishBattle: 승리/패배 스팅 + 잠금 해제(부모 문맥 BGM 복귀)
+   *  · mapBgm: 지역 선택 / 지역 런 지도 = adventure BGM */
+  var CAFX = window.CAFX = {
+    _battle: false,
+    ga: function () {
+      try { if (window.parent && window.parent !== window && window.parent.GameAudio) return window.parent.GameAudio; } catch (e) {}
+      return window.GameAudio || null;
+    },
+    sfx: function (name, opts) { var g = this.ga(); if (g) { try { g.playSfx(name, opts); } catch (e) {} } },
+    bgm: function (key, opts) { var g = this.ga(); if (g) { try { g.playBgm(key, opts); } catch (e) {} } },
+    enterBattle: function (enc) {
+      var q = window.COMBAT_PARAMS || {};
+      var kind = (enc && enc.kind) ? String(enc.kind) : 'normal';
+      var mode = q.mode || 'duel';
+      var boss = (kind === 'boss') || !!(enc && enc.boss) || mode === 'duel_tourney' || mode === 'arena';
+      var key = boss ? 'boss' : 'battle';
+      this._battle = true;
+      this.bgm(key, { lock: true, fade: 450 });
+      return key;
+    },
+    finishBattle: function (win) {
+      this._battle = false;
+      var g = this.ga(); if (!g) return;
+      try { g.playSfx(win ? 'victory' : 'defeat', { cooldown: 600 }); } catch (e) {}
+      try { g.unlockBgm({ fade: 900 }); } catch (e) {}
+    },
+    mapBgm: function () {
+      this._battle = false;
+      this.bgm('adventure', { fade: 600 });
+    }
+  };
+
   let POOL   = Array.isArray(q.pool) ? q.pool : null;             // 기본 주문 + 본편에서 습득한 주문
   /* 결투 클럽 토너먼트·지하 투기장: 승리 보상 후보를 '인벤토리에 습득한 주문'(q.pool)으로만 제한한다.
    * 풀 필터(applyPoolFilter)는 스탯 보정 때문에 기본 세트까지 통과시키므로, 보상 후보는 skillPool 단계에서

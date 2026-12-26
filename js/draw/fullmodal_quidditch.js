@@ -439,6 +439,7 @@
   let series = null;
 
   function finish(win) {
+    try { if (global.GameAudio) global.GameAudio.playSfx(win ? 'success' : 'fail', { cooldown: 500 }); } catch (e) {}
     const r = global.QuidditchGame && global.QuidditchGame.lastResult;
     if (r && r.score) {
       D.setSystemVar('_qd_last_my', r.score[0]);
@@ -492,6 +493,7 @@
     return series.wins >= series.need || series.losses >= series.need || series.played >= series.best;
   }
   function onMatch(win) {
+    if (typeof win === 'boolean') { try { if (global.GameAudio) global.GameAudio.playSfx(win ? 'success' : 'fail'); } catch (e) {} }
     /* 'forfeit' = 현재 3판 2선승제 매치업 기권(패배).
      * 이번 매치업의 남은 판을 패배로 채워 series 패배로 종료하고, _quididch_result=0(패)을
      * 본편에 한 번 돌려준다. 컵 시즌의 다른 라운드·승점은 건드리지 않는다. (구 null 신호도 같은 기권 처리) */

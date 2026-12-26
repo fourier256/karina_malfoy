@@ -1,0 +1,338 @@
+{
+  "version": 1,
+  "storageKey": "karina.malfoy.audio.v1",
+  "defaultBgmVolume": 0.5,
+  "defaultSfxVolume": 0.75,
+  "crossfadeMs": 650,
+  "sfxCooldownMs": 60,
+  "bgm": {
+    "title": {
+      "file": "assets/audio/bgm/title.mp3",
+      "volume": 0.6,
+      "title": "Magistar",
+      "role": "타이틀 · 오프닝 크롤",
+      "use": "타이틀 화면, 오프닝 크롤, 메인 메뉴",
+      "duration": 189.62
+    },
+    "dorm": {
+      "file": "assets/audio/bgm/dorm.mp3",
+      "volume": 0.5,
+      "title": "Teller of the Tales",
+      "role": "기숙사 · 메인 일상",
+      "use": "기숙사(dorm) 복귀, idle 화면, 해변 휴식",
+      "duration": 204.96
+    },
+    "class": {
+      "file": "assets/audio/bgm/class.mp3",
+      "volume": 0.45,
+      "title": "Angevin B",
+      "role": "수업 · 공부 · 도서관",
+      "use": "classroom/library/potion_lab/greenhouse/astronomy_tower/tutorial, 수업(play_bgm)",
+      "duration": 128.14
+    },
+    "shop": {
+      "file": "assets/audio/bgm/shop.mp3",
+      "volume": 0.5,
+      "title": "Mystery Bazaar",
+      "role": "다이애건 앨리 · 상점",
+      "use": "diagon_alley/shop_*/hogsmeade/knockturn_alley",
+      "duration": 155.0
+    },
+    "work": {
+      "file": "assets/audio/bgm/work.mp3",
+      "volume": 0.45,
+      "title": "Folk Round",
+      "role": "아르바이트 · 활동",
+      "use": "아르바이트 5종(work_clerk/library/herb/potion/bar) play_bgm",
+      "duration": 182.45
+    },
+    "social": {
+      "file": "assets/audio/bgm/social.mp3",
+      "volume": 0.5,
+      "title": "Village Consort",
+      "role": "사교 · 방문 · 대화",
+      "use": "office/empty_office/school_front/corridor/infirmary/kitchen/owlery/ministry_hall/malfoy_manor",
+      "duration": 214.8
+    },
+    "ball": {
+      "file": "assets/audio/bgm/ball.mp3",
+      "volume": 0.5,
+      "title": "Ancient Mystery Waltz (Presto)",
+      "role": "무도회 · 축제",
+      "use": "dining(연회장), 율무도회/크리스마스 이벤트",
+      "duration": 194.72
+    },
+    "adventure": {
+      "file": "assets/audio/bgm/adventure.mp3",
+      "volume": 0.55,
+      "title": "The Path of the Goblin King v2",
+      "role": "모험 · 탐색",
+      "use": "forest*/ruins_north/dungeon_west, 지역 선택·지역 런 지도",
+      "duration": 178.31
+    },
+    "tension": {
+      "file": "assets/audio/bgm/tension.mp3",
+      "volume": 0.5,
+      "title": "The Descent",
+      "role": "퀴디치 · 긴장 이벤트",
+      "use": "quidditch_pitch, duel_club 이벤트",
+      "duration": 188.32
+    },
+    "battle": {
+      "file": "assets/audio/bgm/battle.mp3",
+      "volume": 0.55,
+      "title": "Clenched Teeth",
+      "role": "일반 전투 · 결투",
+      "use": "일반 전투/결투 전투 씬(lock)",
+      "duration": 86.46
+    },
+    "boss": {
+      "file": "assets/audio/bgm/boss.mp3",
+      "volume": 0.6,
+      "title": "Final Battle of the Dark Wizards",
+      "role": "보스 · 토너먼트 · 아레나",
+      "use": "보스전, 결투 클럽 토너먼트, 지하 투기장(lock)",
+      "duration": 270.1
+    },
+    "ending": {
+      "file": "assets/audio/bgm/ending.mp3",
+      "volume": 0.6,
+      "title": "Long Road Ahead",
+      "role": "엔딩 · 클리어",
+      "use": "해피/노멀 엔딩(career_01~04,12~45, partner_*, hidden_true_end)",
+      "duration": 142.13
+    },
+    "ending_dark": {
+      "file": "assets/audio/bgm/ending_dark.mp3",
+      "volume": 0.55,
+      "title": "The Pyre",
+      "role": "다크 엔딩",
+      "use": "어둠의 여제 등 다크 엔딩(career_05~11)",
+      "duration": 229.07
+    }
+  },
+  "sfx": {
+    "ui_click": {
+      "file": "assets/audio/sfx/ui_click.mp3",
+      "volume": 0.6,
+      "use": "UI click",
+      "duration": 0.1
+    },
+    "ui_cancel": {
+      "file": "assets/audio/sfx/ui_cancel.mp3",
+      "volume": 0.6,
+      "use": "cancel/close",
+      "duration": 0.06
+    },
+    "ui_tab": {
+      "file": "assets/audio/sfx/ui_tab.mp3",
+      "volume": 0.55,
+      "use": "tab/page switch",
+      "duration": 0.61
+    },
+    "modal_open": {
+      "file": "assets/audio/sfx/modal_open.mp3",
+      "volume": 0.6,
+      "use": "modal open",
+      "duration": 0.31
+    },
+    "dialog_next": {
+      "file": "assets/audio/sfx/dialog_next.mp3",
+      "volume": 0.5,
+      "use": "dialog advance (soft)",
+      "duration": 0.16
+    },
+    "ui_error": {
+      "file": "assets/audio/sfx/ui_error.mp3",
+      "volume": 0.65,
+      "use": "error/impossible",
+      "duration": 0.53
+    },
+    "coin": {
+      "file": "assets/audio/sfx/coin.mp3",
+      "volume": 0.7,
+      "use": "gold/coin",
+      "duration": 0.6
+    },
+    "buy": {
+      "file": "assets/audio/sfx/buy.mp3",
+      "volume": 0.75,
+      "use": "shop purchase",
+      "duration": 1.0
+    },
+    "sell": {
+      "file": "assets/audio/sfx/sell.mp3",
+      "volume": 0.7,
+      "use": "shop sell",
+      "duration": 0.31
+    },
+    "item_get": {
+      "file": "assets/audio/sfx/item_get.mp3",
+      "volume": 0.75,
+      "use": "item acquired",
+      "duration": 0.54
+    },
+    "stat_up": {
+      "file": "assets/audio/sfx/stat_up.mp3",
+      "volume": 0.7,
+      "use": "stat growth",
+      "duration": 1.11
+    },
+    "success": {
+      "file": "assets/audio/sfx/success.mp3",
+      "volume": 0.7,
+      "use": "success chime",
+      "duration": 0.28
+    },
+    "fail": {
+      "file": "assets/audio/sfx/fail.mp3",
+      "volume": 0.65,
+      "use": "fail/drop",
+      "duration": 0.26
+    },
+    "door": {
+      "file": "assets/audio/sfx/door.mp3",
+      "volume": 0.7,
+      "use": "door",
+      "duration": 1.0
+    },
+    "card_play": {
+      "file": "assets/audio/sfx/card_play.mp3",
+      "volume": 0.6,
+      "use": "card placed/selected",
+      "duration": 0.45
+    },
+    "spell_cast": {
+      "file": "assets/audio/sfx/spell_cast.mp3",
+      "volume": 0.65,
+      "use": "spell cast",
+      "duration": 1.61
+    },
+    "hit": {
+      "file": "assets/audio/sfx/hit.mp3",
+      "volume": 0.75,
+      "use": "attack impact",
+      "duration": 0.81
+    },
+    "shield": {
+      "file": "assets/audio/sfx/shield.mp3",
+      "volume": 0.65,
+      "use": "shield/block",
+      "duration": 1.38
+    },
+    "heal": {
+      "file": "assets/audio/sfx/heal.mp3",
+      "volume": 0.7,
+      "use": "heal",
+      "duration": 1.44
+    },
+    "turn": {
+      "file": "assets/audio/sfx/turn.mp3",
+      "volume": 0.55,
+      "use": "turn change",
+      "duration": 0.61
+    },
+    "card_merge": {
+      "file": "assets/audio/sfx/card_merge.mp3",
+      "volume": 0.6,
+      "use": "tile merge",
+      "duration": 1.82
+    },
+    "equip": {
+      "file": "assets/audio/sfx/equip.mp3",
+      "volume": 0.65,
+      "use": "equip item (cloth)",
+      "duration": 0.5
+    },
+    "potion": {
+      "file": "assets/audio/sfx/potion.mp3",
+      "volume": 0.7,
+      "use": "potion use",
+      "duration": 0.73
+    },
+    "victory": {
+      "file": "assets/audio/sfx/victory.mp3",
+      "volume": 0.85,
+      "use": "battle victory fanfare",
+      "duration": 24.4
+    },
+    "defeat": {
+      "file": "assets/audio/sfx/defeat.mp3",
+      "volume": 0.8,
+      "use": "battle defeat sting",
+      "duration": 12.5
+    }
+  },
+  "bgToBgm": {
+    "dorm": "dorm",
+    "classroom": "class",
+    "library": "class",
+    "potion_lab": "class",
+    "greenhouse": "class",
+    "astronomy_tower": "class",
+    "tutorial_1": "class",
+    "tutorial_2": "class",
+    "tutorial_3": "class",
+    "tutorial_4": "class",
+    "tutorial_5": "class",
+    "tutorial_6": "class",
+    "school_front": "social",
+    "corridor": "social",
+    "office": "social",
+    "empty_office": "social",
+    "ministry_hall": "social",
+    "malfoy_manor": "social",
+    "infirmary": "social",
+    "kitchen": "social",
+    "owlery": "social",
+    "dining": "ball",
+    "shop_interior": "shop",
+    "shop_potion": "shop",
+    "shop_wand": "shop",
+    "shop_cloth": "shop",
+    "shop_book": "shop",
+    "diagon_alley": "shop",
+    "hogsmeade": "shop",
+    "knockturn_alley": "shop",
+    "forest": "adventure",
+    "forest_east": "adventure",
+    "forest_south": "adventure",
+    "ruins_north": "adventure",
+    "dungeon_west": "adventure",
+    "victory": "adventure",
+    "duel_club": "tension",
+    "quidditch_pitch": "tension",
+    "vain_hero": "title",
+    "time_turner": "title",
+    "beach": "dorm"
+  },
+  "ending": {
+    "happy": "ending",
+    "dark": "ending_dark",
+    "darkTriggers": [
+      "career_05",
+      "career_06",
+      "career_07",
+      "career_08",
+      "career_09",
+      "career_10",
+      "career_11"
+    ],
+    "happyTriggers": [
+      "career_",
+      "partner_",
+      "hidden_ending_",
+      "ending_"
+    ],
+    "openingTrigger": "opening"
+  },
+  "combat": {
+    "battle": "battle",
+    "boss": "boss",
+    "adventure": "adventure",
+    "bossModes": [
+      "duel_tourney",
+      "arena"
+    ]
+  }
+}

@@ -231,6 +231,13 @@
     wrap.innerHTML = HTML;
     sh.appendChild(st); sh.appendChild(wrap);
     rootEl = wrap;
+    /* 퀴디치 UI 버튼 클릭음 (모든 <button> 공통) */
+    wrap.addEventListener('click', function (e) {
+      try {
+        var t = e.target;
+        if (t && t.closest && t.closest('button') && global.GameAudio) global.GameAudio.playSfx('ui_click');
+      } catch (err) {}
+    });
     document.body.appendChild(host);
   }
 

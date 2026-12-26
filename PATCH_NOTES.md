@@ -967,3 +967,34 @@ Boss: 청동 자동인형 300 / 수집가 282 / 챔피언 420 / 깨어난 자 30
     - **같은 해 중복 가드**: 2학년 12월·`fired_yule_ball_year == _year` 상태로 `sys_month_end_events` 실행 → 슬라이드 0·대화 0(재발동 없음).
     - **4학년 12월(1994) 회귀**: 기존 `sys_run_yule_ball_sequence` 정상 — `ev_yule_dress_shop` → `ev_yule_dress_emerald` → `ev_yule_entrance_hall` → `ev_yule_partner_solo` → `ev_yule_queen_lose` 순서로 표시, `_month` 1·`_year` 1995. 스크린샷 `shots/yule_dress_grade4.png`.
     - 3세션 전부 `console.error` 0 · `pageerror` 0 · HTTP ≥400 0 · 인터프리터 경고(흐름 보호/트리거 없음/알 수 없는 cmd) 0.
+
+
+## 2026-12-26 22:55 BGM·효과음 전체 사운드 시스템 추가 (BGM 13곡 · SFX 25종)
+
+- 요청: 사용자 "말포이키우기 사운드 추가해줘. bgm이랑 효과음까지 싹 다. 인터넷에 돌아다니는 무료 브금이나 효과음중에 적당한걸로 일단 쭉 채워줘".
+- **A) 무료 음원 수집·재인코딩 (`assets/audio/`, 총 18.68MB = BGM 18.05MB + SFX 0.63MB, 38파일)**
+  - BGM 13곡 — Kevin MacLeod (incompetech.com), **CC BY 4.0**. 역할: `title` Magistar · `dorm` Teller of the Tales · `class` Angevin B · `shop` Mystery Bazaar · `work` Folk Round · `social` Village Consort · `ball` Ancient Mystery Waltz (Presto) · `adventure` The Path of the Goblin King v2 · `tension` The Descent · `battle` Clenched Teeth · `boss` Final Battle of the Dark Wizards · `ending` Long Road Ahead · `ending_dark` The Pyre. 원본(160~320kbps) → 양끝 무음 트림 + `loudnorm I=-18` → libmp3lame **64kbps 스테레오** 44.1kHz(곡당 0.68~2.11MB, 86~270초). ID3 에 원곡명·제작자·CC BY 4.0 링크 내장.
+  - SFX 25종 — Kenney Interface Sounds(CC0)·Kenney RPG Sound Pack(CC0)·JaggedStone magic-spell-sfx(CC0)·StarNinjas 10 impact/shield blocks(CC0)·Incompetech 발췌 2종(CC BY 4.0). `ui_click` `ui_cancel` `ui_tab` `modal_open` `dialog_next` `ui_error` `coin` `buy` `sell` `item_get` `stat_up` `success` `fail` `door` `card_play` `spell_cast` `hit` `shield` `heal` `turn` `card_merge` `equip` `potion` `victory`(The Curtain Rises 0:00~0:24 페이드아웃) `defeat`(Heartbreaking 0:01~0:13). 원본 → `loudnorm I=-16` → libmp3lame **96kbps 모노** (총 0.63MB).
+  - `assets/audio/CREDITS.md`: 38파일 전체의 원곡명·제작자·출처 URL·라이선스·용도·재인코딩 기록 + CC BY 4.0 고지 문구.
+  - 실파일 검증: 전 38파일 `ffprobe`(mp3·44.1kHz·길이) + `volumedetect`(무음 0, mean −27.1~−14.0dB) + 브라우저 `decodeAudioData` 38/38 OK · HTTP 200(206 Range 포함).
+- **B) 오디오 엔진 `js/audio.js` (`window.GameAudio`) + `assets/json/audio.json`**
+  - audio.json 이 단일 설정 원천: `bgm`(13) `sfx`(25) 파일 경로·기본 볼륨, `bgToBgm`(배경 37키 → BGM), `ending`(happy/dark 트리거 목록), `combat`(battle/boss·bossModes), `storageKey: karina.malfoy.audio.v1`.
+  - 자동재생 제한: 첫 `pointerdown/touchend/mousedown/keydown`(capture) 에서 언락, 그 전에 요청된 BGM 은 언락 즉시 시작.
+  - BGM: `HTMLAudioElement` 2대 크로스페이드(기본 650ms) · `loop=true` · 같은 곡 재요청 시 재시작 안 함 · 탭 hidden 시 pause / 복귀 시 resume · `lock`(전투 BGM 잠금) 중에는 `set_background` 요청이 `desiredBgm` 만 갱신하고 덮어쓰지 않음 → `unlockBgm()` 때 문맥 BGM 복귀.
+  - SFX: 이름별 풀(최대 4) + 같은 이름 쿨다운 60ms · 볼륨/음소거는 `localStorage['karina.malfoy.audio.v1']`(세이브 키 `karina.save.v2`·`karina.meta.v1` 와 분리) · `preloadAll()` 전체 디코드 검증 함수 · `state()` 진단.
+  - HUD 토글: 캔버스 최상단 중앙(상단 두 카드 사이 빈칸, 논리 456,18 168×60)에 딥그린+골드 알약 버튼(`소리 켜짐/꺼짐`, 스피커 아이콘). `layers.compose` 최상단에 그리고 `input.onDown` 최우선으로 히트테스트(페이드 중에도 동작). 클릭=음소거 토글, `M` 키도 토글.
+- **C) 게임 훅**
+  - `js/interpreter.js`: `play_bgm` `stop_bgm` `play_sfx` 명령 추가. `set_background` → `GameAudio.onBackground(bg, {endingMode, isOpening})` 로 자동 BGM 전환(스택의 `career_05~11`=다크, `career_*`/`partner_*`/`hidden_ending_*`/`ending_*`=엔딩, `opening`=타이틀). `open_modal_mainmenu`→title. `_coin` 증가 시 `coin`(상점 판매 분기는 `sell`). `grant_reward`→`stat_up`/`item_get`/`coin`. 트리거 진입 SFX 표: `sys_shop_buy_exec`→buy, 부족/가방가득/품절/장착불가류→ui_error, `inv_equip_success`·`inv_do_equip_cloth_apply`·`inv_equip_other_done`→equip, `sys_sched_on_start`→success, `sys_sched_on_reset`·`sys_shop_buy_no`·`sys_shop_sell_no`→ui_cancel, 포션 사용류→potion, `sys_shop_exit_to_street`·`ui_outing`·`visit_*`→door.
+  - `assets/json/script_work.json` 5개(`work_clerk/library/herb/potion/bar`)·`script_class.json` 5개(`class_magic/trans/potion/flying/manner`)의 `set_background` 바로 뒤에 `{"cmd":"play_bgm","bgm":"work"|"class"}` 1줄씩 추가(배경만으로 구분 안 되는 알바=work, 비행술·제왕예절=class). 트리거 수·ID 변경 없음.
+  - `js/layers.js`: `showModal`(slideshow 제외)→modal_open, `closeModalKind`→ui_cancel. `js/input.js`: control/custom-btn/choice/dialog_btn/text_btn/modal-* 클릭→ui_click, tab→ui_tab, advance→dialog_next, 잔액부족 선택지→ui_error, toggle→음소거.
+  - 전투 앱(iframe): `js/combat/bridge.js` 에 `window.CAFX`(부모 `GameAudio` 브리지). `CombatScene.create`→`enterBattle(enc)` (일반 `battle` / `enc.kind==='boss'`·`duel_tourney`·`arena`→`boss`, lock). `onVictory`/`onDeath`→`finishBattle(win)`(victory/defeat 스팅 + unlockBgm). `RegionScene`·`RegionRunScene`→`mapBgm()`(adventure). SFX: tapHand→card_play, fireAt→spell_cast, mergeFlourish→card_merge, hurtEnemy/damagePlayer→hit, gainBlock→shield, castSkill heal/maxHp→heal, startPlayerTurn(2턴~)→turn, UI.btn/circleBtn→ui_click, Reward 선택→item_get, Rest 휴식→heal·단련→stat_up, Chest 열기→door, Draft 선택→card_play.
+  - `js/minigame/combat_mount.js`: `close()` 시 lock 잠금 해제. `js/draw/fullmodal_quidditch.js`: 경기/시리즈 종료→success/fail. `js/minigame/quidditch_mount.js`: 퀴디치 UI `<button>` 클릭→ui_click.
+  - `malfoy.html`: FILES 에 `js/audio.js`(layers.js 뒤) 추가. BUILD_TAG `20261226-1448` → `20261226-2255`.
+- **검증**
+  - JSON 파싱 OK. 브라우저 코어 `TriggerLinter.analyze`: 트리거 **747**, 치명 오류 **0**(중복 ID 0·깨진 참조 0·선택지 대기 누락 0·잘못된 switch 0·에셋 누락 0), 고아 **0**, 경고 **94**(전과 동일·회귀 0, 슬라이드 키 없음 3 그대로).
+  - Playwright 실화면 `malfoy.html?debug=0` (chromium headless, canvas fallback):
+    - `GameAudio.preloadAll()`: **38/38** 파일 HTTP 200·디코드 OK(무음 0).
+    - BGM 전환: 부팅 메인 메뉴 `title`(언락 전 대기) → 첫 클릭에 언락·재생 시작 → 이어하기 `dorm` → 하단 '외출' 실제 캔버스 클릭 `ui_click`+`door` · 다이건 앨리 `shop` → 지팡이 상점 모달 `modal_open` 유지 → 첫 상품 구매 `buy`(코인 5000→4400) → 가게 나가기 → 기숙사 복귀 `dorm` → 모험(달빛 초원 지역 런 iframe `RegionRun`) `adventure` → 중단·idle `dorm` → 결투 클럽 토너먼트 iframe `Combat`(mode `duel_tourney`) **`boss` + lock** → 일반 결투(세션 B, mode `duel`) **`battle` + lock** → 카드 배치 `card_play` · 발동 `spell_cast`/`hit`(또는 `shield`) → 강제 승리 `victory` → 잠금 해제 후 `dorm` 복귀.
+    - 음소거 토글: 캔버스 버튼 클릭 → `muted:true`, `localStorage['karina.malfoy.audio.v1']={"muted":true,...}` 저장 → 재클릭 `false` → `true` 로 저장 후 페이지 새로고침 → `muted:true` 복원·타이틀 BGM 대기 확인. 스크린샷 `work/audio_test/shots/A1_idle_hud_sound_button.png`(소리 켜짐) · `A2_muted_toggle.png`(소리 꺼짐) · `A3_shop.png` · `A4_adventure_region.png` · `A5_duel_combat.png` · `B1_duel_normal_battle.png` · `B2_after_victory.png` · `A6_reload_muted_restored.png`.
+    - `visibilitychange`: hidden → BGM pause(playing=false), visible → resume(playing=true).
+    - 전 세션 `console.error` **0** · `pageerror` **0** · HTTP ≥ 400 **0**.

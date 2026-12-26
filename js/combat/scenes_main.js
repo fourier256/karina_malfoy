@@ -485,6 +485,7 @@ class RewardScene extends Phaser.Scene {
       }
       const z = this.add.zone(x, cy, w, 430).setInteractive({ useHandCursor: true });
       z.on('pointerdown', () => {
+        if (window.CAFX) window.CAFX.sfx('item_get');
         if (o.type === 'skill') {
           if (this._confirming) return;
           const old = RUN.codex[o.sk.s];
@@ -535,6 +536,7 @@ class RestScene extends Phaser.Scene {
       if (this.campDone) return;
       this.campDone = true;
       ENG.heal(heal);
+      if (window.CAFX) window.CAFX.sfx('heal');
       this.scene.start(backKey());
     }, { size: 30, variant: 'long' }));
 
@@ -588,6 +590,7 @@ class RestScene extends Phaser.Scene {
       if (!sk || sk.up) return;
       this.campDone = true;
       ENG.upgradeCodexSkill(sym);
+      if (window.CAFX) window.CAFX.sfx('stat_up');
       this.scene.start(window.__REGION_RUN ? 'RegionRun' : 'Map');
     }, { size: 26, variant: 'long' });
     c.add(confirm);
@@ -698,6 +701,7 @@ class ChestScene extends Phaser.Scene {
     root.add(UI.label(this, GW / 2, 260, '보물 상자', 46, '#f0d489', { origin: [0.5, 0], bold: true, serif: true }));
 
     const b = UI.btn(this, GW / 2 - 200, 620, 400, 100, '상자를 연다', () => {
+      if (window.CAFX) window.CAFX.sfx('door');
       b.destroy();
       const pool = Object.keys(ENG.RELIC_EFFECTS).filter(id => RUN.relics.indexOf(id) < 0 && !!UI.relicIconKey(this, id));
       if (!pool.length) {
@@ -840,6 +844,7 @@ class DraftScene extends Phaser.Scene {
 
       const z = this.add.zone(x, cy, w, 430).setInteractive({ useHandCursor: true });
       z.on('pointerdown', () => {
+        if (window.CAFX) window.CAFX.sfx('card_play');
         if (window.__grantCardReward) window.__grantCardReward(sk.i);
         else ENG.registerCodex(sk.i);
         advance();

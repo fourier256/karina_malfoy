@@ -363,6 +363,7 @@
     startPlayerTurn(isFirst) {
       if (this.over) return;
       this.turn++;
+      if (window.CAFX && !isFirst) window.CAFX.sfx('turn');
       this.phase = 'player';
       const P = this.player;
       if (!P.barricade && !isFirst) P.block = 0;   /* 첫 턴은 '전투 시작 시 방어도' 유물 효과를 유지한다 */
@@ -720,8 +721,8 @@
           }
           case 'blockEnemy': this.aliveEnemies().forEach(en => { en.block += v; }); break;
           case 'resetBlock': P.block = 0; break;
-          case 'heal': E.heal(v); P.hp = RUN.hp; this.log('체력 ' + v + ' 회복'); break;
-          case 'maxHp': RUN.maxhp += v; P.maxhp += v; E.heal(v); P.hp = RUN.hp; break;
+          case 'heal': E.heal(v); P.hp = RUN.hp; this.log('체력 ' + v + ' 회복'); if (window.CAFX) window.CAFX.sfx('heal'); break;
+          case 'maxHp': RUN.maxhp += v; P.maxhp += v; E.heal(v); P.hp = RUN.hp; if (window.CAFX) window.CAFX.sfx('heal'); break;
           case 'boardWipe': {
             let cleared = 0;
             for (let i = 0; i < 16; i++) {
@@ -767,6 +768,7 @@
     gainBlock(n) {
       const b = E.calcBlock(this.player, n);
       this.player.block += b;
+      if (b > 0 && window.CAFX) window.CAFX.sfx('shield');
       if (b > 0 && this.player.juggernaut > 0) {
         const es = this.aliveEnemies();
         if (es.length) this.hurtEnemy(es[Math.floor(RUN.rng() * es.length)], this.player.juggernaut);
@@ -781,6 +783,7 @@
       const blocked = selfDmg ? 0 : Math.min(this.player.block, d);
       this.player.block -= blocked;
       const un = Math.max(0, d - blocked);
+      if (un > 0 && window.CAFX) window.CAFX.sfx('hit');
       if (un > 0) {
         this.player.hp = Math.max(0, this.player.hp - un);
         RUN.hp = this.player.hp;
@@ -801,6 +804,7 @@
       const blocked = ignoreBlock ? 0 : Math.min(e.block, d);
       e.block -= blocked;
       const un = Math.max(0, d - blocked);
+      if (un > 0 && window.CAFX) window.CAFX.sfx('hit');
       if (un > 0) {
         e.hp = Math.max(0, e.hp - un);
         RUN.stats.dmgDealt += un;

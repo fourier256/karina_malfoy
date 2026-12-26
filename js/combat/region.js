@@ -23,6 +23,7 @@
       this.busy = false;
       this.lastRegion = null;
       this.build();
+      if (window.CAFX) window.CAFX.mapBgm();
 
       this._onMsg = (e) => {
         const d = e.data;
@@ -187,6 +188,7 @@ class RegionRunScene extends Phaser.Scene {
     this.syncFloor();
     this.bindResume();
     this.build();
+    if (window.CAFX) window.CAFX.mapBgm();
   }
 
   /* 층 표시(RUN.floor): 지역 런은 진행 중인 노드의 깊이(y+1)로 1~15 를 갱신한다 */

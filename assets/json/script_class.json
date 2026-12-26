@@ -12,6 +12,7 @@
     "id": "class_magic",
     "action": [
       {"cmd": "set_background", "background": "classroom"},
+      {"cmd": "play_bgm", "bgm": "class"},
       {"cmd": "set_slide", "slide": "class_magic_progress"},
       {"cmd": "open_modal_slide"},
       {"cmd": "show_dialog"},
@@ -77,6 +78,7 @@
     "id": "class_trans",
     "action": [
       {"cmd": "set_background", "background": "classroom"},
+      {"cmd": "play_bgm", "bgm": "class"},
       {"cmd": "set_slide", "slide": "class_trans_progress"},
       {"cmd": "open_modal_slide"},
       {"cmd": "show_dialog"},
@@ -142,6 +144,7 @@
     "id": "class_potion",
     "action": [
       {"cmd": "set_background", "background": "classroom"},
+      {"cmd": "play_bgm", "bgm": "class"},
       {"cmd": "set_slide", "slide": "class_potion_progress"},
       {"cmd": "open_modal_slide"},
       {"cmd": "show_dialog"},
@@ -207,6 +210,7 @@
     "id": "class_flying",
     "action": [
       {"cmd": "set_background", "background": "school_front"},
+      {"cmd": "play_bgm", "bgm": "class"},
       {"cmd": "set_slide", "slide": "class_flying_progress"},
       {"cmd": "open_modal_slide"},
       {"cmd": "show_dialog"},
@@ -272,6 +276,7 @@
     "id": "class_manner",
     "action": [
       {"cmd": "set_background", "background": "dining"},
+      {"cmd": "play_bgm", "bgm": "class"},
       {"cmd": "set_slide", "slide": "class_manner_progress"},
       {"cmd": "open_modal_slide"},
       {"cmd": "show_dialog"},

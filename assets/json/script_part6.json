@@ -1,11 +1,5 @@
 [
   {
-    "id": "harry_forced_rest_care",
-    "action": [
-      {"cmd": "run_if", "condition": "fired_harry_nursing_once != 1", "trigger_id_true": "harry_forced_rest_care_full", "trigger_id_false": "harry_forced_rest_care_short"}
-    ]
-  },
-  {
     "id": "harry_forced_rest_care_full",
     "action": [
       {"cmd": "hide_control"},
@@ -66,12 +60,6 @@
       {"cmd": "toast", "text": "rest_toast_text", "duration": 3},
       {"cmd": "close_modal_slide"},
       {"cmd": "hide_dialog"}
-    ]
-  },
-  {
-    "id": "dark_broker_visit",
-    "action": [
-      {"cmd": "run_if", "condition": "_mor <= 0", "trigger_id_true": "adv_node_skip", "trigger_id_false": "dark_broker_main"}
     ]
   },
   {
@@ -184,12 +172,6 @@
           {"cmd": "run", "trigger_id": "set_idle"}
         ]
       }}
-    ]
-  },
-  {
-    "id": "proposal_dragon_youth",
-    "action": [
-      {"cmd": "run_if", "condition": "_grade < 6 || dragon_youth_defeated != 1 || dragon_lair_visits < 2", "trigger_id_true": "adv_node_skip", "trigger_id_false": "proposal_dragon_main"}
     ]
   },
   {
@@ -434,12 +416,6 @@
     ]
   },
   {
-    "id": "year4_puberty_burst",
-    "action": [
-      {"cmd": "run_if", "condition": "_grade != 4 || _stress < 40", "trigger_id_true": "adv_node_skip", "trigger_id_false": "year4_puberty_main"}
-    ]
-  },
-  {
     "id": "year4_puberty_main",
     "action": [
       {"cmd": "hide_control"},
@@ -489,12 +465,6 @@
       {"cmd": "hide_dialog"},
       {"cmd": "set_var", "var": "fired_year4_puberty_burst", "val": 1},
       {"cmd": "run", "trigger_id": "set_idle"}
-    ]
-  },
-  {
-    "id": "harry_war_nightmare",
-    "action": [
-      {"cmd": "run_if", "condition": "_grade < 3 || _affection < 50 || flag_harry_nightmare == 1", "trigger_id_true": "adv_node_skip", "trigger_id_false": "harry_war_nightmare_main"}
     ]
   },
   {
@@ -566,12 +536,6 @@
     ]
   },
   {
-    "id": "malfoy_family_crisis_mission",
-    "action": [
-      {"cmd": "run_if", "condition": "net_house_family >= 100", "trigger_id_true": "adv_node_skip", "trigger_id_false": "malfoy_family_crisis_main"}
-    ]
-  },
-  {
     "id": "malfoy_family_crisis_main",
     "action": [
       {"cmd": "hide_control"},
@@ -595,12 +559,6 @@
       {"cmd": "hide_dialog"},
       {"cmd": "set_var", "var": "fired_malfoy_family_crisis_mission", "val": 1},
       {"cmd": "run", "trigger_id": "set_idle"}
-    ]
-  },
-  {
-    "id": "rival_ginny_1",
-    "action": [
-      {"cmd": "run_if", "condition": "_grade < 4 || eval_duel < 150", "trigger_id_true": "adv_node_skip", "trigger_id_false": "rival_ginny_1_main"}
     ]
   },
   {
@@ -667,12 +625,6 @@
     ]
   },
   {
-    "id": "rival_ginny_3",
-    "action": [
-      {"cmd": "run_if", "condition": "_grade < 6 || ginny_wins < 2", "trigger_id_true": "adv_node_skip", "trigger_id_false": "rival_ginny_3_main"}
-    ]
-  },
-  {
     "id": "rival_ginny_3_main",
     "action": [
       {"cmd": "hide_control"},
@@ -700,12 +652,6 @@
       {"cmd": "hide_dialog"},
       {"cmd": "set_var", "var": "fired_rival_ginny_3", "val": 1},
       {"cmd": "run", "trigger_id": "set_idle"}
-    ]
-  },
-  {
-    "id": "rival_cedric_1",
-    "action": [
-      {"cmd": "run_if", "condition": "_grade < 4 || (eval_duel < 150 && eval_magic < 150)", "trigger_id_true": "adv_node_skip", "trigger_id_false": "rival_cedric_1_main"}
     ]
   },
   {
@@ -767,12 +713,6 @@
     ]
   },
   {
-    "id": "rival_cedric_3",
-    "action": [
-      {"cmd": "run_if", "condition": "_grade < 6 || cedric_final_defeated != 1", "trigger_id_true": "adv_node_skip", "trigger_id_false": "rival_cedric_3_main"}
-    ]
-  },
-  {
     "id": "rival_cedric_3_main",
     "action": [
       {"cmd": "hide_control"},
@@ -799,12 +739,6 @@
       {"cmd": "hide_dialog"},
       {"cmd": "set_var", "var": "fired_rival_cedric_3", "val": 1},
       {"cmd": "run", "trigger_id": "set_idle"}
-    ]
-  },
-  {
-    "id": "rival_hermione_1",
-    "action": [
-      {"cmd": "run_if", "condition": "_grade < 4 || eval_magic < 150", "trigger_id_true": "adv_node_skip", "trigger_id_false": "rival_hermione_1_main"}
     ]
   },
   {
@@ -836,12 +770,6 @@
     ]
   },
   {
-    "id": "rival_hermione_2",
-    "action": [
-      {"cmd": "run_if", "condition": "_int + _mag < 150", "trigger_id_true": "adv_node_skip", "trigger_id_false": "rival_hermione_2_main"}
-    ]
-  },
-  {
     "id": "rival_hermione_2_main",
     "action": [
       {"cmd": "hide_control"},
@@ -864,12 +792,6 @@
       {"cmd": "hide_dialog"},
       {"cmd": "set_var", "var": "fired_rival_hermione_2", "val": 1},
       {"cmd": "run", "trigger_id": "set_idle"}
-    ]
-  },
-  {
-    "id": "rival_hermione_3",
-    "action": [
-      {"cmd": "run_if", "condition": "_grade < 6 || hermione_exam_defeated != 1", "trigger_id_true": "adv_node_skip", "trigger_id_false": "rival_hermione_3_main"}
     ]
   },
   {
@@ -897,12 +819,6 @@
       {"cmd": "hide_dialog"},
       {"cmd": "set_var", "var": "fired_rival_hermione_3", "val": 1},
       {"cmd": "run", "trigger_id": "set_idle"}
-    ]
-  },
-  {
-    "id": "rival_pansy_1",
-    "action": [
-      {"cmd": "run_if", "condition": "_grade < 4 || eval_social < 150", "trigger_id_true": "adv_node_skip", "trigger_id_false": "rival_pansy_1_main"}
     ]
   },
   {
@@ -963,12 +879,6 @@
       {"cmd": "close_modal_slide"},
       {"cmd": "hide_dialog"},
       {"cmd": "run", "trigger_id": "set_idle"}
-    ]
-  },
-  {
-    "id": "rival_pansy_3",
-    "action": [
-      {"cmd": "run_if", "condition": "_grade < 6 || pansy_wins < 2", "trigger_id_true": "adv_node_skip", "trigger_id_false": "rival_pansy_3_main"}
     ]
   },
   {

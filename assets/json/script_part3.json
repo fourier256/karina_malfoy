@@ -573,18 +573,6 @@
     ]
   },
   {
-    "id": "class_acc_boggart",
-    "action": [
-      {"cmd": "run_if", "condition": "_grade < 3", "trigger_id_true": "class_acc_boggart_skip", "trigger_id_false": "class_acc_boggart_main"}
-    ]
-  },
-  {
-    "id": "class_acc_boggart_skip",
-    "action": [
-      {"cmd": "hide_dialog"}
-    ]
-  },
-  {
     "id": "class_acc_boggart_main",
     "action": [
       {"cmd": "hide_control"},

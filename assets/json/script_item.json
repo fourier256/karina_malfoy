@@ -2,7 +2,7 @@
   {
     "id": "ui_inventory",
     "action": [
-      {"cmd": "hide_control"},
+      {"cmd": "hide_control", "comment": "[진입] js/draw/draw_consol.js - 하단 '인벤토리' 버튼 클릭 시"},
       {"cmd": "set_system_var", "var": "_inv_tab", "val": "'cloth'"},
       {"cmd": "set_system_var", "var": "_inv_selected_slot", "val": -1},
       {"cmd": "set_system_var", "var": "_inv_selected_item", "val": "null"},
@@ -10,20 +10,17 @@
       {"cmd": "open_modal_inventory", "tab": "cloth"},
       {"cmd": "show_dialog"},
       {"cmd": "eval_chance", "var": "dobby_inv_line", "chance": 35, "multiple": 1},
-      {"cmd": "run_if", "condition": "dobby_inv_line == 1", "trigger_id_true": "inv_greet_dobby", "trigger_id_false": "inv_greet_karina"},
+      {
+        "cmd": "if",
+        "cond": "dobby_inv_line == 1",
+        "then": [
+          {"cmd": "set_dialog", "name": "도비", "mug": "dobby_01", "text": "서기님! 아가씨의 트렁크랑 전술 가방을 정리해 뒀어요. 살펴보실 물건을 골라 주세요!"}
+        ],
+        "else": [
+          {"cmd": "set_dialog", "name": "카리나 말포이", "mug": "karina_neutral", "text": "내 트렁크 목록 좀 확인해 볼까, 포터? 지금 갈아입거나 살펴볼 물건을 골라 봐."}
+        ]
+      },
       {"cmd": "run", "trigger_id": "inv_idle_buttons"}
-    ]
-  },
-  {
-    "id": "inv_greet_dobby",
-    "action": [
-      {"cmd": "set_dialog", "name": "도비", "mug": "dobby_01", "text": "서기님! 아가씨의 트렁크랑 전술 가방을 정리해 뒀어요. 살펴보실 물건을 골라 주세요!"}
-    ]
-  },
-  {
-    "id": "inv_greet_karina",
-    "action": [
-      {"cmd": "set_dialog", "name": "카리나 말포이", "mug": "karina_neutral", "text": "내 트렁크 목록 좀 확인해 볼까, 포터? 지금 갈아입거나 살펴볼 물건을 골라 봐."}
     ]
   },
   {
@@ -44,50 +41,49 @@
   {
     "id": "inv_close",
     "action": [
-      {"cmd": "close_modal_inventory"},
+      {"cmd": "close_modal_inventory", "comment": "[진입] js/draw/modal_inventory.js - 인벤토리 닫기(X) 클릭 시"},
       {"cmd": "run", "trigger_id": "set_idle"}
     ]
   },
   {
     "id": "inv_on_tab_change",
     "action": [
-      {"cmd": "show_dialog"},
-      {"cmd": "if", "cond": "_inv_tab == 'cloth'", "then": [{"cmd": "run", "trigger_id": "inv_tab_msg_cloth"}], "else": [
-        {"cmd": "if", "cond": "_inv_tab == 'magic'", "then": [{"cmd": "run", "trigger_id": "inv_tab_msg_magic"}], "else": [
-          {"cmd": "if", "cond": "_inv_tab == 'relic'", "then": [{"cmd": "run", "trigger_id": "inv_tab_msg_relic"}], "else": [{"cmd": "run", "trigger_id": "inv_tab_msg_valuable"}]}
-        ]}
-      ]},
+      {"cmd": "show_dialog", "comment": "[진입] js/draw/modal_inventory.js - 인벤토리 탭 전환 시"},
+      {
+        "cmd": "if",
+        "cond": "_inv_tab == 'cloth'",
+        "then": [
+          {"cmd": "set_dialog", "name": "카리나 말포이", "mug": "karina_neutral", "text": "의상 칸이네. 말포이의 품위는 옷매무새에서 나오는 법이지."}
+        ],
+        "else": [
+          {
+            "cmd": "if",
+            "cond": "_inv_tab == 'magic'",
+            "then": [
+              {"cmd": "set_dialog", "name": "카리나 말포이", "mug": "karina_neutral", "text": "내가 익혀 둔 마법 도감이야. 여기서 익힌 주문들은 실전 탐험에서 코덱스에 새길 수 있어."}
+            ],
+            "else": [
+              {
+                "cmd": "if",
+                "cond": "_inv_tab == 'relic'",
+                "then": [
+                  {"cmd": "set_dialog", "name": "카리나 말포이", "mug": "karina_neutral", "text": "마법 유물이랑 보조 장비들이네. 몸에 지니고 있으면 마법이나 지능에 도움이 될 거야."}
+                ],
+                "else": [
+                  {"cmd": "set_dialog", "name": "카리나 말포이", "mug": "karina_smile", "text": "귀중품과 소모품 보관함이네! 급전이 필요할 땐 상점에 내다 팔아도 되겠어."}
+                ]
+              }
+            ]
+          }
+        ]
+      },
       {"cmd": "run", "trigger_id": "inv_idle_buttons"}
-    ]
-  },
-  {
-    "id": "inv_tab_msg_cloth",
-    "action": [
-      {"cmd": "set_dialog", "name": "카리나 말포이", "mug": "karina_neutral", "text": "의상 칸이네. 말포이의 품위는 옷매무새에서 나오는 법이지."}
-    ]
-  },
-  {
-    "id": "inv_tab_msg_magic",
-    "action": [
-      {"cmd": "set_dialog", "name": "카리나 말포이", "mug": "karina_neutral", "text": "내가 익혀 둔 마법 도감이야. 여기서 익힌 주문들은 실전 탐험에서 코덱스에 새길 수 있어."}
-    ]
-  },
-  {
-    "id": "inv_tab_msg_relic",
-    "action": [
-      {"cmd": "set_dialog", "name": "카리나 말포이", "mug": "karina_neutral", "text": "마법 유물이랑 보조 장비들이네. 몸에 지니고 있으면 마법이나 지능에 도움이 될 거야."}
-    ]
-  },
-  {
-    "id": "inv_tab_msg_valuable",
-    "action": [
-      {"cmd": "set_dialog", "name": "카리나 말포이", "mug": "karina_smile", "text": "귀중품과 소모품 보관함이네! 급전이 필요할 땐 상점에 내다 팔아도 되겠어."}
     ]
   },
   {
     "id": "inv_on_empty_click",
     "action": [
-      {"cmd": "show_dialog"},
+      {"cmd": "show_dialog", "comment": "[진입] js/draw/modal_inventory.js - 인벤토리 빈 칸 클릭 시"},
       {"cmd": "set_dialog", "name": "카리나 말포이", "mug": "karina_neutral", "text": "그 칸은 비어 있잖아, 포터. 들어 있는 물건을 똑바로 골라 봐."},
       {"cmd": "run", "trigger_id": "inv_idle_buttons"}
     ]
@@ -95,7 +91,7 @@
   {
     "id": "inv_locked_spell_click",
     "action": [
-      {"cmd": "show_dialog"},
+      {"cmd": "show_dialog", "comment": "[진입] js/draw/modal_inventory.js - 미습득 주문 칸 클릭 시"},
       {"cmd": "set_dialog", "name": "카리나 말포이", "mug": "karina_neutral", "text": "아직 습득하지 못한 주문이야."},
       {"cmd": "run", "trigger_id": "inv_idle_buttons"}
     ]
@@ -103,71 +99,131 @@
   {
     "id": "inv_on_item_click",
     "action": [
-      {"cmd": "show_dialog"},
+      {"cmd": "show_dialog", "comment": "[진입] js/draw/modal_inventory.js - 인벤토리 아이템 칸 클릭 시"},
       {"cmd": "set_var", "var": "inv_item_mode", "val": "'none'"},
       {"cmd": "set_var", "var": "inv_item_line", "val": "''"},
-      {"cmd": "run", "trigger_id": "inv_resolve_item_info"},
-      {"cmd": "if", "cond": "inv_item_mode == 'equip'", "then": [
-        {"cmd": "if", "cond": "_inv_selected_equipped == 1", "then": [
-          {"cmd": "if", "cond": "_inv_tab == 'cloth'", "then": [{"cmd": "run", "trigger_id": "inv_cloth_already_equipped"}], "else": [{"cmd": "run", "trigger_id": "inv_ask_unequip"}]}
-        ], "else": [
-          {"cmd": "if", "cond": "_inv_tab == 'cloth'", "then": [
-            {"cmd": "if", "cond": "_inv_selected_item == 'velvet_dress' || _inv_selected_item == 'bikini' || _inv_selected_item == 'black_slip' || _inv_selected_item == 'stage_costume'", "then": [
-              {"cmd": "if", "cond": "_potion_age == 'adult' || (_potion_age != 'child' && _age >= 14)", "then": [{"cmd": "run", "trigger_id": "inv_ask_equip"}], "else": [{"cmd": "run", "trigger_id": "inv_age_deny_adult"}]}
-            ], "else": [
-              {"cmd": "if", "cond": "_inv_selected_item == 'silk_dress' || _inv_selected_item == 'sports_swimsuit' || _inv_selected_item == 'silk_pajama'", "then": [
-                {"cmd": "if", "cond": "_potion_age == 'child' || (_potion_age != 'adult' && _age <= 13)", "then": [{"cmd": "run", "trigger_id": "inv_ask_equip"}], "else": [{"cmd": "run", "trigger_id": "inv_age_deny_teen"}]}
-              ], "else": [{"cmd": "run", "trigger_id": "inv_ask_equip"}]}
-            ]}
-          ], "else": [{"cmd": "run", "trigger_id": "inv_ask_equip"}]}
-        ]}
-      ], "else": [
-        {"cmd": "if", "cond": "inv_item_mode == 'use_calming' || inv_item_mode == 'use_pepperup' || inv_item_mode == 'use_potion' || inv_item_mode == 'use_sanity' || inv_item_mode == 'use_love'", "then": [{"cmd": "run", "trigger_id": "inv_present_consume"}], "else": [{"cmd": "run", "trigger_id": "inv_present_view_only"}]}
-      ]}
-    ]
-  },
-  {
-    "id": "inv_resolve_item_info",
-    "action": [
-      {"cmd": "resolve_item_info"}
+      {"cmd": "resolve_item_info"},
+      {
+        "cmd": "if",
+        "cond": "inv_item_mode == 'equip'",
+        "then": [
+          {
+            "cmd": "if",
+            "cond": "_inv_selected_equipped == 1",
+            "then": [
+              {
+                "cmd": "if",
+                "cond": "_inv_tab == 'cloth'",
+                "then": [
+                  {"cmd": "run", "trigger_id": "inv_cloth_already_equipped"}
+                ],
+                "else": [
+                  {"cmd": "run", "trigger_id": "inv_ask_unequip"}
+                ]
+              }
+            ],
+            "else": [
+              {
+                "cmd": "if",
+                "cond": "_inv_tab == 'cloth'",
+                "then": [
+                  {
+                    "cmd": "if",
+                    "cond": "_inv_selected_item == 'velvet_dress' || _inv_selected_item == 'bikini' || _inv_selected_item == 'black_slip' || _inv_selected_item == 'stage_costume'",
+                    "then": [
+                      {
+                        "cmd": "if",
+                        "cond": "_potion_age == 'adult' || (_potion_age != 'child' && _age >= 14)",
+                        "then": [
+                          {"cmd": "run", "trigger_id": "inv_ask_equip"}
+                        ],
+                        "else": [
+                          {"cmd": "run", "trigger_id": "inv_age_deny_adult"}
+                        ]
+                      }
+                    ],
+                    "else": [
+                      {
+                        "cmd": "if",
+                        "cond": "_inv_selected_item == 'silk_dress' || _inv_selected_item == 'sports_swimsuit' || _inv_selected_item == 'silk_pajama'",
+                        "then": [
+                          {
+                            "cmd": "if",
+                            "cond": "_potion_age == 'child' || (_potion_age != 'adult' && _age <= 13)",
+                            "then": [
+                              {"cmd": "run", "trigger_id": "inv_ask_equip"}
+                            ],
+                            "else": [
+                              {"cmd": "run", "trigger_id": "inv_age_deny_teen"}
+                            ]
+                          }
+                        ],
+                        "else": [
+                          {"cmd": "run", "trigger_id": "inv_ask_equip"}
+                        ]
+                      }
+                    ]
+                  }
+                ],
+                "else": [
+                  {"cmd": "run", "trigger_id": "inv_ask_equip"}
+                ]
+              }
+            ]
+          }
+        ],
+        "else": [
+          {
+            "cmd": "if",
+            "cond": "inv_item_mode == 'use_calming' || inv_item_mode == 'use_pepperup' || inv_item_mode == 'use_potion' || inv_item_mode == 'use_sanity' || inv_item_mode == 'use_love'",
+            "then": [
+              {"cmd": "run", "trigger_id": "inv_present_consume"}
+            ],
+            "else": [
+              {"cmd": "set_dialog", "name": "카리나 말포이", "mug": "karina_neutral", "text": "inv_item_line"},
+              {"cmd": "run", "trigger_id": "inv_idle_buttons"}
+            ]
+          }
+        ]
+      }
     ]
   },
   {
     "id": "inv_info_fallback_by_tab",
     "action": [
-      {"cmd": "if", "cond": "_inv_tab == 'cloth'", "then": [{"cmd": "run", "trigger_id": "inv_fallback_cloth"}], "else": [
-        {"cmd": "if", "cond": "_inv_tab == 'magic'", "then": [{"cmd": "run", "trigger_id": "inv_fallback_magic"}], "else": [
-          {"cmd": "if", "cond": "_inv_tab == 'relic'", "then": [{"cmd": "run", "trigger_id": "inv_fallback_relic"}], "else": [{"cmd": "run", "trigger_id": "inv_fallback_valuable"}]}
-        ]}
-      ]}
-    ]
-  },
-  {
-    "id": "inv_fallback_cloth",
-    "action": [
-      {"cmd": "set_var", "var": "inv_item_mode", "val": "'equip'"},
-      {"cmd": "set_var", "var": "inv_item_line", "val": "'꽤 만듦새가 훌륭한 의상이야. 내 이미지 변신에 잘 어울릴 것 같은데.'"}
-    ]
-  },
-  {
-    "id": "inv_fallback_magic",
-    "action": [
-      {"cmd": "set_var", "var": "inv_item_mode", "val": "'view'"},
-      {"cmd": "set_var", "var": "inv_item_line", "val": "'내 지팡이의 기억에 새겨 둔 실전 주문이야. 모험에 나설 때 코덱스 보상으로 만나 볼 수 있겠어.'"}
-    ]
-  },
-  {
-    "id": "inv_fallback_relic",
-    "action": [
-      {"cmd": "set_var", "var": "inv_item_mode", "val": "'equip'"},
-      {"cmd": "set_var", "var": "inv_item_line", "val": "'특별한 마법적 가호가 깃든 유물이네. 지니고 다니면 여러모로 보탬이 될 거야.'"}
-    ]
-  },
-  {
-    "id": "inv_fallback_valuable",
-    "action": [
-      {"cmd": "set_var", "var": "inv_item_mode", "val": "'view'"},
-      {"cmd": "set_var", "var": "inv_item_line", "val": "'가방에 잘 챙겨둔 전리품이네. 착용할 물건은 아니니까 필요할 때 상점에서 처분하자, 포터.'"}
+      {
+        "cmd": "if",
+        "cond": "_inv_tab == 'cloth'",
+        "comment": "[진입] js/interpreter.js resolve_item_info - 아이템 댓글이 없을 때 탭별 폴백 안내",
+        "then": [
+          {"cmd": "set_var", "var": "inv_item_mode", "val": "'equip'"},
+          {"cmd": "set_var", "var": "inv_item_line", "val": "'꽤 만듦새가 훌륭한 의상이야. 내 이미지 변신에 잘 어울릴 것 같은데.'"}
+        ],
+        "else": [
+          {
+            "cmd": "if",
+            "cond": "_inv_tab == 'magic'",
+            "then": [
+              {"cmd": "set_var", "var": "inv_item_mode", "val": "'view'"},
+              {"cmd": "set_var", "var": "inv_item_line", "val": "'내 지팡이의 기억에 새겨 둔 실전 주문이야. 모험에 나설 때 코덱스 보상으로 만나 볼 수 있겠어.'"}
+            ],
+            "else": [
+              {
+                "cmd": "if",
+                "cond": "_inv_tab == 'relic'",
+                "then": [
+                  {"cmd": "set_var", "var": "inv_item_mode", "val": "'equip'"},
+                  {"cmd": "set_var", "var": "inv_item_line", "val": "'특별한 마법적 가호가 깃든 유물이네. 지니고 다니면 여러모로 보탬이 될 거야.'"}
+                ],
+                "else": [
+                  {"cmd": "set_var", "var": "inv_item_mode", "val": "'view'"},
+                  {"cmd": "set_var", "var": "inv_item_line", "val": "'가방에 잘 챙겨둔 전리품이네. 착용할 물건은 아니니까 필요할 때 상점에서 처분하자, 포터.'"}
+                ]
+              }
+            ]
+          }
+        ]
+      }
     ]
   },
   {
@@ -189,17 +245,61 @@
       {"cmd": "switch", "var": "idx_pushed_btn", "cases": {
         "1": [
           {"cmd": "set_var", "var": "inv_equip_blocked", "val": 0},
-          {"cmd": "if", "cond": "_inv_tab == 'cloth'", "then": [
-            {"cmd": "if", "cond": "_inv_selected_item == 'velvet_dress' || _inv_selected_item == 'bikini' || _inv_selected_item == 'black_slip' || _inv_selected_item == 'stage_costume'", "then": [
-              {"cmd": "if", "cond": "_potion_age == 'adult' || (_potion_age != 'child' && _age >= 14)", "then": [{"cmd": "run", "trigger_id": "inv_do_equip_cloth_apply"}], "else": [{"cmd": "run", "trigger_id": "inv_age_deny_adult"}]}
-            ], "else": [
-              {"cmd": "if", "cond": "_inv_selected_item == 'silk_dress' || _inv_selected_item == 'sports_swimsuit' || _inv_selected_item == 'silk_pajama'", "then": [
-                {"cmd": "if", "cond": "_potion_age == 'child' || (_potion_age != 'adult' && _age <= 13)", "then": [{"cmd": "run", "trigger_id": "inv_do_equip_cloth_apply"}], "else": [{"cmd": "run", "trigger_id": "inv_age_deny_teen"}]}
-              ], "else": [{"cmd": "run", "trigger_id": "inv_do_equip_cloth_apply"}]}
-            ]}
-          ], "else": [
-            {"cmd": "if", "cond": "_inv_tab == 'magic'", "then": [{"cmd": "run", "trigger_id": "inv_do_equip_magic"}], "else": [{"cmd": "run", "trigger_id": "inv_do_equip_relic"}]}
-          ]},
+          {
+            "cmd": "if",
+            "cond": "_inv_tab == 'cloth'",
+            "then": [
+              {
+                "cmd": "if",
+                "cond": "_inv_selected_item == 'velvet_dress' || _inv_selected_item == 'bikini' || _inv_selected_item == 'black_slip' || _inv_selected_item == 'stage_costume'",
+                "then": [
+                  {
+                    "cmd": "if",
+                    "cond": "_potion_age == 'adult' || (_potion_age != 'child' && _age >= 14)",
+                    "then": [
+                      {"cmd": "run", "trigger_id": "inv_do_equip_cloth_apply"}
+                    ],
+                    "else": [
+                      {"cmd": "run", "trigger_id": "inv_age_deny_adult"}
+                    ]
+                  }
+                ],
+                "else": [
+                  {
+                    "cmd": "if",
+                    "cond": "_inv_selected_item == 'silk_dress' || _inv_selected_item == 'sports_swimsuit' || _inv_selected_item == 'silk_pajama'",
+                    "then": [
+                      {
+                        "cmd": "if",
+                        "cond": "_potion_age == 'child' || (_potion_age != 'adult' && _age <= 13)",
+                        "then": [
+                          {"cmd": "run", "trigger_id": "inv_do_equip_cloth_apply"}
+                        ],
+                        "else": [
+                          {"cmd": "run", "trigger_id": "inv_age_deny_teen"}
+                        ]
+                      }
+                    ],
+                    "else": [
+                      {"cmd": "run", "trigger_id": "inv_do_equip_cloth_apply"}
+                    ]
+                  }
+                ]
+              }
+            ],
+            "else": [
+              {
+                "cmd": "if",
+                "cond": "_inv_tab == 'magic'",
+                "then": [
+                  {"cmd": "set_system_var", "var": "_equip_magic", "val": "_inv_selected_item"}
+                ],
+                "else": [
+                  {"cmd": "set_system_var", "var": "_equip_relic", "val": "_inv_selected_item"}
+                ]
+              }
+            ]
+          },
           {"cmd": "run_if", "condition": "inv_equip_blocked == 0", "trigger_id_true": "inv_equip_success"}
         ],
         "2": [
@@ -268,44 +368,22 @@
     ]
   },
   {
-    "id": "inv_present_view_only",
-    "action": [
-      {"cmd": "set_dialog", "name": "카리나 말포이", "mug": "karina_neutral", "text": "inv_item_line"},
-      {"cmd": "run", "trigger_id": "inv_idle_buttons"}
-    ]
-  },
-  {
-    "id": "inv_do_equip_magic",
-    "action": [
-      {"cmd": "set_system_var", "var": "_equip_magic", "val": "_inv_selected_item"}
-    ]
-  },
-  {
-    "id": "inv_do_equip_relic",
-    "action": [
-      {"cmd": "set_system_var", "var": "_equip_relic", "val": "_inv_selected_item"}
-    ]
-  },
-  {
     "id": "inv_do_unequip_other",
     "action": [
-      {"cmd": "run_if", "condition": "_inv_tab == 'magic'", "trigger_id_true": "inv_do_unequip_magic", "trigger_id_false": "inv_do_unequip_relic"},
+      {
+        "cmd": "if",
+        "cond": "_inv_tab == 'magic'",
+        "then": [
+          {"cmd": "set_system_var", "var": "_equip_magic", "val": "null"}
+        ],
+        "else": [
+          {"cmd": "set_system_var", "var": "_equip_relic", "val": "null"}
+        ]
+      },
       {"cmd": "set_system_var", "var": "_inv_selected_equipped", "val": 0},
       {"cmd": "toast", "text": "장착 해제", "duration": 1.8},
       {"cmd": "set_dialog", "name": "카리나 말포이", "mug": "karina_neutral", "text": "좋아, 이건 일단 빼서 트렁크에 깔끔하게 넣어 두자."},
       {"cmd": "run", "trigger_id": "inv_idle_buttons"}
-    ]
-  },
-  {
-    "id": "inv_do_unequip_magic",
-    "action": [
-      {"cmd": "set_system_var", "var": "_equip_magic", "val": "null"}
-    ]
-  },
-  {
-    "id": "inv_do_unequip_relic",
-    "action": [
-      {"cmd": "set_system_var", "var": "_equip_relic", "val": "null"}
     ]
   },
   {

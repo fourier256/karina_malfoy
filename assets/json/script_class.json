@@ -27,7 +27,16 @@
   {
     "id": "class_magic_day",
     "action": [
-      {"cmd": "run_if", "condition": "rest_mode == 1", "trigger_id_true": "sys_rest_day_pass3", "trigger_id_false": "class_magic_day_norm"}
+      {
+        "cmd": "if",
+        "cond": "rest_mode == 1",
+        "then": [
+          {"cmd": "run", "trigger_id": "sys_rest_day_pass3"}
+        ],
+        "else": [
+          {"cmd": "run", "trigger_id": "class_magic_day_norm"}
+        ]
+      }
     ]
   },
   {
@@ -83,7 +92,16 @@
   {
     "id": "class_trans_day",
     "action": [
-      {"cmd": "run_if", "condition": "rest_mode == 1", "trigger_id_true": "sys_rest_day_pass3", "trigger_id_false": "class_trans_day_norm"}
+      {
+        "cmd": "if",
+        "cond": "rest_mode == 1",
+        "then": [
+          {"cmd": "run", "trigger_id": "sys_rest_day_pass3"}
+        ],
+        "else": [
+          {"cmd": "run", "trigger_id": "class_trans_day_norm"}
+        ]
+      }
     ]
   },
   {
@@ -139,7 +157,16 @@
   {
     "id": "class_potion_day",
     "action": [
-      {"cmd": "run_if", "condition": "rest_mode == 1", "trigger_id_true": "sys_rest_day_pass3", "trigger_id_false": "class_potion_day_norm"}
+      {
+        "cmd": "if",
+        "cond": "rest_mode == 1",
+        "then": [
+          {"cmd": "run", "trigger_id": "sys_rest_day_pass3"}
+        ],
+        "else": [
+          {"cmd": "run", "trigger_id": "class_potion_day_norm"}
+        ]
+      }
     ]
   },
   {
@@ -195,7 +222,16 @@
   {
     "id": "class_flying_day",
     "action": [
-      {"cmd": "run_if", "condition": "rest_mode == 1", "trigger_id_true": "sys_rest_day_pass3", "trigger_id_false": "class_flying_day_norm"}
+      {
+        "cmd": "if",
+        "cond": "rest_mode == 1",
+        "then": [
+          {"cmd": "run", "trigger_id": "sys_rest_day_pass3"}
+        ],
+        "else": [
+          {"cmd": "run", "trigger_id": "class_flying_day_norm"}
+        ]
+      }
     ]
   },
   {
@@ -251,7 +287,16 @@
   {
     "id": "class_manner_day",
     "action": [
-      {"cmd": "run_if", "condition": "rest_mode == 1", "trigger_id_true": "sys_rest_day_pass3", "trigger_id_false": "class_manner_day_norm"}
+      {
+        "cmd": "if",
+        "cond": "rest_mode == 1",
+        "then": [
+          {"cmd": "run", "trigger_id": "sys_rest_day_pass3"}
+        ],
+        "else": [
+          {"cmd": "run", "trigger_id": "class_manner_day_norm"}
+        ]
+      }
     ]
   },
   {

@@ -15,7 +15,7 @@
   {
     "id": "adv_east_unicorn",
     "action": [
-      {"cmd": "run_if", "condition": "has_unicorn_horn != 1", "trigger_id_true": "adv_node_skip", "trigger_id_false": "adv_east_unicorn_main"}
+      {"cmd": "run_if", "condition": "has_unicorn_horn != 1", "trigger_id_true": "adv_node_skip", "trigger_id_false": "adv_east_unicorn_main", "comment": "[진입] assets/json/config.json adv.roots · js/draw/fullmodal_adventure.js - 모험 '금지된 숲'(east) ? 이벤트 노드 진입 시"}
     ]
   },
   {
@@ -91,7 +91,7 @@
   {
     "id": "adv_east_firenze_shrine",
     "action": [
-      {"cmd": "run_if", "condition": "_chm < 65 || _madness >= 10", "trigger_id_true": "adv_node_skip", "trigger_id_false": "adv_east_firenze_main"}
+      {"cmd": "run_if", "condition": "_chm < 65 || _madness >= 10", "trigger_id_true": "adv_node_skip", "trigger_id_false": "adv_east_firenze_main", "comment": "[진입] assets/json/config.json adv.roots · js/draw/fullmodal_adventure.js - 모험 '금지된 숲'(east) ? 이벤트 노드 진입 시"}
     ]
   },
   {
@@ -152,7 +152,7 @@
   {
     "id": "adv_east_pixie_box",
     "action": [
-      {"cmd": "hide_control"},
+      {"cmd": "hide_control", "comment": "[진입] assets/json/config.json adv.roots · js/draw/fullmodal_adventure.js - 모험 '금지된 숲'(east) ? 이벤트 노드 진입 시"},
       {"cmd": "set_background", "background": "victory"},
       {"cmd": "set_system_var", "var": "_mood", "val": "'neutral'"},
       {"cmd": "show_stand"},
@@ -219,7 +219,7 @@
   {
     "id": "adv_east_thestral",
     "action": [
-      {"cmd": "hide_control"},
+      {"cmd": "hide_control", "comment": "[진입] assets/json/config.json adv.roots · js/draw/fullmodal_adventure.js - 모험 '금지된 숲'(east) ? 이벤트 노드 진입 시"},
       {"cmd": "set_background", "background": "victory"},
       {"cmd": "set_system_var", "var": "_mood", "val": "'neutral'"},
       {"cmd": "show_stand"},
@@ -277,7 +277,7 @@
   {
     "id": "adv_east_bowtruckle",
     "action": [
-      {"cmd": "hide_control"},
+      {"cmd": "hide_control", "comment": "[진입] assets/json/config.json adv.roots · js/draw/fullmodal_adventure.js - 모험 '금지된 숲'(east) ? 이벤트 노드 진입 시"},
       {"cmd": "set_background", "background": "victory"},
       {"cmd": "set_system_var", "var": "_mood", "val": "'neutral'"},
       {"cmd": "show_stand"},
@@ -332,7 +332,7 @@
   {
     "id": "adv_east_lost_firstyear",
     "action": [
-      {"cmd": "hide_control"},
+      {"cmd": "hide_control", "comment": "[진입] assets/json/config.json adv.roots · js/draw/fullmodal_adventure.js - 모험 '금지된 숲'(east) ? 이벤트 노드 진입 시"},
       {"cmd": "set_background", "background": "victory"},
       {"cmd": "set_system_var", "var": "_mood", "val": "'neutral'"},
       {"cmd": "show_stand"},
@@ -379,7 +379,7 @@
   {
     "id": "adv_east_elite_hippogriff",
     "action": [
-      {"cmd": "hide_control"},
+      {"cmd": "hide_control", "comment": "[진입] assets/json/config.json adv.roots · js/draw/fullmodal_adventure.js - 모험 '금지된 숲'(east) ? 이벤트 노드 진입 시"},
       {"cmd": "set_background", "background": "victory"},
       {"cmd": "set_system_var", "var": "_mood", "val": "'neutral'"},
       {"cmd": "show_stand"},
@@ -454,7 +454,7 @@
   {
     "id": "adv_east_bounty_banazard",
     "action": [
-      {"cmd": "hide_control"},
+      {"cmd": "hide_control", "comment": "[진입] assets/json/config.json adv.roots · js/draw/fullmodal_adventure.js - 모험 '금지된 숲'(east) ? 이벤트 노드 진입 시"},
       {"cmd": "set_background", "background": "victory"},
       {"cmd": "set_system_var", "var": "_mood", "val": "'angry'"},
       {"cmd": "show_stand"},
@@ -473,7 +473,25 @@
           {"cmd": "hide_dialog"},
           {"cmd": "all_fade_out", "color": "black"},
           {"cmd": "open_full_modal_adventure"},
-          {"cmd": "run_if", "condition": "_adventure_result == 1", "trigger_id_true": "adv_east_banazard_win", "trigger_id_false": "adv_east_banazard_lose_check"}
+          {
+            "cmd": "if",
+            "cond": "_adventure_result == 1",
+            "then": [
+              {"cmd": "run", "trigger_id": "adv_east_banazard_win"}
+            ],
+            "else": [
+              {
+                "cmd": "if",
+                "cond": "_chm >= 65",
+                "then": [
+                  {"cmd": "run", "trigger_id": "adv_harry_rescue_common"}
+                ],
+                "else": [
+                  {"cmd": "run", "trigger_id": "set_idle"}
+                ]
+              }
+            ]
+          }
         ],
         "1": [
           {"cmd": "set_system_var", "var": "_mood", "val": "'neutral'"},
@@ -491,12 +509,6 @@
           {"cmd": "run", "trigger_id": "set_idle"}
         ]
       }}
-    ]
-  },
-  {
-    "id": "adv_east_banazard_lose_check",
-    "action": [
-      {"cmd": "run", "trigger_id": "adv_bounty_lose_check"}
     ]
   },
   {
@@ -551,7 +563,7 @@
   {
     "id": "adv_east_boss_acromantula",
     "action": [
-      {"cmd": "hide_control"},
+      {"cmd": "hide_control", "comment": "[진입] assets/json/config.json adv.roots · js/draw/fullmodal_adventure.js - 모험 '금지된 숲'(east) ? 이벤트 노드 진입 시"},
       {"cmd": "set_background", "background": "victory"},
       {"cmd": "set_system_var", "var": "_mood", "val": "'angry'"},
       {"cmd": "show_stand"},
@@ -603,7 +615,7 @@
   {
     "id": "adv_south_fairy_party",
     "action": [
-      {"cmd": "run_if", "condition": "_chm < 65", "trigger_id_true": "adv_node_skip", "trigger_id_false": "adv_south_fairy_main"}
+      {"cmd": "run_if", "condition": "_chm < 65", "trigger_id_true": "adv_node_skip", "trigger_id_false": "adv_south_fairy_main", "comment": "[진입] assets/json/config.json adv.roots · js/draw/fullmodal_adventure.js - 모험 '달빛 초원'(south) ? 이벤트 노드 진입 시"}
     ]
   },
   {
@@ -662,7 +674,7 @@
   {
     "id": "adv_south_witch_cauldron",
     "action": [
-      {"cmd": "hide_control"},
+      {"cmd": "hide_control", "comment": "[진입] assets/json/config.json adv.roots · js/draw/fullmodal_adventure.js - 모험 '달빛 초원'(south) ? 이벤트 노드 진입 시"},
       {"cmd": "set_background", "background": "victory"},
       {"cmd": "set_system_var", "var": "_mood", "val": "'neutral'"},
       {"cmd": "show_stand"},
@@ -691,7 +703,7 @@
   {
     "id": "adv_south_kelpie",
     "action": [
-      {"cmd": "hide_control"},
+      {"cmd": "hide_control", "comment": "[진입] assets/json/config.json adv.roots · js/draw/fullmodal_adventure.js - 모험 '달빛 초원'(south) ? 이벤트 노드 진입 시"},
       {"cmd": "set_background", "background": "victory"},
       {"cmd": "set_system_var", "var": "_mood", "val": "'neutral'"},
       {"cmd": "show_stand"},
@@ -761,7 +773,7 @@
   {
     "id": "adv_south_moonherb_hill",
     "action": [
-      {"cmd": "hide_control"},
+      {"cmd": "hide_control", "comment": "[진입] assets/json/config.json adv.roots · js/draw/fullmodal_adventure.js - 모험 '달빛 초원'(south) ? 이벤트 노드 진입 시"},
       {"cmd": "set_background", "background": "victory"},
       {"cmd": "set_system_var", "var": "_mood", "val": "'neutral'"},
       {"cmd": "show_stand"},
@@ -811,7 +823,7 @@
   {
     "id": "adv_south_fairy_portal",
     "action": [
-      {"cmd": "hide_control"},
+      {"cmd": "hide_control", "comment": "[진입] assets/json/config.json adv.roots · js/draw/fullmodal_adventure.js - 모험 '달빛 초원'(south) ? 이벤트 노드 진입 시"},
       {"cmd": "set_background", "background": "victory"},
       {"cmd": "set_system_var", "var": "_mood", "val": "'neutral'"},
       {"cmd": "show_stand"},
@@ -854,7 +866,7 @@
   {
     "id": "adv_south_elite_redcap",
     "action": [
-      {"cmd": "hide_control"},
+      {"cmd": "hide_control", "comment": "[진입] assets/json/config.json adv.roots · js/draw/fullmodal_adventure.js - 모험 '달빛 초원'(south) ? 이벤트 노드 진입 시"},
       {"cmd": "set_background", "background": "victory"},
       {"cmd": "set_system_var", "var": "_mood", "val": "'angry'"},
       {"cmd": "hide_dialog"},
@@ -893,7 +905,7 @@
   {
     "id": "adv_south_boss_troll_lord",
     "action": [
-      {"cmd": "hide_control"},
+      {"cmd": "hide_control", "comment": "[진입] assets/json/config.json adv.roots · js/draw/fullmodal_adventure.js - 모험 '달빛 초원'(south) ? 이벤트 노드 진입 시"},
       {"cmd": "set_background", "background": "victory"},
       {"cmd": "set_system_var", "var": "_mood", "val": "'neutral'"},
       {"cmd": "hide_dialog"},
@@ -936,7 +948,7 @@
   {
     "id": "adv_west_water_spirit",
     "action": [
-      {"cmd": "run_if", "condition": "has_water_spirit_ring != 1", "trigger_id_true": "adv_node_skip", "trigger_id_false": "adv_west_water_spirit_main"}
+      {"cmd": "run_if", "condition": "has_water_spirit_ring != 1", "trigger_id_true": "adv_node_skip", "trigger_id_false": "adv_west_water_spirit_main", "comment": "[진입] assets/json/config.json adv.roots · js/draw/fullmodal_adventure.js - 모험 '심연의 폐허'(west) ? 이벤트 노드 진입 시"}
     ]
   },
   {
@@ -991,7 +1003,7 @@
   {
     "id": "adv_west_abyss_altar",
     "action": [
-      {"cmd": "hide_control"},
+      {"cmd": "hide_control", "comment": "[진입] assets/json/config.json adv.roots · js/draw/fullmodal_adventure.js - 모험 '심연의 폐허'(west) ? 이벤트 노드 진입 시"},
       {"cmd": "set_background", "background": "dorm"},
       {"cmd": "set_system_var", "var": "_mood", "val": "'neutral'"},
       {"cmd": "show_stand"},
@@ -1120,7 +1132,7 @@
   {
     "id": "adv_west_sealed_wraith",
     "action": [
-      {"cmd": "run_if", "condition": "has_abyss_pendant != 1", "trigger_id_true": "adv_node_skip", "trigger_id_false": "adv_west_sealed_wraith_main"}
+      {"cmd": "run_if", "condition": "has_abyss_pendant != 1", "trigger_id_true": "adv_node_skip", "trigger_id_false": "adv_west_sealed_wraith_main", "comment": "[진입] assets/json/config.json adv.roots · js/draw/fullmodal_adventure.js - 모험 '심연의 폐허'(west) ? 이벤트 노드 진입 시"}
     ]
   },
   {
@@ -1187,7 +1199,7 @@
   {
     "id": "adv_west_dragon_lair",
     "action": [
-      {"cmd": "hide_control"},
+      {"cmd": "hide_control", "comment": "[진입] assets/json/config.json adv.roots · js/draw/fullmodal_adventure.js - 모험 '심연의 폐허'(west) ? 이벤트 노드 진입 시"},
       {"cmd": "set_background", "background": "dorm"},
       {"cmd": "set_system_var", "var": "_mood", "val": "'neutral'"},
       {"cmd": "show_stand"},
@@ -1272,7 +1284,7 @@
   {
     "id": "adv_west_parseltongue",
     "action": [
-      {"cmd": "run_if", "condition": "_affection < 60", "trigger_id_true": "adv_node_skip", "trigger_id_false": "adv_west_parseltongue_main"}
+      {"cmd": "run_if", "condition": "_affection < 60", "trigger_id_true": "adv_node_skip", "trigger_id_false": "adv_west_parseltongue_main", "comment": "[진입] assets/json/config.json adv.roots · js/draw/fullmodal_adventure.js - 모험 '심연의 폐허'(west) ? 이벤트 노드 진입 시"}
     ]
   },
   {
@@ -1315,7 +1327,7 @@
   {
     "id": "adv_west_cat_sith",
     "action": [
-      {"cmd": "run_if", "condition": "has_cats_eye_gem != 1", "trigger_id_true": "adv_node_skip", "trigger_id_false": "adv_west_cat_sith_main"}
+      {"cmd": "run_if", "condition": "has_cats_eye_gem != 1", "trigger_id_true": "adv_node_skip", "trigger_id_false": "adv_west_cat_sith_main", "comment": "[진입] assets/json/config.json adv.roots · js/draw/fullmodal_adventure.js - 모험 '심연의 폐허'(west) ? 이벤트 노드 진입 시"}
     ]
   },
   {
@@ -1351,7 +1363,7 @@
   {
     "id": "adv_west_smuggler",
     "action": [
-      {"cmd": "hide_control"},
+      {"cmd": "hide_control", "comment": "[진입] assets/json/config.json adv.roots · js/draw/fullmodal_adventure.js - 모험 '심연의 폐허'(west) ? 이벤트 노드 진입 시"},
       {"cmd": "set_background", "background": "dorm"},
       {"cmd": "set_system_var", "var": "_mood", "val": "'neutral'"},
       {"cmd": "show_stand"},
@@ -1397,7 +1409,7 @@
   {
     "id": "adv_west_elite_cursed_armor",
     "action": [
-      {"cmd": "hide_control"},
+      {"cmd": "hide_control", "comment": "[진입] assets/json/config.json adv.roots · js/draw/fullmodal_adventure.js - 모험 '심연의 폐허'(west) ? 이벤트 노드 진입 시"},
       {"cmd": "set_background", "background": "dorm"},
       {"cmd": "hide_dialog"},
       {"cmd": "all_fade_out", "color": "black"},
@@ -1434,7 +1446,7 @@
   {
     "id": "adv_west_boss_basilisk",
     "action": [
-      {"cmd": "hide_control"},
+      {"cmd": "hide_control", "comment": "[진입] assets/json/config.json adv.roots · js/draw/fullmodal_adventure.js - 모험 '심연의 폐허'(west) ? 이벤트 노드 진입 시"},
       {"cmd": "set_background", "background": "dorm"},
       {"cmd": "set_system_var", "var": "_mood", "val": "'angry'"},
       {"cmd": "show_stand"},
@@ -1486,7 +1498,7 @@
   {
     "id": "adv_north_ancient_library",
     "action": [
-      {"cmd": "hide_control"},
+      {"cmd": "hide_control", "comment": "[진입] assets/json/config.json adv.roots · js/draw/fullmodal_adventure.js - 모험 '호그와트 금역'(north) ? 이벤트 노드 진입 시"},
       {"cmd": "set_background", "background": "empty_office"},
       {"cmd": "set_system_var", "var": "_mood", "val": "'smile'"},
       {"cmd": "show_stand"},
@@ -1511,7 +1523,7 @@
   {
     "id": "adv_north_mirror_erised",
     "action": [
-      {"cmd": "hide_control"},
+      {"cmd": "hide_control", "comment": "[진입] assets/json/config.json adv.roots · js/draw/fullmodal_adventure.js - 모험 '호그와트 금역'(north) ? 이벤트 노드 진입 시"},
       {"cmd": "set_background", "background": "empty_office"},
       {"cmd": "set_system_var", "var": "_mood", "val": "'neutral'"},
       {"cmd": "show_stand"},
@@ -1569,7 +1581,7 @@
   {
     "id": "adv_north_holy_font",
     "action": [
-      {"cmd": "hide_control"},
+      {"cmd": "hide_control", "comment": "[진입] assets/json/config.json adv.roots · js/draw/fullmodal_adventure.js - 모험 '호그와트 금역'(north) ? 이벤트 노드 진입 시"},
       {"cmd": "set_background", "background": "empty_office"},
       {"cmd": "set_system_var", "var": "_mood", "val": "'neutral'"},
       {"cmd": "show_stand"},
@@ -1603,7 +1615,7 @@
   {
     "id": "adv_north_elite_dementor",
     "action": [
-      {"cmd": "hide_control"},
+      {"cmd": "hide_control", "comment": "[진입] assets/json/config.json adv.roots · js/draw/fullmodal_adventure.js - 모험 '호그와트 금역'(north) ? 이벤트 노드 진입 시"},
       {"cmd": "set_background", "background": "empty_office"},
       {"cmd": "hide_dialog"},
       {"cmd": "all_fade_out", "color": "black"},
@@ -1642,7 +1654,7 @@
   {
     "id": "adv_north_boss_academia",
     "action": [
-      {"cmd": "hide_control"},
+      {"cmd": "hide_control", "comment": "[진입] assets/json/config.json adv.roots · js/draw/fullmodal_adventure.js - 모험 '호그와트 금역'(north) ? 이벤트 노드 진입 시"},
       {"cmd": "set_background", "background": "empty_office"},
       {"cmd": "set_system_var", "var": "_mood", "val": "'neutral'"},
       {"cmd": "show_stand"},
@@ -1885,15 +1897,9 @@
     ]
   },
   {
-    "id": "adv_bounty_lose_check",
-    "action": [
-      {"cmd": "run_if", "condition": "_chm >= 65", "trigger_id_true": "adv_harry_rescue_common", "trigger_id_false": "set_idle"}
-    ]
-  },
-  {
     "id": "adv_north_peeves",
     "action": [
-      {"cmd": "show_dialog"},
+      {"cmd": "show_dialog", "comment": "[진입] assets/json/config.json adv.roots · js/draw/fullmodal_adventure.js - 모험 '호그와트 금역'(north) ? 이벤트 노드 진입 시"},
       {"cmd": "set_dialog", "name": "피브스", "mug": "peeves_01", "text": "낄낄낄! 출입 금지 구역에 또 얼쩡거리는 말포이랑 포터 발견! 나랑 장난 한 판 안 칠래?"},
       {"cmd": "wait_for_dialog_touch"},
       {"cmd": "add_dialog_button", "text": "장단에 맞춰 놀아 준다 (체력 -15 · 브로치)"},
@@ -1940,7 +1946,7 @@
   {
     "id": "adv_south_bounty_banista",
     "action": [
-      {"cmd": "hide_control"},
+      {"cmd": "hide_control", "comment": "[진입] assets/json/config.json adv.roots · js/draw/fullmodal_adventure.js - 모험 '달빛 초원'(south) ? 이벤트 노드 진입 시"},
       {"cmd": "set_background", "background": "victory"},
       {"cmd": "show_stand"},
       {"cmd": "show_hub"},
@@ -1978,7 +1984,7 @@
   {
     "id": "adv_north_bounty_castille",
     "action": [
-      {"cmd": "hide_control"},
+      {"cmd": "hide_control", "comment": "[진입] assets/json/config.json adv.roots · js/draw/fullmodal_adventure.js - 모험 '호그와트 금역'(north) ? 이벤트 노드 진입 시"},
       {"cmd": "set_background", "background": "empty_office"},
       {"cmd": "show_stand"},
       {"cmd": "show_hub"},

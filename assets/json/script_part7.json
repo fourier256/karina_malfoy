@@ -5,93 +5,403 @@
       {"cmd": "hide_control"},
       {"cmd": "hide_hub"},
       {"cmd": "hide_stand"},
-      {"cmd": "if", "cond": "_madness >= 75", "then": [
-        {"cmd": "if", "cond": "eval_magic >= 350 && eval_duel >= 350 && _madness >= 90 && _mor <= 5", "then": [{"cmd": "run", "trigger_id": "career_05"}], "else": [
-          {"cmd": "if", "cond": "_madness >= 95 && eval_magic < 200 && eval_duel < 200", "then": [{"cmd": "run", "trigger_id": "career_10"}], "else": [
-            {"cmd": "if", "cond": "eval_social >= 280 && _madness >= 85", "then": [{"cmd": "run", "trigger_id": "career_06"}], "else": [
-              {"cmd": "if", "cond": "eval_magic >= 300 && _int >= 80 && _madness >= 80", "then": [{"cmd": "run", "trigger_id": "career_07"}], "else": [
-                {"cmd": "if", "cond": "_cha >= 75 && _madness >= 80 && _coin >= 5000", "then": [{"cmd": "run", "trigger_id": "career_08"}], "else": [
-                  {"cmd": "if", "cond": "eval_duel >= 300 && _madness >= 80", "then": [{"cmd": "run", "trigger_id": "career_09"}], "else": [{"cmd": "run", "trigger_id": "career_11"}]}
-                ]}
-              ]}
-            ]}
-          ]}
-        ]}
-      ], "else": [
-        {"cmd": "if", "cond": "eval_magic >= 400 && eval_duel >= 400 && eval_social >= 400 && eval_life >= 300 && _cha >= 90 && minister_career_unlocked == 1 && _madness < 35", "then": [{"cmd": "run", "trigger_id": "career_01"}], "else": [
-          {"cmd": "if", "cond": "eval_magic >= 350 && eval_social >= 350 && eval_life >= 250 && _int >= 95 && fav_dumbledore >= 90 && _mor >= 80", "then": [{"cmd": "run", "trigger_id": "career_02"}], "else": [
-            {"cmd": "if", "cond": "eval_social >= 450 && _int >= 90 && _cha >= 90 && top_career_unlocked == 1", "then": [{"cmd": "run", "trigger_id": "career_03"}], "else": [
-              {"cmd": "if", "cond": "net_house_family >= 150 && eval_social >= 350 && _cha >= 85 && stipend_cut != 1", "then": [{"cmd": "run", "trigger_id": "career_04"}], "else": [
-                {"cmd": "if", "cond": "eval_duel >= eval_magic && eval_duel >= eval_social && eval_duel >= eval_life && eval_duel >= 200", "then": [
-                  {"cmd": "if", "cond": "eval_duel >= 420 && _mor >= 75 && net_ministry >= 100", "then": [{"cmd": "run", "trigger_id": "career_12"}], "else": [
-                    {"cmd": "if", "cond": "eval_duel >= 420 && dual_cup_wins >= 4", "then": [{"cmd": "run", "trigger_id": "career_13"}], "else": [
-                      {"cmd": "if", "cond": "eval_duel >= 380 && _sta >= 90 && quididch_cup_wins >= 3", "then": [{"cmd": "run", "trigger_id": "career_14"}], "else": [
-                        {"cmd": "if", "cond": "eval_duel >= 330 && eval_social >= 250 && quididch_cup_wins >= 2", "then": [{"cmd": "run", "trigger_id": "career_15"}], "else": [
-                          {"cmd": "if", "cond": "eval_duel >= 280 && _mor >= 65", "then": [{"cmd": "run", "trigger_id": "career_16"}], "else": [
-                            {"cmd": "if", "cond": "eval_duel >= 280 && any_boss_cleared_once == 1", "then": [{"cmd": "run", "trigger_id": "career_17"}], "else": [
-                              {"cmd": "if", "cond": "eval_duel >= 240 && _sta >= 75", "then": [{"cmd": "run", "trigger_id": "career_18"}], "else": [{"cmd": "run", "trigger_id": "career_19"}]}
-                            ]}
-                          ]}
-                        ]}
-                      ]}
-                    ]}
-                  ]}
-                ], "else": [
-                  {"cmd": "if", "cond": "eval_magic >= eval_duel && eval_magic >= eval_social && eval_magic >= eval_life && eval_magic >= 250", "then": [
-                    {"cmd": "if", "cond": "eval_magic >= 450 && _int >= 95 && _mag >= 95", "then": [{"cmd": "run", "trigger_id": "career_20"}], "else": [
-                      {"cmd": "if", "cond": "eval_magic >= 400 && _int >= 92", "then": [{"cmd": "run", "trigger_id": "career_21"}], "else": [
-                        {"cmd": "if", "cond": "eval_magic >= 360 && fav_snape >= 90", "then": [{"cmd": "run", "trigger_id": "career_22"}], "else": [
-                          {"cmd": "if", "cond": "eval_magic >= 360 && _int >= 88 && _mor >= 75", "then": [{"cmd": "run", "trigger_id": "career_23"}], "else": [
-                            {"cmd": "if", "cond": "eval_magic >= 320 && _chm >= 80 && ollivander_deck_upgrade == 1", "then": [{"cmd": "run", "trigger_id": "career_24"}], "else": [
-                              {"cmd": "if", "cond": "eval_magic >= 320 && eval_life >= 220 && _mor >= 75", "then": [{"cmd": "run", "trigger_id": "career_26"}], "else": [
-                                {"cmd": "if", "cond": "eval_magic >= 280 && _chm >= 75 && _int >= 80", "then": [{"cmd": "run", "trigger_id": "career_25"}], "else": [{"cmd": "run", "trigger_id": "career_27"}]}
-                              ]}
-                            ]}
-                          ]}
-                        ]}
-                      ]}
-                    ]}
-                  ], "else": [
-                    {"cmd": "if", "cond": "eval_social >= eval_duel && eval_social >= eval_magic && eval_social >= eval_life && eval_social >= 200", "then": [
-                      {"cmd": "if", "cond": "eval_social >= 450 && _chm >= 92 && _cha >= 92 && yule_queen_won == 1", "then": [{"cmd": "run", "trigger_id": "career_28"}], "else": [
-                        {"cmd": "if", "cond": "eval_social >= 400 && _cha >= 85 && net_ministry >= 120", "then": [{"cmd": "run", "trigger_id": "career_29"}], "else": [
-                          {"cmd": "if", "cond": "eval_social >= 320 && _cha >= 85 && _int >= 75", "then": [{"cmd": "run", "trigger_id": "career_30"}], "else": [
-                            {"cmd": "if", "cond": "eval_social >= 320 && _int >= 80 && _coin >= 10000", "then": [{"cmd": "run", "trigger_id": "career_31"}], "else": [
-                              {"cmd": "if", "cond": "eval_social >= 300 && _chm >= 88", "then": [{"cmd": "run", "trigger_id": "career_32"}], "else": [
-                                {"cmd": "if", "cond": "eval_social >= 240 && _cha >= 70", "then": [{"cmd": "run", "trigger_id": "career_33"}], "else": [{"cmd": "run", "trigger_id": "career_34"}]}
-                              ]}
-                            ]}
-                          ]}
-                        ]}
-                      ]}
-                    ], "else": [
-                      {"cmd": "if", "cond": "eval_life >= 150", "then": [
-                        {"cmd": "if", "cond": "eval_life >= 320 && _mor >= 85 && any_boss_cleared_once == 1", "then": [{"cmd": "run", "trigger_id": "career_35"}], "else": [
-                          {"cmd": "if", "cond": "eval_life >= 300 && _mor >= 85", "then": [{"cmd": "run", "trigger_id": "career_36"}], "else": [
-                            {"cmd": "if", "cond": "eval_life >= 260 && eval_social >= 220", "then": [{"cmd": "run", "trigger_id": "career_37"}], "else": [
-                              {"cmd": "if", "cond": "eval_life >= 230 && _chm >= 85", "then": [{"cmd": "run", "trigger_id": "career_38"}], "else": [
-                                {"cmd": "if", "cond": "eval_life >= 210 && _int >= 80", "then": [{"cmd": "run", "trigger_id": "career_39"}], "else": [
-                                  {"cmd": "if", "cond": "eval_life >= 180 && _chm >= 75", "then": [{"cmd": "run", "trigger_id": "career_40"}], "else": [{"cmd": "run", "trigger_id": "career_41"}]}
-                                ]}
-                              ]}
-                            ]}
-                          ]}
-                        ]}
-                      ], "else": [
-                        {"cmd": "if", "cond": "peeves_heir_unlocked == 1 && _chm >= 80 && _cha < 45", "then": [{"cmd": "run", "trigger_id": "career_45"}], "else": [
-                          {"cmd": "if", "cond": "_chm >= 80 && net_ministry < 30 && net_house_family < 100", "then": [{"cmd": "run", "trigger_id": "career_43"}], "else": [
-                            {"cmd": "if", "cond": "_coin >= 3000", "then": [{"cmd": "run", "trigger_id": "career_42"}], "else": [{"cmd": "run", "trigger_id": "career_44"}]}
-                          ]}
-                        ]}
-                      ]}
-                    ]}
-                  ]}
-                ]}
-              ]}
-            ]}
-          ]}
-        ]}
-      ]}
+      {
+        "cmd": "if",
+        "cond": "_madness >= 75",
+        "then": [
+          {
+            "cmd": "if",
+            "cond": "eval_magic >= 350 && eval_duel >= 350 && _madness >= 90 && _mor <= 5",
+            "then": [
+              {"cmd": "run", "trigger_id": "career_05"}
+            ],
+            "else": [
+              {
+                "cmd": "if",
+                "cond": "_madness >= 95 && eval_magic < 200 && eval_duel < 200",
+                "then": [
+                  {"cmd": "run", "trigger_id": "career_10"}
+                ],
+                "else": [
+                  {
+                    "cmd": "if",
+                    "cond": "eval_social >= 280 && _madness >= 85",
+                    "then": [
+                      {"cmd": "run", "trigger_id": "career_06"}
+                    ],
+                    "else": [
+                      {
+                        "cmd": "if",
+                        "cond": "eval_magic >= 300 && _int >= 80 && _madness >= 80",
+                        "then": [
+                          {"cmd": "run", "trigger_id": "career_07"}
+                        ],
+                        "else": [
+                          {
+                            "cmd": "if",
+                            "cond": "_cha >= 75 && _madness >= 80 && _coin >= 5000",
+                            "then": [
+                              {"cmd": "run", "trigger_id": "career_08"}
+                            ],
+                            "else": [
+                              {
+                                "cmd": "if",
+                                "cond": "eval_duel >= 300 && _madness >= 80",
+                                "then": [
+                                  {"cmd": "run", "trigger_id": "career_09"}
+                                ],
+                                "else": [
+                                  {"cmd": "run", "trigger_id": "career_11"}
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "else": [
+          {
+            "cmd": "if",
+            "cond": "eval_magic >= 400 && eval_duel >= 400 && eval_social >= 400 && eval_life >= 300 && _cha >= 90 && minister_career_unlocked == 1 && _madness < 35",
+            "then": [
+              {"cmd": "run", "trigger_id": "career_01"}
+            ],
+            "else": [
+              {
+                "cmd": "if",
+                "cond": "eval_magic >= 350 && eval_social >= 350 && eval_life >= 250 && _int >= 95 && fav_dumbledore >= 90 && _mor >= 80",
+                "then": [
+                  {"cmd": "run", "trigger_id": "career_02"}
+                ],
+                "else": [
+                  {
+                    "cmd": "if",
+                    "cond": "eval_social >= 450 && _int >= 90 && _cha >= 90 && top_career_unlocked == 1",
+                    "then": [
+                      {"cmd": "run", "trigger_id": "career_03"}
+                    ],
+                    "else": [
+                      {
+                        "cmd": "if",
+                        "cond": "net_house_family >= 150 && eval_social >= 350 && _cha >= 85 && stipend_cut != 1",
+                        "then": [
+                          {"cmd": "run", "trigger_id": "career_04"}
+                        ],
+                        "else": [
+                          {
+                            "cmd": "if",
+                            "cond": "eval_duel >= eval_magic && eval_duel >= eval_social && eval_duel >= eval_life && eval_duel >= 200",
+                            "then": [
+                              {
+                                "cmd": "if",
+                                "cond": "eval_duel >= 420 && _mor >= 75 && net_ministry >= 100",
+                                "then": [
+                                  {"cmd": "run", "trigger_id": "career_12"}
+                                ],
+                                "else": [
+                                  {
+                                    "cmd": "if",
+                                    "cond": "eval_duel >= 420 && dual_cup_wins >= 4",
+                                    "then": [
+                                      {"cmd": "run", "trigger_id": "career_13"}
+                                    ],
+                                    "else": [
+                                      {
+                                        "cmd": "if",
+                                        "cond": "eval_duel >= 380 && _sta >= 90 && quididch_cup_wins >= 3",
+                                        "then": [
+                                          {"cmd": "run", "trigger_id": "career_14"}
+                                        ],
+                                        "else": [
+                                          {
+                                            "cmd": "if",
+                                            "cond": "eval_duel >= 330 && eval_social >= 250 && quididch_cup_wins >= 2",
+                                            "then": [
+                                              {"cmd": "run", "trigger_id": "career_15"}
+                                            ],
+                                            "else": [
+                                              {
+                                                "cmd": "if",
+                                                "cond": "eval_duel >= 280 && _mor >= 65",
+                                                "then": [
+                                                  {"cmd": "run", "trigger_id": "career_16"}
+                                                ],
+                                                "else": [
+                                                  {
+                                                    "cmd": "if",
+                                                    "cond": "eval_duel >= 280 && any_boss_cleared_once == 1",
+                                                    "then": [
+                                                      {"cmd": "run", "trigger_id": "career_17"}
+                                                    ],
+                                                    "else": [
+                                                      {
+                                                        "cmd": "if",
+                                                        "cond": "eval_duel >= 240 && _sta >= 75",
+                                                        "then": [
+                                                          {"cmd": "run", "trigger_id": "career_18"}
+                                                        ],
+                                                        "else": [
+                                                          {"cmd": "run", "trigger_id": "career_19"}
+                                                        ]
+                                                      }
+                                                    ]
+                                                  }
+                                                ]
+                                              }
+                                            ]
+                                          }
+                                        ]
+                                      }
+                                    ]
+                                  }
+                                ]
+                              }
+                            ],
+                            "else": [
+                              {
+                                "cmd": "if",
+                                "cond": "eval_magic >= eval_duel && eval_magic >= eval_social && eval_magic >= eval_life && eval_magic >= 250",
+                                "then": [
+                                  {
+                                    "cmd": "if",
+                                    "cond": "eval_magic >= 450 && _int >= 95 && _mag >= 95",
+                                    "then": [
+                                      {"cmd": "run", "trigger_id": "career_20"}
+                                    ],
+                                    "else": [
+                                      {
+                                        "cmd": "if",
+                                        "cond": "eval_magic >= 400 && _int >= 92",
+                                        "then": [
+                                          {"cmd": "run", "trigger_id": "career_21"}
+                                        ],
+                                        "else": [
+                                          {
+                                            "cmd": "if",
+                                            "cond": "eval_magic >= 360 && fav_snape >= 90",
+                                            "then": [
+                                              {"cmd": "run", "trigger_id": "career_22"}
+                                            ],
+                                            "else": [
+                                              {
+                                                "cmd": "if",
+                                                "cond": "eval_magic >= 360 && _int >= 88 && _mor >= 75",
+                                                "then": [
+                                                  {"cmd": "run", "trigger_id": "career_23"}
+                                                ],
+                                                "else": [
+                                                  {
+                                                    "cmd": "if",
+                                                    "cond": "eval_magic >= 320 && _chm >= 80 && ollivander_deck_upgrade == 1",
+                                                    "then": [
+                                                      {"cmd": "run", "trigger_id": "career_24"}
+                                                    ],
+                                                    "else": [
+                                                      {
+                                                        "cmd": "if",
+                                                        "cond": "eval_magic >= 320 && eval_life >= 220 && _mor >= 75",
+                                                        "then": [
+                                                          {"cmd": "run", "trigger_id": "career_26"}
+                                                        ],
+                                                        "else": [
+                                                          {
+                                                            "cmd": "if",
+                                                            "cond": "eval_magic >= 280 && _chm >= 75 && _int >= 80",
+                                                            "then": [
+                                                              {"cmd": "run", "trigger_id": "career_25"}
+                                                            ],
+                                                            "else": [
+                                                              {"cmd": "run", "trigger_id": "career_27"}
+                                                            ]
+                                                          }
+                                                        ]
+                                                      }
+                                                    ]
+                                                  }
+                                                ]
+                                              }
+                                            ]
+                                          }
+                                        ]
+                                      }
+                                    ]
+                                  }
+                                ],
+                                "else": [
+                                  {
+                                    "cmd": "if",
+                                    "cond": "eval_social >= eval_duel && eval_social >= eval_magic && eval_social >= eval_life && eval_social >= 200",
+                                    "then": [
+                                      {
+                                        "cmd": "if",
+                                        "cond": "eval_social >= 450 && _chm >= 92 && _cha >= 92 && yule_queen_won == 1",
+                                        "then": [
+                                          {"cmd": "run", "trigger_id": "career_28"}
+                                        ],
+                                        "else": [
+                                          {
+                                            "cmd": "if",
+                                            "cond": "eval_social >= 400 && _cha >= 85 && net_ministry >= 120",
+                                            "then": [
+                                              {"cmd": "run", "trigger_id": "career_29"}
+                                            ],
+                                            "else": [
+                                              {
+                                                "cmd": "if",
+                                                "cond": "eval_social >= 320 && _cha >= 85 && _int >= 75",
+                                                "then": [
+                                                  {"cmd": "run", "trigger_id": "career_30"}
+                                                ],
+                                                "else": [
+                                                  {
+                                                    "cmd": "if",
+                                                    "cond": "eval_social >= 320 && _int >= 80 && _coin >= 10000",
+                                                    "then": [
+                                                      {"cmd": "run", "trigger_id": "career_31"}
+                                                    ],
+                                                    "else": [
+                                                      {
+                                                        "cmd": "if",
+                                                        "cond": "eval_social >= 300 && _chm >= 88",
+                                                        "then": [
+                                                          {"cmd": "run", "trigger_id": "career_32"}
+                                                        ],
+                                                        "else": [
+                                                          {
+                                                            "cmd": "if",
+                                                            "cond": "eval_social >= 240 && _cha >= 70",
+                                                            "then": [
+                                                              {"cmd": "run", "trigger_id": "career_33"}
+                                                            ],
+                                                            "else": [
+                                                              {"cmd": "run", "trigger_id": "career_34"}
+                                                            ]
+                                                          }
+                                                        ]
+                                                      }
+                                                    ]
+                                                  }
+                                                ]
+                                              }
+                                            ]
+                                          }
+                                        ]
+                                      }
+                                    ],
+                                    "else": [
+                                      {
+                                        "cmd": "if",
+                                        "cond": "eval_life >= 150",
+                                        "then": [
+                                          {
+                                            "cmd": "if",
+                                            "cond": "eval_life >= 320 && _mor >= 85 && any_boss_cleared_once == 1",
+                                            "then": [
+                                              {"cmd": "run", "trigger_id": "career_35"}
+                                            ],
+                                            "else": [
+                                              {
+                                                "cmd": "if",
+                                                "cond": "eval_life >= 300 && _mor >= 85",
+                                                "then": [
+                                                  {"cmd": "run", "trigger_id": "career_36"}
+                                                ],
+                                                "else": [
+                                                  {
+                                                    "cmd": "if",
+                                                    "cond": "eval_life >= 260 && eval_social >= 220",
+                                                    "then": [
+                                                      {"cmd": "run", "trigger_id": "career_37"}
+                                                    ],
+                                                    "else": [
+                                                      {
+                                                        "cmd": "if",
+                                                        "cond": "eval_life >= 230 && _chm >= 85",
+                                                        "then": [
+                                                          {"cmd": "run", "trigger_id": "career_38"}
+                                                        ],
+                                                        "else": [
+                                                          {
+                                                            "cmd": "if",
+                                                            "cond": "eval_life >= 210 && _int >= 80",
+                                                            "then": [
+                                                              {"cmd": "run", "trigger_id": "career_39"}
+                                                            ],
+                                                            "else": [
+                                                              {
+                                                                "cmd": "if",
+                                                                "cond": "eval_life >= 180 && _chm >= 75",
+                                                                "then": [
+                                                                  {"cmd": "run", "trigger_id": "career_40"}
+                                                                ],
+                                                                "else": [
+                                                                  {"cmd": "run", "trigger_id": "career_41"}
+                                                                ]
+                                                              }
+                                                            ]
+                                                          }
+                                                        ]
+                                                      }
+                                                    ]
+                                                  }
+                                                ]
+                                              }
+                                            ]
+                                          }
+                                        ],
+                                        "else": [
+                                          {
+                                            "cmd": "if",
+                                            "cond": "peeves_heir_unlocked == 1 && _chm >= 80 && _cha < 45",
+                                            "then": [
+                                              {"cmd": "run", "trigger_id": "career_45"}
+                                            ],
+                                            "else": [
+                                              {
+                                                "cmd": "if",
+                                                "cond": "_chm >= 80 && net_ministry < 30 && net_house_family < 100",
+                                                "then": [
+                                                  {"cmd": "run", "trigger_id": "career_43"}
+                                                ],
+                                                "else": [
+                                                  {
+                                                    "cmd": "if",
+                                                    "cond": "_coin >= 3000",
+                                                    "then": [
+                                                      {"cmd": "run", "trigger_id": "career_42"}
+                                                    ],
+                                                    "else": [
+                                                      {"cmd": "run", "trigger_id": "career_44"}
+                                                    ]
+                                                  }
+                                                ]
+                                              }
+                                            ]
+                                          }
+                                        ]
+                                      }
+                                    ]
+                                  }
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
     ]
   },
   {
@@ -688,19 +998,70 @@
   {
     "id": "partner_judge",
     "action": [
-      {"cmd": "if", "cond": "partner_dragon_bride == 1", "then": [{"cmd": "run", "trigger_id": "partner_06"}], "else": [
-        {"cmd": "if", "cond": "_affection >= 95 && flag_clocktower == 1 && flag_guidance_of_time == 1 && flag_night_called_name == 1", "then": [{"cmd": "run", "trigger_id": "partner_01"}], "else": [
-          {"cmd": "if", "cond": "_madness >= 80 && career_ending_id >= 5 && career_ending_id <= 11", "then": [{"cmd": "run", "trigger_id": "partner_07"}], "else": [
-            {"cmd": "if", "cond": "partner_pureblood_fiance == 1 && _cha >= 75 && net_house_family >= 120", "then": [{"cmd": "run", "trigger_id": "partner_03"}], "else": [
-              {"cmd": "if", "cond": "net_ministry >= 120 && eval_social >= 350", "then": [{"cmd": "run", "trigger_id": "partner_04"}], "else": [
-                {"cmd": "if", "cond": "_affection >= 75", "then": [{"cmd": "run", "trigger_id": "partner_02"}], "else": [
-                  {"cmd": "if", "cond": "_affection < 70 && (cedric_final_defeated == 1 || ginny_wins >= 2 || hermione_exam_defeated == 1)", "then": [{"cmd": "run", "trigger_id": "partner_05"}], "else": [{"cmd": "run", "trigger_id": "partner_08"}]}
-                ]}
-              ]}
-            ]}
-          ]}
-        ]}
-      ]}
+      {
+        "cmd": "if",
+        "cond": "partner_dragon_bride == 1",
+        "then": [
+          {"cmd": "run", "trigger_id": "partner_06"}
+        ],
+        "else": [
+          {
+            "cmd": "if",
+            "cond": "_affection >= 95 && flag_clocktower == 1 && flag_guidance_of_time == 1 && flag_night_called_name == 1",
+            "then": [
+              {"cmd": "run", "trigger_id": "partner_01"}
+            ],
+            "else": [
+              {
+                "cmd": "if",
+                "cond": "_madness >= 80 && career_ending_id >= 5 && career_ending_id <= 11",
+                "then": [
+                  {"cmd": "run", "trigger_id": "partner_07"}
+                ],
+                "else": [
+                  {
+                    "cmd": "if",
+                    "cond": "partner_pureblood_fiance == 1 && _cha >= 75 && net_house_family >= 120",
+                    "then": [
+                      {"cmd": "run", "trigger_id": "partner_03"}
+                    ],
+                    "else": [
+                      {
+                        "cmd": "if",
+                        "cond": "net_ministry >= 120 && eval_social >= 350",
+                        "then": [
+                          {"cmd": "run", "trigger_id": "partner_04"}
+                        ],
+                        "else": [
+                          {
+                            "cmd": "if",
+                            "cond": "_affection >= 75",
+                            "then": [
+                              {"cmd": "run", "trigger_id": "partner_02"}
+                            ],
+                            "else": [
+                              {
+                                "cmd": "if",
+                                "cond": "_affection < 70 && (cedric_final_defeated == 1 || ginny_wins >= 2 || hermione_exam_defeated == 1)",
+                                "then": [
+                                  {"cmd": "run", "trigger_id": "partner_05"}
+                                ],
+                                "else": [
+                                  {"cmd": "run", "trigger_id": "partner_08"}
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
     ]
   },
   {

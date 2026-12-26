@@ -2,7 +2,7 @@
   {
     "id": "opening",
     "action": [
-      {"cmd": "hide_control"},
+      {"cmd": "hide_control", "comment": "[진입] js/fsm.js - 게임 부팅 시 opening_done 미완료면 첫 오프닝 크롤 실행"},
       {"cmd": "hide_hub"},
       {"cmd": "hide_stand"},
       {"cmd": "set_background", "background": "victory"},
@@ -319,13 +319,16 @@
   {
     "id": "harry_birthday",
     "action": [
-      {"cmd": "run_if", "condition": "_affection < 60", "trigger_id_true": "harry_birthday_skip", "trigger_id_false": "harry_birthday_main"}
-    ]
-  },
-  {
-    "id": "harry_birthday_skip",
-    "action": [
-      {"cmd": "set_var", "var": "fired_harry_birthday_year", "val": "_year"}
+      {
+        "cmd": "if",
+        "cond": "_affection < 60",
+        "then": [
+          {"cmd": "set_var", "var": "fired_harry_birthday_year", "val": "_year"}
+        ],
+        "else": [
+          {"cmd": "run", "trigger_id": "harry_birthday_main"}
+        ]
+      }
     ]
   },
   {
@@ -421,19 +424,34 @@
       {"cmd": "show_dialog"},
       {"cmd": "set_dialog", "name": "도비", "mug": "dobby_01", "text": "서기님! 드디어 마법부 시험관리국에서 국가 공인 마법 시험 성적표를 실은 부엉이 떼가 날아왔어요! 아가씨의 지능과 마법이 심판받는 날이에요!"},
       {"cmd": "wait_for_dialog_touch"},
-      {"cmd": "run_if", "condition": "_grade == 7", "trigger_id_true": "national_exam_newt_judge", "trigger_id_false": "national_exam_owl_judge"}
-    ]
-  },
-  {
-    "id": "national_exam_owl_judge",
-    "action": [
-      {"cmd": "run_if", "condition": "_int + _mag >= 120", "trigger_id_true": "national_exam_pass", "trigger_id_false": "national_exam_fail"}
-    ]
-  },
-  {
-    "id": "national_exam_newt_judge",
-    "action": [
-      {"cmd": "run_if", "condition": "_int + _mag >= 160", "trigger_id_true": "national_exam_newt_pass", "trigger_id_false": "national_exam_newt_fail"}
+      {
+        "cmd": "if",
+        "cond": "_grade == 7",
+        "then": [
+          {
+            "cmd": "if",
+            "cond": "_int + _mag >= 160",
+            "then": [
+              {"cmd": "run", "trigger_id": "national_exam_newt_pass"}
+            ],
+            "else": [
+              {"cmd": "run", "trigger_id": "national_exam_newt_fail"}
+            ]
+          }
+        ],
+        "else": [
+          {
+            "cmd": "if",
+            "cond": "_int + _mag >= 120",
+            "then": [
+              {"cmd": "run", "trigger_id": "national_exam_pass"}
+            ],
+            "else": [
+              {"cmd": "run", "trigger_id": "national_exam_fail"}
+            ]
+          }
+        ]
+      }
     ]
   },
   {
@@ -779,7 +797,25 @@
           {"cmd": "hide_dialog"},
           {"cmd": "open_full_modal_quididch"},
           {"cmd": "run", "trigger_id": "quididch_pts_add"},
-          {"cmd": "run_if", "condition": "_quididch_result == 1", "trigger_id_true": "quididch_r2_win", "trigger_id_false": "quididch_r2_lose"}
+          {
+            "cmd": "if",
+            "cond": "_quididch_result == 1",
+            "then": [
+              {
+                "cmd": "if",
+                "cond": "_affection >= 70",
+                "then": [
+                  {"cmd": "run", "trigger_id": "quididch_r2_win_high"}
+                ],
+                "else": [
+                  {"cmd": "run", "trigger_id": "quididch_r2_win_low"}
+                ]
+              }
+            ],
+            "else": [
+              {"cmd": "run", "trigger_id": "quididch_r2_lose"}
+            ]
+          }
         ],
         "1": [
           {"cmd": "set_system_var", "var": "_mood", "val": "'angry'"},
@@ -793,12 +829,6 @@
           {"cmd": "run", "trigger_id": "quididch_r2_end"}
         ]
       }}
-    ]
-  },
-  {
-    "id": "quididch_r2_win",
-    "action": [
-      {"cmd": "run_if", "condition": "_affection >= 70", "trigger_id_true": "quididch_r2_win_high", "trigger_id_false": "quididch_r2_win_low"}
     ]
   },
   {
@@ -1016,19 +1046,25 @@
   {
     "id": "quididch_cup_judge",
     "action": [
-      {"cmd": "run_if", "condition": "_qdcup_pts >= 6 || (_qdcup_pts >= 5 && _qdcup_diff > 0)", "trigger_id_true": "quididch_cup_champ", "trigger_id_false": "quididch_cup_second"}
-    ]
-  },
-  {
-    "id": "quididch_cup_champ",
-    "action": [
-      {"cmd": "run_if", "condition": "_quididch_result == 1", "trigger_id_true": "quididch_champ", "trigger_id_false": "quididch_champ_pts"}
-    ]
-  },
-  {
-    "id": "quididch_cup_second",
-    "action": [
-      {"cmd": "run", "trigger_id": "quididch_r3_lose"}
+      {
+        "cmd": "if",
+        "cond": "_qdcup_pts >= 6 || (_qdcup_pts >= 5 && _qdcup_diff > 0)",
+        "then": [
+          {
+            "cmd": "if",
+            "cond": "_quididch_result == 1",
+            "then": [
+              {"cmd": "run", "trigger_id": "quididch_champ"}
+            ],
+            "else": [
+              {"cmd": "run", "trigger_id": "quididch_champ_pts"}
+            ]
+          }
+        ],
+        "else": [
+          {"cmd": "run", "trigger_id": "quididch_r3_lose"}
+        ]
+      }
     ]
   }
 ]

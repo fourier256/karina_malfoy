@@ -225,13 +225,16 @@
   {
     "id": "yule_kiss",
     "action": [
-      {"cmd": "run_if", "condition": "_grade < 4 || yule_harry_partner != 1 || _affection < 80", "trigger_id_true": "yule_kiss_skip", "trigger_id_false": "yule_kiss_main"}
-    ]
-  },
-  {
-    "id": "yule_kiss_skip",
-    "action": [
-      {"cmd": "set_var", "var": "fired_yule_kiss", "val": 1}
+      {
+        "cmd": "if",
+        "cond": "_grade < 4 || yule_harry_partner != 1 || _affection < 80",
+        "then": [
+          {"cmd": "set_var", "var": "fired_yule_kiss", "val": 1}
+        ],
+        "else": [
+          {"cmd": "run", "trigger_id": "yule_kiss_main"}
+        ]
+      }
     ]
   },
   {
@@ -385,7 +388,16 @@
   {
     "id": "visit_prefect_2",
     "action": [
-      {"cmd": "run_if", "condition": "fav_prefect < 10", "trigger_id_true": "visit_locked_generic", "trigger_id_false": "visit_prefect_2_main"}
+      {
+        "cmd": "if",
+        "cond": "fav_prefect < 10",
+        "then": [
+          {"cmd": "run", "trigger_id": "visit_locked_generic"}
+        ],
+        "else": [
+          {"cmd": "run", "trigger_id": "visit_prefect_2_main"}
+        ]
+      }
     ]
   },
   {
@@ -443,7 +455,16 @@
   {
     "id": "visit_prefect_3",
     "action": [
-      {"cmd": "run_if", "condition": "fav_prefect < 30", "trigger_id_true": "visit_locked_generic", "trigger_id_false": "visit_prefect_3_main"}
+      {
+        "cmd": "if",
+        "cond": "fav_prefect < 30",
+        "then": [
+          {"cmd": "run", "trigger_id": "visit_locked_generic"}
+        ],
+        "else": [
+          {"cmd": "run", "trigger_id": "visit_prefect_3_main"}
+        ]
+      }
     ]
   },
   {
@@ -477,7 +498,16 @@
   {
     "id": "visit_captain_1",
     "action": [
-      {"cmd": "run_if", "condition": "visit_captain_unlocked != 1", "trigger_id_true": "visit_locked_generic", "trigger_id_false": "visit_captain_1_main"}
+      {
+        "cmd": "if",
+        "cond": "visit_captain_unlocked != 1",
+        "then": [
+          {"cmd": "run", "trigger_id": "visit_locked_generic"}
+        ],
+        "else": [
+          {"cmd": "run", "trigger_id": "visit_captain_1_main"}
+        ]
+      }
     ]
   },
   {
@@ -540,7 +570,16 @@
   {
     "id": "visit_captain_2",
     "action": [
-      {"cmd": "run_if", "condition": "fav_captain < 10", "trigger_id_true": "visit_locked_generic", "trigger_id_false": "visit_captain_2_main"}
+      {
+        "cmd": "if",
+        "cond": "fav_captain < 10",
+        "then": [
+          {"cmd": "run", "trigger_id": "visit_locked_generic"}
+        ],
+        "else": [
+          {"cmd": "run", "trigger_id": "visit_captain_2_main"}
+        ]
+      }
     ]
   },
   {
@@ -572,7 +611,16 @@
   {
     "id": "visit_captain_3",
     "action": [
-      {"cmd": "run_if", "condition": "_grade < 5 || fav_captain < 40 || quididch_cup_wins < 1", "trigger_id_true": "visit_locked_generic", "trigger_id_false": "visit_captain_3_main"}
+      {
+        "cmd": "if",
+        "cond": "_grade < 5 || fav_captain < 40 || quididch_cup_wins < 1",
+        "then": [
+          {"cmd": "run", "trigger_id": "visit_locked_generic"}
+        ],
+        "else": [
+          {"cmd": "run", "trigger_id": "visit_captain_3_main"}
+        ]
+      }
     ]
   },
   {
@@ -609,7 +657,16 @@
   {
     "id": "visit_slughorn_1",
     "action": [
-      {"cmd": "run_if", "condition": "visit_slughorn_unlocked != 1", "trigger_id_true": "visit_locked_generic", "trigger_id_false": "visit_slughorn_1_main"}
+      {
+        "cmd": "if",
+        "cond": "visit_slughorn_unlocked != 1",
+        "then": [
+          {"cmd": "run", "trigger_id": "visit_locked_generic"}
+        ],
+        "else": [
+          {"cmd": "run", "trigger_id": "visit_slughorn_1_main"}
+        ]
+      }
     ]
   },
   {
@@ -672,7 +729,16 @@
   {
     "id": "visit_slughorn_2",
     "action": [
-      {"cmd": "run_if", "condition": "net_slughorn < 15", "trigger_id_true": "visit_locked_generic", "trigger_id_false": "visit_slughorn_2_main"}
+      {
+        "cmd": "if",
+        "cond": "net_slughorn < 15",
+        "then": [
+          {"cmd": "run", "trigger_id": "visit_locked_generic"}
+        ],
+        "else": [
+          {"cmd": "run", "trigger_id": "visit_slughorn_2_main"}
+        ]
+      }
     ]
   },
   {
@@ -710,7 +776,16 @@
   {
     "id": "visit_slughorn_3",
     "action": [
-      {"cmd": "run_if", "condition": "net_slughorn < 40", "trigger_id_true": "visit_locked_generic", "trigger_id_false": "visit_slughorn_3_main"}
+      {
+        "cmd": "if",
+        "cond": "net_slughorn < 40",
+        "then": [
+          {"cmd": "run", "trigger_id": "visit_locked_generic"}
+        ],
+        "else": [
+          {"cmd": "run", "trigger_id": "visit_slughorn_3_main"}
+        ]
+      }
     ]
   },
   {
@@ -739,12 +814,6 @@
       {"cmd": "set_var", "var": "fired_visit_slughorn_3", "val": 1},
       {"cmd": "set_var", "var": "net_slughorn", "val": "net_slughorn + 30"},
       {"cmd": "run", "trigger_id": "set_idle"}
-    ]
-  },
-  {
-    "id": "visit_snape_1",
-    "action": [
-      {"cmd": "run_if", "condition": "eval_magic < 100", "trigger_id_true": "visit_locked_generic", "trigger_id_false": "visit_snape_1_main"}
     ]
   },
   {
@@ -805,12 +874,6 @@
     ]
   },
   {
-    "id": "visit_snape_2",
-    "action": [
-      {"cmd": "run_if", "condition": "fav_snape < 50", "trigger_id_true": "visit_locked_generic", "trigger_id_false": "visit_snape_2_main"}
-    ]
-  },
-  {
     "id": "visit_snape_2_main",
     "action": [
       {"cmd": "hide_control"},
@@ -848,12 +911,6 @@
     ]
   },
   {
-    "id": "visit_snape_3",
-    "action": [
-      {"cmd": "run_if", "condition": "fav_snape < 90 || eval_magic < 300", "trigger_id_true": "visit_locked_generic", "trigger_id_false": "visit_snape_3_main"}
-    ]
-  },
-  {
     "id": "visit_snape_3_main",
     "action": [
       {"cmd": "hide_control"},
@@ -886,7 +943,16 @@
   {
     "id": "visit_mcgonagall_1",
     "action": [
-      {"cmd": "run_if", "condition": "visit_mcgonagall_unlocked != 1 && _int < 65", "trigger_id_true": "visit_locked_generic", "trigger_id_false": "visit_mcgonagall_1_main"}
+      {
+        "cmd": "if",
+        "cond": "visit_mcgonagall_unlocked != 1 && _int < 65",
+        "then": [
+          {"cmd": "run", "trigger_id": "visit_locked_generic"}
+        ],
+        "else": [
+          {"cmd": "run", "trigger_id": "visit_mcgonagall_1_main"}
+        ]
+      }
     ]
   },
   {
@@ -922,7 +988,16 @@
   {
     "id": "visit_mcgonagall_2",
     "action": [
-      {"cmd": "run_if", "condition": "fav_mcgonagall < 10", "trigger_id_true": "visit_locked_generic", "trigger_id_false": "visit_mcgonagall_2_main"}
+      {
+        "cmd": "if",
+        "cond": "fav_mcgonagall < 10",
+        "then": [
+          {"cmd": "run", "trigger_id": "visit_locked_generic"}
+        ],
+        "else": [
+          {"cmd": "run", "trigger_id": "visit_mcgonagall_2_main"}
+        ]
+      }
     ]
   },
   {
@@ -984,7 +1059,16 @@
   {
     "id": "visit_mcgonagall_3",
     "action": [
-      {"cmd": "run_if", "condition": "fav_mcgonagall < 15", "trigger_id_true": "visit_locked_generic", "trigger_id_false": "visit_mcgonagall_3_main"}
+      {
+        "cmd": "if",
+        "cond": "fav_mcgonagall < 15",
+        "then": [
+          {"cmd": "run", "trigger_id": "visit_locked_generic"}
+        ],
+        "else": [
+          {"cmd": "run", "trigger_id": "visit_mcgonagall_3_main"}
+        ]
+      }
     ]
   },
   {
@@ -1010,12 +1094,6 @@
       {"cmd": "hide_dialog"},
       {"cmd": "set_var", "var": "fired_visit_mcgonagall_3", "val": 1},
       {"cmd": "run", "trigger_id": "set_idle"}
-    ]
-  },
-  {
-    "id": "visit_official_1",
-    "action": [
-      {"cmd": "run_if", "condition": "visit_official_unlocked != 1", "trigger_id_true": "visit_locked_generic", "trigger_id_false": "visit_official_1_main"}
     ]
   },
   {
@@ -1077,12 +1155,6 @@
     ]
   },
   {
-    "id": "visit_official_2",
-    "action": [
-      {"cmd": "run_if", "condition": "fav_official < 15 || _int < 75", "trigger_id_true": "visit_locked_generic", "trigger_id_false": "visit_official_2_main"}
-    ]
-  },
-  {
     "id": "visit_official_2_main",
     "action": [
       {"cmd": "hide_control"},
@@ -1111,12 +1183,6 @@
     ]
   },
   {
-    "id": "visit_official_3",
-    "action": [
-      {"cmd": "run_if", "condition": "fav_official < 50 || eval_social < 300", "trigger_id_true": "visit_locked_generic", "trigger_id_false": "visit_official_3_main"}
-    ]
-  },
-  {
     "id": "visit_official_3_main",
     "action": [
       {"cmd": "hide_control"},
@@ -1139,12 +1205,6 @@
       {"cmd": "set_var", "var": "fired_visit_official_3", "val": 1},
       {"cmd": "set_var", "var": "fav_official", "val": "fav_official + 35"},
       {"cmd": "run", "trigger_id": "set_idle"}
-    ]
-  },
-  {
-    "id": "visit_dumbledore_1",
-    "action": [
-      {"cmd": "run_if", "condition": "boss_relic_south == 1 && boss_relic_east == 1 && boss_relic_north == 1 && boss_relic_west == 1 && dumbledore_4th_wall_seen != 1", "trigger_id_true": "visit_dumbledore_4th_wall", "trigger_id_false": "visit_dumbledore_1_norm"}
     ]
   },
   {
@@ -1209,12 +1269,6 @@
     ]
   },
   {
-    "id": "visit_dumbledore_2",
-    "action": [
-      {"cmd": "run_if", "condition": "boss_relic_south == 1 && boss_relic_east == 1 && boss_relic_north == 1 && boss_relic_west == 1 && dumbledore_4th_wall_seen != 1", "trigger_id_true": "visit_dumbledore_4th_wall", "trigger_id_false": "visit_dumbledore_2_norm"}
-    ]
-  },
-  {
     "id": "visit_dumbledore_2_main",
     "action": [
       {"cmd": "hide_control"},
@@ -1251,7 +1305,34 @@
   {
     "id": "visit_dumbledore_3",
     "action": [
-      {"cmd": "run_if", "condition": "boss_relic_south == 1 && boss_relic_east == 1 && boss_relic_north == 1 && boss_relic_west == 1 && dumbledore_4th_wall_seen != 1", "trigger_id_true": "visit_dumbledore_4th_wall", "trigger_id_false": "visit_dumbledore_3_norm"}
+      {
+        "cmd": "if",
+        "cond": "boss_relic_south == 1 && boss_relic_east == 1 && boss_relic_north == 1 && boss_relic_west == 1 && dumbledore_4th_wall_seen != 1",
+        "then": [
+          {
+            "cmd": "if",
+            "cond": "dumbledore_4th_wall_seen == 1",
+            "then": [
+              {"cmd": "run", "trigger_id": "visit_dumbledore_4th_wall_repeat"}
+            ],
+            "else": [
+              {"cmd": "run", "trigger_id": "visit_dumbledore_4th_wall_main"}
+            ]
+          }
+        ],
+        "else": [
+          {
+            "cmd": "if",
+            "cond": "_grade < 6 || fav_dumbledore < 60 || _affection < 80",
+            "then": [
+              {"cmd": "run", "trigger_id": "sys_social_dumbledore_repeat"}
+            ],
+            "else": [
+              {"cmd": "run", "trigger_id": "visit_dumbledore_3_main"}
+            ]
+          }
+        ]
+      }
     ]
   },
   {
@@ -1291,12 +1372,6 @@
     ]
   },
   {
-    "id": "visit_minister_1",
-    "action": [
-      {"cmd": "run_if", "condition": "eval_social < 180 && net_house_family < 120", "trigger_id_true": "visit_locked_generic", "trigger_id_false": "visit_minister_1_main"}
-    ]
-  },
-  {
     "id": "visit_minister_1_main",
     "action": [
       {"cmd": "hide_control"},
@@ -1328,12 +1403,6 @@
     ]
   },
   {
-    "id": "visit_minister_2",
-    "action": [
-      {"cmd": "run_if", "condition": "fav_minister < 15 || _cha < 80", "trigger_id_true": "sys_social_minister_repeat", "trigger_id_false": "visit_minister_2_main"}
-    ]
-  },
-  {
     "id": "visit_minister_2_main",
     "action": [
       {"cmd": "hide_control"},
@@ -1361,12 +1430,6 @@
       {"cmd": "set_var", "var": "fav_minister", "val": "fav_minister + 45"},
       {"cmd": "set_var", "var": "net_ministry", "val": "net_ministry + 15"},
       {"cmd": "run", "trigger_id": "set_idle"}
-    ]
-  },
-  {
-    "id": "visit_minister_3",
-    "action": [
-      {"cmd": "run_if", "condition": "fav_minister < 60", "trigger_id_true": "sys_social_minister_repeat", "trigger_id_false": "visit_minister_3_main"}
     ]
   },
   {
@@ -1455,12 +1518,6 @@
       {"cmd": "hide_dialog"},
       {"cmd": "set_var", "var": "fired_visit_lucius", "val": 1},
       {"cmd": "run", "trigger_id": "set_idle"}
-    ]
-  },
-  {
-    "id": "visit_draco",
-    "action": [
-      {"cmd": "run_if", "condition": "_grade < 2 || eval_social < 150", "trigger_id_true": "visit_draco_skip", "trigger_id_false": "visit_draco_main"}
     ]
   },
   {
@@ -2049,30 +2106,6 @@
       {"cmd": "hide_dialog"},
       {"cmd": "set_var", "var": "fired_bress_of_h_r4", "val": 1},
       {"cmd": "run", "trigger_id": "set_idle"}
-    ]
-  },
-  {
-    "id": "visit_dumbledore_1_norm",
-    "action": [
-      {"cmd": "run_if", "condition": "visit_dumbledore_unlocked != 1", "trigger_id_true": "visit_locked_generic", "trigger_id_false": "visit_dumbledore_1_main"}
-    ]
-  },
-  {
-    "id": "visit_dumbledore_2_norm",
-    "action": [
-      {"cmd": "run_if", "condition": "fav_dumbledore < 15 || _mor < 75", "trigger_id_true": "sys_social_dumbledore_repeat", "trigger_id_false": "visit_dumbledore_2_main"}
-    ]
-  },
-  {
-    "id": "visit_dumbledore_3_norm",
-    "action": [
-      {"cmd": "run_if", "condition": "_grade < 6 || fav_dumbledore < 60 || _affection < 80", "trigger_id_true": "sys_social_dumbledore_repeat", "trigger_id_false": "visit_dumbledore_3_main"}
-    ]
-  },
-  {
-    "id": "visit_dumbledore_4th_wall",
-    "action": [
-      {"cmd": "run_if", "condition": "dumbledore_4th_wall_seen == 1", "trigger_id_true": "visit_dumbledore_4th_wall_repeat", "trigger_id_false": "visit_dumbledore_4th_wall_main"}
     ]
   },
   {

@@ -4604,7 +4604,7 @@
     "action": [
       {
         "cmd": "if",
-        "cond": "(_month == 12 && _grade >= 4 && fired_yule_ball_year != _year) || _month == 10 || (_month == 11 && season_qd_r1 != 1) || (_month == 2 && season_qd_r1 == 1 && season_qd_r2 != 1) || (_month == 6 && season_qd_r2 == 1 && season_qd_r3 != 1) || (_month == 5 && (_grade == 5 || _grade == 7))",
+        "cond": "(_month == 12 && fired_yule_ball_year != _year) || _month == 10 || (_month == 11 && season_qd_r1 != 1) || (_month == 2 && season_qd_r1 == 1 && season_qd_r2 != 1) || (_month == 6 && season_qd_r2 == 1 && season_qd_r3 != 1) || (_month == 5 && (_grade == 5 || _grade == 7))",
         "then": [
           {"cmd": "run", "trigger_id": "sys_month_end_events_go"}
         ]
@@ -4617,6 +4617,7 @@
       {"cmd": "run", "trigger_id": "set_idle"},
       {"cmd": "all_fade_in", "color": "black"},
       {"cmd": "run_if", "condition": "_month == 12 && _grade >= 4 && fired_yule_ball_year != _year", "trigger_id_true": "sys_run_yule_ball_sequence"},
+      {"cmd": "run_if", "condition": "_month == 12 && _grade < 4 && fired_yule_ball_year != _year", "trigger_id_true": "yule_underage"},
       {"cmd": "run_if", "condition": "_month == 10", "trigger_id_true": "duel_club_tourney"},
       {"cmd": "run_if", "condition": "_month == 11 && season_qd_r1 != 1", "trigger_id_true": "quididch_r1"},
       {"cmd": "run_if", "condition": "_month == 2 && season_qd_r1 == 1 && season_qd_r2 != 1", "trigger_id_true": "quididch_r2"},

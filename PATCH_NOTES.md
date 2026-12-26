@@ -944,3 +944,26 @@ Boss: 청동 자동인형 300 / 수집가 282 / 챔피언 420 / 깨어난 자 30
   - 동등성(실제 `js/interpreter.js` Playwright 실행, `42fa3f0` 구 vs 변환 후 신): 변경 트리거 **67개**(로직 변경) 전부에 랜덤+경계 상태 샘플링 **14,982케이스** — 실행 트레이스(변수 쓰기·대화·버튼·도달 리프)·`idleGuardLog` 가드 판정까지 **0 diff**. (헤더 제외 리프는 `[set_var __leaf, run set_idle]` 스텁으로 판별.)
   - Playwright 스모크 `malfoy.html?debug=0`: 사교 메뉴 → 스네이프 교수 방문(`fired_visit_snape_1`=1)·덤블도어 교장 방문(`fired_visit_dumbledore_2`=1), 스케줄 텀1 알바(도서관 정리)·텀2 수업(마법학)·텀3 기타(휴식) → 스케줄시작 → 월간 실행(`_month` 9→10, `cnt_class_magic`=1, `cnt_work_library`=1, `eval_magic` 9, `eval_life` 3, `_coin` 4966), 외출 → 지팡이 상점 입장 → 판매 탭 전환, 상태 6각 `status_hex_2`(체력)·`status_hex_5`(카리스마) 대화, 인벤토리 유물 탭 문구 — 전부 PASS. 전 세션 `console.error` 0 · `pageerror` 0 · HTTP ≥400 0 · 인터프리터 경고(흐름 보호/트리거 없음/알 수 없는 cmd) 0.
 - `malfoy.html`: BUILD_TAG `20261226-0946` → `20261226-1059`.
+
+
+## 2026-12-26 14:48 1~3학년 12월 율무도회 문전박대 안내 (`yule_underage` 신규)
+
+- 요청: 사용자 "그럼 사교이벤트의 문전박대 이벤트 일러스트 써서 나이가 안되서 못들어간다는 도비의 안내 해줘".
+- **A) `assets/json/script_system.json` — 12월 월말 조건 확장**
+  - `sys_month_end_events`의 12월 분기 조건 `(_month == 12 && _grade >= 4 && fired_yule_ball_year != _year)` → `(_month == 12 && fired_yule_ball_year != _year)`. 1~3학년 12월에도 `sys_month_end_events_go`로 진입.
+  - `sys_month_end_events_go`의 연속 `run_if` 체인에 `{"cmd": "run_if", "condition": "_month == 12 && _grade < 4 && fired_yule_ball_year != _year", "trigger_id_true": "yule_underage"}`를 기존 `_grade >= 4` → `sys_run_yule_ball_sequence` 줄 바로 뒤에 추가(기존 분기·`run_if` 체인 형태 그대로, `pendingWorkAbove()` idle 복귀 로직 무변경).
+- **B) `assets/json/script_part2.json` — `yule_underage` 신규 트리거**(`yule_kiss_confess` 뒤, `visit_locked_generic` 앞)
+  - `fired_yule_ball_year = _year` → `hide_control` → `set_background corridor` → `_mood 'neutral'` → `hide_stand` → `show_hub` → `set_slide ev_visit_locked_door`(사교 문전박대 일러스트=닫힌 문 앞 도비·카리나·해리) → `open_modal_slide` → `show_dialog`
+  - 도비(`dobby_01`): "서기님, 아가씨… 죄송해요. 크리스마스 무도회는 4학년 이상만 들어갈 수 있답니다. 아직 어린 아가씨는 문전에서 돌아서야 해요." (3줄) → `wait_for_dialog_touch`
+  - `_mood 'angry'` → 카리나 말포이(`karina_angry`): "…뭐어?! 아직 4학년이 아니라니! 나보고 문 앞에서 돌아가라는 거야? 흥, 내년엔 무도회장 문을 내 발로 열어젖히고 말 거야!" (3줄) → `wait_for_dialog_touch`
+  - `close_modal_slide` → `hide_dialog` → `run set_idle` (호출부 `sys_month_end_events_go` 끝 `set_idle`이 정상 idle 복귀). `sys_month_quip_12`·`config.json` events는 변경 없음.
+- **C) `malfoy.html`**: BUILD_TAG `20261226-1059` → `20261226-1448`.
+- **검증**
+  - JSON 파싱 OK. 브라우저 코어 `TriggerLinter.analyze`: 트리거 746 → **747**, 치명 오류 **0**(중복 ID 0·깨진 참조 0·선택지 대기 누락 0·잘못된 switch 0·에셋 누락 0·배경 `corridor` 존재), 고아 **0**, 경고 **94**(전과 동일, diff 0), 슬라이드 키 없음 3(회귀 없음).
+  - 대화 2줄 모두 실제 대화창 폰트(30px)로 3줄 이내(측정: 71자/1602~1668px, 폭 728px 기준 3줄) 확인.
+  - Playwright 실화면 `malfoy.html?debug=0`(스케줄 UI로 3텀 배정 → 스케줄 시작 실제 클릭, 월말 이벤트는 대화 터치로 진행):
+    - **1학년 12월(1991)**: 월간 실행 끝 `ev_visit_locked_door` 슬라이드 표시 + 도비 안내 → 카리나 반응(`karina_angry`) → `fired_yule_ball_year` 1991 설정(도비 대사 시점 확인) → `_month` 12→1, `_year` 1991→1992 정상. 스크린샷 `work/yule_underage_20261226/shots/yule_underage.png`·`yule_underage_karina.png`.
+    - **3학년 12월(1993)**: 동일 흐름, `fired_yule_ball_year` 1993 → `_month` 1, `_year` 1994. 스크린샷 `shots/yule_underage_grade3.png`.
+    - **같은 해 중복 가드**: 2학년 12월·`fired_yule_ball_year == _year` 상태로 `sys_month_end_events` 실행 → 슬라이드 0·대화 0(재발동 없음).
+    - **4학년 12월(1994) 회귀**: 기존 `sys_run_yule_ball_sequence` 정상 — `ev_yule_dress_shop` → `ev_yule_dress_emerald` → `ev_yule_entrance_hall` → `ev_yule_partner_solo` → `ev_yule_queen_lose` 순서로 표시, `_month` 1·`_year` 1995. 스크린샷 `shots/yule_dress_grade4.png`.
+    - 3세션 전부 `console.error` 0 · `pageerror` 0 · HTTP ≥400 0 · 인터프리터 경고(흐름 보호/트리거 없음/알 수 없는 cmd) 0.

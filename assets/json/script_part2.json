@@ -310,6 +310,28 @@
     ]
   },
   {
+    "id": "yule_underage",
+    "action": [
+      {"cmd": "set_var", "var": "fired_yule_ball_year", "val": "_year"},
+      {"cmd": "hide_control"},
+      {"cmd": "set_background", "background": "corridor"},
+      {"cmd": "set_system_var", "var": "_mood", "val": "'neutral'"},
+      {"cmd": "hide_stand"},
+      {"cmd": "show_hub"},
+      {"cmd": "set_slide", "slide": "ev_visit_locked_door", "comment": "굳게 닫힌 크리스마스 무도회장 문 앞에서 곤란한 표정으로 고개를 젓는 집요정 도비와, 아직 4학년이 되지 않아 입장하지 못한 채 발길을 돌려야 하는 카리나 말포이와 해리 포터."},
+      {"cmd": "open_modal_slide"},
+      {"cmd": "show_dialog"},
+      {"cmd": "set_dialog", "name": "도비", "mug": "dobby_01", "text": "서기님, 아가씨… 죄송해요. 크리스마스 무도회는 4학년 이상만 들어갈 수 있답니다. 아직 어린 아가씨는 문전에서 돌아서야 해요."},
+      {"cmd": "wait_for_dialog_touch"},
+      {"cmd": "set_system_var", "var": "_mood", "val": "'angry'"},
+      {"cmd": "set_dialog", "name": "카리나 말포이", "mug": "karina_angry", "text": "…뭐어?! 아직 4학년이 아니라니! 나보고 문 앞에서 돌아가라는 거야? 흥, 내년엔 무도회장 문을 내 발로 열어젖히고 말 거야!"},
+      {"cmd": "wait_for_dialog_touch"},
+      {"cmd": "close_modal_slide"},
+      {"cmd": "hide_dialog"},
+      {"cmd": "run", "trigger_id": "set_idle"}
+    ]
+  },
+  {
     "id": "visit_locked_generic",
     "action": [
       {"cmd": "set_var", "var": "social_this_month", "val": 0},

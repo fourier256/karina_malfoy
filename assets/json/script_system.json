@@ -3631,6 +3631,7 @@
   {
     "id": "arena_fight",
     "action": [
+      {"cmd": "set_system_var", "var": "_adventure_result", "val": 0, "comment": "[방어] 이전 라운드의 스테일 승리 플래그(1)로 자동 승리 분기 타는 것 차단 — 정상 종료 시 done()이 새 결과로 다시 세팅"},
       {"cmd": "open_full_modal_adventure"},
       {"cmd": "run_if", "condition": "_adventure_result == 1", "trigger_id_true": "arena_win", "trigger_id_false": "arena_lose"}
     ]
@@ -3730,6 +3731,7 @@
   {
     "id": "duel_club_tourney",
     "action": [
+      {"cmd": "fast_forward", "on": 0, "comment": "[방어] 스킵 모드(_fast=1) 잔존 시 인트로 wait_for_dialog_button 이 마지막 버튼 '나가겠다'를 자동 선택해 토너먼트가 종료되는 것 차단"},
       {"cmd": "set_system_var", "var": "_tourney_active", "val": 1, "comment": "[진입] js/draw/fullmodal_adventure.js startTournament - 모험 지역 런에서 결투 클럽 토너먼트 시작 시"},
       {"cmd": "set_system_var", "var": "_tourney_round", "val": 0},
       {"cmd": "set_system_var", "var": "_hp_left", "val": 0},
@@ -3869,6 +3871,7 @@
   {
     "id": "duel_club_fight",
     "action": [
+      {"cmd": "set_system_var", "var": "_adventure_result", "val": 0, "comment": "[방어] 이전 라운드의 스테일 승리 플래그(1)로 자동 승리 분기 타는 것 차단 — 정상 종료 시 done()이 새 결과로 다시 세팅"},
       {"cmd": "open_full_modal_adventure"},
       {"cmd": "run", "trigger_id": "duel_club_result"}
     ]

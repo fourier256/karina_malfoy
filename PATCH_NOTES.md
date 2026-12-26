@@ -1027,3 +1027,27 @@ Boss: 청동 자동인형 300 / 수집가 282 / 챔피언 420 / 깨어난 자 30
     - `.mp3` 8요청 — 쿼리 없음, 200/206.
     - 전 세션 `console.error` **0** · `pageerror` **0** · HTTP ≥ 400 **0**. (전투 영상 스캔용 blob URL 중단은 정상 동작.)
     - 스크린샷: `work/png2webp/verify/shots/{01_mainmenu,02_dorm,03_shop,04_slideshow,05_combat,06_adventure,07_adventure_map}.png` — 기숙사(스탠딩 webm·배경·HUD), 상점(아이콘·프레임), 슬라이드(액자), 전투(배경·캐릭터·적·카드/타일 아이콘) 모두 깨짐·알파 테두리 결함 없음.
+
+
+## 2026-12-27 01:00 결투 클럽 토너먼트 방어 3건 — 스테일 승리 플래그 · combat_reuse ack 레이스 · 스킵 모드 인트로 자동 종료
+
+- 배경: "결투클럽 토너먼트 2차전 시작하자마자 자동 승리로 넘어감" 제보 재현 조사(`work/duel_r2_repro`, 빌드 `31ad92c`)에서 잡은 결함 2건과 스테일 플래그 방어 수정.
+- **A) 스테일 승리 플래그 차단** (`assets/json/script_system.json`)
+  - `duel_club_fight`·`arena_fight`의 첫 액션으로 `{"cmd":"set_system_var","var":"_adventure_result","val":0}` 추가.
+  - 정상 흐름은 전투 종료 시 `done()`(`js/draw/fullmodal_adventure.js`)이 새 결과(1 또는 0)로 다시 세팅하므로 영향 없음. 어떤 경로로든 이전 라운드의 승리 플래그(1)가 남아 자동 승리 분기로 타는 것을 원천 차단.
+- **B) `combat_reuse` ack 지연 레이스** (`js/combat/bridge.js` + `js/minigame/combat_mount.js`)
+  - `js/combat/bridge.js`: `combat_reuse` 수신 처리에서 `__combatReset` 성공 시점에만 `window.__combatReuseToken = d.token` 세팅.
+  - `js/minigame/combat_mount.js`: `combat_reuse_ack` 핸들러에 `if (d.token !== reuseToken) return;` 추가. 2.5초 `reuseTimer` 콜백은 `if (!open || reuseToken !== token) return;` + 자식 `frame.contentWindow.__combatReuseToken === token` 이면 재로드하지 않고 반환.
+  - 실측 3.4초 ack 지연에서 성공한 8강 전투 iframe을 타이머가 재로드해 갈아엎던 버그 차단.
+- **C) 스킵 모드(`_fast=1`) 인트로 자동 종료 방어** (`assets/json/script_system.json`)
+  - `duel_club_tourney` 첫 액션에 `{"cmd":"fast_forward","on":0}` 추가 (`js/interpreter.js`의 `fast_forward` 명령이 `set_var _fast`와 동일하게 `_fast`를 0으로 리셋).
+  - `_fast=1`이 남은 상태에서 인트로 `wait_for_dialog_button`이 마지막 버튼 "나가겠다"를 자동 선택해 토너먼트가 시작도 못 하고 종료되던 버그 차단. 정상 월말 체인에서는 `sys_dispatch_term_act`·`sys_term_settlement`이 이미 `_fast=0`으로 되돌리므로 평소 흐름 영향 없음.
+- `malfoy.html`: BUILD_TAG `20261227-0001` → `20261227-0100`.
+- **검증** (스크립트·덤프: `work/duel_fix_20261227/`)
+  - JSON 파싱 OK. 브라우저 코어 `TriggerLinter.analyze`: 파일 12 · 트리거 **747**, 치명 오류 **0**(중복 ID 0·깨진 참조 0·선택지 대기 누락 0·잘못된 switch 0·버튼 없는 대기 0·에셋 누락 0), 고아 **0**, 경고 **94** — 수정 전 `097e9d1`과 warnings/errors 배열 완전 동일(회귀 0).
+  - Playwright 실화면 `malfoy.html?debug=0`:
+    - **4라운드 완주(owned1)**: 16강 `DUEL_LUCIAN_WARREN`(hp 50) → 8강 `DUEL_DORIS_CARROW`(60) → 4강 `DUEL_ALEX_ROWLE`(72) → 결승 `DUEL_CEDRIC_DIGGORY`(90) → 우승. `_tourney_round 4` · `_tourney_active 0` · `dual_cup_wins 1` · `_adventure_result 1`, 4라운드 매 전투의 `CombatGame.open` 시점 `_adventure_result=0` (기록: 라운드마다 0 → 승리로 1). 수정 전 재현 덤프(`repro_full.py owned1`)와 라운드별 진행 동일.
+    - **ack 3.5초 지연**: 부모 `window.postMessage` 래퍼로 `combat_reuse_ack`만 3.5초 지연. 8강 open t=37285 → 자식 리셋 성공·`__combatReuseToken=1` t=38647 → ack 도착 t=42880(타이머 예정 t≈39785보다 늦음). 0.9/1.9/2.9/3.9/4.9초 샘플 전부 같은 문서(`performance.timeOrigin` 동일)·Combat 활성·`DUEL_DORIS_CARROW` hp 60, iframe load 이벤트는 16강 초기 로딩 1회뿐(재로드 0). 이어 8강 정상 승리. 같은 테스트를 수정 전 `097e9d1`에 돌리면 2.5초 시점 iframe src 변경+재로드(scenes `[]`, 문서 교체)로 버그가 재현됨.
+    - **`_fast=1` 진입**: `_fast` 1→0 리셋 확인, 1.5초 무입력에도 `dialog_touch` 대기·`_tourney_active 1` 유지(자동 종료 없음), 버튼 `["16강 시작","나가겠다"]` 정상 표시 → `16강 시작` 선택 → 16강 Combat `DUEL_LUCIAN_WARREN` 진입. 수정 전 `097e9d1`에서는 같은 조건에서 즉시 종료(`active 0`, `wait null`).
+    - **`arena_fight` 스테일 리셋**: `_adventure_result=1` 시드 후 실행 → 트리거가 0으로 리셋(기록 1→0), `CombatGame.open` 시점 `resAtOpen 0`, arena `MUGGER` 전투 정상 오픈.
+    - 전 세션 `console.error` **0** · `pageerror` **0** · HTTP ≥ 400 **0**.

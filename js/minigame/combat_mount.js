@@ -129,6 +129,7 @@
     const d = e.data;
     if (!d || !d.type) return;
     if (d.type === 'combat_reuse_ack') {
+      if (d.token !== reuseToken) return;
       if (reuseTimer) { clearTimeout(reuseTimer); reuseTimer = null; }
       if (d.ok === false) { loadFrame(pendingParams); }
       return;
@@ -220,7 +221,10 @@
           /* 응답이 없으면(또는 초기화 실패) 안전하게 전체 재로드 */
           reuseTimer = setTimeout(function () {
             reuseTimer = null;
-            if (open) loadFrame(pendingParams);
+            if (!open || reuseToken !== token) return;
+            /* ack 가 타이머보다 늦게 와도 자식이 이미 이 토큰으로 재사용 초기화를 마쳤다면 재로드하지 않는다 */
+            try { if (frame.contentWindow && frame.contentWindow.__combatReuseToken === token) return; } catch (e) {}
+            loadFrame(pendingParams);
           }, 2500);
           return;
         }

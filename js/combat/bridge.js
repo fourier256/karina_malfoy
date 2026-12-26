@@ -579,6 +579,8 @@
     if (d.type === 'combat_reuse') {
       let ok = false;
       try { ok = window.__combatReset(d.params); } catch (err) { ok = false; }
+      /* 재사용 초기화 성공 시점에만 토큰을 세운다 — 부모 타이머가 ack 지연 중에도 재로드를 건너뛸 수 있게 */
+      if (ok) window.__combatReuseToken = d.token;
       try { parent.postMessage({ type: 'combat_reuse_ack', token: d.token, ok: ok }, '*'); } catch (err) {}
       return;
     }

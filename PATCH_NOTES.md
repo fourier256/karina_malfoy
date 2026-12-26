@@ -901,3 +901,21 @@ Boss: 청동 자동인형 300 / 수집가 282 / 챔피언 420 / 깨어난 자 30
 - JSON 파싱 OK, `node tools/lint_triggers.js` · 브라우저 코어 `TriggerLinter.analyze` — 치명 오류 0, 트리거 935, 고아 0, 슬라이드 키 없음 3, 경고 94.
 - Playwright `malfoy.html?debug=0`: 슬라이드 8키 라이브 표시(모음 `work/cleanup_20261226/cropped_live_verify.jpg`) 흰 띠 없음, 사교·일정·외출→지팡이 상점·메뉴·대화 스모크 정상, 결투 클럽 토너먼트 실제 16→8→4→결승 4라운드 65/65 PASS(진입 페이드 alpha 0→1→0·암전 중 `duel_club` 전환·16강 대사, 라운드마다 주문 3택1 Reward·지식/유물/상금 선택지 0회·스탯 변화 0·우승 보상·idle 복귀). 전 세션 `console.error` 0·`pageerror` 0·HTTP ≥400 0.
 - `malfoy.html`: BUILD_TAG `20261226-0012` → `20261226-0037`.
+
+
+## 2026-12-26 09:46 1줄 run_if 래퍼 사슬 인라인 병합 (`script_part7.json`·`script_item.json`, 동작 100% 동일)
+
+- 요청: 사용자 "ㅇㅇ 병합 시작해줘" — 직전 제안(엔딩 판정 사슬부터 `if`/`switch`로 인라인 병합) 승인.
+- **A) `assets/json/script_part7.json` (108 → 59 트리거, 래퍼 49개 삭제)**
+  - 1줄 `run_if` 래퍼 50개 중 49개 삭제. 진입점 `ending_judge`(3 hide 뒤 마지막 `run_if`)와 `partner_judge`(진로 45개 트리거가 공유 호출)는 트리거를 유지하고 몸통을 `if`/`else` 사슬로 교체.
+  - `ending_judge`: 광기(≥75) → 어둠 6단 → 진로 01~04 → 카테고리(결투·마법·사교·생활) → 노멀 3단의 elif 사슬을 중첩 `if`/`else`로 펼침(조건 문자열·판정 순서·리프 `career_01~45` 호출 그대로).
+  - `partner_judge`: 드래곤 신부 → 인연 01 → 07(광기·진로 5~11) → 03 → 04 → 02 → 05 → 08 순서의 7단 `if`/`else` 사슬(`partner_01~08`).
+- **B) `assets/json/script_item.json` (53 → 35 트리거, 래퍼 18개 삭제)**
+  - 1줄 `run_if` 래퍼 19개 중 18개 삭제. `inv_info_fallback_by_tab`은 `resolve_item_info`가 런타임에 동적으로 부르는 진입점이라 유지하고 몸통만 `if`/`else` 사슬로 교체.
+  - `inv_on_tab_change`: 탭 안내 문구 4종 선택을 `if`/`else` 사슬로. `inv_on_item_click`: 마지막 `run inv_present_choice`를 인라인 `if`/`else` 사슬(장착/해제/연령 게이트/소모품/보기 전용)로 펼침. `inv_ask_equip` `idx_pushed_btn` 1(응) 분기의 장착 분기(`inv_do_equip_cloth`/`inv_do_equip_chk_magic`)를 `if`/`else` 사슬로.
+- **트리거 수**: 935 → **868** (삭제 67 = part7 49 + item 18, 삭제된 래퍼의 외부 참조 0).
+- **검증**:
+  - 브라우저 코어 `TriggerLinter.analyze`: 치명 오류 **0**(중복 ID 0 · 깨진 참조 0 · 선택지 대기 누락 0 · 잘못된 switch 0 · 에셋 누락 0), 고아 **0**, 경고 **94**(병합 전과 동일 — 슬라이드 키 없음 3, 변수 경고 목록 동일).
+  - 동등성(실제 `js/interpreter.js`를 Playwright로 실행, 13e47b2 구 트리거 vs 병합 후): `script_part7.json` **10,559케이스**(엔딩 판정 경계값 스윕+랜덤 — 진로 45종·인연 8종 전부 도달) **0 diff**, `script_item.json` **1,159케이스**(탭 4종·아이템 26종×장착/나이/변신약 조합·텍스트 버튼 응/아니/닫기 실제 클릭) **0 diff** — 실행 트레이스(변수 쓰기·대화·버튼·도달 리프) 완전 일치.
+  - Playwright 스모크 `malfoy.html?debug=0`: 인벤토리 탭 4종 안내 문구, `silk_dress` 장착(청소년 게이트 → `_cloth` 반영·장착 완료 토스트), 성인 의상 거부, 댓글 없는 유물 폴백(`inv_info_fallback_by_tab` → relic 문구), 유물 장착/해제, 진정제 사용 프롬프트→사용, `ending_judge` → `career_12` → `partner_08` → `game_cleared` → `ending_cookie_seen` → 메인 메뉴 복귀 전부 PASS. 전 세션 `console.error` 0 · `pageerror` 0 · HTTP ≥400 0.
+- `malfoy.html`: BUILD_TAG `20261226-0037` → `20261226-0946`.

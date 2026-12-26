@@ -52,20 +52,12 @@
     "id": "inv_on_tab_change",
     "action": [
       {"cmd": "show_dialog"},
-      {"cmd": "run_if", "condition": "_inv_tab == 'cloth'", "trigger_id_true": "inv_tab_msg_cloth", "trigger_id_false": "inv_on_tab_change_chk2"},
+      {"cmd": "if", "cond": "_inv_tab == 'cloth'", "then": [{"cmd": "run", "trigger_id": "inv_tab_msg_cloth"}], "else": [
+        {"cmd": "if", "cond": "_inv_tab == 'magic'", "then": [{"cmd": "run", "trigger_id": "inv_tab_msg_magic"}], "else": [
+          {"cmd": "if", "cond": "_inv_tab == 'relic'", "then": [{"cmd": "run", "trigger_id": "inv_tab_msg_relic"}], "else": [{"cmd": "run", "trigger_id": "inv_tab_msg_valuable"}]}
+        ]}
+      ]},
       {"cmd": "run", "trigger_id": "inv_idle_buttons"}
-    ]
-  },
-  {
-    "id": "inv_on_tab_change_chk2",
-    "action": [
-      {"cmd": "run_if", "condition": "_inv_tab == 'magic'", "trigger_id_true": "inv_tab_msg_magic", "trigger_id_false": "inv_on_tab_change_chk3"}
-    ]
-  },
-  {
-    "id": "inv_on_tab_change_chk3",
-    "action": [
-      {"cmd": "run_if", "condition": "_inv_tab == 'relic'", "trigger_id_true": "inv_tab_msg_relic", "trigger_id_false": "inv_tab_msg_valuable"}
     ]
   },
   {
@@ -115,7 +107,23 @@
       {"cmd": "set_var", "var": "inv_item_mode", "val": "'none'"},
       {"cmd": "set_var", "var": "inv_item_line", "val": "''"},
       {"cmd": "run", "trigger_id": "inv_resolve_item_info"},
-      {"cmd": "run", "trigger_id": "inv_present_choice"}
+      {"cmd": "if", "cond": "inv_item_mode == 'equip'", "then": [
+        {"cmd": "if", "cond": "_inv_selected_equipped == 1", "then": [
+          {"cmd": "if", "cond": "_inv_tab == 'cloth'", "then": [{"cmd": "run", "trigger_id": "inv_cloth_already_equipped"}], "else": [{"cmd": "run", "trigger_id": "inv_ask_unequip"}]}
+        ], "else": [
+          {"cmd": "if", "cond": "_inv_tab == 'cloth'", "then": [
+            {"cmd": "if", "cond": "_inv_selected_item == 'velvet_dress' || _inv_selected_item == 'bikini' || _inv_selected_item == 'black_slip' || _inv_selected_item == 'stage_costume'", "then": [
+              {"cmd": "if", "cond": "_potion_age == 'adult' || (_potion_age != 'child' && _age >= 14)", "then": [{"cmd": "run", "trigger_id": "inv_ask_equip"}], "else": [{"cmd": "run", "trigger_id": "inv_age_deny_adult"}]}
+            ], "else": [
+              {"cmd": "if", "cond": "_inv_selected_item == 'silk_dress' || _inv_selected_item == 'sports_swimsuit' || _inv_selected_item == 'silk_pajama'", "then": [
+                {"cmd": "if", "cond": "_potion_age == 'child' || (_potion_age != 'adult' && _age <= 13)", "then": [{"cmd": "run", "trigger_id": "inv_ask_equip"}], "else": [{"cmd": "run", "trigger_id": "inv_age_deny_teen"}]}
+              ], "else": [{"cmd": "run", "trigger_id": "inv_ask_equip"}]}
+            ]}
+          ], "else": [{"cmd": "run", "trigger_id": "inv_ask_equip"}]}
+        ]}
+      ], "else": [
+        {"cmd": "if", "cond": "inv_item_mode == 'use_calming' || inv_item_mode == 'use_pepperup' || inv_item_mode == 'use_potion' || inv_item_mode == 'use_sanity' || inv_item_mode == 'use_love'", "then": [{"cmd": "run", "trigger_id": "inv_present_consume"}], "else": [{"cmd": "run", "trigger_id": "inv_present_view_only"}]}
+      ]}
     ]
   },
   {
@@ -127,19 +135,11 @@
   {
     "id": "inv_info_fallback_by_tab",
     "action": [
-      {"cmd": "run_if", "condition": "_inv_tab == 'cloth'", "trigger_id_true": "inv_fallback_cloth", "trigger_id_false": "inv_fallback_chk_magic"}
-    ]
-  },
-  {
-    "id": "inv_fallback_chk_magic",
-    "action": [
-      {"cmd": "run_if", "condition": "_inv_tab == 'magic'", "trigger_id_true": "inv_fallback_magic", "trigger_id_false": "inv_fallback_chk_relic"}
-    ]
-  },
-  {
-    "id": "inv_fallback_chk_relic",
-    "action": [
-      {"cmd": "run_if", "condition": "_inv_tab == 'relic'", "trigger_id_true": "inv_fallback_relic", "trigger_id_false": "inv_fallback_valuable"}
+      {"cmd": "if", "cond": "_inv_tab == 'cloth'", "then": [{"cmd": "run", "trigger_id": "inv_fallback_cloth"}], "else": [
+        {"cmd": "if", "cond": "_inv_tab == 'magic'", "then": [{"cmd": "run", "trigger_id": "inv_fallback_magic"}], "else": [
+          {"cmd": "if", "cond": "_inv_tab == 'relic'", "then": [{"cmd": "run", "trigger_id": "inv_fallback_relic"}], "else": [{"cmd": "run", "trigger_id": "inv_fallback_valuable"}]}
+        ]}
+      ]}
     ]
   },
   {
@@ -171,30 +171,6 @@
     ]
   },
   {
-    "id": "inv_present_choice",
-    "action": [
-      {"cmd": "run_if", "condition": "inv_item_mode == 'equip'", "trigger_id_true": "inv_present_equip_or_unequip", "trigger_id_false": "inv_present_chk_consume"}
-    ]
-  },
-  {
-    "id": "inv_present_chk_consume",
-    "action": [
-      {"cmd": "run_if", "condition": "inv_item_mode == 'use_calming' || inv_item_mode == 'use_pepperup' || inv_item_mode == 'use_potion' || inv_item_mode == 'use_sanity' || inv_item_mode == 'use_love'", "trigger_id_true": "inv_present_consume", "trigger_id_false": "inv_present_view_only"}
-    ]
-  },
-  {
-    "id": "inv_present_equip_or_unequip",
-    "action": [
-      {"cmd": "run_if", "condition": "_inv_selected_equipped == 1", "trigger_id_true": "inv_equip_chk_unequip", "trigger_id_false": "inv_equip_age_gate"}
-    ]
-  },
-  {
-    "id": "inv_equip_chk_unequip",
-    "action": [
-      {"cmd": "run_if", "condition": "_inv_tab == 'cloth'", "trigger_id_true": "inv_cloth_already_equipped", "trigger_id_false": "inv_ask_unequip"}
-    ]
-  },
-  {
     "id": "inv_cloth_already_equipped",
     "action": [
       {"cmd": "set_dialog", "name": "카리나 말포이", "mug": "karina_neutral", "text": "이미 착용 중인 의상이야. 다른 의상을 선택하면 갈아입을 수 있어."},
@@ -213,7 +189,17 @@
       {"cmd": "switch", "var": "idx_pushed_btn", "cases": {
         "1": [
           {"cmd": "set_var", "var": "inv_equip_blocked", "val": 0},
-          {"cmd": "run_if", "condition": "_inv_tab == 'cloth'", "trigger_id_true": "inv_do_equip_cloth", "trigger_id_false": "inv_do_equip_chk_magic"},
+          {"cmd": "if", "cond": "_inv_tab == 'cloth'", "then": [
+            {"cmd": "if", "cond": "_inv_selected_item == 'velvet_dress' || _inv_selected_item == 'bikini' || _inv_selected_item == 'black_slip' || _inv_selected_item == 'stage_costume'", "then": [
+              {"cmd": "if", "cond": "_potion_age == 'adult' || (_potion_age != 'child' && _age >= 14)", "then": [{"cmd": "run", "trigger_id": "inv_do_equip_cloth_apply"}], "else": [{"cmd": "run", "trigger_id": "inv_age_deny_adult"}]}
+            ], "else": [
+              {"cmd": "if", "cond": "_inv_selected_item == 'silk_dress' || _inv_selected_item == 'sports_swimsuit' || _inv_selected_item == 'silk_pajama'", "then": [
+                {"cmd": "if", "cond": "_potion_age == 'child' || (_potion_age != 'adult' && _age <= 13)", "then": [{"cmd": "run", "trigger_id": "inv_do_equip_cloth_apply"}], "else": [{"cmd": "run", "trigger_id": "inv_age_deny_teen"}]}
+              ], "else": [{"cmd": "run", "trigger_id": "inv_do_equip_cloth_apply"}]}
+            ]}
+          ], "else": [
+            {"cmd": "if", "cond": "_inv_tab == 'magic'", "then": [{"cmd": "run", "trigger_id": "inv_do_equip_magic"}], "else": [{"cmd": "run", "trigger_id": "inv_do_equip_relic"}]}
+          ]},
           {"cmd": "run_if", "condition": "inv_equip_blocked == 0", "trigger_id_true": "inv_equip_success"}
         ],
         "2": [
@@ -289,24 +275,6 @@
     ]
   },
   {
-    "id": "inv_do_equip_chk_magic",
-    "action": [
-      {"cmd": "run_if", "condition": "_inv_tab == 'magic'", "trigger_id_true": "inv_do_equip_magic", "trigger_id_false": "inv_do_equip_relic"}
-    ]
-  },
-  {
-    "id": "inv_do_equip_cloth",
-    "action": [
-      {"cmd": "run_if", "condition": "_inv_selected_item == 'velvet_dress' || _inv_selected_item == 'bikini' || _inv_selected_item == 'black_slip' || _inv_selected_item == 'stage_costume'", "trigger_id_true": "inv_do_equip_cloth_adult", "trigger_id_false": "inv_do_equip_cloth_chk_teen"}
-    ]
-  },
-  {
-    "id": "inv_do_equip_cloth_chk_teen",
-    "action": [
-      {"cmd": "run_if", "condition": "_inv_selected_item == 'silk_dress' || _inv_selected_item == 'sports_swimsuit' || _inv_selected_item == 'silk_pajama'", "trigger_id_true": "inv_do_equip_cloth_teen", "trigger_id_false": "inv_do_equip_cloth_apply"}
-    ]
-  },
-  {
     "id": "inv_do_equip_magic",
     "action": [
       {"cmd": "set_system_var", "var": "_equip_magic", "val": "_inv_selected_item"}
@@ -338,36 +306,6 @@
     "id": "inv_do_unequip_relic",
     "action": [
       {"cmd": "set_system_var", "var": "_equip_relic", "val": "null"}
-    ]
-  },
-  {
-    "id": "inv_equip_age_gate",
-    "action": [
-      {"cmd": "run_if", "condition": "_inv_tab == 'cloth'", "trigger_id_true": "inv_equip_age_gate_cloth", "trigger_id_false": "inv_ask_equip"}
-    ]
-  },
-  {
-    "id": "inv_equip_age_gate_cloth",
-    "action": [
-      {"cmd": "run_if", "condition": "_inv_selected_item == 'velvet_dress' || _inv_selected_item == 'bikini' || _inv_selected_item == 'black_slip' || _inv_selected_item == 'stage_costume'", "trigger_id_true": "inv_age_chk_adult", "trigger_id_false": "inv_age_gate_chk_teen"}
-    ]
-  },
-  {
-    "id": "inv_age_gate_chk_teen",
-    "action": [
-      {"cmd": "run_if", "condition": "_inv_selected_item == 'silk_dress' || _inv_selected_item == 'sports_swimsuit' || _inv_selected_item == 'silk_pajama'", "trigger_id_true": "inv_age_chk_teen", "trigger_id_false": "inv_ask_equip"}
-    ]
-  },
-  {
-    "id": "inv_age_chk_adult",
-    "action": [
-      {"cmd": "run_if", "condition": "_potion_age == 'adult' || (_potion_age != 'child' && _age >= 14)", "trigger_id_true": "inv_ask_equip", "trigger_id_false": "inv_age_deny_adult"}
-    ]
-  },
-  {
-    "id": "inv_age_chk_teen",
-    "action": [
-      {"cmd": "run_if", "condition": "_potion_age == 'child' || (_potion_age != 'adult' && _age <= 13)", "trigger_id_true": "inv_ask_equip", "trigger_id_false": "inv_age_deny_teen"}
     ]
   },
   {
@@ -414,18 +352,6 @@
       {"cmd": "toast", "text": "장착 완료!", "duration": 1.8},
       {"cmd": "set_dialog", "name": "카리나 말포이", "mug": "karina_smile", "text": "후훗, 어때 포터? 내 격에 딱 들어맞는 완벽한 세팅이지?"},
       {"cmd": "run", "trigger_id": "inv_idle_buttons"}
-    ]
-  },
-  {
-    "id": "inv_do_equip_cloth_adult",
-    "action": [
-      {"cmd": "run_if", "condition": "_potion_age == 'adult' || (_potion_age != 'child' && _age >= 14)", "trigger_id_true": "inv_do_equip_cloth_apply", "trigger_id_false": "inv_age_deny_adult"}
-    ]
-  },
-  {
-    "id": "inv_do_equip_cloth_teen",
-    "action": [
-      {"cmd": "run_if", "condition": "_potion_age == 'child' || (_potion_age != 'adult' && _age <= 13)", "trigger_id_true": "inv_do_equip_cloth_apply", "trigger_id_false": "inv_age_deny_teen"}
     ]
   },
   {
